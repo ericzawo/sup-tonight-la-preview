@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-09T16:58:22.476Z",
+  "updatedAt": "2026-12-09T17:01:29.005Z",
   "liveSourcesFetched": {
     "residentAdvisor": 27,
     "luma": 23,
     "timeOutLA": 20,
-    "ohMyRockness": 5,
+    "ohMyRockness": 0,
     "verifiedBaseline": 22
   },
   "totalEvents": 65,
@@ -30,13 +30,13 @@
       "flyerUrl": "https://images.ra.co/45a3b26332d62eb49397a37e67773f146e9e634b.jpg",
       "tags": [
         "RA Live",
-        "1031+ on RA",
+        "1032+ on RA",
         "Goldie"
       ],
       "hype": {
         "score": 99,
         "tier": "critical",
-        "rsvpCount": 1031,
+        "rsvpCount": 1032,
         "velocityLabel": "+88/hr",
         "sourceMentions": 4,
         "capacityPct": 94,
@@ -586,49 +586,8 @@
       "hype": {
         "score": 89,
         "tier": "high",
-        "rsvpCount": 286,
+        "rsvpCount": 287,
         "velocityLabel": "+24/hr",
-        "sourceMentions": 2,
-        "capacityPct": 85,
-        "sparkline": [
-          45,
-          52,
-          60,
-          67,
-          74,
-          82,
-          89
-        ]
-      },
-      "realEvent": true
-    },
-    {
-      "id": "omr-474904",
-      "slug": "omr-earl-sweatshirt-mike-hollywood-pallad",
-      "title": "Earl Sweatshirt, MIKE (Live at Hollywood Palladium)",
-      "summary": "Live LA indie concert featuring Earl Sweatshirt, MIKE at Hollywood Palladium (Hollywood) via Oh My Rockness LA.",
-      "category": "concerts",
-      "venueName": "Hollywood Palladium",
-      "address": "6215 Sunset Blvd, Hollywood, CA 90028",
-      "neighborhood": "hollywood",
-      "subNeighborhood": "Hollywood",
-      "lat": 34.099365,
-      "lng": -118.324143,
-      "startIso": "2026-12-19T19:00:00.000-08:00",
-      "priceLabel": "Tickets via OMR",
-      "source": "Oh My Rockness",
-      "parentUrl": "https://losangeles.ohmyrockness.com/shows/474904-earl-sweatshirt-mike-hollywood-palladium",
-      "flyerUrl": "./flyers/lodge-room.jpg",
-      "tags": [
-        "Oh My Rockness",
-        "Live Music",
-        "Hollywood"
-      ],
-      "hype": {
-        "score": 89,
-        "tier": "high",
-        "rsvpCount": 260,
-        "velocityLabel": "+22/hr",
         "sourceMentions": 2,
         "capacityPct": 85,
         "sparkline": [
@@ -854,7 +813,7 @@
       "id": "ra-2576579",
       "slug": "ra-certified-groovers-maher-daniel-2576579",
       "title": "Certified Groovers: Maher Daniel",
-      "summary": "Live on Resident Advisor LA featuring Maher Daniel, Federico Daiup, Ian Llorens, Gilbert0 at TBA - Downtown Los Angeles. 273 interested on RA.",
+      "summary": "Live on Resident Advisor LA featuring Maher Daniel, Federico Daiup, Ian Llorens, Gilbert0 at TBA - Downtown Los Angeles. 274 interested on RA.",
       "category": "nightlife",
       "venueName": "TBA - Downtown Los Angeles",
       "address": "DTLA, Los Angeles",
@@ -876,7 +835,7 @@
       "hype": {
         "score": 86,
         "tier": "high",
-        "rsvpCount": 273,
+        "rsvpCount": 274,
         "velocityLabel": "+23/hr",
         "sourceMentions": 2,
         "capacityPct": 83,
@@ -1169,170 +1128,6 @@
         "tier": "high",
         "rsvpCount": 220,
         "velocityLabel": "+19/hr",
-        "sourceMentions": 2,
-        "capacityPct": 78,
-        "sparkline": [
-          37,
-          44,
-          52,
-          59,
-          66,
-          74,
-          81
-        ]
-      },
-      "realEvent": true
-    },
-    {
-      "id": "omr-471366",
-      "slug": "omr-allah-las-paycheque-lodge-room",
-      "title": "Allah-Las, Paycheque (Live at Lodge Room)",
-      "summary": "Live LA indie concert featuring Allah-Las, Paycheque at Lodge Room (Highland Park) via Oh My Rockness LA.",
-      "category": "concerts",
-      "venueName": "Lodge Room",
-      "address": "104 N Ave 56, Highland Park",
-      "neighborhood": "nela",
-      "subNeighborhood": "Highland Park",
-      "lat": 34.1091167,
-      "lng": -118.1945691,
-      "startIso": "2026-12-12T19:00:00.000-08:00",
-      "priceLabel": "Tickets via OMR",
-      "source": "Oh My Rockness",
-      "parentUrl": "https://ohmyrockness.com/shows/471366-allah-las-paycheque-lodge-room",
-      "flyerUrl": "./flyers/lodge-room.jpg",
-      "tags": [
-        "Oh My Rockness",
-        "Live Music",
-        "Highland Park"
-      ],
-      "hype": {
-        "score": 81,
-        "tier": "high",
-        "rsvpCount": 150,
-        "velocityLabel": "+13/hr",
-        "sourceMentions": 2,
-        "capacityPct": 78,
-        "sparkline": [
-          37,
-          44,
-          52,
-          59,
-          66,
-          74,
-          81
-        ]
-      },
-      "realEvent": true
-    },
-    {
-      "id": "omr-471247",
-      "slug": "omr-swervedriver-bleary-eyed-teragram-ballroo",
-      "title": "Swervedriver, Bleary Eyed (Live at Teragram Ballroom)",
-      "summary": "Live LA indie concert featuring Swervedriver, Bleary Eyed at Teragram Ballroom (Westlake) via Oh My Rockness LA.",
-      "category": "concerts",
-      "venueName": "Teragram Ballroom",
-      "address": "1234 W 7th St, Westlake",
-      "neighborhood": "midcity",
-      "subNeighborhood": "Westlake",
-      "lat": 34.0518408,
-      "lng": -118.2670763,
-      "startIso": "2026-12-12T19:00:00.000-08:00",
-      "priceLabel": "Tickets via OMR",
-      "source": "Oh My Rockness",
-      "parentUrl": "https://losangeles.ohmyrockness.com/shows/471247-swervedriver-bleary-eyed-teragram-ballroom",
-      "flyerUrl": "./flyers/lodge-room.jpg",
-      "tags": [
-        "Oh My Rockness",
-        "Live Music",
-        "Westlake"
-      ],
-      "hype": {
-        "score": 81,
-        "tier": "high",
-        "rsvpCount": 150,
-        "velocityLabel": "+13/hr",
-        "sourceMentions": 2,
-        "capacityPct": 78,
-        "sparkline": [
-          37,
-          44,
-          52,
-          59,
-          66,
-          74,
-          81
-        ]
-      },
-      "realEvent": true
-    },
-    {
-      "id": "omr-474201",
-      "slug": "omr-shintaro-sakamoto-jerry-paper-lodge-room",
-      "title": "Shintaro Sakamoto, Jerry Paper (Live at Lodge Room)",
-      "summary": "Live LA indie concert featuring Shintaro Sakamoto, Jerry Paper at Lodge Room (Highland Park) via Oh My Rockness LA.",
-      "category": "concerts",
-      "venueName": "Lodge Room",
-      "address": "104 N Ave 56, Highland Park",
-      "neighborhood": "nela",
-      "subNeighborhood": "Highland Park",
-      "lat": 34.1091167,
-      "lng": -118.1945691,
-      "startIso": "2026-12-14T19:00:00.000-08:00",
-      "priceLabel": "Tickets via OMR",
-      "source": "Oh My Rockness",
-      "parentUrl": "https://ohmyrockness.com/shows/474201-shintaro-sakamoto-jerry-paper-lodge-room",
-      "flyerUrl": "./flyers/lodge-room.jpg",
-      "tags": [
-        "Oh My Rockness",
-        "Live Music",
-        "Highland Park"
-      ],
-      "hype": {
-        "score": 81,
-        "tier": "high",
-        "rsvpCount": 150,
-        "velocityLabel": "+13/hr",
-        "sourceMentions": 2,
-        "capacityPct": 78,
-        "sparkline": [
-          37,
-          44,
-          52,
-          59,
-          66,
-          74,
-          81
-        ]
-      },
-      "realEvent": true
-    },
-    {
-      "id": "omr-474202",
-      "slug": "omr-shintaro-sakamoto-pearl-the-oysters-lodge-room",
-      "title": "Shintaro Sakamoto, Pearl & The Oysters (Live at Lodge Room)",
-      "summary": "Live LA indie concert featuring Shintaro Sakamoto, Pearl & The Oysters at Lodge Room (Highland Park) via Oh My Rockness LA.",
-      "category": "concerts",
-      "venueName": "Lodge Room",
-      "address": "104 N Ave 56, Highland Park",
-      "neighborhood": "nela",
-      "subNeighborhood": "Highland Park",
-      "lat": 34.1091167,
-      "lng": -118.1945691,
-      "startIso": "2026-12-15T19:00:00.000-08:00",
-      "priceLabel": "Tickets via OMR",
-      "source": "Oh My Rockness",
-      "parentUrl": "https://losangeles.ohmyrockness.com/shows/474202-shintaro-sakamoto-pearl-the-oysters-lodge-room",
-      "flyerUrl": "./flyers/lodge-room.jpg",
-      "tags": [
-        "Oh My Rockness",
-        "Live Music",
-        "Highland Park"
-      ],
-      "hype": {
-        "score": 81,
-        "tier": "high",
-        "rsvpCount": 150,
-        "velocityLabel": "+13/hr",
         "sourceMentions": 2,
         "capacityPct": 78,
         "sparkline": [
@@ -2054,7 +1849,7 @@
       "id": "ra-2601770",
       "slug": "ra-mostly-vinyl-la-with-kana-hishiya-louiv-cena-2601770",
       "title": "Mostly Vinyl LA with Kana Hishiya, Louiv & Cena",
-      "summary": "Live on Resident Advisor LA featuring Kana Hishiya, Louiv, Cena at Wurstküche Restaurant Venice Beach. 98 interested on RA.",
+      "summary": "Live on Resident Advisor LA featuring Kana Hishiya, Louiv, Cena at Wurstküche Restaurant Venice Beach. 99 interested on RA.",
       "category": "nightlife",
       "venueName": "Wurstküche Restaurant Venice Beach",
       "address": "625 Lincoln Blvd, Venice, CA 90291",
@@ -2076,7 +1871,7 @@
       "hype": {
         "score": 75,
         "tier": "high",
-        "rsvpCount": 98,
+        "rsvpCount": 99,
         "velocityLabel": "+8/hr",
         "sourceMentions": 2,
         "capacityPct": 72,
@@ -2717,6 +2512,215 @@
         ]
       },
       "realEvent": true
+    },
+    {
+      "id": "timeout-l-a-zoo-lights",
+      "slug": "timeout-l-a-zoo-lights",
+      "title": "L.A. Zoo Lights",
+      "summary": "The L.A. Zoo is staying open after dark most nights through January during this delightful take on its light-up holiday tradition. Once again, the \"Animals Aglow\"–themed event will go all in on oversized animal",
+      "curatedNote": "Featured in Time Out Los Angeles Weekend Picks.",
+      "category": "meetups",
+      "venueName": "Griffith Park",
+      "address": "Griffith Park",
+      "neighborhood": "dtla",
+      "subNeighborhood": "DTLA",
+      "lat": 34.041,
+      "lng": -118.236,
+      "startIso": "2027-01-10T23:59:59-08:00",
+      "priceLabel": "See Time Out LA",
+      "source": "Time Out LA",
+      "parentUrl": "https://www.timeout.com/los-angeles/things-to-do/la-zoo-lights",
+      "flyerUrl": "https://media.timeout.com/images/106065973/750/422/image.jpg",
+      "tags": [
+        "Time Out LA",
+        "Things to do",
+        "Griffith Park"
+      ],
+      "hype": {
+        "score": 73,
+        "tier": "elevated",
+        "rsvpCount": 140,
+        "velocityLabel": "+12/hr",
+        "sourceMentions": 1,
+        "capacityPct": 70,
+        "sparkline": [
+          29,
+          36,
+          44,
+          51,
+          58,
+          66,
+          73
+        ]
+      },
+      "realEvent": true
+    },
+    {
+      "id": "timeout-bob-baker-marionette-theater-s-a-holiday-wonderland-spec",
+      "slug": "timeout-bob-baker-marionette-theater-s-a-holiday-wonderland-spec",
+      "title": "Bob Baker Marionette Theater’s A Holiday Wonderland Special",
+      "summary": "The beloved Bob Baker Marionette Theater's year-end production, formerly known as Holiday on Strings, has been reimagined as a holiday special complete with puppets in party clothes singing carols. Head to the ",
+      "curatedNote": "Featured in Time Out Los Angeles Weekend Picks.",
+      "category": "art_film",
+      "venueName": "Highland Park",
+      "address": "Highland Park",
+      "neighborhood": "nela",
+      "subNeighborhood": "NELA",
+      "lat": 34.115,
+      "lng": -118.198,
+      "startIso": "2027-01-17T23:59:59-08:00",
+      "priceLabel": "See Time Out LA",
+      "source": "Time Out LA",
+      "parentUrl": "https://www.timeout.com/los-angeles/theater/bob-baker-marionette-theaters-holiday-on-strings",
+      "flyerUrl": "https://media.timeout.com/images/105724634/750/422/image.jpg",
+      "tags": [
+        "Time Out LA",
+        "Puppet shows",
+        "Highland Park"
+      ],
+      "hype": {
+        "score": 73,
+        "tier": "elevated",
+        "rsvpCount": 85,
+        "velocityLabel": "+8/hr",
+        "sourceMentions": 1,
+        "capacityPct": 70,
+        "sparkline": [
+          29,
+          36,
+          44,
+          51,
+          58,
+          66,
+          73
+        ]
+      },
+      "realEvent": true
+    },
+    {
+      "id": "ra-2586844",
+      "slug": "ra-straight-forme-peachlyfe-live-dangerous-rose-josh-steers-2586844",
+      "title": "STRAIGHT FORME: Peachlyfe (LIVE), Dangerous Rose, Josh Steers, John Bryars",
+      "summary": "Sonic vibe-translator Peachlyfe make their live Los Angeles debut alongside \"trapno\" innovator Dangerous Rose at this certified baddie meetup.",
+      "curatedNote": "Resident Advisor Editor Pick",
+      "category": "nightlife",
+      "venueName": "TBA - DTLA",
+      "address": "DTLA, Los Angeles",
+      "neighborhood": "dtla",
+      "subNeighborhood": "DTLA",
+      "lat": 34.041,
+      "lng": -118.236,
+      "startIso": "2026-12-12T23:00:00-08:00",
+      "endIso": "2026-12-13T06:00:00-08:00",
+      "priceLabel": "Tickets on RA",
+      "source": "Resident Advisor",
+      "parentUrl": "https://ra.co/events/2586844",
+      "flyerUrl": "https://images.ra.co/2f3f81a24fe979d3e6a30c90d763803c12b9792e.jpg",
+      "tags": [
+        "RA Live",
+        "DTLA",
+        "Peachlyfe"
+      ],
+      "hype": {
+        "score": 72,
+        "tier": "elevated",
+        "rsvpCount": 46,
+        "velocityLabel": "+8/hr",
+        "sourceMentions": 2,
+        "capacityPct": 69,
+        "sparkline": [
+          28,
+          35,
+          43,
+          50,
+          57,
+          65,
+          72
+        ]
+      },
+      "realEvent": true
+    },
+    {
+      "id": "mato-makers-art-market",
+      "slug": "holiday-makers-art-market-los-angeles-dec-13",
+      "title": "Holiday Makers + Art Market (Ceramics & Thrift)",
+      "summary": "Sunday outdoor makers market featuring handmade ceramic mugs by local LA artists, vintage racks (@thickthriftla), and indie makers (10 AM–4 PM).",
+      "curatedNote": "Verified real Sunday Dec 13 market listing via Instagram / MATO.",
+      "category": "daytime",
+      "venueName": "Makers + Art Market Courtyard",
+      "address": "Los Angeles, CA",
+      "neighborhood": "eastside",
+      "subNeighborhood": "Echo Park",
+      "lat": 34.0764,
+      "lng": -118.2562,
+      "startIso": "2026-12-13T10:00:00-08:00",
+      "priceLabel": "Free Entry",
+      "source": "Instagram",
+      "parentUrl": "https://ma.to/event/the-makers-art-market-13-dec-2026",
+      "flyerUrl": "./flyers/echo-flea.jpg",
+      "tags": [
+        "Ceramics",
+        "Thrift",
+        "Sunday Market"
+      ],
+      "hype": {
+        "score": 72,
+        "tier": "elevated",
+        "rsvpCount": 180,
+        "velocityLabel": "+16/hr",
+        "sourceMentions": 2,
+        "capacityPct": 64,
+        "sparkline": [
+          26,
+          35,
+          44,
+          52,
+          60,
+          67,
+          72
+        ]
+      }
+    },
+    {
+      "id": "dola-mondo-cozmo-troubadour",
+      "slug": "mondo-cozmo-troubadour-weho",
+      "title": "Mondo Cozmo at The Troubadour",
+      "summary": "Anthemic LA indie-rocker Mondo Cozmo closes out the weekend at West Hollywood's iconic Troubadour.",
+      "curatedNote": "Classic Sunday night club show on Santa Monica Blvd.",
+      "category": "concerts",
+      "venueName": "Troubadour",
+      "address": "9081 Santa Monica Blvd, West Hollywood",
+      "neighborhood": "hollywood",
+      "subNeighborhood": "West Hollywood",
+      "lat": 34.0814,
+      "lng": -118.3894,
+      "startIso": "2026-12-13T20:00:00-08:00",
+      "priceLabel": "Tickets via Troubadour",
+      "source": "Oh My Rockness",
+      "parentUrl": "https://losangeles.ohmyrockness.com/",
+      "flyerUrl": "./flyers/lodge-room.jpg",
+      "tags": [
+        "Indie Rock",
+        "Troubadour",
+        "Sunday"
+      ],
+      "hype": {
+        "score": 71,
+        "tier": "elevated",
+        "rsvpCount": 165,
+        "velocityLabel": "+15/hr",
+        "sourceMentions": 2,
+        "capacityPct": 75,
+        "sparkline": [
+          28,
+          35,
+          43,
+          51,
+          59,
+          66,
+          71
+        ]
+      }
     }
   ]
 }
