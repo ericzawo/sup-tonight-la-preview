@@ -1,0 +1,37 @@
+name: Refresh Real LA Events
+
+on:
+  schedule:
+    # Run twice daily (7:00 AM PT & 3:00 PM PT) to keep Sup Tonight LA perpetually fresh
+    - cron: '0 15,23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Pull live LA events from RA, Luma & Time Out LA
+        run: node scripts/ingest-live-la.mjs
+
+      - name: Commit refreshed live-events.json
+        run: |
+          git config user.name "Sup Tonight LA Bot"
+          git config user.email "bot@suptonight.la"
+          git add data/live-events.json
+          if git diff --cached --quiet; then
+            echo "No event changes to commit."
+          else
+            git commit -m "chore(events): refresh live LA events ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git push
+          fi

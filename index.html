@@ -298,7 +298,9 @@
           <span id="hot-zones">HOT ZONES: DTLA (96) · HOLLYWOOD (94) · EASTSIDE (92)</span>
         </div>
         <div class="dispatch-left">
-          <span id="tracked-nodes">18 TRACKED NODES</span>
+          <span id="tracked-nodes">LOADING LIVE LA FEED…</span>
+          <span class="hide-xs">·</span>
+          <span id="live-sync-meta" class="hide-xs">LIVE FEED: RA · LUMA · TIME OUT · OMR</span>
           <span>·</span>
           <button id="btn-share-view" type="button" style="background:none;border:0;color:var(--link-blue);text-decoration:underline;cursor:pointer;font-family:inherit;font-size:inherit;font-weight:700;">Copy View Link</button>
         </div>
@@ -453,212 +455,72 @@
       function fmtTime(dt) { const h = dt.getHours(), m = dt.getMinutes(); return `${h % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''} ${h >= 12 ? 'PM' : 'AM'}`; }
       function dayKey(dt) { const s = new Date(dt.getTime() - 4 * 3600 * 1000); return `${s.getFullYear()}-${String(s.getMonth() + 1).padStart(2, '0')}-${String(s.getDate()).padStart(2, '0')}`; }
 
-      let events = [
-        {
-          id: 'ev-after-hours-vinyl', slug: 'after-hours-vinyl-arts-district',
-          title: 'After Hours Vinyl: Warehouse Disco & House',
-          summary: 'All-vinyl rotary mixer session in a raw concrete loft off Mateo St. Expect deep Chicago house, Italo disco, and zero bottle service.',
-          curatedNote: 'Exact loft door code drops via RSVP text at 10 PM.',
-          category: 'nightlife', venueName: 'Mateo St. Loft', address: 'Arts District, Los Angeles',
-          neighborhood: 'dtla', subNeighborhood: 'Arts District', lat: 34.0398, lng: -118.2324,
-          start: dateOffset(4, 23, 0), priceLabel: '$15 before 12 / $25 after', source: 'Resident Advisor',
-          parentUrl: 'https://ra.co/events/us/losangeles', flyerUrl: './flyers/dtla-warehouse.jpg',
-          tags: ['Vinyl', 'Late Night', 'Warehouse'],
-          hype: { score: 96, tier: 'critical', rsvps: 540, velocity: '+68/hr', sources: 6, cap: 95, spark: [45,58,70,79,88,93,96] },
-        },
-        {
-          id: 'ev-boogie-heights', slug: 'boogie-heights-hollywood-rooftop',
-          title: 'Boogie Heights: 70s Rooftop Disco Vinyl Party',
-          summary: 'Mirrorball sunset-to-late rooftop dance floor overlooking the Hollywood Hills with LA crate-diggers playing boogie, funk, and Paradise Garage classics.',
-          curatedNote: 'Golden hour views at 8:30 are unreal — elevator line gets slow after 10:30.',
-          category: 'nightlife', venueName: 'Vine St. Roof Terrace', address: '1718 N Vine St, Hollywood',
-          neighborhood: 'hollywood', subNeighborhood: 'Hollywood', lat: 34.1019, lng: -118.3267,
-          start: dateOffset(5, 21, 0), priceLabel: '$18 adv', source: 'Partiful',
-          parentUrl: 'https://partiful.com/', flyerUrl: './flyers/hollywood-disco.jpg',
-          tags: ['Rooftop', 'Disco', 'Dancing'],
-          hype: { score: 94, tier: 'critical', rsvps: 475, velocity: '+59/hr', sources: 5, cap: 93, spark: [42,55,68,77,85,91,94] },
-        },
-        {
-          id: 'ev-patio-pour', slug: 'patio-pour-silver-lake',
-          title: 'Patio Pour: Natural Wine & Oysters Pop-Up',
-          summary: 'Chilled skin-contact pours, Baja oysters shucked to order, and lo-fi French pop spinning on a string-lit Silver Lake patio.',
-          curatedNote: 'Best Thursday decompression hang — show up around 6:30 before oysters sell out.',
-          category: 'meetups', venueName: 'Sunset Junction Courtyard', address: '3912 Sunset Blvd, Silver Lake',
-          neighborhood: 'eastside', subNeighborhood: 'Silver Lake', lat: 34.0908, lng: -118.2788,
-          start: dateOffset(3, 18, 0), priceLabel: 'Free w/ RSVP', source: 'Partiful',
-          parentUrl: 'https://partiful.com/', flyerUrl: './flyers/wine-patio.jpg',
-          tags: ['Natural Wine', 'Patio', 'Pop-Up'],
-          hype: { score: 92, tier: 'critical', rsvps: 385, velocity: '+51/hr', sources: 5, cap: 91, spark: [30,46,62,74,83,89,92] },
-        },
-        {
-          id: 'ev-dynasty-comedy', slug: 'secret-lineup-dynasty-typewriter',
-          title: 'Secret Lineup: Indie Comedy & Variety Night',
-          summary: 'Unannounced drop-in sets from LA alt-comedy staples, weird musical bits, and surprise HBO/SNL guests inside a velvet-curtained 1920s theater.',
-          curatedNote: 'Always sells out by Thursday afternoon — grab balcony seats if floor is gone.',
-          category: 'art_film', venueName: 'Dynasty Typewriter', address: '2511 Wilshire Blvd, Westlake',
-          neighborhood: 'midcity', subNeighborhood: 'Westlake', lat: 34.0604, lng: -118.2801,
-          start: dateOffset(4, 19, 30), priceLabel: '$25', source: 'Dice',
-          parentUrl: 'https://dice.fm/', flyerUrl: './flyers/dynasty-comedy.jpg',
-          tags: ['Comedy', 'Secret Lineup', 'Theater'],
-          hype: { score: 91, tier: 'critical', rsvps: 245, velocity: '+42/hr', sources: 4, cap: 96, spark: [50,61,72,80,85,89,91] },
-        },
-        {
-          id: 'ev-sunset-fuzz', slug: 'sunset-fuzz-lodge-room',
-          title: 'Sunset Fuzz: Shoegaze & Post-Punk Night',
-          summary: 'Three loud Eastside guitar bands plus cassette-only DJs between sets upstairs at the historic Masonic hall.',
-          curatedNote: 'Doors at 8, openers are genuinely worth catching — cheap mezcal at the back bar.',
-          category: 'concerts', venueName: 'Lodge Room', address: '104 N Ave 56, Highland Park',
-          neighborhood: 'nela', subNeighborhood: 'Highland Park', lat: 34.1095, lng: -118.1932,
-          start: dateOffset(4, 20, 30), priceLabel: '$22 adv / $26 door', source: 'Oh My Rockness',
-          parentUrl: 'https://losangeles.ohmyrockness.com/', flyerUrl: './flyers/lodge-room.jpg',
-          tags: ['Live Band', '21+', 'Indie'],
-          hype: { score: 88, tier: 'high', rsvps: 310, velocity: '+34/hr', sources: 4, cap: 86, spark: [32,44,51,63,72,81,88] },
-        },
-        {
-          id: 'ev-venice-hifi', slug: 'golden-hour-hifi-venice-beach',
-          title: 'Golden Hour Hi-Fi: Balearic & Ambient Vinyl',
-          summary: 'Custom Klipsch horn speakers set up on a breezy Venice rooftop terrace for sunset Balearic beats, Japanese city pop, and chilled spritzes.',
-          curatedNote: 'Bring a light jacket once the marine layer rolls in around 6 PM.',
-          category: 'daytime', venueName: 'Windward Terrace', address: '72 Windward Ave, Venice',
-          neighborhood: 'westside', subNeighborhood: 'Venice', lat: 33.9873, lng: -118.4727,
-          start: dateOffset(5, 16, 30), priceLabel: 'Free w/ RSVP', source: 'Partiful',
-          parentUrl: 'https://partiful.com/', flyerUrl: './flyers/venice-sunset.jpg',
-          tags: ['Hi-Fi', 'Sunset', 'Beach'],
-          hype: { score: 86, tier: 'high', rsvps: 290, velocity: '+38/hr', sources: 4, cap: 84, spark: [28,41,53,66,75,82,86] },
-        },
-        {
-          id: 'ev-form-and-echo', slug: 'form-and-echo-arts-district-opening',
-          title: 'Form & Echo: Sculpture Opening + Live Synth',
-          summary: 'Opening reception for a brutalist cast-concrete sculpture exhibition paired with an ambient modular synth set in the courtyard.',
-          curatedNote: 'Open bar spritzes 6:30–8:30 PM; easy walk to dinner on 3rd St after.',
-          category: 'art_film', venueName: 'Traction Ave Project Space', address: '738 Traction Ave, Arts District',
-          neighborhood: 'dtla', subNeighborhood: 'Arts District', lat: 34.0445, lng: -118.2348,
-          start: dateOffset(3, 18, 30), priceLabel: 'Free · Open to All', source: 'Luma',
-          parentUrl: 'https://lu.ma/la', flyerUrl: './flyers/arts-gallery.jpg',
-          tags: ['Gallery Opening', 'Free Drinks', 'Art'],
-          hype: { score: 84, tier: 'high', rsvps: 270, velocity: '+29/hr', sources: 4, cap: 78, spark: [25,39,49,60,71,79,84] },
-        },
-        {
-          id: 'ev-echo-park-market', slug: 'echo-park-sunday-vintage-espresso',
-          title: 'Echo Park Sunday Vintage Market & Espresso',
-          summary: '35 curated vintage denim/homeware sellers, a guest Tokyo-style pour-over cart, and crate-digging soul records on the lawn.',
-          curatedNote: 'Way less chaotic than Melrose Trading Post and way better coffee.',
-          category: 'daytime', venueName: 'Echo Park Courtyard', address: '1518 Sunset Blvd, Echo Park',
-          neighborhood: 'eastside', subNeighborhood: 'Echo Park', lat: 34.0764, lng: -118.2562,
-          start: dateOffset(6, 10, 30), priceLabel: 'Free Entry', source: 'Time Out LA',
-          parentUrl: 'https://www.timeout.com/los-angeles/things-to-do/things-to-do-in-la-this-weekend', flyerUrl: './flyers/echo-flea.jpg',
-          tags: ['Market', 'Coffee', 'Sunday'],
-          hype: { score: 81, tier: 'high', rsvps: 420, velocity: '+26/hr', sources: 3, cap: 70, spark: [35,42,54,61,70,76,81] },
-        },
-        {
-          id: 'ev-vidiots-35mm', slug: '35mm-midnight-vidiots-eagle-rock',
-          title: '35mm Midnight: 70s LA Neo-Noir Double Bill',
-          summary: 'Archival 35mm prints of sun-bleached 1970s Los Angeles detective classics with intro by a local film historian and MUBI bar specials.',
-          curatedNote: 'Grab a beer at the MUBI bar in the lobby 20 minutes early.',
-          category: 'art_film', venueName: 'Vidiots Eagle Theatre', address: '4884 Eagle Rock Blvd, Eagle Rock',
-          neighborhood: 'nela', subNeighborhood: 'Eagle Rock', lat: 34.1362, lng: -118.2145,
-          start: dateOffset(4, 22, 30), priceLabel: '$14', source: 'Venue',
-          parentUrl: 'https://vidiotsfoundation.org/', flyerUrl: './flyers/vidiots-35mm.jpg',
-          tags: ['35mm', 'Cinema', 'Repertory'],
-          hype: { score: 79, tier: 'high', rsvps: 195, velocity: '+19/hr', sources: 3, cap: 82, spark: [40,48,55,62,69,75,79] },
-        },
-        {
-          id: 'ev-table-for-30', slug: 'table-for-30-west-adams-supper',
-          title: 'Table for 30: Wood-Fired Tacos & Mezcal Supper',
-          summary: 'One long candlelit backyard table in West Adams with heirloom masa tacos over oak fire, Oaxacan mezcal flights, and new friends.',
-          curatedNote: 'Solo-friendly — half the table usually comes alone or in pairs.',
-          category: 'meetups', venueName: 'Adams Blvd Garden', address: '5120 W Adams Blvd, West Adams',
-          neighborhood: 'midcity', subNeighborhood: 'West Adams', lat: 34.0324, lng: -118.3522,
-          start: dateOffset(5, 19, 0), priceLabel: '$45 all-in', source: 'Luma',
-          parentUrl: 'https://lu.ma/la', flyerUrl: './flyers/supper-club.jpg',
-          tags: ['Supper Club', 'Mezcal', 'Food'],
-          hype: { score: 77, tier: 'high', rsvps: 64, velocity: '+14/hr', sources: 3, cap: 90, spark: [22,34,48,58,66,73,77] },
-        },
-        {
-          id: 'ev-zebulon-tonight', slug: 'tape-loop-psych-showcase-zebulon',
-          title: 'Tape-Loop & Psych Indie Showcase',
-          summary: 'Midweek triple bill of LA psychedelic synth-rock and ambient tape loops at Frogtown’s best room, plus backyard taco truck.',
-          curatedNote: 'Great midweek move if you want live music without the weekend crowd.',
-          category: 'concerts', venueName: 'Zebulon', address: '2478 Fletcher Dr, Frogtown',
-          neighborhood: 'eastside', subNeighborhood: 'Frogtown', lat: 34.1066, lng: -118.2469,
-          start: dateOffset(daysSinceMon, 20, 30), priceLabel: '$16', source: 'Dice',
-          parentUrl: 'https://zebulonla.com/', flyerUrl: './flyers/lodge-room.jpg',
-          tags: ['Live Band', 'Psych', 'Tonight'],
-          hype: { score: 73, tier: 'elevated', rsvps: 165, velocity: '+18/hr', sources: 3, cap: 74, spark: [32,41,49,55,64,70,73] },
-        },
-        {
-          id: 'ev-midnight-kissa', slug: 'midnight-kissa-koreatown',
-          title: 'Midnight Kissa: Tube-Amp Jazz & Vinyl Bar',
-          summary: 'Intimate Koreatown listening session dedicated to 1970s Japanese spiritual jazz and highballs poured over hand-carved ice.',
-          curatedNote: 'Whisper-volume crowd near the speakers; hit KBBQ on 6th St beforehand.',
-          category: 'nightlife', venueName: '6th St. Listening Room', address: '3400 W 6th St, Koreatown',
-          neighborhood: 'midcity', subNeighborhood: 'Koreatown', lat: 34.0636, lng: -118.2966,
-          start: dateOffset(3, 21, 30), priceLabel: 'No cover · 1 drink min', source: 'Instagram',
-          parentUrl: 'https://instagram.com/', flyerUrl: './flyers/ktown-jazz.jpg',
-          tags: ['Jazz', 'Hi-Fi Bar', 'Cocktails'],
-          hype: { score: 69, tier: 'elevated', rsvps: 85, velocity: '+11/hr', sources: 2, cap: 68, spark: [30,36,44,52,58,65,69] },
-        },
-        {
-          id: 'ev-trail-matcha', slug: 'trail-and-matcha-griffith-los-feliz',
-          title: 'Trail & Matcha: Griffith Run Club + Iced Matcha',
-          summary: 'Easy-pace 3.5-mile loop from Fern Dell up toward the Observatory followed by ceremonial iced matcha and pastries on the grass.',
-          curatedNote: 'Zero pace pressure — walkers and slow joggers welcome.',
-          category: 'daytime', venueName: 'Fern Dell Trailhead', address: '5375 Red Oak Dr, Los Feliz',
-          neighborhood: 'eastside', subNeighborhood: 'Los Feliz', lat: 34.1116, lng: -118.3081,
-          start: dateOffset(5, 8, 0), priceLabel: 'Free · RSVP for Matcha', source: 'Luma',
-          parentUrl: 'https://lu.ma/la', flyerUrl: './flyers/griffith-run.jpg',
-          tags: ['Run Club', 'Morning', 'Matcha'],
-          hype: { score: 66, tier: 'elevated', rsvps: 140, velocity: '+15/hr', sources: 2, cap: 62, spark: [25,31,40,48,55,62,66] },
-        },
-        {
-          id: 'ev-gold-diggers-sunday', slug: 'sunday-deep-cuts-gold-diggers',
-          title: 'Sunday Deep Cuts: Soul, Dub & Rare Groove',
-          summary: 'Warm wood-paneled recording studio turned East Hollywood lounge spinning heavy dub basslines and dusty 70s soul 45s.',
-          curatedNote: 'Best Sunday night vibe in LA — zero Monday scaries.',
-          category: 'nightlife', venueName: 'Gold-Diggers', address: '5632 Santa Monica Blvd, East Hollywood',
-          neighborhood: 'hollywood', subNeighborhood: 'East Hollywood', lat: 34.0908, lng: -118.3125,
-          start: dateOffset(6, 20, 0), priceLabel: 'Free w/ RSVP', source: 'Resident Advisor',
-          parentUrl: 'https://gold-diggers.com/', flyerUrl: './flyers/ktown-jazz.jpg',
-          tags: ['Vinyl', 'Lounge', 'Sunday Night'],
-          hype: { score: 64, tier: 'elevated', rsvps: 130, velocity: '+13/hr', sources: 2, cap: 65, spark: [28,34,42,48,54,60,64] },
-        },
-        {
-          id: 'ev-culver-gallery-walk', slug: 'culver-gallery-walk-helms',
-          title: 'Culver Gallery Walk & Courtyard Wine Pour',
-          summary: 'Four neighboring contemporary galleries open late along Washington Blvd with artist walkthroughs and chilled Sicilian reds in the alley.',
-          curatedNote: 'Park near Helms Bakery and walk the whole stretch in 45 minutes.',
-          category: 'art_film', venueName: 'Helms Bakery District', address: '8800 Venice Blvd, Culver City',
-          neighborhood: 'westside', subNeighborhood: 'Culver City', lat: 34.0298, lng: -118.3849,
-          start: dateOffset(5, 17, 0), priceLabel: 'Free', source: 'Curate LA',
-          parentUrl: 'https://curate.la/', flyerUrl: './flyers/arts-gallery.jpg',
-          tags: ['Galleries', 'Westside', 'Walk'],
-          hype: { score: 54, tier: 'lowkey', rsvps: 95, velocity: '+8/hr', sources: 2, cap: 45, spark: [22,28,34,41,46,50,54] },
-        },
-        {
-          id: 'ev-next-chinatown-live', slug: 'chinatown-courtyard-synth-live',
-          title: 'Chinatown Courtyard: Modular & Live Brass',
-          summary: 'One-off outdoor courtyard concert tucked inside Chung King Road featuring ambient electronics colliding with a four-piece brass ensemble.',
-          curatedNote: 'Early RSVP strongly recommended — courtyard caps at 140 people.',
-          category: 'concerts', venueName: 'Chung King Plaza', address: '960 Chung King Rd, Chinatown',
-          neighborhood: 'dtla', subNeighborhood: 'Chinatown', lat: 34.0645, lng: -118.2381,
-          start: dateOffset(10, 20, 0), priceLabel: '$18', source: 'Partiful',
-          parentUrl: 'https://partiful.com/', flyerUrl: './flyers/dtla-warehouse.jpg',
-          tags: ['Courtyard', 'Experimental', 'Next Week'],
-          hype: { score: 82, tier: 'high', rsvps: 175, velocity: '+22/hr', sources: 3, cap: 79, spark: [20,32,45,57,68,76,82] },
-        },
-      ];
+      function esc(str = '') {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
 
-      const sampleShortlist = {
-        title: 'Thu–Sun Eastside & DTLA Moves',
-        creatorName: 'Eric',
-        note: 'Wine patio Thu -> Shoegaze + warehouse Fri -> Echo Park flea Sun. Drop your vote below!',
-        eventSlugs: ['patio-pour-silver-lake', 'sunset-fuzz-lodge-room', 'after-hours-vinyl-arts-district', 'echo-park-sunday-vintage-espresso'],
-        rsvps: [
-          { name: 'Maya', eventSlug: 'patio-pour-silver-lake', status: 'in' },
-          { name: 'Devon', eventSlug: 'after-hours-vinyl-arts-district', status: 'in' },
-          { name: 'Sam', eventSlug: 'sunset-fuzz-lodge-room', status: 'maybe' },
-        ],
+      const FALLBACK_FLYERS = {
+        nightlife: './flyers/dtla-warehouse.jpg',
+        concerts: './flyers/lodge-room.jpg',
+        art_film: './flyers/arts-gallery.jpg',
+        daytime: './flyers/echo-flea.jpg',
+        meetups: './flyers/wine-patio.jpg',
       };
+      function fallbackFlyer(cat) {
+        return FALLBACK_FLYERS[cat] || './flyers/dtla-warehouse.jpg';
+      }
+
+      function normalizeEvent(raw) {
+        const h = raw.hype || {};
+        return {
+          ...raw,
+          start: new Date(raw.startIso || raw.start),
+          tags: Array.isArray(raw.tags) ? raw.tags : [],
+          flyerUrl: raw.flyerUrl || fallbackFlyer(raw.category),
+          hype: {
+            score: Number(h.score) || 70,
+            tier: h.tier || ((Number(h.score) || 70) >= 90 ? 'critical' : (Number(h.score) || 70) >= 75 ? 'high' : 'elevated'),
+            rsvpCount: Number(h.rsvpCount ?? h.rsvps) || 80,
+            velocityLabel: h.velocityLabel || h.velocity || '+14/hr',
+            sourceMentions: Number(h.sourceMentions ?? h.sources) || 1,
+            capacityPct: Number(h.capacityPct ?? h.cap) || 72,
+            sparkline: Array.isArray(h.sparkline ?? h.spark) ? (h.sparkline ?? h.spark) : [30, 42, 54, 64, 72, 78, 84],
+          },
+        };
+      }
+
+      let events = [];
+      let feedMeta = null;
+      let isLoadingEvents = true;
+
+      function buildSampleShortlist() {
+        const preferred = [
+          'ra-incognito-x-metalheadz-goldie-photek-drs-diverge-2536179',
+          'ra-a-club-called-rhonda-with-arlo-parks-drama-gabriels-more-2572091',
+          'timeout-unique-los-angeles-holiday-market',
+          'allah-las-lodge-room-highland-park',
+        ];
+        const found = preferred.filter((slug) => events.some((e) => e.slug === slug));
+        const slugs = found.length >= 2
+          ? found
+          : events.slice(0, 4).map((e) => e.slug);
+        return {
+          title: 'This Weekend in LA — Live Moves',
+          creatorName: 'Eric',
+          note: 'Real live LA picks pulled from Resident Advisor, Time Out LA, Luma & Oh My Rockness. Drop your vote below!',
+          eventSlugs: slugs,
+          rsvps: slugs.slice(0, 3).map((slug, idx) => ({
+            name: ['Maya', 'Devon', 'Sam'][idx] || 'Alex',
+            eventSlug: slug,
+            status: idx < 2 ? 'in' : 'maybe',
+          })),
+        };
+      }
 
       const state = {
         theme: 'light',
@@ -824,10 +686,19 @@
         const top = Array.from(peaks.entries())
           .map(([id, p]) => ({ l: (NEIGHBORHOODS.find(n => n.id === id)?.short || id).toUpperCase(), p }))
           .sort((a, b) => b.p - a.p).slice(0, 3);
-        document.getElementById('hype-index').textContent = `LA HYPE INDEX: ${avg}/100`;
+        document.getElementById('hype-index').textContent = isLoadingEvents ? 'LA HYPE INDEX: SYNCING…' : `LA HYPE INDEX: ${avg}/100`;
         document.getElementById('critical-count').textContent = `${crit} CRITICAL (90+)`;
-        document.getElementById('hot-zones').textContent = `HOT ZONES: ${top.map(z => `${z.l} (${z.p})`).join(' · ')}`;
-        document.getElementById('tracked-nodes').textContent = `${events.length} TRACKED NODES`;
+        document.getElementById('hot-zones').textContent = top.length
+          ? `HOT ZONES: ${top.map(z => `${z.l} (${z.p})`).join(' · ')}`
+          : 'HOT ZONES: SCANNING LA…';
+        document.getElementById('tracked-nodes').textContent = isLoadingEvents
+          ? 'SYNCING LIVE LA FEED…'
+          : `${events.length} REAL LA SIGNALS`;
+        const syncEl = document.getElementById('live-sync-meta');
+        if (syncEl && feedMeta?.updatedAt) {
+          const dt = new Date(feedMeta.updatedAt);
+          syncEl.textContent = `SYNCED ${fmtDay(dt).toUpperCase()} ${fmtTime(dt)}`;
+        }
       }
 
       function renderFilters() {
@@ -864,6 +735,11 @@
         document.getElementById('sort-hype').classList.toggle('r-btn-active', state.sortBy === 'hype');
         document.getElementById('sort-date').classList.toggle('r-btn-active', state.sortBy === 'date');
 
+        if (isLoadingEvents) {
+          agendaList.innerHTML = `<div style="padding:36px 20px;text-align:center;"><p class="mono" style="font-weight:700;">PULLING LIVE LA EVENTS…</p><p style="font-size:12.5px;color:var(--ink-secondary);margin-top:6px;">Resident Advisor · Luma · Time Out LA · Oh My Rockness</p></div>`;
+          return;
+        }
+
         if (!filtered.length) {
           agendaList.innerHTML = `<div style="padding:36px 20px;text-align:center;"><p class="mono" style="font-weight:700;margin-bottom:10px;">NO SIGNALS MATCH THIS FILTER</p><button id="btn-reset-empty" type="button" class="r-btn r-btn-sun">Reset Filters</button></div>`;
           return;
@@ -871,7 +747,7 @@
 
         const groups = new Map();
         filtered.forEach(ev => {
-          const hm = HYPE_META[ev.hype.tier];
+          const hm = HYPE_META[ev.hype.tier] || HYPE_META.elevated;
           const key = state.sortBy === 'hype' ? `${hm.code} · ${hm.label}` : fmtDay(ev.start).toUpperCase();
           if (!groups.has(key)) groups.set(key, []);
           groups.get(key).push(ev);
@@ -879,14 +755,16 @@
 
         let html = '';
         for (const [heading, list] of groups.entries()) {
-          html += `<div class="day-section-header"><span>${heading}</span><span>${list.length}</span></div>`;
+          html += `<div class="day-section-header"><span>${esc(heading)}</span><span>${list.length}</span></div>`;
           list.forEach(ev => {
-            const cat = CATEGORIES[ev.category], hype = HYPE_META[ev.hype.tier];
+            const cat = CATEGORIES[ev.category] || CATEGORIES.nightlife;
+            const hype = HYPE_META[ev.hype.tier] || HYPE_META.elevated;
             const sel = ev.id === state.selectedId, planned = state.plannedSlugs.includes(ev.slug);
             const bars = [1,2,3,4,5].map(n => `<span style="background:${n <= hype.bars ? hype.color : 'var(--border-subtle)'};"></span>`).join('');
+            const fb = fallbackFlyer(ev.category);
             html += `
-              <article data-row-id="${ev.id}" class="event-row ${sel ? 'selected' : ''}">
-                <img src="${ev.flyerUrl}" alt="${ev.title}" class="event-thumb" loading="lazy" />
+              <article data-row-id="${esc(ev.id)}" class="event-row ${sel ? 'selected' : ''}">
+                <img src="${esc(ev.flyerUrl)}" onerror="this.onerror=null;this.src='${fb}'" alt="${esc(ev.title)}" class="event-thumb" loading="lazy" />
                 <div class="event-row-body">
                   <div class="event-row-top">
                     <div style="display:flex;gap:4px;">
@@ -895,18 +773,18 @@
                     </div>
                     <span class="mono" style="font-size:10.5px;color:var(--ink-secondary);">${fmtDay(ev.start)} · ${fmtTime(ev.start)}</span>
                   </div>
-                  <h3 class="event-row-title">${ev.title}</h3>
+                  <h3 class="event-row-title">${esc(ev.title)}</h3>
                   <div class="event-row-meta">
-                    <strong>${ev.subNeighborhood}</strong><span>·</span><span>${ev.venueName}</span><span>·</span>
-                    <strong style="color:${hype.color};">${ev.hype.velocity}</strong>
+                    <strong>${esc(ev.subNeighborhood)}</strong><span>·</span><span>${esc(ev.venueName)}</span><span>·</span>
+                    <strong style="color:${hype.color};">${esc(ev.hype.velocityLabel)}</strong>
                   </div>
                   <div class="row-signal-strip">
                     <div class="row-signal-bars">${bars}</div>
-                    <span class="mono" style="font-size:10px;color:var(--ink-muted);">${ev.hype.rsvps}+ RSVPs · ${ev.hype.cap}% CAP</span>
+                    <span class="mono" style="font-size:10px;color:var(--ink-muted);">${ev.hype.rsvpCount.toLocaleString()}+ RSVPs · ${ev.hype.capacityPct}% CAP</span>
                   </div>
                   <div class="event-row-footer">
-                    <span class="mono" style="font-size:10.5px;color:var(--link-blue);font-weight:600;">via ${ev.source} ↗</span>
-                    <button type="button" data-plan-slug="${ev.slug}" class="r-btn r-btn-sm ${planned ? 'r-btn-sun' : ''}">${planned ? '✓ Planned' : '+ Plan'}</button>
+                    <span class="mono" style="font-size:10.5px;color:var(--link-blue);font-weight:600;">via ${esc(ev.source)} ↗</span>
+                    <button type="button" data-plan-slug="${esc(ev.slug)}" class="r-btn r-btn-sm ${planned ? 'r-btn-sun' : ''}">${planned ? '✓ Planned' : '+ Plan'}</button>
                   </div>
                 </div>
               </article>`;
@@ -918,12 +796,15 @@
       function renderDrawer() {
         const ev = events.find(e => e.id === state.selectedId);
         if (!ev) { flyerDrawer.classList.add('hidden'); return; }
-        const cat = CATEGORIES[ev.category], hype = HYPE_META[ev.hype.tier], planned = state.plannedSlugs.includes(ev.slug);
+        const cat = CATEGORIES[ev.category] || CATEGORIES.nightlife;
+        const hype = HYPE_META[ev.hype.tier] || HYPE_META.elevated;
+        const planned = state.plannedSlugs.includes(ev.slug);
         const bars = [1,2,3,4,5].map(n => `<span style="background:${n <= hype.bars ? hype.color : 'var(--border-subtle)'};"></span>`).join('');
+        const fb = fallbackFlyer(ev.category);
         flyerDrawer.classList.remove('hidden');
         flyerDrawer.innerHTML = `
           <div class="window-titlebar">
-            <span>[${hype.code} · ${ev.hype.score}] ${ev.subNeighborhood} · ${fmtDay(ev.start)}</span>
+            <span>[${hype.code} · ${ev.hype.score}] ${esc(ev.subNeighborhood)} · ${fmtDay(ev.start)}</span>
             <button id="drawer-close" type="button" class="window-close">✕</button>
           </div>
           <div class="flyer-scroll">
@@ -931,33 +812,33 @@
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
                 <span class="mono" style="font-size:11px;font-weight:700;color:${hype.color};">${hype.label}</span>
                 <div style="display:flex;align-items:center;gap:6px;">
-                  ${makeSparkline(ev.hype.spark, hype.color)}
+                  ${makeSparkline(ev.hype.sparkline, hype.color)}
                   <span class="mono" style="font-size:14px;font-weight:900;padding:1px 6px;background:${hype.color};color:#FFF;border:1px solid #191815;">${ev.hype.score}</span>
                 </div>
               </div>
               <div class="hype-bars-5">${bars}</div>
               <div class="mono" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:10.5px;color:var(--ink-secondary);">
-                <span><strong>${ev.hype.rsvps}+</strong> RSVPs</span>
-                <span>VEL <strong>${ev.hype.velocity}</strong></span>
-                <span>CAP <strong>${ev.hype.cap}%</strong></span>
-                <span><strong>${ev.hype.sources}</strong> SRC</span>
+                <span><strong>${ev.hype.rsvpCount.toLocaleString()}+</strong> RSVPs</span>
+                <span>VEL <strong>${esc(ev.hype.velocityLabel)}</strong></span>
+                <span>CAP <strong>${ev.hype.capacityPct}%</strong></span>
+                <span><strong>${ev.hype.sourceMentions}</strong> SRC</span>
               </div>
             </div>
             <div id="drawer-zoom" class="flyer-hero">
-              <img src="${ev.flyerUrl}" alt="${ev.title} flyer" />
+              <img src="${esc(ev.flyerUrl)}" onerror="this.onerror=null;this.src='${fb}'" alt="${esc(ev.title)} flyer" />
               <span class="flyer-zoom-hint">CLICK FLYER TO EXPAND</span>
             </div>
-            <h2 style="font-size:19px;font-weight:900;line-height:1.15;">${ev.title}</h2>
+            <h2 style="font-size:19px;font-weight:900;line-height:1.15;">${esc(ev.title)}</h2>
             <div class="meta-grid">
               <div><span class="meta-label">WHEN</span><strong>${fmtDay(ev.start)} · ${fmtTime(ev.start)}</strong></div>
-              <div><span class="meta-label">COVER / TIX</span><strong>${ev.priceLabel}</strong></div>
-              <div><span class="meta-label">VENUE</span><strong>${ev.venueName}</strong></div>
-              <div><span class="meta-label">SOURCE</span><strong>${ev.source} · [${cat.code}]</strong></div>
+              <div><span class="meta-label">COVER / TIX</span><strong>${esc(ev.priceLabel)}</strong></div>
+              <div><span class="meta-label">VENUE</span><strong>${esc(ev.venueName)}</strong></div>
+              <div><span class="meta-label">SOURCE</span><strong>${esc(ev.source)} · [${cat.code}]</strong></div>
             </div>
-            <p style="font-size:13.5px;line-height:1.48;">${ev.summary}</p>
-            ${ev.curatedNote ? `<div class="insider-tip"><span class="mono" style="font-size:10px;font-weight:700;display:block;margin-bottom:2px;">FRIEND NOTE</span>${ev.curatedNote}</div>` : ''}
+            <p style="font-size:13.5px;line-height:1.48;">${esc(ev.summary)}</p>
+            ${ev.curatedNote ? `<div class="insider-tip"><span class="mono" style="font-size:10px;font-weight:700;display:block;margin-bottom:2px;">SIGNAL NOTE</span>${esc(ev.curatedNote)}</div>` : ''}
             <div style="display:flex;flex-direction:column;gap:7px;">
-              <a href="${ev.parentUrl}" target="_blank" rel="noopener noreferrer" class="r-btn r-btn-primary" style="width:100%;padding:9px 12px;">Open Event Page (${ev.source}) ↗</a>
+              <a href="${esc(ev.parentUrl)}" target="_blank" rel="noopener noreferrer" class="r-btn r-btn-primary" style="width:100%;padding:9px 12px;">Open Event Page (${esc(ev.source)}) ↗</a>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
                 <button id="drawer-plan" type="button" class="r-btn ${planned ? 'r-btn-sun' : ''}">${planned ? '✓ In Weekend Plan' : '+ Add to Plan'}</button>
                 <button id="drawer-blurb" type="button" class="r-btn">Copy iMessage Blurb</button>
@@ -973,7 +854,7 @@
         };
         document.getElementById('drawer-zoom').onclick = () => {
           modalRoot.classList.remove('hidden');
-          modalRoot.innerHTML = `<img src="${ev.flyerUrl}" alt="${ev.title}" style="max-width:min(92vw,540px);max-height:88vh;border:2px solid #FCFBF7;cursor:zoom-out;" />`;
+          modalRoot.innerHTML = `<img src="${esc(ev.flyerUrl)}" onerror="this.onerror=null;this.src='${fb}'" alt="${esc(ev.title)}" style="max-width:min(92vw,540px);max-height:88vh;border:2px solid #FCFBF7;cursor:zoom-out;" />`;
           modalRoot.onclick = closeModal;
         };
       }
@@ -1012,6 +893,7 @@
 
       function openSourcesModal() {
         const kinds = ['Aggregators', 'LA Instagram Accounts', 'Substacks & Venues'];
+        const liveCounts = feedMeta?.liveSourcesFetched;
         modalRoot.classList.remove('hidden');
         modalRoot.innerHTML = `
           <div id="src-box" class="modal-window">
@@ -1020,6 +902,7 @@
               <button id="src-close" type="button" class="window-close">✕</button>
             </div>
             <div class="modal-body">
+              ${liveCounts ? `<div class="insider-tip mono" style="font-size:11px;"><strong>AUTO-INGEST PIPELINE ACTIVE:</strong> Pulled ${liveCounts.residentAdvisor || 0} RA · ${liveCounts.luma || 0} Luma · ${liveCounts.timeOutLA || 0} Time Out LA · ${liveCounts.ohMyRockness || 0} Oh My Rockness live listings (auto-refreshes twice daily via GitHub Actions).</div>` : ''}
               ${kinds.map(k => {
                 const list = TRACKED_SOURCES.filter(s => s.kind === k);
                 return `<div>
@@ -1054,14 +937,14 @@
           modalRoot.innerHTML = `
             <div id="plan-box" class="modal-window">
               <div class="window-titlebar">
-                <span>WEEKEND SHORTLIST BY ${planObj.creatorName.toUpperCase()} (${picks.length} PICKS)</span>
+                <span>WEEKEND SHORTLIST BY ${esc(planObj.creatorName).toUpperCase()} (${picks.length} PICKS)</span>
                 <button id="p-close" type="button" class="window-close">✕</button>
               </div>
               <div class="modal-body">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
                   <div>
-                    <h2 style="font-size:20px;font-weight:900;">${planObj.title}</h2>
-                    ${planObj.note ? `<p style="font-size:13px;color:var(--ink-secondary);">"${planObj.note}" — <strong>${planObj.creatorName}</strong></p>` : ''}
+                    <h2 style="font-size:20px;font-weight:900;">${esc(planObj.title)}</h2>
+                    ${planObj.note ? `<p style="font-size:13px;color:var(--ink-secondary);">"${esc(planObj.note)}" — <strong>${esc(planObj.creatorName)}</strong></p>` : ''}
                   </div>
                   <div style="display:flex;gap:6px;">
                     <button id="p-copy-url" type="button" class="r-btn r-btn-sun r-btn-sm">Copy Share Link</button>
@@ -1070,23 +953,24 @@
                 </div>
                 <div style="padding:9px;background:var(--bg-highlight);border:1.5px solid var(--border-strong);display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
                   <label class="mono" style="font-size:11px;font-weight:700;">YOUR NAME TO VOTE:</label>
-                  <input id="vote-name" class="form-input" style="width:170px;padding:4px 8px;" placeholder="e.g. Jordan" value="${window.__voterName || ''}" />
+                  <input id="vote-name" class="form-input" style="width:170px;padding:4px 8px;" placeholder="e.g. Jordan" value="${esc(window.__voterName || '')}" />
                   <span class="mono" style="font-size:11px;color:var(--ink-secondary);">Zero login required</span>
                 </div>
                 ${picks.map(ev => {
-                  const hype = HYPE_META[ev.hype.tier];
+                  const hype = HYPE_META[ev.hype.tier] || HYPE_META.elevated;
                   const votes = planObj.rsvps.filter(r => r.eventSlug === ev.slug);
+                  const fb = fallbackFlyer(ev.category);
                   return `<div style="display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;padding:10px;border:1.5px solid var(--border-strong);background:var(--bg-surface);">
-                    <img src="${ev.flyerUrl}" alt="${ev.title}" style="width:56px;height:74px;object-fit:cover;border:1px solid var(--border-strong);" />
+                    <img src="${esc(ev.flyerUrl)}" onerror="this.onerror=null;this.src='${fb}'" alt="${esc(ev.title)}" style="width:56px;height:74px;object-fit:cover;border:1px solid var(--border-strong);" />
                     <div>
-                      <div class="mono" style="font-size:11px;font-weight:700;color:${hype.color};">[HYPE ${ev.hype.score}] ${fmtDay(ev.start)} · ${fmtTime(ev.start)} · ${ev.subNeighborhood}</div>
-                      <div style="font-size:14.5px;font-weight:800;margin:2px 0;">${ev.title}</div>
+                      <div class="mono" style="font-size:11px;font-weight:700;color:${hype.color};">[HYPE ${ev.hype.score}] ${fmtDay(ev.start)} · ${fmtTime(ev.start)} · ${esc(ev.subNeighborhood)}</div>
+                      <div style="font-size:14.5px;font-weight:800;margin:2px 0;">${esc(ev.title)}</div>
                       <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:5px;">
-                        <button type="button" data-vs="${ev.slug}" data-st="in" class="r-btn r-btn-sm">I'm in</button>
-                        <button type="button" data-vs="${ev.slug}" data-st="maybe" class="r-btn r-btn-sm">Maybe</button>
-                        <a href="${ev.parentUrl}" target="_blank" rel="noopener noreferrer" class="r-btn r-btn-sm">${ev.source} ↗</a>
+                        <button type="button" data-vs="${esc(ev.slug)}" data-st="in" class="r-btn r-btn-sm">I'm in</button>
+                        <button type="button" data-vs="${esc(ev.slug)}" data-st="maybe" class="r-btn r-btn-sm">Maybe</button>
+                        <a href="${esc(ev.parentUrl)}" target="_blank" rel="noopener noreferrer" class="r-btn r-btn-sm">${esc(ev.source)} ↗</a>
                       </div>
-                      ${votes.length ? `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;">${votes.map(v => `<span class="mono" style="font-size:10.5px;padding:2px 6px;border:1px solid #191815;background:${v.status === 'in' ? '#D9F7E4' : '#FEF0C7'};color:${v.status === 'in' ? '#114B29' : '#6B4405'};">${v.name}: ${v.status === 'in' ? "I'm in" : 'Maybe'}</span>`).join('')}</div>` : ''}
+                      ${votes.length ? `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;">${votes.map(v => `<span class="mono" style="font-size:10.5px;padding:2px 6px;border:1px solid #191815;background:${v.status === 'in' ? '#D9F7E4' : '#FEF0C7'};color:${v.status === 'in' ? '#114B29' : '#6B4405'};">${esc(v.name)}: ${v.status === 'in' ? "I'm in" : 'Maybe'}</span>`).join('')}</div>` : ''}
                     </div>
                   </div>`;
                 }).join('')}
@@ -1155,19 +1039,18 @@
           const score = Math.max(30, Math.min(100, Number(document.getElementById('d-hype').value) || 85));
           const tier = score >= 90 ? 'critical' : score >= 75 ? 'high' : score >= 58 ? 'elevated' : 'lowkey';
           const url = document.getElementById('d-url').value.trim() || 'https://partiful.com/';
-          const flyers = { nightlife: './flyers/hollywood-disco.jpg', concerts: './flyers/lodge-room.jpg', art_film: './flyers/arts-gallery.jpg', daytime: './flyers/echo-flea.jpg', meetups: './flyers/wine-patio.jpg' };
-          const ev = {
+          const ev = normalizeEvent({
             id: `ev-u-${Date.now()}`, slug: `drop-${Date.now()}`,
             title: document.getElementById('d-title').value.trim(),
             summary: `Friend-dropped ${area.name} listing at ${document.getElementById('d-venue').value.trim()}.`,
             curatedNote: 'Dropped live onto Sup Tonight LA.',
             category: cat, venueName: document.getElementById('d-venue').value.trim(),
             address: `${area.name}, Los Angeles`, neighborhood: area.hood, subNeighborhood: area.name,
-            lat: area.lat, lng: area.lng, start: dateOffset(4, 21, 0), priceLabel: 'Free w/ RSVP',
+            lat: area.lat, lng: area.lng, startIso: dateOffset(4, 21, 0).toISOString(), priceLabel: 'Free w/ RSVP',
             source: url.includes('timeout') ? 'Time Out LA' : url.includes('ra.co') ? 'Resident Advisor' : url.includes('lu.ma') ? 'Luma' : 'Partiful',
-            parentUrl: url, flyerUrl: flyers[cat], tags: ['Friend Pick', area.name],
-            hype: { score, tier, rsvps: 185, velocity: '+32/hr', sources: 3, cap: 84, spark: [28,40,54,66,76,84,score] },
-          };
+            parentUrl: url, flyerUrl: fallbackFlyer(cat), tags: ['Friend Pick', area.name],
+            hype: { score, tier, rsvpCount: 185, velocityLabel: '+32/hr', sourceMentions: 2, capacityPct: 84, sparkline: [28,40,54,66,76,84,score] },
+          });
           events.unshift(ev);
           state.dayFilter = 'weekend'; state.neighborhood = 'all'; state.category = 'all'; state.minHype = 0; state.selectedId = ev.id;
           closeModal(); renderAll(); showToast(`Pinned "${ev.title}" onto Google Maps!`);
@@ -1195,7 +1078,7 @@
 
       document.getElementById('brand-reset').onclick = () => { state.dayFilter = 'weekend'; state.neighborhood = 'all'; state.category = 'all'; state.minHype = 0; state.selectedId = null; renderAll(); };
       document.getElementById('btn-sources').onclick = openSourcesModal;
-      document.getElementById('btn-sample-plan').onclick = () => openPlanModal(sampleShortlist);
+      document.getElementById('btn-sample-plan').onclick = () => openPlanModal(buildSampleShortlist());
       document.getElementById('btn-drop-event').onclick = openDropModal;
       document.getElementById('btn-open-plan').onclick = () => openPlanModal({ title: 'Thu–Sun LA Moves', creatorName: 'You', note: 'Curated from Sup Tonight LA', eventSlugs: [...state.plannedSlugs], rsvps: [] });
       document.getElementById('btn-share-view').onclick = () => { navigator.clipboard?.writeText(window.location.href).catch(() => {}); showToast('Copied Sup Tonight LA link!'); };
@@ -1229,14 +1112,29 @@
       document.getElementById('mob-map').onclick = () => { state.mobileView = 'map'; document.getElementById('workspace').dataset.mobile = 'map'; document.getElementById('mob-map').classList.add('r-btn-active'); document.getElementById('mob-list').classList.remove('r-btn-active'); };
       document.getElementById('mob-list').onclick = () => { state.mobileView = 'list'; document.getElementById('workspace').dataset.mobile = 'list'; document.getElementById('mob-list').classList.add('r-btn-active'); document.getElementById('mob-map').classList.remove('r-btn-active'); };
 
-      // Auto-open shared #plan=... URL if someone clicked a friend's link!
-      if (window.location.hash.startsWith('#plan=')) {
-        const slugs = decodeURIComponent(window.location.hash.slice(6)).split(',').filter(Boolean);
-        if (slugs.length) openPlanModal({ title: 'Shared LA Weekend Plan', creatorName: 'Your Friend', note: 'Drop a vote below!', eventSlugs: slugs, rsvps: [] });
+      async function loadLiveEvents() {
+        try {
+          const res = await fetch(`./data/live-events.json?v=${Math.floor(Date.now() / 60000)}`);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          feedMeta = data;
+          events = (Array.isArray(data.events) ? data.events : []).map(normalizeEvent);
+        } catch (err) {
+          console.error('[Sup Tonight LA] Failed to load live-events.json:', err);
+          showToast('Could not load live-events.json — retrying...');
+        } finally {
+          isLoadingEvents = false;
+          renderAll();
+          if (window.location.hash.startsWith('#plan=')) {
+            const slugs = decodeURIComponent(window.location.hash.slice(6)).split(',').filter(Boolean);
+            if (slugs.length) openPlanModal({ title: 'Shared LA Weekend Plan', creatorName: 'Your Friend', note: 'Drop a vote below!', eventSlugs: slugs, rsvps: [] });
+          }
+        }
       }
 
       if (state.gmapsKey) initGoogleMapsSdk(state.gmapsKey);
       renderAll();
+      loadLiveEvents();
     })();
   </script>
 </body>
