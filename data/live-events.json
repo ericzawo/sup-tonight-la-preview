@@ -1,23 +1,24 @@
 {
-  "updatedAt": "2026-12-10T04:31:45.526Z",
+  "updatedAt": "2026-12-10T04:47:23.895Z",
   "weather": {
     "tempF": 60,
     "feelsLikeF": 54,
     "windMph": 7,
     "condition": "Clear Night",
     "isDay": false,
-    "updatedAt": "2026-12-09T20:30"
+    "updatedAt": "2026-12-09T20:45"
   },
   "liveSourcesFetched": {
     "residentAdvisor": 28,
     "hz19": 22,
-    "luma": 19,
+    "luma": 21,
+    "foundersTech": 10,
     "timeOutLA": 17,
     "vidiots": 10,
     "curateLA": 16,
     "verifiedBaseline": 22
   },
-  "totalEvents": 85,
+  "totalEvents": 100,
   "events": [
     {
       "id": "ra-2536179",
@@ -47,13 +48,13 @@
       "flyerUrl": "https://images.ra.co/45a3b26332d62eb49397a37e67773f146e9e634b.jpg",
       "tags": [
         "RA Live",
-        "1062+ on RA",
+        "1063+ on RA",
         "Goldie"
       ],
       "hype": {
         "score": 99,
         "tier": "critical",
-        "rsvpCount": 1062,
+        "rsvpCount": 1063,
         "velocityLabel": "+90/hr",
         "sourceMentions": 4,
         "capacityPct": 94,
@@ -184,13 +185,13 @@
       "flyerUrl": "https://images.ra.co/dd4df4acb2e6c9e7342c157b10461ee0488e0eb3.png",
       "tags": [
         "RA Live",
-        "567+ on RA",
+        "569+ on RA",
         "Arlo Parks"
       ],
       "hype": {
         "score": 97,
         "tier": "critical",
-        "rsvpCount": 567,
+        "rsvpCount": 569,
         "velocityLabel": "+48/hr",
         "sourceMentions": 4,
         "capacityPct": 91,
@@ -888,7 +889,7 @@
       "hype": {
         "score": 89,
         "tier": "high",
-        "rsvpCount": 280,
+        "rsvpCount": 284,
         "velocityLabel": "+24/hr",
         "sourceMentions": 2,
         "capacityPct": 85,
@@ -1401,7 +1402,7 @@
       "hype": {
         "score": 86,
         "tier": "high",
-        "rsvpCount": 388,
+        "rsvpCount": 390,
         "velocityLabel": "+33/hr",
         "sourceMentions": 2,
         "capacityPct": 83,
@@ -1743,6 +1744,77 @@
         "handle": "@timeoutla",
         "url": "https://www.instagram.com/timeoutla/",
         "label": "Time Out LA (IG)"
+      }
+    },
+    {
+      "id": "founder-evt-yXkQOtXLOU1pViq",
+      "slug": "founder-ai-la-2026-holiday-party",
+      "title": "AI LA 2026 Holiday Party",
+      "summary": "Los Angeles founder, startup & tech networking gathering at Venice (RSVP for Address) (Venice). Hosted by AI LA, Joerg Rose. Tracked live from AI LA on Luma.",
+      "curatedNote": "AI LA calendar pick · Host approval required — RSVP early.",
+      "category": "networking",
+      "venueName": "Venice (RSVP for Address)",
+      "address": "Los Angeles, CA",
+      "neighborhood": "westside",
+      "subNeighborhood": "Venice",
+      "lat": 33.98878,
+      "lng": -118.45908,
+      "startIso": "2026-12-16T02:00:00.000Z",
+      "endIso": "2026-12-16T05:00:00.000Z",
+      "priceLabel": "$25 (24 left)",
+      "ageOrFormat": "Founders · Approval",
+      "lineup": [
+        "AI LA",
+        "Joerg Rose"
+      ],
+      "source": "AI LA",
+      "parentUrl": "https://lu.ma/2026holidayparty",
+      "flyerUrl": "https://images.lumacdn.com/uploads/6r/98567be4-7685-43fe-820a-90b7cf41c33b.png",
+      "tags": [
+        "Founders & Net",
+        "AI LA",
+        "Venice"
+      ],
+      "hype": {
+        "score": 84,
+        "tier": "high",
+        "rsvpCount": 205,
+        "velocityLabel": "+17/hr",
+        "sourceMentions": 3,
+        "capacityPct": 81,
+        "sparkline": [
+          40,
+          47,
+          55,
+          62,
+          69,
+          77,
+          84
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "AI LA",
+          "url": "https://lu.ma/2026holidayparty",
+          "kind": "primary"
+        },
+        {
+          "name": "Luma Calendar",
+          "url": "https://lu.ma/aila-events",
+          "kind": "aggregator"
+        },
+        {
+          "name": "AI LA (IG)",
+          "handle": "@ai_losangeles",
+          "url": "https://www.instagram.com/ai_losangeles/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@ai_losangeles",
+        "url": "https://www.instagram.com/ai_losangeles/",
+        "label": "AI LA (IG)"
       }
     },
     {
@@ -2251,7 +2323,7 @@
       "id": "ra-2554992",
       "slug": "ra-putivuelta-2554992",
       "title": "Putivuelta",
-      "summary": "Resident Advisor LA listing featuring Karsten Sollors, C:3, dustn, TOAD (LA) at District 7 (DTLA). 207 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring Karsten Sollors, C:3, dustn, TOAD (LA) at District 7 (DTLA). 209 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "District 7",
       "address": "1926 E 7th Pl, Los Angeles, CA  90021, USA",
@@ -2281,7 +2353,7 @@
       "hype": {
         "score": 81,
         "tier": "high",
-        "rsvpCount": 207,
+        "rsvpCount": 209,
         "velocityLabel": "+18/hr",
         "sourceMentions": 2,
         "capacityPct": 78,
@@ -3015,6 +3087,287 @@
       }
     },
     {
+      "id": "founder-evt-5pLnJOkCYnNEbCg",
+      "slug": "founder-la-tech-happy-hour-venice-marina",
+      "title": "LA Tech Happy Hour - Venice / Marina",
+      "summary": "Los Angeles founder, startup & tech networking gathering at Baja Cantina (Venice). Hosted by Nerdstage. Tracked live from LA Tech Events on Luma.",
+      "curatedNote": "LA Tech Events calendar pick · Open registration for LA founders, builders & operators.",
+      "category": "networking",
+      "venueName": "Baja Cantina",
+      "address": "311 Washington Blvd, Marina Del Rey",
+      "neighborhood": "westside",
+      "subNeighborhood": "Venice",
+      "lat": 33.980768,
+      "lng": -118.46458,
+      "startIso": "2026-12-17T02:00:00.000Z",
+      "endIso": "2026-12-17T04:00:00.000Z",
+      "priceLabel": "$10–$25",
+      "ageOrFormat": "Founders & Tech",
+      "lineup": [
+        "Nerdstage"
+      ],
+      "source": "LA Tech Events",
+      "parentUrl": "https://lu.ma/VTHH1226",
+      "flyerUrl": "https://images.lumacdn.com/uploads/nv/76c63074-5da9-4fa4-96f7-c24f56e86639.png",
+      "tags": [
+        "Founders & Net",
+        "LA Tech Events",
+        "Venice"
+      ],
+      "hype": {
+        "score": 78,
+        "tier": "high",
+        "rsvpCount": 135,
+        "velocityLabel": "+11/hr",
+        "sourceMentions": 3,
+        "capacityPct": 75,
+        "sparkline": [
+          34,
+          41,
+          49,
+          56,
+          63,
+          71,
+          78
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "LA Tech Events",
+          "url": "https://lu.ma/VTHH1226",
+          "kind": "primary"
+        },
+        {
+          "name": "Luma Calendar",
+          "url": "https://lu.ma/latechevents",
+          "kind": "aggregator"
+        },
+        {
+          "name": "LA Tech Events (IG)",
+          "handle": "@latechevents",
+          "url": "https://www.instagram.com/latechevents/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@latechevents",
+        "url": "https://www.instagram.com/latechevents/",
+        "label": "LA Tech Events (IG)"
+      }
+    },
+    {
+      "id": "founder-evt-FQ6xhUNDoF2jBIS",
+      "slug": "founder-dtla-tech-happy-hour",
+      "title": "DTLA Tech Happy Hour",
+      "summary": "Los Angeles founder, startup & tech networking gathering at Arts District (RSVP for Address) (Arts District). Hosted by Nerdstage. Tracked live from LA Tech Events on Luma.",
+      "curatedNote": "LA Tech Events calendar pick · Open registration for LA founders, builders & operators.",
+      "category": "networking",
+      "venueName": "Arts District (RSVP for Address)",
+      "address": "Los Angeles, CA",
+      "neighborhood": "dtla",
+      "subNeighborhood": "Arts District",
+      "lat": 34.044,
+      "lng": -118.23445,
+      "startIso": "2026-12-30T02:00:00.000Z",
+      "endIso": "2026-12-30T04:00:00.000Z",
+      "priceLabel": "Free w/ RSVP",
+      "ageOrFormat": "Founders & Tech",
+      "lineup": [
+        "Nerdstage"
+      ],
+      "source": "LA Tech Events",
+      "parentUrl": "https://lu.ma/3f8igj5r",
+      "flyerUrl": "https://images.lumacdn.com/uploads/re/4e5d715c-8d7a-42d8-aa0d-d10640e01326.png",
+      "tags": [
+        "Founders & Net",
+        "LA Tech Events",
+        "Arts District"
+      ],
+      "hype": {
+        "score": 78,
+        "tier": "high",
+        "rsvpCount": 135,
+        "velocityLabel": "+11/hr",
+        "sourceMentions": 3,
+        "capacityPct": 75,
+        "sparkline": [
+          34,
+          41,
+          49,
+          56,
+          63,
+          71,
+          78
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "LA Tech Events",
+          "url": "https://lu.ma/3f8igj5r",
+          "kind": "primary"
+        },
+        {
+          "name": "Luma Calendar",
+          "url": "https://lu.ma/latechevents",
+          "kind": "aggregator"
+        },
+        {
+          "name": "LA Tech Events (IG)",
+          "handle": "@latechevents",
+          "url": "https://www.instagram.com/latechevents/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@latechevents",
+        "url": "https://www.instagram.com/latechevents/",
+        "label": "LA Tech Events (IG)"
+      }
+    },
+    {
+      "id": "founder-evt-PK1Xk0UArxlzQB6",
+      "slug": "founder-la-tech-2027-kickoff",
+      "title": "LA Tech 2027 Kickoff",
+      "summary": "Los Angeles founder, startup & tech networking gathering at The Bungalow Santa Monica (Wilshire Montana). Hosted by Josh Bubar, Nerdstage. Tracked live from LA Tech Events on Luma.",
+      "curatedNote": "LA Tech Events calendar pick · Open registration for LA founders, builders & operators.",
+      "category": "networking",
+      "venueName": "The Bungalow Santa Monica",
+      "address": "101 Wilshire Blvd, Santa Monica",
+      "neighborhood": "westside",
+      "subNeighborhood": "Wilshire Montana",
+      "lat": 34.017457,
+      "lng": -118.501492,
+      "startIso": "2027-01-08T02:00:00.000Z",
+      "endIso": "2027-01-08T04:00:00.000Z",
+      "priceLabel": "Free w/ RSVP",
+      "ageOrFormat": "Founders & Tech",
+      "lineup": [
+        "Josh Bubar",
+        "Nerdstage"
+      ],
+      "source": "LA Tech Events",
+      "parentUrl": "https://lu.ma/LATech2027",
+      "flyerUrl": "https://images.lumacdn.com/uploads/nn/298a1c02-acaf-408e-963d-2ffb594320c5.jpg",
+      "tags": [
+        "Founders & Net",
+        "LA Tech Events",
+        "Wilshire Montana"
+      ],
+      "hype": {
+        "score": 78,
+        "tier": "high",
+        "rsvpCount": 135,
+        "velocityLabel": "+11/hr",
+        "sourceMentions": 3,
+        "capacityPct": 75,
+        "sparkline": [
+          34,
+          41,
+          49,
+          56,
+          63,
+          71,
+          78
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "LA Tech Events",
+          "url": "https://lu.ma/LATech2027",
+          "kind": "primary"
+        },
+        {
+          "name": "Luma Calendar",
+          "url": "https://lu.ma/latechevents",
+          "kind": "aggregator"
+        },
+        {
+          "name": "LA Tech Events (IG)",
+          "handle": "@latechevents",
+          "url": "https://www.instagram.com/latechevents/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@latechevents",
+        "url": "https://www.instagram.com/latechevents/",
+        "label": "LA Tech Events (IG)"
+      }
+    },
+    {
+      "id": "founder-evt-QTZF1an9Z473aEF",
+      "slug": "founder-startup-arena",
+      "title": "Startup Arena",
+      "summary": "Los Angeles founder, startup & tech networking gathering at Santa Monica (RSVP for Address) (Santa Monica). Hosted by Nerdstage. Tracked live from LA Tech Events on Luma.",
+      "curatedNote": "LA Tech Events calendar pick · Open registration for LA founders, builders & operators.",
+      "category": "networking",
+      "venueName": "Santa Monica (RSVP for Address)",
+      "address": "Santa Monica, CA",
+      "neighborhood": "westside",
+      "subNeighborhood": "Santa Monica",
+      "lat": 34.01696160763282,
+      "lng": -118.48273134991892,
+      "startIso": "2027-01-21T01:30:00.000Z",
+      "endIso": "2027-01-21T05:00:00.000Z",
+      "priceLabel": "$29–$50",
+      "ageOrFormat": "Founders & Tech",
+      "lineup": [
+        "Nerdstage"
+      ],
+      "source": "LA Tech Events",
+      "parentUrl": "https://lu.ma/StartupArena1226",
+      "flyerUrl": "https://images.lumacdn.com/uploads/ur/7804faa1-b46d-49c0-848f-ff1e93a0f323.png",
+      "tags": [
+        "Founders & Net",
+        "LA Tech Events",
+        "Santa Monica"
+      ],
+      "hype": {
+        "score": 78,
+        "tier": "high",
+        "rsvpCount": 135,
+        "velocityLabel": "+11/hr",
+        "sourceMentions": 3,
+        "capacityPct": 75,
+        "sparkline": [
+          34,
+          41,
+          49,
+          56,
+          63,
+          71,
+          78
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "LA Tech Events",
+          "url": "https://lu.ma/StartupArena1226",
+          "kind": "primary"
+        },
+        {
+          "name": "Luma Calendar",
+          "url": "https://lu.ma/latechevents",
+          "kind": "aggregator"
+        },
+        {
+          "name": "LA Tech Events (IG)",
+          "handle": "@latechevents",
+          "url": "https://www.instagram.com/latechevents/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@latechevents",
+        "url": "https://www.instagram.com/latechevents/",
+        "label": "LA Tech Events (IG)"
+      }
+    },
+    {
       "id": "19hz-20261209-nightshift-after-hours",
       "slug": "19hz-nightshift-after-hours-1209",
       "title": "Nightshift After Hours",
@@ -3468,6 +3821,77 @@
       }
     },
     {
+      "id": "founder-evt-AvdWv6uoHpZnhz9",
+      "slug": "founder-ai-cafe-your-ai-knows-about-the-security-holes-in-your-a",
+      "title": "AI Cafe: Your AI Knows About the Security Holes in Your App. It Just Isn't Telling You.",
+      "summary": "Los Angeles founder, startup & tech networking gathering at The KINN (Venice). Hosted by KINN, Nerdstage. Tracked live from LA Tech Events on Luma.",
+      "curatedNote": "LA Tech Events calendar pick · Open registration for LA founders, builders & operators.",
+      "category": "networking",
+      "venueName": "The KINN",
+      "address": "150 Horizon Ave, Venice",
+      "neighborhood": "westside",
+      "subNeighborhood": "Venice",
+      "lat": 33.9891503,
+      "lng": -118.4722678,
+      "startIso": "2026-12-10T16:45:00.000Z",
+      "endIso": "2026-12-10T18:30:00.000Z",
+      "priceLabel": "Free w/ RSVP",
+      "ageOrFormat": "Founders & Tech",
+      "lineup": [
+        "KINN",
+        "Nerdstage"
+      ],
+      "source": "LA Tech Events",
+      "parentUrl": "https://lu.ma/AICafeDec10",
+      "flyerUrl": "https://images.lumacdn.com/uploads/ft/cb3e4407-8072-46a8-907d-e8f51294f60c.png",
+      "tags": [
+        "Founders & Net",
+        "LA Tech Events",
+        "Venice"
+      ],
+      "hype": {
+        "score": 75,
+        "tier": "high",
+        "rsvpCount": 135,
+        "velocityLabel": "+11/hr",
+        "sourceMentions": 3,
+        "capacityPct": 72,
+        "sparkline": [
+          31,
+          38,
+          46,
+          53,
+          60,
+          68,
+          75
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "LA Tech Events",
+          "url": "https://lu.ma/AICafeDec10",
+          "kind": "primary"
+        },
+        {
+          "name": "Luma Calendar",
+          "url": "https://lu.ma/latechevents",
+          "kind": "aggregator"
+        },
+        {
+          "name": "The KINN Venice (IG)",
+          "handle": "@thekinn.co",
+          "url": "https://www.instagram.com/thekinn.co/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@thekinn.co",
+        "url": "https://www.instagram.com/thekinn.co/",
+        "label": "The KINN Venice (IG)"
+      }
+    },
+    {
       "id": "luma-evt-weTi6f5FskqxBNC",
       "slug": "luma-magnific-originals-hollywood-premiere",
       "title": "Magnific Originals · Hollywood Premiere",
@@ -3916,7 +4340,7 @@
       ],
       "source": "19hz.info",
       "parentUrl": "https://www.ticketweb.com/event/afterlife-afterparty-frost-children-dj-bardot-tickets/15052563",
-      "flyerUrl": "",
+      "flyerUrl": "https://i.ticketweb.com/i/00/13/64/91/93_Edp.jpg?v=10",
       "tags": [
         "19hz Live",
         "hyperpop",
@@ -4042,7 +4466,7 @@
       "lineup": [],
       "source": "19hz.info",
       "parentUrl": "https://link.dice.fm/c568e429f12d",
-      "flyerUrl": "https://dice-media.imgix.net/attachments/2026-11-18/ada6dba7-24de-4805-b989-309a7e16471e.jpg?rect=0%2C200%2C1000%2C600&amp;w=1300&amp;h=630&amp;auto=compress",
+      "flyerUrl": "",
       "tags": [
         "19hz Live",
         "pop",
@@ -4819,6 +5243,78 @@
       }
     },
     {
+      "id": "founder-evt-znjJSOLf8PBh9sG",
+      "slug": "founder-founders-running-club-la",
+      "title": "Founders Running Club :: LA",
+      "summary": "Los Angeles founder, startup & tech networking gathering at Primo Passo Coffee Co (Wilshire Montana). Hosted by Founders Running Club, Fiona De Rego, Kamen Tsvetkov. Tracked live from LA Tech Events on Luma.",
+      "curatedNote": "LA Tech Events calendar pick · Open registration for LA founders, builders & operators.",
+      "category": "networking",
+      "venueName": "Primo Passo Coffee Co",
+      "address": "702 Montana Ave, Santa Monica",
+      "neighborhood": "westside",
+      "subNeighborhood": "Wilshire Montana",
+      "lat": 34.0268453,
+      "lng": -118.5016132,
+      "startIso": "2026-12-12T16:00:00.000Z",
+      "endIso": "2026-12-12T17:30:00.000Z",
+      "priceLabel": "Free w/ RSVP",
+      "ageOrFormat": "Founders & Tech",
+      "lineup": [
+        "Founders Running Club",
+        "Fiona De Rego",
+        "Kamen Tsvetkov"
+      ],
+      "source": "LA Tech Events",
+      "parentUrl": "https://lu.ma/h239sht3",
+      "flyerUrl": "https://images.lumacdn.com/event-covers/gn/b5a27111-3d74-4e0c-be0e-f3031e7a23cc.jpg",
+      "tags": [
+        "Founders & Net",
+        "LA Tech Events",
+        "Wilshire Montana"
+      ],
+      "hype": {
+        "score": 75,
+        "tier": "high",
+        "rsvpCount": 135,
+        "velocityLabel": "+11/hr",
+        "sourceMentions": 3,
+        "capacityPct": 72,
+        "sparkline": [
+          31,
+          38,
+          46,
+          53,
+          60,
+          68,
+          75
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "LA Tech Events",
+          "url": "https://lu.ma/h239sht3",
+          "kind": "primary"
+        },
+        {
+          "name": "Luma Calendar",
+          "url": "https://lu.ma/dariascalendar",
+          "kind": "aggregator"
+        },
+        {
+          "name": "Founders Running Club (IG)",
+          "handle": "@foundersrunningclub",
+          "url": "https://www.instagram.com/foundersrunningclub/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@foundersrunningclub",
+        "url": "https://www.instagram.com/foundersrunningclub/",
+        "label": "Founders Running Club (IG)"
+      }
+    },
+    {
       "id": "luma-evt-CQCQAegnewe61VB",
       "slug": "luma-alo-wellness-club-1-hotel-winter-yoga-flow-with-josh-kra",
       "title": "ALO Wellness Club + 1 Hotel: Winter Yoga Flow with Josh Kramer",
@@ -5442,6 +5938,559 @@
         "handle": "@curate.la",
         "url": "https://www.instagram.com/curate.la/",
         "label": "Curate LA (IG)"
+      }
+    },
+    {
+      "id": "curate-34440",
+      "slug": "curate-heart-of-a-heartless-world-performance-34440",
+      "title": "“heart of a heartless world” - Performance by Ione Wang",
+      "summary": "Join us for the final week of Jen Liu’s MEAT GHOST. Ione Wang activates the installation with “heart of a heartless world,” a new performance commissioned for the show in collaboration with BAD ASIANS. Wang’s piece is preceded by an exclusive exhibition tour for former ",
+      "curatedNote": "Opening reception 4:30 PM–6:00 PM · Free & open to the public.",
+      "category": "art_gallery",
+      "venueName": "Jeni Abramson Gallery",
+      "address": "461 N Western Ave, Los Angeles, CA 90004, USA",
+      "neighborhood": "eastside",
+      "subNeighborhood": "Eastside",
+      "lat": 34.0797,
+      "lng": -118.30932,
+      "startIso": "2026-12-12T16:30:00-08:00",
+      "priceLabel": "Free Opening",
+      "ageOrFormat": "Gallery Reception",
+      "lineup": [
+        "Jeni Abramson Gallery"
+      ],
+      "source": "Curate LA",
+      "parentUrl": "https://jeniabramson.com/",
+      "flyerUrl": "https://storage.googleapis.com/curate-la-uploads-prod/34440.jpg",
+      "tags": [
+        "Curate LA",
+        "Art Opening",
+        "Eastside"
+      ],
+      "hype": {
+        "score": 75,
+        "tier": "high",
+        "rsvpCount": 145,
+        "velocityLabel": "+12/hr",
+        "sourceMentions": 3,
+        "capacityPct": 72,
+        "sparkline": [
+          31,
+          38,
+          46,
+          53,
+          60,
+          68,
+          75
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Curate LA",
+          "url": "https://jeniabramson.com/",
+          "kind": "primary"
+        },
+        {
+          "name": "Curate LA",
+          "url": "https://curate.la/",
+          "kind": "aggregator"
+        },
+        {
+          "name": "Curate LA (IG)",
+          "handle": "@curate.la",
+          "url": "https://www.instagram.com/curate.la/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@curate.la",
+        "url": "https://www.instagram.com/curate.la/",
+        "label": "Curate LA (IG)"
+      }
+    },
+    {
+      "id": "curate-34442",
+      "slug": "curate-raina-lee-numero-uno-reniel-del-rosari-34442",
+      "title": "Raina Lee: Numero Uno | Reniel Del Rosario: Pack Rat",
+      "summary": "Feia is pleased to present Numero Uno, a solo exhibition by Los Angeles-based artist Raina Lee. Drawing from her childhood inside her parents’ family-owned pizza franchise in Torrance, California, Lee brings together ceramic paintings, basket-woven spaghetti and meatbal",
+      "curatedNote": "Opening reception 5:00 PM–9:00 PM · Free & open to the public.",
+      "category": "art_gallery",
+      "venueName": "Feia",
+      "address": "6166 Oak Crest Way, Highland Park, CA 90042, USA",
+      "neighborhood": "nela",
+      "subNeighborhood": "NELA",
+      "lat": 34.125,
+      "lng": -118.18529,
+      "startIso": "2026-12-12T17:00:00-08:00",
+      "priceLabel": "Free Opening",
+      "ageOrFormat": "Gallery Reception",
+      "lineup": [
+        "Feia"
+      ],
+      "source": "Curate LA",
+      "parentUrl": "https://feia.studio",
+      "flyerUrl": "https://storage.googleapis.com/curate-la-uploads-prod/34442.jpg",
+      "tags": [
+        "Curate LA",
+        "Art Opening",
+        "NELA"
+      ],
+      "hype": {
+        "score": 75,
+        "tier": "high",
+        "rsvpCount": 145,
+        "velocityLabel": "+12/hr",
+        "sourceMentions": 3,
+        "capacityPct": 72,
+        "sparkline": [
+          31,
+          38,
+          46,
+          53,
+          60,
+          68,
+          75
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Curate LA",
+          "url": "https://feia.studio",
+          "kind": "primary"
+        },
+        {
+          "name": "Curate LA",
+          "url": "https://curate.la/",
+          "kind": "aggregator"
+        },
+        {
+          "name": "Curate LA (IG)",
+          "handle": "@curate.la",
+          "url": "https://www.instagram.com/curate.la/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@curate.la",
+        "url": "https://www.instagram.com/curate.la/",
+        "label": "Curate LA (IG)"
+      }
+    },
+    {
+      "id": "curate-34456",
+      "slug": "curate-malaika-temba-kila-kitu-miguel-ngel-pa-34456",
+      "title": "Malaika Temba: Kila Kitu | Miguel Ángel Payano Jr.: Persica Vulgaris | Lucia Farrow: Untitled (LA Works)",
+      "summary": "Malaika Temba: Kila Kitu In Kila Kitu artist Malaika Temba returns to the scene of a Tanzanian marketplace. Situated along the lower slopes of Mount Kilimanjaro, in the municipality of Moshi, the marketplace is both a literal and symbolic site where value is produced, n",
+      "curatedNote": "Opening reception 6:00 PM–8:00 PM · Free & open to the public.",
+      "category": "art_gallery",
+      "venueName": "Make Room",
+      "address": "6361 Waring Ave Los Angeles, CA 90038",
+      "neighborhood": "hollywood",
+      "subNeighborhood": "Hollywood",
+      "lat": 34.08544,
+      "lng": -118.33346,
+      "startIso": "2026-12-12T18:00:00-08:00",
+      "priceLabel": "Free Opening",
+      "ageOrFormat": "Gallery Reception",
+      "lineup": [
+        "Make Room"
+      ],
+      "source": "Curate LA",
+      "parentUrl": "https://www.makeroom.la/",
+      "flyerUrl": "https://storage.googleapis.com/curate-la-uploads-prod/34456.jpg",
+      "tags": [
+        "Curate LA",
+        "Art Opening",
+        "Hollywood"
+      ],
+      "hype": {
+        "score": 75,
+        "tier": "high",
+        "rsvpCount": 145,
+        "velocityLabel": "+12/hr",
+        "sourceMentions": 3,
+        "capacityPct": 72,
+        "sparkline": [
+          31,
+          38,
+          46,
+          53,
+          60,
+          68,
+          75
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Curate LA",
+          "url": "https://www.makeroom.la/",
+          "kind": "primary"
+        },
+        {
+          "name": "Curate LA",
+          "url": "https://curate.la/",
+          "kind": "aggregator"
+        },
+        {
+          "name": "Curate LA (IG)",
+          "handle": "@curate.la",
+          "url": "https://www.instagram.com/curate.la/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@curate.la",
+        "url": "https://www.instagram.com/curate.la/",
+        "label": "Curate LA (IG)"
+      }
+    },
+    {
+      "id": "ra-2562773",
+      "slug": "ra-t4t-wrestling-x-trans-cendent-present-t4t-combat-rave-2562773",
+      "title": "T4T WRESTLING X Trans*cendent Present: T4T Combat Rave",
+      "summary": "Resident Advisor LA listing featuring BHAOUNCEOUT, VILENA at TBA - DTLA (DTLA). 134 people tracking this event on RA.",
+      "category": "warehouse",
+      "venueName": "TBA - DTLA",
+      "address": "DTLA, Los Angeles",
+      "neighborhood": "dtla",
+      "subNeighborhood": "DTLA",
+      "lat": 34.019,
+      "lng": -118.2516,
+      "startIso": "2026-12-12T19:00:00-08:00",
+      "endIso": "2026-12-13T03:00:00-08:00",
+      "priceLabel": "$35",
+      "ageOrFormat": "21+",
+      "lineup": [
+        "BHAOUNCEOUT",
+        "VILENA"
+      ],
+      "source": "Resident Advisor",
+      "parentUrl": "https://ra.co/events/2562773",
+      "flyerUrl": "https://images.ra.co/0eb4b6c9b452fdf82fff5ad114e5410d6efcfbba.jpg",
+      "tags": [
+        "RA Live",
+        "DTLA",
+        "BHAOUNCEOUT"
+      ],
+      "hype": {
+        "score": 75,
+        "tier": "high",
+        "rsvpCount": 134,
+        "velocityLabel": "+11/hr",
+        "sourceMentions": 2,
+        "capacityPct": 72,
+        "sparkline": [
+          31,
+          38,
+          46,
+          53,
+          60,
+          68,
+          75
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Resident Advisor",
+          "url": "https://ra.co/events/2562773",
+          "kind": "primary"
+        },
+        {
+          "name": "Resident Advisor (IG)",
+          "handle": "@resident_advisor",
+          "url": "https://www.instagram.com/resident_advisor/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@resident_advisor",
+        "url": "https://www.instagram.com/resident_advisor/",
+        "label": "Resident Advisor (IG)"
+      }
+    },
+    {
+      "id": "curate-34454",
+      "slug": "curate-momen-ahmed-charcoal-under-fire-diarie-34454",
+      "title": "Momen Ahmed: Charcoal Under Fire, Diaries of an Artist From Gaza Benefit Art Show",
+      "summary": "Performances start 8pm: Artist Talk via video 9pm Performances after Talk until 11pm with music by Nora Keyes, Karim Shuquem, Liz Walsh and readings by Neelam Sharma , Earl Park, and more TBA Artist Rachid Bouhamidi will be drawing portraits for donations to Momen's fun",
+      "curatedNote": "Opening reception 7:00 PM–11:00 PM · Free & open to the public.",
+      "category": "art_gallery",
+      "venueName": "LAST Projects",
+      "address": "206 S Ave 20 Los Angeles CA 90031",
+      "neighborhood": "eastside",
+      "subNeighborhood": "Eastside",
+      "lat": 34.07235,
+      "lng": -118.21985,
+      "startIso": "2026-12-12T19:00:00-08:00",
+      "priceLabel": "Free Opening",
+      "ageOrFormat": "Gallery Reception",
+      "lineup": [
+        "LAST Projects"
+      ],
+      "source": "Curate LA",
+      "parentUrl": "http://www.lastprojects.org",
+      "flyerUrl": "https://storage.googleapis.com/curate-la-uploads-prod/34454.jpg",
+      "tags": [
+        "Curate LA",
+        "Art Opening",
+        "Eastside"
+      ],
+      "hype": {
+        "score": 75,
+        "tier": "high",
+        "rsvpCount": 145,
+        "velocityLabel": "+12/hr",
+        "sourceMentions": 3,
+        "capacityPct": 72,
+        "sparkline": [
+          31,
+          38,
+          46,
+          53,
+          60,
+          68,
+          75
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Curate LA",
+          "url": "http://www.lastprojects.org",
+          "kind": "primary"
+        },
+        {
+          "name": "Curate LA",
+          "url": "https://curate.la/",
+          "kind": "aggregator"
+        },
+        {
+          "name": "Curate LA (IG)",
+          "handle": "@curate.la",
+          "url": "https://www.instagram.com/curate.la/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@curate.la",
+        "url": "https://www.instagram.com/curate.la/",
+        "label": "Curate LA (IG)"
+      }
+    },
+    {
+      "id": "founder-evt-uGfBSFrOCm6gWW6",
+      "slug": "founder-startup-cafe-echoes-of-the-future",
+      "title": "Startup Cafe: Echoes of the future",
+      "summary": "Los Angeles founder, startup & tech networking gathering at The KINN (Venice). Hosted by KINN, Nerdstage. Tracked live from LA Tech Events on Luma.",
+      "curatedNote": "LA Tech Events calendar pick · Open registration for LA founders, builders & operators.",
+      "category": "networking",
+      "venueName": "The KINN",
+      "address": "150 Horizon Ave, Venice",
+      "neighborhood": "westside",
+      "subNeighborhood": "Venice",
+      "lat": 33.9891503,
+      "lng": -118.4722678,
+      "startIso": "2026-12-16T16:45:00.000Z",
+      "endIso": "2026-12-16T18:30:00.000Z",
+      "priceLabel": "Free w/ RSVP",
+      "ageOrFormat": "Founders & Tech",
+      "lineup": [
+        "KINN",
+        "Nerdstage"
+      ],
+      "source": "LA Tech Events",
+      "parentUrl": "https://lu.ma/StartupCafeDec16",
+      "flyerUrl": "https://images.lumacdn.com/uploads/2k/515b050d-8658-4b50-8244-a8bc02ef2aba.png",
+      "tags": [
+        "Founders & Net",
+        "LA Tech Events",
+        "Venice"
+      ],
+      "hype": {
+        "score": 75,
+        "tier": "high",
+        "rsvpCount": 135,
+        "velocityLabel": "+11/hr",
+        "sourceMentions": 3,
+        "capacityPct": 72,
+        "sparkline": [
+          31,
+          38,
+          46,
+          53,
+          60,
+          68,
+          75
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "LA Tech Events",
+          "url": "https://lu.ma/StartupCafeDec16",
+          "kind": "primary"
+        },
+        {
+          "name": "Luma Calendar",
+          "url": "https://lu.ma/latechevents",
+          "kind": "aggregator"
+        },
+        {
+          "name": "The KINN Venice (IG)",
+          "handle": "@thekinn.co",
+          "url": "https://www.instagram.com/thekinn.co/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@thekinn.co",
+        "url": "https://www.instagram.com/thekinn.co/",
+        "label": "The KINN Venice (IG)"
+      }
+    },
+    {
+      "id": "founder-evt-DBEuZKOc91DJzAV",
+      "slug": "founder-ai-policy-january-meetup",
+      "title": "AI Policy January Meetup",
+      "summary": "Los Angeles founder, startup & tech networking gathering at Highland Park Brewery (Chinatown). Hosted by Shawn M. Anderson. Tracked live from AI LA on Luma.",
+      "curatedNote": "AI LA calendar pick · Open registration for LA founders, builders & operators.",
+      "category": "networking",
+      "venueName": "Highland Park Brewery",
+      "address": "1220 N Spring St, Los Angeles",
+      "neighborhood": "dtla",
+      "subNeighborhood": "Chinatown",
+      "lat": 34.0656858,
+      "lng": -118.23334409999998,
+      "startIso": "2027-01-07T02:00:00.000Z",
+      "endIso": "2027-01-07T04:00:00.000Z",
+      "priceLabel": "Free w/ RSVP",
+      "ageOrFormat": "Founders & Tech",
+      "lineup": [
+        "Shawn M. Anderson"
+      ],
+      "source": "AI LA",
+      "parentUrl": "https://lu.ma/tqx8dxaz",
+      "flyerUrl": "https://images.lumacdn.com/event-covers/lx/8ab52d60-3796-462e-a7f8-de0c4a4f57e7.png",
+      "tags": [
+        "Founders & Net",
+        "AI LA",
+        "Chinatown"
+      ],
+      "hype": {
+        "score": 75,
+        "tier": "high",
+        "rsvpCount": 135,
+        "velocityLabel": "+11/hr",
+        "sourceMentions": 3,
+        "capacityPct": 72,
+        "sparkline": [
+          31,
+          38,
+          46,
+          53,
+          60,
+          68,
+          75
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "AI LA",
+          "url": "https://lu.ma/tqx8dxaz",
+          "kind": "primary"
+        },
+        {
+          "name": "Luma Calendar",
+          "url": "https://lu.ma/aila-events",
+          "kind": "aggregator"
+        },
+        {
+          "name": "AI LA (IG)",
+          "handle": "@ai_losangeles",
+          "url": "https://www.instagram.com/ai_losangeles/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@ai_losangeles",
+        "url": "https://www.instagram.com/ai_losangeles/",
+        "label": "AI LA (IG)"
+      }
+    },
+    {
+      "id": "founder-evt-kGySFym6FHgQCwe",
+      "slug": "founder-los-angeles-physical-ai-workshop-and-meetup",
+      "title": "Los Angeles Physical AI Workshop and Meetup",
+      "summary": "Los Angeles founder, startup & tech networking gathering at BLANKSPACES Venice (Venice). Hosted by AI LA, Voxel51. Tracked live from AI LA on Luma.",
+      "curatedNote": "AI LA calendar pick · Open registration for LA founders, builders & operators.",
+      "category": "networking",
+      "venueName": "BLANKSPACES Venice",
+      "address": "606 Venice Blvd., Venice",
+      "neighborhood": "westside",
+      "subNeighborhood": "Venice",
+      "lat": 33.9890329,
+      "lng": -118.4615625,
+      "startIso": "2027-01-28T01:30:00.000Z",
+      "endIso": "2027-01-28T04:30:00.000Z",
+      "priceLabel": "Free w/ RSVP",
+      "ageOrFormat": "Founders & Tech",
+      "lineup": [
+        "AI LA",
+        "Voxel51"
+      ],
+      "source": "AI LA",
+      "parentUrl": "https://lu.ma/los-angeles-physical-ai-workshop-and-meetup-jan",
+      "flyerUrl": "https://images.lumacdn.com/api-uploads/d0/02793448-09e7-4925-9564-f0d5df554395.png",
+      "tags": [
+        "Founders & Net",
+        "AI LA",
+        "Venice"
+      ],
+      "hype": {
+        "score": 75,
+        "tier": "high",
+        "rsvpCount": 135,
+        "velocityLabel": "+11/hr",
+        "sourceMentions": 3,
+        "capacityPct": 72,
+        "sparkline": [
+          31,
+          38,
+          46,
+          53,
+          60,
+          68,
+          75
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "AI LA",
+          "url": "https://lu.ma/los-angeles-physical-ai-workshop-and-meetup-jan",
+          "kind": "primary"
+        },
+        {
+          "name": "Luma Calendar",
+          "url": "https://lu.ma/aila-events",
+          "kind": "aggregator"
+        },
+        {
+          "name": "AI LA (IG)",
+          "handle": "@ai_losangeles",
+          "url": "https://www.instagram.com/ai_losangeles/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@ai_losangeles",
+        "url": "https://www.instagram.com/ai_losangeles/",
+        "label": "AI LA (IG)"
       }
     }
   ]

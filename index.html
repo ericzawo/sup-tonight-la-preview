@@ -764,7 +764,7 @@
       </div>
     </div>
     <div class="signals-search">
-      <input id="search-input" type="search" placeholder="Search artist, venue, 35mm, gallery, RA, IG..." />
+      <input id="search-input" type="search" placeholder="Search artist, venue, founders, AI, 35mm, gallery..." />
     </div>
     <div id="signals-list" class="signals-scroll"></div>
   </aside>
@@ -780,7 +780,7 @@
     <div class="bottom-left-ctrl">
       <button id="layer-streets" type="button" class="r-btn r-btn-sm r-btn-active">Grayscale Map</button>
       <button id="layer-sat" type="button" class="r-btn r-btn-sm">Grayscale Sat</button>
-      <button id="btn-sources" type="button" class="r-btn r-btn-sm">All Sources (<span id="src-count">28</span>)</button>
+      <button id="btn-sources" type="button" class="r-btn r-btn-sm">All Sources (<span id="src-count">32</span>)</button>
       <button id="btn-clear-src" type="button" class="r-btn r-btn-sun r-btn-sm" style="display:none;">Clear Source ✕</button>
     </div>
     <div class="sources-marquee-wrap" title="Click any source to filter the map — hover to pause">
@@ -795,17 +795,18 @@
   <script>
     (() => {
       // =======================================================================
-      // 8 SPECIFIC, DISTINCT LOS ANGELES EVENT CATEGORIES
+      // 9 SPECIFIC, DISTINCT LOS ANGELES EVENT CATEGORIES
       // =======================================================================
       const CATEGORIES = {
-        warehouse:    { label: 'Warehouse & Club',     short: 'Warehouse',   icon: '⚡', color: '#FF3B30' },
-        live_music:   { label: 'Live Music & Indie',   short: 'Live Music',  icon: '🎸', color: '#3B82F6' },
-        comedy:       { label: 'Comedy & Variety',     short: 'Comedy',      icon: '🎭', color: '#EC4899' },
-        film:         { label: '35mm & Film',          short: '35mm Film',   icon: '🎞️', color: '#F59E0B' },
-        art_gallery:  { label: 'Art & Galleries',      short: 'Galleries',   icon: '🖼️', color: '#06B6D4' },
-        food_drink:   { label: 'Food, Wine & Markets', short: 'Food & Wine', icon: '🍷', color: '#F97316' },
-        party_social: { label: 'Parties & Mixers',     short: 'Parties',     icon: '🪩', color: '#A3E635' },
-        outdoors:     { label: 'Daytime & Outdoors',   short: 'Outdoors',    icon: '🌴', color: '#10B981' },
+        warehouse:    { label: 'Warehouse & Club',      short: 'Warehouse',      icon: '⚡', color: '#FF3B30' },
+        live_music:   { label: 'Live Music & Indie',    short: 'Live Music',     icon: '🎸', color: '#3B82F6' },
+        comedy:       { label: 'Comedy & Variety',      short: 'Comedy',         icon: '🎭', color: '#EC4899' },
+        film:         { label: '35mm & Film',           short: '35mm Film',      icon: '🎞️', color: '#F59E0B' },
+        art_gallery:  { label: 'Art & Galleries',       short: 'Galleries',      icon: '🖼️', color: '#06B6D4' },
+        food_drink:   { label: 'Food, Wine & Markets',  short: 'Food & Wine',    icon: '🍷', color: '#F97316' },
+        party_social: { label: 'Parties & Mixers',      short: 'Parties',        icon: '🪩', color: '#A3E635' },
+        outdoors:     { label: 'Daytime & Outdoors',    short: 'Outdoors',       icon: '🌴', color: '#10B981' },
+        networking:   { label: 'Founders & Networking', short: 'Founders & Net', icon: '🤝', color: '#A855F7' },
       };
 
       const HYPE_META = {
@@ -880,6 +881,8 @@
         { kind: 'Live Auto-Feeds', name: 'Resident Advisor', filterKey: 'Resident Advisor', handle: '@resident_advisor', url: 'https://ra.co/events/us/losangeles', focus: 'DTLA warehouses, underground techno/house/DnB & real attending telemetry.' },
         { kind: 'Live Auto-Feeds', name: '19hz.info SoCal', filterKey: '19hz.info', handle: '@restlessnites', url: 'https://19hz.info/eventlisting_LosAngeles.php', focus: '500+ live LA electronic, club, bass & indie nights with age & ticket tiers.' },
         { kind: 'Live Auto-Feeds', name: 'Luma LA', filterKey: 'Luma', url: 'https://lu.ma/la', focus: 'Launch parties, fashion/art mixers, supper clubs & creative pop-ups.' },
+        { kind: 'Live Auto-Feeds', name: 'LA Tech Events', filterKey: 'LA Tech Events', handle: '@latechevents', url: 'https://lu.ma/latechevents', focus: 'Live LA startup happy hours, founder cafes, pitch nights & VC networking.' },
+        { kind: 'Live Auto-Feeds', name: 'AI LA', filterKey: 'AI LA', handle: '@ai_losangeles', url: 'https://lu.ma/aila-events', focus: 'Los Angeles AI builders, physical AI workshops, policy meetups & founder mixers.' },
         { kind: 'Live Auto-Feeds', name: 'Time Out LA', filterKey: 'Time Out LA', handle: '@timeoutla', url: 'https://www.timeout.com/los-angeles/things-to-do/things-to-do-in-la-this-weekend', focus: 'Weekend roundups, holiday markets, parades & citywide happenings.' },
         { kind: 'Live Auto-Feeds', name: 'Vidiots Foundation', filterKey: 'Vidiots', handle: '@vidiots', url: 'https://vidiotsfoundation.org/coming-soon/', focus: 'Archival 35mm prints & 4K repertory cinema at Eagle Theatre.' },
         { kind: 'Live Auto-Feeds', name: 'Curate LA', filterKey: 'Curate LA', handle: '@curate.la', url: 'https://curate.la/', focus: 'Nightly gallery opening receptions & independent LA art spaces.' },
@@ -896,6 +899,8 @@
         { kind: 'LA Instagram Accounts', name: 'Smorgasburg LA', handle: '@smorgasburgla', url: 'https://www.instagram.com/smorgasburgla/', focus: 'Sunday ROW DTLA food incubator market & vinyl courtyard.' },
         { kind: 'LA Instagram Accounts', name: 'L.A. TACO', handle: '@lataco', url: 'https://www.instagram.com/lataco/', focus: 'Street-food pop-ups, block parties & neighborhood markets.' },
         { kind: 'LA Instagram Accounts', name: 'Homage Brewing', handle: '@homagebrewing', url: 'https://www.instagram.com/homagebrewing/', focus: 'Chinatown natural wine/beer patio & DJ takeovers.' },
+        { kind: 'LA Instagram Accounts', name: 'The KINN Venice', handle: '@thekinn.co', url: 'https://www.instagram.com/thekinn.co/', focus: 'Venice conscious entrepreneurship house, AI cafes & founder salons.' },
+        { kind: 'Substacks & Venues', name: 'Emerging LA', url: 'https://lu.ma/Emerging_LA', focus: 'IRL Los Angeles VC, startup & tech community calendar.' },
         { kind: 'Substacks & Venues', name: 'LA Happenings (Camber)', handle: '@camberplaces', url: 'https://camberplaces.substack.com/s/la-happenings', focus: 'Weekly LA pop-ups, chef collabs & weekend markets.' },
         { kind: 'Substacks & Venues', name: 'Verci Los Angeles', url: 'https://vercilosangeles.substack.com/', focus: 'Creative potlucks, art hangs & listening rooms.' },
         { kind: 'Substacks & Venues', name: 'Partiful LA', url: 'https://partiful.com/', focus: 'Friend-hosted rooftops, wine patios & secret parties.' },
@@ -1559,12 +1564,14 @@
 
       function renderFilters() {
         const catCounts = {};
+        const allCatCounts = {};
+        events.forEach(ev => { allCatCounts[ev.category] = (allCatCounts[ev.category] || 0) + 1; });
         events.filter(matchesDay).forEach(ev => { catCounts[ev.category] = (catCounts[ev.category] || 0) + 1; });
 
         document.getElementById('cat-strip').innerHTML =
           `<button type="button" data-cat="all" class="r-btn r-btn-sm ${state.category === 'all' ? 'r-btn-active' : ''}">All Types (${events.filter(matchesDay).length})</button>` +
           Object.entries(CATEGORIES).map(([id, m]) => {
-            const c = catCounts[id] || 0;
+            const c = id === 'networking' && state.dayFilter !== 'all' ? (allCatCounts[id] || 0) : (catCounts[id] || 0);
             const active = state.category === id;
             return `<button type="button" data-cat="${id}" class="r-btn r-btn-sm r-btn-cat ${active ? 'active' : ''}" style="border-left-color:${m.color};--cat-bg:${m.color};">${m.icon} ${m.short} <span style="opacity:0.75;">(${c})</span></button>`;
           }).join('');
@@ -1888,7 +1895,7 @@
               <button id="src-close" type="button" class="window-close">✕</button>
             </div>
             <div class="modal-body">
-              ${counts ? `<div class="insider-tip mono" style="font-size:10.5px;"><strong>7 LIVE AUTO-FEEDS ACTIVE:</strong> RA (${counts.residentAdvisor || 0}) · 19hz (${counts.hz19 || 0}) · Luma (${counts.luma || 0}) · Time Out LA (${counts.timeOutLA || 0}) · Curate LA (${counts.curateLA || 0}) · Vidiots 35mm (${counts.vidiots || 0}) · Auto-refreshed twice daily via GitHub Actions.</div>` : ''}
+              ${counts ? `<div class="insider-tip mono" style="font-size:10.5px;"><strong>8 LIVE AUTO-FEEDS ACTIVE:</strong> RA (${counts.residentAdvisor || 0}) · 19hz (${counts.hz19 || 0}) · Luma (${counts.luma || 0}) · Founders/Tech (${counts.foundersTech || 0}) · Time Out LA (${counts.timeOutLA || 0}) · Curate LA (${counts.curateLA || 0}) · Vidiots 35mm (${counts.vidiots || 0}) · Auto-refreshed twice daily via GitHub Actions.</div>` : ''}
               ${kinds.map(k => {
                 const list = TRACKED_SOURCES.filter(s => s.kind === k);
                 return `<div>
@@ -2078,7 +2085,21 @@
       // =======================================================================
       // EVENT LISTENERS
       // =======================================================================
-      document.getElementById('cat-strip').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (!b) return; state.category = b.dataset.cat; renderAll(); });
+      document.getElementById('cat-strip').addEventListener('click', e => {
+        const b = e.target.closest('[data-cat]');
+        if (!b) return;
+        const cat = b.dataset.cat;
+        state.category = cat;
+        if (cat !== 'all' && state.dayFilter !== 'all') {
+          const inWindow = events.filter(ev => ev.category === cat && matchesDay(ev)).length;
+          const totalInCat = events.filter(ev => ev.category === cat).length;
+          if ((cat === 'networking' && totalInCat > inWindow) || (inWindow === 0 && totalInCat > 0)) {
+            state.dayFilter = 'all';
+            showToast(`Showing all ${totalInCat} upcoming ${CATEGORIES[cat]?.label || cat} events`);
+          }
+        }
+        renderAll();
+      });
       document.getElementById('day-strip').addEventListener('click', e => { const b = e.target.closest('[data-day]'); if (!b) return; state.dayFilter = b.dataset.day; renderAll(); });
       document.getElementById('hype-strip').addEventListener('click', e => { const b = e.target.closest('[data-hype]'); if (!b) return; state.minHype = Number(b.dataset.hype); renderAll(); });
       document.getElementById('hood-strip').addEventListener('click', e => {

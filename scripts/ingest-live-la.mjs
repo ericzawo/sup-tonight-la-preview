@@ -81,6 +81,11 @@ const LA_VENUES = {
   'pasadena': { lat: 34.1478, lng: -118.1445, neighborhood: 'nela', sub: 'Pasadena', address: 'Old Pasadena, CA' },
   'burbank': { lat: 34.1808, lng: -118.3090, neighborhood: 'hollywood', sub: 'Burbank', address: 'Burbank, CA' },
   'topanga': { lat: 34.0900, lng: -118.6042, neighborhood: 'westside', sub: 'Topanga', address: 'Topanga Canyon, CA' },
+  'the kinn': { lat: 33.9912, lng: -118.4728, neighborhood: 'westside', sub: 'Venice', address: '150 Horizon Ave, Venice' },
+  'blankspaces venice': { lat: 33.9890, lng: -118.4616, neighborhood: 'westside', sub: 'Venice', address: '606 Venice Blvd, Venice' },
+  'baja cantina': { lat: 33.9817, lng: -118.4632, neighborhood: 'westside', sub: 'Marina del Rey', address: '311 Washington Blvd, Marina del Rey' },
+  'the bungalow santa monica': { lat: 34.0176, lng: -118.5005, neighborhood: 'westside', sub: 'Santa Monica', address: '101 Wilshire Blvd, Santa Monica' },
+  'highland park brewery': { lat: 34.0657, lng: -118.2333, neighborhood: 'dtla', sub: 'Chinatown', address: '1220 N Spring St, Chinatown' },
 };
 
 // Real LA Instagram handles mapped to venues, promoters, and aggregators for multi-source linking
@@ -110,6 +115,10 @@ const LA_INSTAGRAM_MAP = [
   { match: /los globos/i, handle: '@clublosglobos', url: 'https://www.instagram.com/clublosglobos/', label: 'Los Globos (IG)' },
   { match: /unique los angeles|unique markets/i, handle: '@uniquemarkets', url: 'https://www.instagram.com/uniquemarkets/', label: 'Unique Markets LA (IG)' },
   { match: /curate la/i, handle: '@curate.la', url: 'https://www.instagram.com/curate.la/', label: 'Curate LA (IG)' },
+  { match: /the kinn/i, handle: '@thekinn.co', url: 'https://www.instagram.com/thekinn.co/', label: 'The KINN Venice (IG)' },
+  { match: /ai la|physical ai|ai policy/i, handle: '@ai_losangeles', url: 'https://www.instagram.com/ai_losangeles/', label: 'AI LA (IG)' },
+  { match: /founders running club/i, handle: '@foundersrunningclub', url: 'https://www.instagram.com/foundersrunningclub/', label: 'Founders Running Club (IG)' },
+  { match: /la tech|startup arena|nerdstage/i, handle: '@latechevents', url: 'https://www.instagram.com/latechevents/', label: 'LA Tech Events (IG)' },
 ];
 
 const SOURCE_DEFAULT_IG = {
@@ -119,6 +128,8 @@ const SOURCE_DEFAULT_IG = {
   'Vidiots': { handle: '@revivalhubla', url: 'https://www.instagram.com/revivalhubla/', label: 'Revival Hub LA (IG)' },
   '19hz.info': { handle: '@restlessnites', url: 'https://www.instagram.com/restlessnites/', label: 'Restless Nites LA (IG)' },
   'Oh My Rockness': { handle: '@ohmyrockness', url: 'https://www.instagram.com/ohmyrockness/', label: 'Oh My Rockness (IG)' },
+  'LA Tech Events': { handle: '@latechevents', url: 'https://www.instagram.com/latechevents/', label: 'LA Tech Events (IG)' },
+  'AI LA': { handle: '@ai_losangeles', url: 'https://www.instagram.com/ai_losangeles/', label: 'AI LA (IG)' },
 };
 
 function findInstagramForEvent(title, venue, source, summary = '') {
@@ -208,11 +219,12 @@ function matchVenue(venueName, address = '', lat = null, lng = null) {
 }
 
 /**
- * Classifies events into 8 distinct, specific Los Angeles culture categories:
- *  warehouse | live_music | comedy | film | art_gallery | food_drink | party_social | outdoors
+ * Classifies events into 9 distinct, specific Los Angeles culture categories:
+ *  warehouse | live_music | comedy | film | art_gallery | food_drink | party_social | outdoors | networking
  */
 function classifyCategory(text, fallback = 'party_social') {
   const s = text.toLowerCase();
+  if (/\b(founder|founders|startup|startups|entrepreneur|entrepreneurs|venture capital|angel investor|pitch\b|demo day|product-market fit|networking|tech happy hour|ai cafe|ai la\b|physical ai|ai policy|startup arena|silicon beach|launch your.*brand|business mixer|vc\b|founders running club)\b/.test(s)) return 'networking';
   if (/35mm|16mm|screening|cinema|vidiots|new beverly|film strip|movie|premiere|documentary|restoration/.test(s)) return 'film';
   if (/comedy|stand-?up|improv|dynasty typewriter|largo|drunk theatre|variety show|laugh/.test(s)) return 'comedy';
   if (/gallery|exhibition|sculpture|fine art|museum|art opening|serigraphy|curate|photography show|fine arts|2220 arts/.test(s)) return 'art_gallery';
@@ -220,7 +232,7 @@ function classifyCategory(text, fallback = 'party_social') {
   if (/smorgasburg|market|food|wine|oyster|taco|supper|dinner|pub crawl|brewery|tasting|coffee|matcha|pop-up market|artisan fair|holiday market/.test(s)) return 'food_drink';
   if (/boat parade|run club|\bhike\b|stroll|\bbeach\b|\bpier\b|outdoor|winter village|festival|faire|botanical|theatricum/.test(s)) return 'outdoors';
   if (/live at|concert|band|shoegaze|psych|indie rock|jazz|blue note|lodge room|teragram|fonda|troubadour|regent|zebulon|echoplex|chorus|symphony|acoustic/.test(s)) return 'live_music';
-  if (/party|mixer|launch|social|networking|poetry|hang|meetup|rooftop|fashion/.test(s)) return 'party_social';
+  if (/party|mixer|launch|social|poetry|hang|meetup|rooftop|fashion/.test(s)) return 'party_social';
   return fallback;
 }
 
@@ -549,6 +561,31 @@ async function fetch19hzLA() {
   }
 }
 
+function formatLumaTicketInfo(ti = {}) {
+  const fmtUsd = (cents) => `$${Math.round(cents / 100)}`;
+  let priceLabel = 'Free w/ RSVP';
+  if (ti.is_free && ti.max_price?.cents) {
+    priceLabel = `Free–${fmtUsd(ti.max_price.cents)}`;
+  } else if (ti.is_free) {
+    priceLabel = ti.require_approval ? 'Free (Approval)' : 'Free w/ RSVP';
+  } else if (ti.price?.cents) {
+    if (ti.price.min_cents && ti.price.min_cents !== ti.price.cents) {
+      priceLabel = `${fmtUsd(ti.price.min_cents)}–${fmtUsd(ti.price.cents)}`;
+    } else if (ti.max_price?.cents && ti.max_price.cents !== ti.price.cents) {
+      priceLabel = `${fmtUsd(ti.price.cents)}–${fmtUsd(ti.max_price.cents)}`;
+    } else {
+      priceLabel = fmtUsd(ti.price.cents);
+    }
+  } else {
+    priceLabel = 'Ticketed (Luma)';
+  }
+  if (ti.is_sold_out) priceLabel += ' · Sold Out';
+  else if (typeof ti.spots_remaining === 'number' && ti.spots_remaining > 0 && ti.spots_remaining <= 25) {
+    priceLabel += ` (${ti.spots_remaining} left)`;
+  }
+  return priceLabel;
+}
+
 // -----------------------------------------------------------------------------
 // SOURCE 3: Luma Los Angeles Public Discover Feed
 // -----------------------------------------------------------------------------
@@ -564,7 +601,7 @@ async function fetchLumaLA() {
     } catch {}
 
     const res = await fetch(
-      `https://api.lu.ma/discover/get-paginated-events?discover_place_api_id=${placeId}&pagination_limit=22`,
+      `https://api.lu.ma/discover/get-paginated-events?discover_place_api_id=${placeId}&pagination_limit=24`,
       { headers: { 'User-Agent': 'Mozilla/5.0' } }
     );
     if (!res.ok) throw new Error(`Luma HTTP ${res.status}`);
@@ -588,29 +625,8 @@ async function fetchLumaLA() {
         const cat = classifyCategory(`${ev.name} ${ev.description || ''}`, 'party_social');
         const guests = Number(entry.guest_count) || 85;
         const hosts = (entry.hosts || []).map((h) => h.name).filter(Boolean).slice(0, 3);
-
         const ti = entry.ticket_info || {};
-        const fmtUsd = (cents) => `$${Math.round(cents / 100)}`;
-        let priceLabel = 'Free w/ RSVP';
-        if (ti.is_free && ti.max_price?.cents) {
-          priceLabel = `Free–${fmtUsd(ti.max_price.cents)}`;
-        } else if (ti.is_free) {
-          priceLabel = ti.require_approval ? 'Free (Approval)' : 'Free w/ RSVP';
-        } else if (ti.price?.cents) {
-          if (ti.price.min_cents && ti.price.min_cents !== ti.price.cents) {
-            priceLabel = `${fmtUsd(ti.price.min_cents)}–${fmtUsd(ti.price.cents)}`;
-          } else if (ti.max_price?.cents && ti.max_price.cents !== ti.price.cents) {
-            priceLabel = `${fmtUsd(ti.price.cents)}–${fmtUsd(ti.max_price.cents)}`;
-          } else {
-            priceLabel = fmtUsd(ti.price.cents);
-          }
-        } else {
-          priceLabel = 'Ticketed (Luma)';
-        }
-        if (ti.is_sold_out) priceLabel += ' · Sold Out';
-        else if (typeof ti.spots_remaining === 'number' && ti.spots_remaining > 0 && ti.spots_remaining <= 20) {
-          priceLabel += ` (${ti.spots_remaining} left)`;
-        }
+        const priceLabel = formatLumaTicketInfo(ti);
 
         return {
           id: `luma-${ev.api_id}`,
@@ -642,6 +658,111 @@ async function fetchLumaLA() {
     console.warn('[ingest] Luma LA fetch skipped:', err.message);
     return [];
   }
+}
+
+// -----------------------------------------------------------------------------
+// SOURCE 8: LA Founders, Tech, AI & Entrepreneurship Calendars (Luma SSR)
+// -----------------------------------------------------------------------------
+const LA_FOUNDER_CALENDARS = [
+  { slug: 'latechevents', sourceName: 'LA Tech Events', calUrl: 'https://lu.ma/latechevents' },
+  { slug: 'aila-events', sourceName: 'AI LA', calUrl: 'https://lu.ma/aila-events' },
+  { slug: 'dariascalendar', sourceName: 'LA Tech Events', calUrl: 'https://lu.ma/dariascalendar' },
+  { slug: 'Emerging_LA', sourceName: 'LA Tech Events', calUrl: 'https://lu.ma/Emerging_LA' },
+  { slug: 'LosAngelesTech', sourceName: 'LA Tech Events', calUrl: 'https://lu.ma/LosAngelesTech' },
+];
+
+async function fetchLumaFounderCalendars() {
+  const maxMs = Date.now() + 60 * 86400000;
+  const dedupById = new Map();
+
+  await Promise.all(
+    LA_FOUNDER_CALENDARS.map(async (cal) => {
+      try {
+        const res = await fetch(`https://lu.ma/${cal.slug}`, {
+          headers: { 'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36' },
+        });
+        if (!res.ok) return;
+        const html = await res.text();
+        const m = html.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/i);
+        if (!m) return;
+        const d = JSON.parse(m[1])?.props?.pageProps?.initialData?.data;
+        const rawEntries = [
+          ...(Array.isArray(d?.featured_items) ? d.featured_items : []),
+          ...(Array.isArray(d?.upcoming?.entries) ? d.upcoming.entries : []),
+        ];
+
+        for (const entry of rawEntries) {
+          const ev = entry?.event;
+          if (!ev?.api_id || !ev?.name || !ev?.start_at) continue;
+          const startMs = Date.parse(ev.start_at);
+          if (Number.isNaN(startMs) || startMs > maxMs) continue;
+
+          const g = ev.geo_address_info || {};
+          const lat = Number(ev.coordinate?.latitude ?? g.latitude);
+          const lng = Number(ev.coordinate?.longitude ?? g.longitude);
+          const geoText = `${g.address || ''} ${g.city_state || ''} ${g.full_address || ''} ${g.sublocality || ''} ${ev.name}`;
+          if (!isInGreaterLA(Number.isFinite(lat) ? lat : null, Number.isFinite(lng) ? lng : null, geoText)) continue;
+          // Skip strictly virtual events without an LA coordinate or LA city string
+          if (!Number.isFinite(lat) && !/los angeles|venice|santa monica|culver|dtla|hollywood|silver lake|echo park|pasadena|marina|el segundo|westside|kinn|playa|beverly|weho/i.test(geoText)) {
+            continue;
+          }
+
+          if (dedupById.has(ev.api_id)) continue;
+
+          const isObfuscated = g.mode === 'obfuscated' || !g.address;
+          const venueName = decodeHtml(
+            !isObfuscated
+              ? g.address
+              : `${g.sublocality && g.sublocality !== 'Pico' ? g.sublocality : g.city || g.city_state || 'Los Angeles'} (RSVP for Address)`
+          );
+          const geo = matchVenue(
+            `${venueName} ${g.sublocality || ''} ${g.city_state || ''}`,
+            g.full_address || g.short_address || g.city_state || '',
+            Number.isFinite(lat) ? lat : null,
+            Number.isFinite(lng) ? lng : null
+          );
+          const hosts = (entry.hosts || []).map((h) => h.name).filter(Boolean).slice(0, 3);
+          const ti = entry.ticket_info || {};
+          const priceLabel = formatLumaTicketInfo(ti);
+          const guests = Math.max(Number(entry.guest_count) || 0, 95);
+          const hostStr = hosts.length ? ` Hosted by ${hosts.join(', ')}.` : '';
+          const subLabel = g.sublocality && g.sublocality !== 'Pico' ? g.sublocality : (g.city && g.city !== 'Los Angeles' ? g.city : geo.sub);
+          const summary = `Los Angeles founder, startup & tech networking gathering at ${venueName} (${subLabel}).${hostStr} Tracked live from ${cal.sourceName} on Luma.`;
+
+          dedupById.set(ev.api_id, {
+            id: `founder-${ev.api_id}`,
+            slug: `founder-${slugify(ev.name)}`,
+            title: decodeHtml(ev.name),
+            summary: decodeHtml(summary).slice(0, 270),
+            curatedNote: `${cal.sourceName} calendar pick · ${ti.require_approval ? 'Host approval required — RSVP early.' : 'Open registration for LA founders, builders & operators.'}`,
+            category: 'networking',
+            venueName,
+            address: decodeHtml(g.short_address || g.full_address || geo.address),
+            neighborhood: geo.neighborhood,
+            subNeighborhood: subLabel,
+            lat: geo.lat,
+            lng: geo.lng,
+            startIso: ensurePtIso(ev.start_at),
+            endIso: ev.end_at ? ensurePtIso(ev.end_at) : undefined,
+            priceLabel,
+            ageOrFormat: ti.require_approval ? 'Founders · Approval' : 'Founders & Tech',
+            lineup: hosts,
+            source: cal.sourceName,
+            parentUrl: ev.url ? `https://lu.ma/${ev.url}` : cal.calUrl,
+            extraUrl: cal.calUrl,
+            flyerUrl: ev.cover_url || fallbackFlyerForCategory('networking'),
+            tags: ['Founders & Net', cal.sourceName, subLabel].filter(Boolean),
+            hype: scoreHype(guests + (ti.spots_remaining && ti.spots_remaining <= 30 ? 110 : 40), 2, /holiday|kickoff|arena|happy hour/i.test(ev.name)),
+            realEvent: true,
+          });
+        }
+      } catch (err) {
+        console.warn(`[ingest] Luma founder calendar ${cal.slug} skipped:`, err.message);
+      }
+    })
+  );
+
+  return Array.from(dedupById.values());
 }
 
 // -----------------------------------------------------------------------------
@@ -871,7 +992,13 @@ function attachMultiSources(ev) {
   }
   if (ev.extraUrl && !sources.some((s) => s.url === ev.extraUrl)) {
     sources.push({
-      name: ev.extraUrl.includes('curate.la') ? 'Curate LA' : ev.extraUrl.includes('facebook') ? 'Facebook Event' : 'Event Link',
+      name: ev.extraUrl.includes('curate.la')
+        ? 'Curate LA'
+        : ev.extraUrl.includes('lu.ma')
+        ? 'Luma Calendar'
+        : ev.extraUrl.includes('facebook')
+        ? 'Facebook Event'
+        : 'Event Link',
       url: ev.extraUrl,
       kind: 'aggregator',
     });
@@ -888,12 +1015,13 @@ function attachMultiSources(ev) {
 }
 
 async function main() {
-  console.log('[ingest] Pulling 7 live LA feeds + live Open-Meteo weather...');
-  const [weather, raEvents, hzEvents, lumaEvents, timeoutEvents, vidiotsEvents, curateEvents] = await Promise.all([
+  console.log('[ingest] Pulling 8 live LA feeds + live Open-Meteo weather...');
+  const [weather, raEvents, hzEvents, lumaEvents, founderEvents, timeoutEvents, vidiotsEvents, curateEvents] = await Promise.all([
     fetchLaWeather(),
     fetchResidentAdvisorLA(),
     fetch19hzLA(),
     fetchLumaLA(),
+    fetchLumaFounderCalendars(),
     fetchTimeOutLA(),
     fetchVidiotsLA(),
     fetchCurateLA(),
@@ -929,12 +1057,13 @@ async function main() {
   }
 
   console.log(
-    `[ingest] Pulled LIVE: RA=${raEvents.length}, 19hz=${hzEvents.length}, Luma=${lumaEvents.length}, TimeOut=${timeoutEvents.length}, Vidiots=${vidiotsEvents.length}, CurateLA=${curateEvents.length}, Baseline=${baseline.length}`
+    `[ingest] Pulled LIVE: RA=${raEvents.length}, 19hz=${hzEvents.length}, Luma=${lumaEvents.length}, Founders/Tech=${founderEvents.length}, TimeOut=${timeoutEvents.length}, Vidiots=${vidiotsEvents.length}, CurateLA=${curateEvents.length}, Baseline=${baseline.length}`
   );
 
   // Interleave sources with rich CDN flyers first, then 19hz & verified baseline
   const combined = [
     ...raEvents,
+    ...founderEvents,
     ...curateEvents,
     ...vidiotsEvents,
     ...timeoutEvents,
@@ -974,9 +1103,15 @@ async function main() {
     seenTitleDates.push({ prefix: titlePrefix, startMs, ev });
   }
 
-  const finalEvents = Array.from(dedup.values())
+  const allDeduped = Array.from(dedup.values());
+  const networkingKeep = allDeduped.filter((e) => e.category === 'networking');
+  const otherKeep = allDeduped
+    .filter((e) => e.category !== 'networking')
     .sort((a, b) => b.hype.score - a.hype.score || Date.parse(a.startIso) - Date.parse(b.startIso))
-    .slice(0, 85);
+    .slice(0, 90);
+  const finalEvents = [...networkingKeep, ...otherKeep].sort(
+    (a, b) => b.hype.score - a.hype.score || Date.parse(a.startIso) - Date.parse(b.startIso)
+  );
 
   const payload = {
     updatedAt: new Date().toISOString(),
@@ -985,6 +1120,7 @@ async function main() {
       residentAdvisor: raEvents.length,
       hz19: hzEvents.length,
       luma: lumaEvents.length,
+      foundersTech: founderEvents.length,
       timeOutLA: timeoutEvents.length,
       vidiots: vidiotsEvents.length,
       curateLA: curateEvents.length,
@@ -996,7 +1132,7 @@ async function main() {
 
   fs.mkdirSync(path.dirname(OUT_PATH), { recursive: true });
   fs.writeFileSync(OUT_PATH, JSON.stringify(payload, null, 2), 'utf-8');
-  console.log(`[ingest] Wrote ${finalEvents.length} 100% real LA events across 8 categories to ${OUT_PATH}`);
+  console.log(`[ingest] Wrote ${finalEvents.length} 100% real LA events across 9 categories (${networkingKeep.length} Founders & Networking) to ${OUT_PATH}`);
 }
 
 main().catch((err) => {
