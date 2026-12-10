@@ -643,18 +643,133 @@
       width: 8px; height: 8px; border-radius: 2px; border: 1.5px solid #3B82F6; background: #0E1016;
     }
 
+    .only-mobile { display: none !important; }
+
+    /* =========================================================================
+       MOBILE FILTER BOTTOM SHEET (CLEAN, THUMB-FRIENDLY DATE + TYPE PICKER)
+       ========================================================================= */
+    .mfilter-backdrop {
+      position: fixed; inset: 0; z-index: 1450;
+      background: rgba(4, 5, 8, 0.72);
+      backdrop-filter: blur(4px);
+      display: flex; align-items: flex-end; justify-content: center;
+    }
+    .mfilter-backdrop.hidden { display: none; }
+    .mfilter-sheet {
+      width: 100%; max-width: 520px; max-height: 84dvh;
+      display: flex; flex-direction: column;
+      background: #111319;
+      border-top: 2px solid #F2EFE9;
+      border-left: 1px solid var(--border-strong);
+      border-right: 1px solid var(--border-strong);
+      border-radius: 12px 12px 0 0;
+      box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+      animation: sheetSlideUp 0.18s ease-out;
+    }
+    @keyframes sheetSlideUp {
+      from { transform: translateY(28px); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .mfilter-handle {
+      width: 38px; height: 4px; border-radius: 99px;
+      background: #4D5668; margin: 8px auto 2px; flex-shrink: 0;
+    }
+    .mfilter-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 14px 10px;
+      border-bottom: 1px solid var(--border-strong);
+      flex-shrink: 0;
+    }
+    .mfilter-body {
+      flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
+      padding: 12px 14px 16px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .mfilter-sec-title {
+      font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+      color: var(--ink-muted); letter-spacing: 0.08em; text-transform: uppercase;
+      margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .mfilter-grid-dates {
+      display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    .mfilter-grid-types {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+    }
+    .mfilter-pill {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 8px 10px; min-height: 36px;
+      font-family: var(--font-sans); font-size: 12.5px; font-weight: 600;
+      background: #181C25; color: #ECEAE4;
+      border: 1.5px solid var(--border-strong); border-radius: 5px;
+      cursor: pointer; text-align: left;
+      transition: background 0.1s, border-color 0.1s;
+    }
+    .mfilter-pill.is-type {
+      justify-content: space-between; border-left-width: 4px;
+      padding: 8px 10px;
+    }
+    .mfilter-pill.active {
+      background: #F2EFE9; color: #08090C; border-color: #FFFFFF; font-weight: 700;
+    }
+    .mfilter-pill.active-red {
+      background: #FF3B30; color: #FFFFFF; border-color: #FF8A80; font-weight: 700;
+    }
+    .mfilter-pill.active-sun {
+      background: #F4C430; color: #08090C; border-color: #FFFFFF; font-weight: 700;
+    }
+    .mfilter-pill.active-cat {
+      background: var(--cat-bg); color: #08090C; border-color: #FFFFFF; font-weight: 700;
+    }
+    .mfilter-footer {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+      background: #0B0D12; border-top: 1.5px solid var(--border-strong);
+      flex-shrink: 0;
+    }
+
     @media (max-width: 900px) {
       .hide-md { display: none !important; }
-      .signals-panel { width: calc(100vw - 20px); right: 10px; top: auto; bottom: 44px; height: 55vh; }
-      .detail-drawer { left: 10px; right: 10px; top: auto; bottom: 44px; width: auto; height: 68vh; }
       .cursor-preview { display: none !important; }
-      .map-legend { left: 10px; bottom: 46px; }
+    }
+    @media (max-width: 768px) {
+      .only-mobile { display: inline-flex !important; }
+      .hide-mobile { display: none !important; }
+      .filter-bar { display: none !important; }
+      .map-legend { display: none !important; }
+      .masthead { padding: 6px 10px; gap: 6px; }
+      .brand-badge { width: 26px; height: 26px; font-size: 11px; }
+      .brand-title { font-size: 14px; }
+      .brand-sub { display: none !important; }
+      .weather-pill { font-size: 10.5px; padding: 3px 6px; gap: 4px; }
+      #wx-cond { display: none !important; }
+      .editorial-ticker { height: 24px; font-size: 10px; }
+      .ticker-badge { padding: 0 7px; font-size: 9px; }
+      .ticker-item { height: 24px; padding: 0 10px; font-size: 10px; }
+      .la-pin { padding: 1.5px 4px; font-size: 9px; gap: 3px; }
+      .la-pin .pin-title { max-width: 72px; font-size: 9px; }
+      .la-pin.is-tonight .pin-title { max-width: 76px; }
+      .signals-panel {
+        left: 0; right: 0; top: auto; bottom: 0; width: 100%; height: 68dvh;
+        border-radius: 12px 12px 0 0; border-left: 0; border-right: 0; border-bottom: 0;
+        z-index: 1100;
+      }
+      .signals-panel.collapsed { transform: translateY(105%); }
+      .detail-drawer {
+        left: 0; right: 0; top: auto; bottom: 0; width: 100%; height: 74dvh;
+        border-radius: 12px 12px 0 0; border-left: 0; border-right: 0; border-bottom: 0;
+        z-index: 1250;
+      }
+      .bottom-bar { height: 34px; }
+      .bottom-left-ctrl { padding: 0 6px; gap: 4px; }
+      .leaflet-control-zoom { display: none !important; }
+      .leaflet-control-attribution { margin-bottom: 34px !important; font-size: 8px !important; }
+      .toast-banner { top: 76px; font-size: 10.5px; padding: 6px 11px; max-width: calc(100vw - 24px); text-align: center; }
+      .plan-dock { bottom: 42px; width: calc(100vw - 20px); justify-content: space-between; }
     }
     @media (max-width: 600px) {
       .hide-xs { display: none !important; }
-      .masthead { padding: 6px 10px; }
-      .brand-title { font-size: 14px; }
-      .weather-pill { font-size: 10px; padding: 3px 7px; }
     }
   </style>
 </head>
@@ -687,16 +802,19 @@
       </div>
 
       <div class="masthead-actions">
+        <!-- DEDICATED MOBILE FILTER BUTTON (OPENS CLEAN DATE + TYPE SHEET) -->
+        <button id="btn-mobile-filter" type="button" class="r-btn r-btn-sm only-mobile" aria-label="Filter events by type and date">⚙ Filter</button>
+
         <!-- DEDICATED NEIGHBORHOOD PICKER (ZOOMS + SHOWS EVENING BARS/CAFES/RESTAURANTS) -->
-        <div class="hood-picker-wrap">
+        <div class="hood-picker-wrap hide-mobile">
           <button id="btn-hood-picker" type="button" class="r-btn r-btn-sun r-btn-sm">📍 Neighborhoods ▾</button>
           <div id="hood-picker-menu" class="hood-picker-menu hidden"></div>
         </div>
-        <button id="btn-toggle-spots" type="button" class="r-btn r-btn-sm" title="Show adjacent bars, late cafes & restaurants open in the evening">🍸 Evening Spots</button>
-        <button id="btn-toggle-filters" type="button" class="r-btn r-btn-sm hide-xs">Filters ▾</button>
-        <button id="btn-toggle-list" type="button" class="r-btn r-btn-sm r-btn-active">Signals (<span id="hdr-count">0</span>)</button>
+        <button id="btn-toggle-spots" type="button" class="r-btn r-btn-sm hide-mobile" title="Show adjacent bars, late cafes & restaurants open in the evening">🍸 Evening Spots</button>
+        <button id="btn-toggle-filters" type="button" class="r-btn r-btn-sm hide-mobile">Filters ▾</button>
+        <button id="btn-toggle-list" type="button" class="r-btn r-btn-sm r-btn-active"><span class="hide-mobile">Signals</span><span class="only-mobile">List</span> (<span id="hdr-count">0</span>)</button>
         <button id="btn-sample-plan" type="button" class="r-btn r-btn-sm hide-md">★ Plan</button>
-        <button id="btn-drop-event" type="button" class="r-btn r-btn-red r-btn-sm">+ Drop</button>
+        <button id="btn-drop-event" type="button" class="r-btn r-btn-red r-btn-sm hide-mobile">+ Drop</button>
       </div>
     </div>
 
@@ -778,15 +896,18 @@
   <!-- BOTTOM SOURCES TICKER + MAP LAYER CONTROLS -->
   <footer class="bottom-bar" aria-label="Live Sources & Map Controls">
     <div class="bottom-left-ctrl">
-      <button id="layer-streets" type="button" class="r-btn r-btn-sm r-btn-active">Grayscale Map</button>
-      <button id="layer-sat" type="button" class="r-btn r-btn-sm">Grayscale Sat</button>
-      <button id="btn-sources" type="button" class="r-btn r-btn-sm">All Sources (<span id="src-count">32</span>)</button>
-      <button id="btn-clear-src" type="button" class="r-btn r-btn-sun r-btn-sm" style="display:none;">Clear Source ✕</button>
+      <button id="layer-streets" type="button" class="r-btn r-btn-sm r-btn-active"><span class="hide-mobile">Grayscale </span>Map</button>
+      <button id="layer-sat" type="button" class="r-btn r-btn-sm"><span class="hide-mobile">Grayscale </span>Sat</button>
+      <button id="btn-sources" type="button" class="r-btn r-btn-sm"><span class="hide-mobile">All </span>Sources (<span id="src-count">32</span>)</button>
+      <button id="btn-clear-src" type="button" class="r-btn r-btn-sun r-btn-sm" style="display:none;">Clear ✕</button>
     </div>
     <div class="sources-marquee-wrap" title="Click any source to filter the map — hover to pause">
       <div id="sources-ticker-track" class="sources-track"></div>
     </div>
   </footer>
+
+  <!-- MOBILE FILTER BOTTOM SHEET -->
+  <div id="mobile-filter-backdrop" class="mfilter-backdrop hidden" aria-hidden="true"></div>
 
   <!-- MODAL & TOAST -->
   <div id="modal-root" class="modal-backdrop hidden"></div>
@@ -1055,6 +1176,7 @@
         showSpots: false, // Auto-turns ON whenever you pick a neighborhood!
         panelOpen: window.innerWidth > 900,
         filtersOpen: true,
+        mobileFilterOpen: false,
         mapLayer: 'streets',
         plannedSlugs: [],
       };
@@ -1468,6 +1590,11 @@
         if (!ev) return;
         state.selectedSpotId = null;
         state.selectedId = id;
+        if (window.innerWidth <= 768 && state.panelOpen) {
+          state.panelOpen = false;
+          document.getElementById('signals-panel')?.classList.add('collapsed');
+          document.getElementById('btn-toggle-list')?.classList.remove('r-btn-active');
+        }
         if (panMap) {
           map.flyTo([ev.lat, ev.lng], Math.max(map.getZoom(), 14), { duration: 0.55 });
         }
@@ -1860,6 +1987,192 @@
         }
       }
 
+      function applyCategorySelection(cat) {
+        state.category = cat;
+        if (cat !== 'all' && state.dayFilter !== 'all') {
+          const inWindow = events.filter(ev => ev.category === cat && matchesDay(ev)).length;
+          const totalInCat = events.filter(ev => ev.category === cat).length;
+          if ((cat === 'networking' && totalInCat > inWindow) || (inWindow === 0 && totalInCat > 0)) {
+            state.dayFilter = 'all';
+            showToast(`Showing all ${totalInCat} upcoming ${CATEGORIES[cat]?.label || cat} events`);
+          }
+        }
+      }
+
+      function countActiveFilters() {
+        let n = 0;
+        if (state.category !== 'all') n++;
+        if (state.dayFilter !== 'live_weekend') n++;
+        if (state.neighborhood !== 'all') n++;
+        if (state.minHype > 0) n++;
+        if (state.sourceFilter !== 'all') n++;
+        if (state.showSpots && state.neighborhood === 'all') n++;
+        return n;
+      }
+
+      function updateMobileFilterButton() {
+        const btn = document.getElementById('btn-mobile-filter');
+        if (!btn) return;
+        const activeN = countActiveFilters();
+        btn.classList.toggle('r-btn-sun', activeN > 0);
+        btn.textContent = activeN > 0 ? `⚙ Filter (${activeN})` : '⚙ Filter';
+      }
+
+      function closeMobileFilterSheet() {
+        state.mobileFilterOpen = false;
+        const el = document.getElementById('mobile-filter-backdrop');
+        if (el) {
+          el.classList.add('hidden');
+          el.setAttribute('aria-hidden', 'true');
+        }
+      }
+
+      function renderMobileFilterSheet(filteredCount = getFiltered().length) {
+        const el = document.getElementById('mobile-filter-backdrop');
+        if (!el) return;
+        if (!state.mobileFilterOpen) {
+          el.classList.add('hidden');
+          el.setAttribute('aria-hidden', 'true');
+          return;
+        }
+        el.classList.remove('hidden');
+        el.setAttribute('aria-hidden', 'false');
+
+        const tonightN = events.filter(isTonight).length;
+        const catCounts = {};
+        const allCatCounts = {};
+        events.forEach(ev => { allCatCounts[ev.category] = (allCatCounts[ev.category] || 0) + 1; });
+        events.filter(matchesDay).forEach(ev => { catCounts[ev.category] = (catCounts[ev.category] || 0) + 1; });
+
+        const dayPills = [
+          { id: 'live_weekend', label: 'Tonight + Wknd' },
+          { id: 'tonight', label: `● Tonight (${tonightN})` },
+          { id: 'thu', label: `Thu ${dateOffset(3,12).getDate()}` },
+          { id: 'fri', label: `Fri ${dateOffset(4,12).getDate()}` },
+          { id: 'sat', label: `Sat ${dateOffset(5,12).getDate()}` },
+          { id: 'sun', label: `Sun ${dateOffset(6,12).getDate()}` },
+          { id: 'all', label: `All Upcoming (${events.length})` },
+        ];
+
+        const activeN = countActiveFilters();
+
+        el.innerHTML = `
+          <div id="mfilter-sheet" class="mfilter-sheet" role="dialog" aria-label="Filter LA Events">
+            <div class="mfilter-handle"></div>
+            <div class="mfilter-header">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <strong style="font-size:15px;letter-spacing:-0.01em;color:#FFF;">Filter Events</strong>
+                ${activeN ? `<span class="mono" style="font-size:10px;padding:2px 6px;border-radius:99px;background:#F4C430;color:#08090C;font-weight:700;">${activeN} active</span>` : ''}
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                ${activeN ? `<button id="mf-reset-top" type="button" class="r-btn r-btn-sm">Reset</button>` : ''}
+                <button id="mf-close" type="button" class="window-close" aria-label="Close filters">✕</button>
+              </div>
+            </div>
+
+            <div class="mfilter-body">
+              <div>
+                <div class="mfilter-sec-title"><span>DATE / WHEN</span><span>LA TIME</span></div>
+                <div class="mfilter-grid-dates">
+                  ${dayPills.map(p => {
+                    const cls = state.dayFilter === p.id ? (p.id === 'tonight' ? 'active-red' : 'active') : '';
+                    return `<button type="button" data-mf-day="${p.id}" class="mfilter-pill ${cls}">${p.label}</button>`;
+                  }).join('')}
+                </div>
+              </div>
+
+              <div>
+                <div class="mfilter-sec-title"><span>EVENT TYPE</span><span>${events.filter(matchesDay).length} IN WINDOW</span></div>
+                <div class="mfilter-grid-types">
+                  <button type="button" data-mf-cat="all" class="mfilter-pill is-type ${state.category === 'all' ? 'active' : ''}" style="border-left-color:#F2EFE9;">
+                    <span>All Types</span>
+                    <span class="mono" style="font-size:11px;opacity:0.75;">${events.filter(matchesDay).length}</span>
+                  </button>
+                  ${Object.entries(CATEGORIES).map(([id, m]) => {
+                    const c = id === 'networking' && state.dayFilter !== 'all' ? (allCatCounts[id] || 0) : (catCounts[id] || 0);
+                    const active = state.category === id;
+                    return `<button type="button" data-mf-cat="${id}" class="mfilter-pill is-type ${active ? 'active-cat' : ''}" style="border-left-color:${m.color};--cat-bg:${m.color};">
+                      <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${m.icon} ${m.short}</span>
+                      <span class="mono" style="font-size:11px;opacity:0.8;">${c}</span>
+                    </button>`;
+                  }).join('')}
+                </div>
+              </div>
+
+              <div>
+                <div class="mfilter-sec-title"><span>NEIGHBORHOOD</span><span>ZOOMS + EVENING BARS</span></div>
+                <div class="mfilter-grid-dates">
+                  ${NEIGHBORHOODS.map(h => `<button type="button" data-mf-hood="${h.id}" class="mfilter-pill ${state.neighborhood === h.id ? 'active-sun' : ''}">${h.short}</button>`).join('')}
+                </div>
+                <button id="mf-toggle-spots" type="button" class="mfilter-pill ${state.showSpots ? 'active-sun' : ''}" style="width:100%;margin-top:8px;justify-content:space-between;">
+                  <span>🍸 Nearby Evening Bars, Cafes &amp; Dinner</span>
+                  <span class="mono" style="font-size:11px;">${state.showSpots ? 'ON' : 'OFF'}</span>
+                </button>
+              </div>
+
+              <div>
+                <div class="mfilter-sec-title"><span>HYPE LEVEL &amp; ACTIONS</span></div>
+                <div class="mfilter-grid-dates">
+                  ${[{ m: 0, l: 'All Hype' }, { m: 75, l: '75+ Hot' }, { m: 90, l: '90+ Crit' }].map(h =>
+                    `<button type="button" data-mf-hype="${h.m}" class="mfilter-pill ${state.minHype === h.m ? 'active-red' : ''}">${h.l}</button>`
+                  ).join('')}
+                  <button id="mf-drop" type="button" class="mfilter-pill" style="border-color:#FF8A80;color:#FCA5A5;">+ Drop Event</button>
+                  <button id="mf-plan" type="button" class="mfilter-pill">★ Weekend Plan</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="mfilter-footer">
+              <button id="mf-reset" type="button" class="r-btn" style="padding:10px 14px;">Reset</button>
+              <button id="mf-apply" type="button" class="r-btn r-btn-sun" style="flex:1;padding:10px 14px;font-size:12.5px;">Show ${filteredCount} ${filteredCount === 1 ? 'Event' : 'Events'} on Map</button>
+            </div>
+          </div>`;
+
+        el.onclick = closeMobileFilterSheet;
+        document.getElementById('mfilter-sheet').onclick = e => e.stopPropagation();
+        document.getElementById('mf-close').onclick = closeMobileFilterSheet;
+        document.getElementById('mf-apply').onclick = closeMobileFilterSheet;
+
+        const doReset = () => {
+          state.dayFilter = 'live_weekend';
+          state.category = 'all';
+          state.neighborhood = 'all';
+          state.minHype = 0;
+          state.sourceFilter = 'all';
+          state.showSpots = false;
+          map.flyTo([34.062, -118.305], 12, { duration: 0.45 });
+          renderAll();
+        };
+        document.getElementById('mf-reset').onclick = doReset;
+        const topReset = document.getElementById('mf-reset-top');
+        if (topReset) topReset.onclick = doReset;
+
+        el.querySelectorAll('[data-mf-day]').forEach(b => {
+          b.onclick = () => { state.dayFilter = b.dataset.mfDay; renderAll(); };
+        });
+        el.querySelectorAll('[data-mf-cat]').forEach(b => {
+          b.onclick = () => { applyCategorySelection(b.dataset.mfCat); renderAll(); };
+        });
+        el.querySelectorAll('[data-mf-hood]').forEach(b => {
+          b.onclick = () => { selectNeighborhood(b.dataset.mfHood); };
+        });
+        el.querySelectorAll('[data-mf-hype]').forEach(b => {
+          b.onclick = () => { state.minHype = Number(b.dataset.mfHype); renderAll(); };
+        });
+        document.getElementById('mf-toggle-spots').onclick = () => {
+          state.showSpots = !state.showSpots;
+          renderAll();
+        };
+        document.getElementById('mf-drop').onclick = () => {
+          closeMobileFilterSheet();
+          openDropModal();
+        };
+        document.getElementById('mf-plan').onclick = () => {
+          closeMobileFilterSheet();
+          openPlanModal(buildSamplePlan());
+        };
+      }
+
       function renderAll() {
         const filtered = getFiltered();
         renderFilters();
@@ -1869,6 +2182,8 @@
         renderDetailDrawer();
         renderSourcesTicker();
         renderDock();
+        updateMobileFilterButton();
+        renderMobileFilterSheet(filtered.length);
       }
 
       function togglePlan(slug) {
@@ -2085,19 +2400,20 @@
       // =======================================================================
       // EVENT LISTENERS
       // =======================================================================
+      document.getElementById('btn-mobile-filter').onclick = () => {
+        state.mobileFilterOpen = !state.mobileFilterOpen;
+        if (state.mobileFilterOpen && state.panelOpen && window.innerWidth <= 768) {
+          state.panelOpen = false;
+          document.getElementById('signals-panel')?.classList.add('collapsed');
+          document.getElementById('btn-toggle-list')?.classList.remove('r-btn-active');
+        }
+        renderMobileFilterSheet();
+      };
+
       document.getElementById('cat-strip').addEventListener('click', e => {
         const b = e.target.closest('[data-cat]');
         if (!b) return;
-        const cat = b.dataset.cat;
-        state.category = cat;
-        if (cat !== 'all' && state.dayFilter !== 'all') {
-          const inWindow = events.filter(ev => ev.category === cat && matchesDay(ev)).length;
-          const totalInCat = events.filter(ev => ev.category === cat).length;
-          if ((cat === 'networking' && totalInCat > inWindow) || (inWindow === 0 && totalInCat > 0)) {
-            state.dayFilter = 'all';
-            showToast(`Showing all ${totalInCat} upcoming ${CATEGORIES[cat]?.label || cat} events`);
-          }
-        }
+        applyCategorySelection(b.dataset.cat);
         renderAll();
       });
       document.getElementById('day-strip').addEventListener('click', e => { const b = e.target.closest('[data-day]'); if (!b) return; state.dayFilter = b.dataset.day; renderAll(); });
