@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-10T04:09:20.822Z",
+  "updatedAt": "2026-12-10T04:23:12.384Z",
   "weather": {
-    "tempF": 61,
-    "feelsLikeF": 55,
+    "tempF": 60,
+    "feelsLikeF": 54,
     "windMph": 7,
     "condition": "Clear Night",
     "isDay": false,
-    "updatedAt": "2026-12-09T20:00"
+    "updatedAt": "2026-12-09T20:15"
   },
   "liveSourcesFetched": {
     "residentAdvisor": 28,
@@ -228,8 +228,8 @@
       "id": "ra-2524625",
       "slug": "ra-i-love-dnb-kings-of-the-rollers-serum-b2b-bladerunner-b2-2524625",
       "title": "I LOVE DNB: Kings of the Rollers (Serum b2b Bladerunner b2b Voltage)",
-      "summary": "Resident Advisor LA listing featuring Kings of the Rollers, Serum (UK), Bladerunner, Voltage at The Beehive (South LA / DTLA). 675 people tracking this event on RA.",
-      "curatedNote": "675+ RSVPs & interested on Resident Advisor.",
+      "summary": "Resident Advisor LA listing featuring Kings of the Rollers, Serum (UK), Bladerunner, Voltage at The Beehive (South LA / DTLA). 678 people tracking this event on RA.",
+      "curatedNote": "678+ RSVPs & interested on Resident Advisor.",
       "category": "warehouse",
       "venueName": "The Beehive",
       "address": "1000 E 60th St, Los Angeles",
@@ -253,14 +253,14 @@
       "flyerUrl": "https://images.ra.co/d7713fe76de4605d3d526d784685031d541b2b2a.png",
       "tags": [
         "RA Live",
-        "675+ on RA",
+        "678+ on RA",
         "Kings of the Rollers"
       ],
       "hype": {
         "score": 96,
         "tier": "critical",
-        "rsvpCount": 675,
-        "velocityLabel": "+57/hr",
+        "rsvpCount": 678,
+        "velocityLabel": "+58/hr",
         "sourceMentions": 3,
         "capacityPct": 92,
         "sparkline": [
@@ -390,7 +390,7 @@
       "hype": {
         "score": 94,
         "tier": "critical",
-        "rsvpCount": 687,
+        "rsvpCount": 688,
         "velocityLabel": "+58/hr",
         "sourceMentions": 2,
         "capacityPct": 90,
@@ -430,7 +430,7 @@
       "priceLabel": "Tickets via Lodge Room",
       "source": "Oh My Rockness",
       "parentUrl": "https://losangeles.ohmyrockness.com/",
-      "flyerUrl": "./flyers/lodge-room.jpg",
+      "flyerUrl": "",
       "tags": [
         "Rockness Pick",
         "Psych Rock",
@@ -571,7 +571,7 @@
       "hype": {
         "score": 89,
         "tier": "high",
-        "rsvpCount": 271,
+        "rsvpCount": 272,
         "velocityLabel": "+23/hr",
         "sourceMentions": 2,
         "capacityPct": 85,
@@ -808,7 +808,7 @@
       "priceLabel": "Tickets via Teragram",
       "source": "Oh My Rockness",
       "parentUrl": "https://losangeles.ohmyrockness.com/",
-      "flyerUrl": "./flyers/lodge-room.jpg",
+      "flyerUrl": "",
       "tags": [
         "Shoegaze",
         "Rockness Pick",
@@ -888,7 +888,7 @@
       "hype": {
         "score": 89,
         "tier": "high",
-        "rsvpCount": 279,
+        "rsvpCount": 280,
         "velocityLabel": "+24/hr",
         "sourceMentions": 2,
         "capacityPct": 85,
@@ -1009,7 +1009,7 @@
       ],
       "source": "19hz.info",
       "parentUrl": "https://www.axs.com/events/1559243/frost-children-3rd-show-added-tickets?cid=afffboea",
-      "flyerUrl": "./flyers/lodge-room.jpg",
+      "flyerUrl": "",
       "tags": [
         "19hz Live",
         "hyperpop",
@@ -1074,7 +1074,7 @@
       "priceLabel": "Tickets via Blue Note",
       "source": "Venue",
       "parentUrl": "https://dolosangeles.com/",
-      "flyerUrl": "./flyers/ktown-jazz.jpg",
+      "flyerUrl": "",
       "tags": [
         "Jazz",
         "Residency",
@@ -1135,7 +1135,7 @@
       "priceLabel": "Tickets via Fonda",
       "source": "Dice",
       "parentUrl": "https://dolosangeles.com/",
-      "flyerUrl": "./flyers/lodge-room.jpg",
+      "flyerUrl": "",
       "tags": [
         "Indie Rock",
         "Hollywood",
@@ -1202,7 +1202,7 @@
       ],
       "source": "19hz.info",
       "parentUrl": "https://laylo.com/changethebeat/CTBLA",
-      "flyerUrl": "./flyers/dtla-warehouse.jpg",
+      "flyerUrl": "",
       "tags": [
         "19hz Live",
         "tech house",
@@ -1262,7 +1262,7 @@
       "priceLabel": "Tickets via Dynasty",
       "source": "Venue",
       "parentUrl": "https://www.dynastytypewriter.com/",
-      "flyerUrl": "./flyers/dynasty-comedy.jpg",
+      "flyerUrl": "",
       "tags": [
         "Alt-Comedy",
         "Westlake",
@@ -1328,7 +1328,7 @@
       ],
       "source": "19hz.info",
       "parentUrl": "https://www.ticketmaster.com/bassrush-presents-virtual-riot-blanke-far-hollywood-california-12-11-2026/event/090064D6B46E7E1D",
-      "flyerUrl": "./flyers/dtla-warehouse.jpg",
+      "flyerUrl": "",
       "tags": [
         "19hz Live",
         "dubstep",
@@ -1390,7 +1390,7 @@
       "lineup": [],
       "source": "19hz.info",
       "parentUrl": "https://dice.fm/event/6abc33b6e26fe50001b6cc29",
-      "flyerUrl": "./flyers/dtla-warehouse.jpg",
+      "flyerUrl": "https://dice-media.imgix.net/attachments/2026-09-29/069bb211-5915-49db-8a3c-e5e3cd98c765.jpg?rect=0%2C600%2C3000%2C1800&amp;w=1300&amp;h=630&amp;auto=compress",
       "tags": [
         "19hz Live",
         "synthwave",
@@ -1454,7 +1454,7 @@
       ],
       "source": "19hz.info",
       "parentUrl": "https://www.axs.com/events/1559242/frost-children-2nd-show-added-tickets?cid=afffboea",
-      "flyerUrl": "./flyers/lodge-room.jpg",
+      "flyerUrl": "",
       "tags": [
         "19hz Live",
         "hyperpop",
@@ -1532,7 +1532,7 @@
       "hype": {
         "score": 86,
         "tier": "high",
-        "rsvpCount": 387,
+        "rsvpCount": 388,
         "velocityLabel": "+33/hr",
         "sourceMentions": 2,
         "capacityPct": 83,
@@ -1559,8 +1559,8 @@
       "id": "ra-2576579",
       "slug": "ra-certified-groovers-maher-daniel-2576579",
       "title": "Certified Groovers: Maher Daniel",
-      "summary": "Resident Advisor LA listing featuring Maher Daniel, Federico Daiup, Ian Llorens, Gilbert0 at TBA - Downtown Los Angeles (DTLA). 347 people tracking this event on RA.",
-      "curatedNote": "347+ RSVPs & interested on Resident Advisor.",
+      "summary": "Resident Advisor LA listing featuring Maher Daniel, Federico Daiup, Ian Llorens, Gilbert0 at TBA - Downtown Los Angeles (DTLA). 349 people tracking this event on RA.",
+      "curatedNote": "349+ RSVPs & interested on Resident Advisor.",
       "category": "warehouse",
       "venueName": "TBA - Downtown Los Angeles",
       "address": "DTLA, Los Angeles",
@@ -1589,8 +1589,8 @@
       "hype": {
         "score": 86,
         "tier": "high",
-        "rsvpCount": 347,
-        "velocityLabel": "+29/hr",
+        "rsvpCount": 349,
+        "velocityLabel": "+30/hr",
         "sourceMentions": 2,
         "capacityPct": 83,
         "sparkline": [
@@ -1640,7 +1640,7 @@
       "priceLabel": "Free Entry",
       "source": "Time Out LA",
       "parentUrl": "https://www.timeout.com/los-angeles/things-to-do/best-things-to-do-in-los-angeles",
-      "flyerUrl": "./flyers/echo-flea.jpg",
+      "flyerUrl": "",
       "tags": [
         "Time Out LA",
         "Food Market",
@@ -1893,7 +1893,7 @@
       "priceLabel": "Tickets via Regent",
       "source": "Dice",
       "parentUrl": "https://dolosangeles.com/",
-      "flyerUrl": "./flyers/lodge-room.jpg",
+      "flyerUrl": "",
       "tags": [
         "Garage Punk",
         "DTLA",
@@ -2009,7 +2009,7 @@
       "priceLabel": "$32+",
       "source": "Time Out LA",
       "parentUrl": "https://www.timeout.com/los-angeles/things-to-do/dune-the-experience",
-      "flyerUrl": "./flyers/vidiots-35mm.jpg",
+      "flyerUrl": "",
       "tags": [
         "Time Out LA",
         "Immersive",
@@ -2785,7 +2785,7 @@
       "priceLabel": "Free Entry",
       "source": "Time Out LA",
       "parentUrl": "https://www.timeout.com/los-angeles/things-to-do/santa-monica-pier-swiss-winter-village",
-      "flyerUrl": "./flyers/venice-sunset.jpg",
+      "flyerUrl": "",
       "tags": [
         "Time Out LA",
         "Westside",
@@ -3101,7 +3101,7 @@
       "priceLabel": "Tickets via Venice West",
       "source": "Dice",
       "parentUrl": "https://dolosangeles.com/",
-      "flyerUrl": "./flyers/venice-sunset.jpg",
+      "flyerUrl": "",
       "tags": [
         "Psych Rock",
         "Venice",
@@ -3166,7 +3166,7 @@
       ],
       "source": "19hz.info",
       "parentUrl": "https://ra.co/events/2597457",
-      "flyerUrl": "./flyers/dtla-warehouse.jpg",
+      "flyerUrl": "",
       "tags": [
         "19hz Live",
         "tech house",
@@ -3231,7 +3231,7 @@
       "priceLabel": "Free w/ RSVP",
       "source": "Substack",
       "parentUrl": "https://otbla.com/events/arts-and-culture/loose-frames-7th-anniversary-screening/",
-      "flyerUrl": "./flyers/vidiots-35mm.jpg",
+      "flyerUrl": "",
       "tags": [
         "Free",
         "Indie Animation",
@@ -3281,7 +3281,7 @@
       "priceLabel": "Tickets via Largo",
       "source": "Venue",
       "parentUrl": "https://dolosangeles.com/",
-      "flyerUrl": "./flyers/dynasty-comedy.jpg",
+      "flyerUrl": "",
       "tags": [
         "Indie Folk",
         "WeHo",
@@ -3347,7 +3347,7 @@
       ],
       "source": "19hz.info",
       "parentUrl": "https://ra.co/events/2580630",
-      "flyerUrl": "./flyers/dtla-warehouse.jpg",
+      "flyerUrl": "",
       "tags": [
         "19hz Live",
         "producer workshop",
@@ -3418,7 +3418,7 @@
       ],
       "source": "19hz.info",
       "parentUrl": "https://ra.co/events/2590457",
-      "flyerUrl": "./flyers/dtla-warehouse.jpg",
+      "flyerUrl": "",
       "tags": [
         "19hz Live",
         "dub techno",
@@ -3482,7 +3482,7 @@
       ],
       "source": "19hz.info",
       "parentUrl": "https://posh.vip/e/wednesday-ritual-2026-12-10-11-0",
-      "flyerUrl": "./flyers/dtla-warehouse.jpg",
+      "flyerUrl": "",
       "tags": [
         "19hz Live",
         "techno",
@@ -3846,7 +3846,7 @@
       ],
       "source": "19hz.info",
       "parentUrl": "https://www.ticketmaster.com/event/0900653DE60F2EFF",
-      "flyerUrl": "./flyers/dtla-warehouse.jpg",
+      "flyerUrl": "",
       "tags": [
         "19hz Live",
         "r&b",
@@ -3910,7 +3910,7 @@
       ],
       "source": "19hz.info",
       "parentUrl": "https://www.eventbrite.com/e/afterimage-tickets-2005514815801",
-      "flyerUrl": "./flyers/dtla-warehouse.jpg",
+      "flyerUrl": "https://www.eventbrite.com/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1198757799%252F624665813843%252F1%252Foriginal.20261126-203545%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D940%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.5%26fp-y%3D0.093%26s%3Dd1ccf5842b925a36b74c9999f240f5f1&amp;w=940&amp;q=75",
       "tags": [
         "19hz Live",
         "dubstep",
@@ -3974,7 +3974,7 @@
       ],
       "source": "19hz.info",
       "parentUrl": "https://www.ticketweb.com/event/afterlife-afterparty-frost-children-dj-bardot-tickets/15052563",
-      "flyerUrl": "./flyers/dtla-warehouse.jpg",
+      "flyerUrl": "",
       "tags": [
         "19hz Live",
         "hyperpop",
@@ -4038,7 +4038,7 @@
       ],
       "source": "19hz.info",
       "parentUrl": "https://dice.fm/event/6dg8nb-black-book-records-presents-untitled-10th-dec-reframe-studios-indoors-los-angeles-tickets",
-      "flyerUrl": "./flyers/dtla-warehouse.jpg",
+      "flyerUrl": "https://dice-media.imgix.net/attachments/2026-11-09/9fa24bb3-2f95-4c0e-ba10-6d5d39d61cd5.jpg?rect=0%2C216%2C1080%2C648&amp;w=1300&amp;h=630&amp;auto=compress",
       "tags": [
         "19hz Live",
         "tech house",
@@ -4100,7 +4100,7 @@
       "lineup": [],
       "source": "19hz.info",
       "parentUrl": "https://link.dice.fm/c568e429f12d",
-      "flyerUrl": "./flyers/lodge-room.jpg",
+      "flyerUrl": "https://dice-media.imgix.net/attachments/2026-11-18/ada6dba7-24de-4805-b989-309a7e16471e.jpg?rect=0%2C200%2C1000%2C600&amp;w=1300&amp;h=630&amp;auto=compress",
       "tags": [
         "19hz Live",
         "pop",
@@ -4167,7 +4167,7 @@
       ],
       "source": "19hz.info",
       "parentUrl": "https://ra.co/events/2595772",
-      "flyerUrl": "./flyers/dtla-warehouse.jpg",
+      "flyerUrl": "",
       "tags": [
         "19hz Live",
         "tech house",
@@ -4566,7 +4566,7 @@
       ],
       "source": "19hz.info",
       "parentUrl": "https://www.ticketmaster.com/event/0A00651177664037",
-      "flyerUrl": "./flyers/dtla-warehouse.jpg",
+      "flyerUrl": "",
       "tags": [
         "19hz Live",
         "tech house",
@@ -4630,7 +4630,7 @@
       ],
       "source": "19hz.info",
       "parentUrl": "https://www.axs.com/events/1714509/rjmrla-tickets?cid=afffboea",
-      "flyerUrl": "./flyers/dtla-warehouse.jpg",
+      "flyerUrl": "",
       "tags": [
         "19hz Live",
         "hip-hop",
@@ -4700,7 +4700,7 @@
       ],
       "source": "19hz.info",
       "parentUrl": "https://buteaden.com/techno?utm_source=19hz",
-      "flyerUrl": "./flyers/dtla-warehouse.jpg",
+      "flyerUrl": "https://buteaden.com/_astro/BuTeaTechno_Website_EventHeader_2x1.oaVLYNfx_Z16z3nh.jpg",
       "tags": [
         "19hz Live",
         "techno",
@@ -4767,7 +4767,7 @@
       "lineup": [],
       "source": "19hz.info",
       "parentUrl": "https://ra.co/events/2596502",
-      "flyerUrl": "./flyers/hollywood-disco.jpg",
+      "flyerUrl": "",
       "tags": [
         "19hz Live",
         "house",

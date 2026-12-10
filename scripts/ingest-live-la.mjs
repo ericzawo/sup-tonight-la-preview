@@ -224,18 +224,37 @@ function classifyCategory(text, fallback = 'party_social') {
   return fallback;
 }
 
-function fallbackFlyerForCategory(cat) {
-  const map = {
-    warehouse: `${FLYER_PREFIX}/dtla-warehouse.jpg`,
-    live_music: `${FLYER_PREFIX}/lodge-room.jpg`,
-    comedy: `${FLYER_PREFIX}/dynasty-comedy.jpg`,
-    film: `${FLYER_PREFIX}/vidiots-35mm.jpg`,
-    art_gallery: `${FLYER_PREFIX}/arts-gallery.jpg`,
-    food_drink: `${FLYER_PREFIX}/wine-patio.jpg`,
-    party_social: `${FLYER_PREFIX}/hollywood-disco.jpg`,
-    outdoors: `${FLYER_PREFIX}/echo-flea.jpg`,
-  };
-  return map[cat] || `${FLYER_PREFIX}/dtla-warehouse.jpg`;
+function fallbackFlyerForCategory(_cat) {
+  return '';
+}
+
+async function fetchOgImage(url) {
+  if (!url || !url.startsWith('http')) return '';
+  if (/facebook\.com|instagram\.com|axs\.com|ticketmaster\.com/i.test(url)) return '';
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 2800);
+  try {
+    const res = await fetch(url, {
+      signal: ctrl.signal,
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
+      },
+    });
+    if (!res.ok) return '';
+    const html = (await res.text()).slice(0, 50000);
+    const m =
+      html.match(/<meta[^>]+(?:property|name)=["'](?:og:image|twitter:image)["'][^>]+content=["']([^"']+)["']/i) ||
+      html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["'](?:og:image|twitter:image)["']/i);
+    const img = m ? m[1].trim() : '';
+    if (!img || !img.startsWith('http')) return '';
+    // Skip generic site favicons/logos
+    if (/favicon|logo|default-og|placeholder|cropped-icon/i.test(img)) return '';
+    return img;
+  } catch {
+    return '';
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 function scoreHype(attending = 0, sourceMentions = 1, isEditorialPick = false) {
@@ -832,20 +851,30 @@ async function main() {
     fetchCurateLA(),
   ]);
 
+  // Enrich 19hz events with real og:image posters from their ticket pages where available
+  await Promise.all(
+    hzEvents.map(async (ev) => {
+      if (!ev.flyerUrl && ev.parentUrl) {
+        const og = await fetchOgImage(ev.parentUrl);
+        if (og) ev.flyerUrl = og;
+      }
+    })
+  );
+
   let baseline = [];
   if (fs.existsSync(SEED_PATH)) {
     try {
       const raw = JSON.parse(fs.readFileSync(SEED_PATH, 'utf-8'));
       baseline = (Array.isArray(raw.events) ? raw.events : []).map((ev) => {
         const cat = classifyCategory(`${ev.title} ${ev.venueName} ${ev.summary} ${(ev.tags || []).join(' ')}`, 'live_music');
+        // Only keep real verified external URLs; drop generic placeholder ./flyers/*.jpg so UI renders bespoke event-specific flyers
+        const realFlyer = ev.flyerUrl && ev.flyerUrl.startsWith('http') ? ev.flyerUrl : '';
         return {
           ...ev,
           category: cat,
           ageOrFormat: ev.ageOrFormat || (cat === 'comedy' ? '18+ / Comedy' : cat === 'warehouse' ? '21+' : 'All Ages'),
           lineup: Array.isArray(ev.lineup) ? ev.lineup : [],
-          flyerUrl: ev.flyerUrl?.startsWith('./flyers/')
-            ? ev.flyerUrl.replace('./flyers', FLYER_PREFIX)
-            : ev.flyerUrl,
+          flyerUrl: realFlyer,
         };
       });
     } catch {}
