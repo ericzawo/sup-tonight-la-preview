@@ -1,502 +1,874 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sup Tonight LA — Los Angeles Events Map &amp; Live Hype Monitor</title>
-  <meta name="description" content="Map-first Los Angeles guide to concerts, nightlife, art openings, day markets, and pop-ups with real Google Maps, OSINT hype telemetry, flyers, and shareable weekend plans." />
+  <title>Sup Tonight LA — Full-Screen Dark LA Event Radar</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23FF3B30' stroke='%230B0C0E' stroke-width='2'/%3E%3Ctext x='16' y='22' font-family='monospace' font-weight='900' font-size='15' text-anchor='middle' fill='%23FFFFFF'%3ELA%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <style>
     :root {
-      --bg-canvas: #E6E3D8;
-      --bg-chrome: #EFECE3;
-      --bg-surface: #FCFBF7;
-      --bg-surface-alt: #F3F0E6;
-      --bg-input: #FFFFFF;
-      --bg-active: #191815;
-      --bg-highlight: #FFF4B8;
-      --ink-primary: #171613;
-      --ink-secondary: #4A473E;
-      --ink-muted: #706B5E;
-      --ink-inverse: #FCFBF7;
-      --link-blue: #0038C7;
-      --accent-vermilion: #DE3B18;
+      --bg-void: #090A0D;
+      --bg-panel: rgba(13, 15, 20, 0.90);
+      --bg-panel-solid: #111319;
+      --bg-panel-alt: #181B23;
+      --bg-panel-hover: #1E222D;
+      --bg-chip: #1A1E28;
+      --bg-active: #F2EFE9;
+      --ink-primary: #F2EFE9;
+      --ink-secondary: #A9B1C0;
+      --ink-muted: #70798A;
+      --ink-inverse: #0B0C0E;
+      --border-strong: #323946;
+      --border-bright: #4D5668;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --accent-red: #FF3B30;
+      --accent-amber: #F59E0B;
       --accent-sun: #F4C430;
-      --accent-green: #1E7A46;
-      --border-strong: #191815;
-      --border-subtle: #C9C4B4;
-      --bevel-light: #FFFFFF;
-      --shadow-sm: 2px 2px 0px #191815;
-      --shadow-md: 3px 3px 0px #191815;
-      --shadow-lg: 5px 5px 0px #191815;
-      --btn-grad: linear-gradient(180deg, #FFFFFF 0%, #EAE6DA 100%);
-      --btn-grad-hover: linear-gradient(180deg, #FFFFFF 0%, #DFDACC 100%);
+      --accent-link: #60A5FA;
+      --shadow-hard: 3px 3px 0 rgba(0, 0, 0, 0.78);
+      --shadow-float: 0 14px 36px rgba(0, 0, 0, 0.72), 3px 3px 0 rgba(0, 0, 0, 0.85);
     }
 
-    [data-theme='dark'] {
-      --bg-canvas: #111214;
-      --bg-chrome: #181A1E;
-      --bg-surface: #1F2227;
-      --bg-surface-alt: #262A31;
-      --bg-input: #141619;
-      --bg-active: #F5B82E;
-      --bg-highlight: #332B14;
-      --ink-primary: #F3EFE4;
-      --ink-secondary: #C5BFAF;
-      --ink-muted: #8F897B;
-      --ink-inverse: #141412;
-      --link-blue: #6BB3FF;
-      --accent-vermilion: #FF5A36;
-      --accent-sun: #F5B82E;
-      --accent-green: #3FD47F;
-      --border-strong: #464B55;
-      --border-subtle: #30343D;
-      --bevel-light: #353A44;
-      --shadow-sm: 2px 2px 0px #060708;
-      --shadow-md: 3px 3px 0px #060708;
-      --shadow-lg: 5px 5px 0px #060708;
-      --btn-grad: linear-gradient(180deg, #2B2F37 0%, #1E2127 100%);
-      --btn-grad-hover: linear-gradient(180deg, #353A44 0%, #252930 100%);
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
-      height: 100%;
-      background: var(--bg-canvas);
-      color: var(--ink-primary);
-      font-family: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg-void); color: var(--ink-primary);
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
-      line-height: 1.4;
     }
-    .mono { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
-    a { color: var(--link-blue); text-decoration: underline; text-underline-offset: 2px; }
-    button, input, select, textarea { font-family: inherit; color: inherit; }
+    .mono { font-family: 'IBM Plex Mono', monospace; }
+    a { color: var(--accent-link); text-decoration: none; }
 
+    /* =========================================================================
+       FULL-SCREEN GRAYSCALE GOOGLE MAP CANVAS (100vw x 100vh)
+       ========================================================================= */
+    #map-canvas {
+      position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1;
+      background: #0D0F13;
+    }
+    /* Pure dark grayscale filter on real Google Maps tiles */
+    #map-canvas .leaflet-tile-pane {
+      filter: grayscale(100%) invert(93%) contrast(1.09) brightness(0.86);
+      transition: filter 0.25s ease;
+    }
+    #map-canvas.sat-mode .leaflet-tile-pane {
+      filter: grayscale(100%) contrast(1.16) brightness(0.76);
+    }
+    .leaflet-control-attribution {
+      background: rgba(11, 13, 17, 0.78) !important;
+      color: #7D8595 !important;
+      font-family: 'IBM Plex Mono', monospace !important;
+      font-size: 9.5px !important;
+      margin-bottom: 34px !important;
+      border-top: 1px solid var(--border-strong);
+      border-left: 1px solid var(--border-strong);
+    }
+    .leaflet-control-attribution a { color: #9CA3AF !important; }
+    .leaflet-control-zoom {
+      border: 1.5px solid var(--border-strong) !important;
+      box-shadow: var(--shadow-hard) !important;
+      margin-bottom: 48px !important;
+      margin-left: 12px !important;
+    }
+    .leaflet-control-zoom a {
+      background: var(--bg-panel-solid) !important;
+      color: var(--ink-primary) !important;
+      border-bottom: 1px solid var(--border-strong) !important;
+      font-family: 'IBM Plex Mono', monospace !important;
+      font-weight: 700 !important;
+      width: 30px !important; height: 30px !important; line-height: 28px !important;
+    }
+    .leaflet-control-zoom a:hover { background: var(--bg-panel-hover) !important; color: var(--accent-sun) !important; }
+
+    /* =========================================================================
+       MAP MARKERS — TONIGHT (PULSING BEACON) vs FUTURE (CRISP CATEGORY BADGE)
+       ========================================================================= */
+    .la-pin-wrapper { background: transparent !important; border: none !important; }
+    .la-pin {
+      position: relative;
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 7px 3px 5px;
+      border-radius: 3px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px; font-weight: 700; line-height: 1;
+      white-space: nowrap; cursor: pointer;
+      transform: translate(-50%, -50%);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, z-index 0.1s;
+      user-select: none;
+    }
+    /* UPCOMING / FUTURE marker: crisp dark badge with bright category border */
+    .la-pin.is-future {
+      background: rgba(14, 16, 22, 0.94);
+      color: #F2EFE9;
+      border: 1.5px solid var(--cat-color);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(0, 0, 0, 0.9);
+    }
+    .la-pin.is-future .pin-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 16px; height: 16px; border-radius: 2px;
+      background: var(--cat-color); color: #090A0D; font-size: 10px;
+    }
+    .la-pin.is-future .pin-day {
+      color: #9CA3AF; font-size: 9px; letter-spacing: 0.03em;
+    }
+
+    /* TONIGHT marker: unmistakable glowing neon pulsing radar beacon */
+    .la-pin.is-tonight {
+      background: var(--cat-color);
+      color: #08090C;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 0 18px var(--cat-color), 0 3px 12px rgba(0, 0, 0, 0.85);
+      padding: 4px 8px 4px 6px;
+      z-index: 600;
+    }
+    .la-pin.is-tonight .pin-tonight-tag {
+      background: #08090C; color: #FF4D4D;
+      padding: 1px 4px; border-radius: 2px;
+      font-size: 8.5px; font-weight: 800; letter-spacing: 0.06em;
+      display: inline-flex; align-items: center; gap: 3px;
+    }
+    .la-pin.is-tonight .pin-tonight-dot {
+      width: 5px; height: 5px; border-radius: 99px; background: #FF3B30;
+      animation: blinkDot 0.9s infinite;
+    }
+    .pin-pulse-ring, .pin-pulse-ring-2 {
+      position: absolute; left: 50%; top: 50%;
+      width: 34px; height: 34px; border-radius: 999px;
+      border: 2px solid var(--cat-color);
+      background: color-mix(in srgb, var(--cat-color) 26%, transparent);
+      transform: translate(-50%, -50%);
+      pointer-events: none; z-index: -1;
+      animation: tonightSonar 1.7s cubic-bezier(0.18, 0.72, 0.35, 1) infinite;
+    }
+    .pin-pulse-ring-2 { animation-delay: 0.85s; }
+    @keyframes tonightSonar {
+      0% { transform: translate(-50%, -50%) scale(0.75); opacity: 0.95; }
+      100% { transform: translate(-50%, -50%) scale(2.45); opacity: 0; }
+    }
+    @keyframes blinkDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    .la-pin .pin-score {
+      padding: 1px 4px; border-radius: 2px;
+      font-size: 9.5px; font-weight: 800;
+      background: var(--hype-color); color: #FFF;
+    }
+    .la-pin.is-highlighted, .la-pin:hover {
+      transform: translate(-50%, -50%) scale(1.16);
+      border-color: #FFFFFF !important;
+      box-shadow: 0 0 22px var(--cat-color), 0 6px 18px rgba(0, 0, 0, 0.9) !important;
+      z-index: 999 !important;
+    }
+    .la-pin.is-selected {
+      transform: translate(-50%, -50%) scale(1.2);
+      background: #F4C430 !important;
+      color: #08090C !important;
+      border: 2px solid #FFFFFF !important;
+      z-index: 1000 !important;
+    }
+
+    /* =========================================================================
+       FLOATING TOP CHROME: MASTHEAD + WEATHER + EDITORIAL TICKER + FILTERS
+       ========================================================================= */
+    .top-hud {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+      pointer-events: none;
+      display: flex; flex-direction: column;
+    }
+    .top-hud > * { pointer-events: auto; }
+
+    .masthead {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 7px 14px;
+      background: rgba(10, 12, 16, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border-strong);
+    }
+    .brand-group { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: none; border: 0; color: inherit; cursor: pointer; text-align: left;
+    }
+    .brand-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 30px; height: 30px;
+      background: var(--accent-red); color: #FFF;
+      border: 1.5px solid #FFF; box-shadow: 2px 2px 0 #000;
+      font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 800;
+    }
+    .brand-title {
+      font-size: 16.5px; font-weight: 700; letter-spacing: -0.02em; text-transform: uppercase; line-height: 1;
+    }
+    .brand-sub {
+      display: block; margin-top: 2px;
+      font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; color: var(--ink-muted); letter-spacing: 0.05em;
+    }
+
+    /* Live LA Weather Pill */
+    .weather-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 4px 10px;
+      background: #141822;
+      border: 1.5px solid var(--border-bright);
+      border-radius: 2px;
+      font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-primary);
+      white-space: nowrap;
+    }
+    .weather-temp { color: var(--accent-sun); font-weight: 700; }
+    .weather-sep { color: var(--ink-muted); }
+
+    .masthead-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    /* Retro-Modern Dark Tactile Buttons */
     .r-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 5px;
       padding: 5px 10px;
-      font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; font-weight: 600;
-      color: var(--ink-primary); background: var(--btn-grad);
+      font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600;
+      background: var(--bg-panel-alt); color: var(--ink-primary);
       border: 1.5px solid var(--border-strong); border-radius: 2px;
-      box-shadow: inset 1px 1px 0 var(--bevel-light), var(--shadow-sm);
-      cursor: pointer; text-decoration: none; white-space: nowrap;
-      transition: transform 75ms ease, box-shadow 75ms ease;
+      box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.7);
+      cursor: pointer; white-space: nowrap;
+      transition: transform 0.08s ease, border-color 0.12s, background 0.12s;
     }
-    .r-btn:hover { background: var(--btn-grad-hover); }
-    .r-btn:active { transform: translate(1.5px, 1.5px); box-shadow: none; }
-    .r-btn-primary { background: var(--accent-vermilion); color: #FFF; border-color: #191815; }
-    .r-btn-primary:hover { background: #C73110; color: #FFF; }
-    .r-btn-sun { background: var(--accent-sun); color: #171613; border-color: #191815; }
-    .r-btn-sun:hover { background: #E8B51F; color: #171613; }
-    .r-btn-active { background: var(--bg-active); color: var(--ink-inverse); box-shadow: none; transform: translate(1px, 1px); }
-    .r-btn-sm { padding: 4px 8px; font-size: 11px; }
-
-    .app-shell { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
-    .masthead { flex-shrink: 0; background: var(--bg-chrome); border-bottom: 1.5px solid var(--border-strong); z-index: 30; }
-    .masthead-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 14px; border-bottom: 1px solid var(--border-subtle); }
-    .brand-btn { display: flex; align-items: center; gap: 10px; background: none; border: 0; cursor: pointer; text-align: left; }
-    .brand-badge {
-      display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px;
-      background: var(--accent-vermilion); color: #FFF; border: 1.5px solid #191815;
-      box-shadow: var(--shadow-sm); font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 700; border-radius: 2px; flex-shrink: 0;
+    .r-btn:hover { background: var(--bg-panel-hover); border-color: var(--border-bright); }
+    .r-btn:active { transform: translate(1px, 1px); box-shadow: none; }
+    .r-btn-sm { padding: 3.5px 8px; font-size: 10.5px; }
+    .r-btn-active { background: var(--bg-active); color: var(--ink-inverse); border-color: #FFFFFF; }
+    .r-btn-active:hover { background: #FFFFFF; color: #000; }
+    .r-btn-red { background: var(--accent-red); color: #FFF; border-color: #FF8A80; }
+    .r-btn-red:hover { background: #E62E24; }
+    .r-btn-sun { background: var(--accent-sun); color: #0B0C0E; border-color: #FFF; font-weight: 700; }
+    .r-btn-sun:hover { background: #F7D154; }
+    .r-btn-cat { border-left-width: 3px; }
+    .r-btn-cat.active {
+      background: var(--cat-bg); color: #08090C; border-color: #FFFFFF; font-weight: 700;
     }
-    .brand-title { font-size: 19px; font-weight: 900; letter-spacing: -0.03em; line-height: 1; text-transform: uppercase; }
-    .brand-sub { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--ink-muted); display: block; margin-top: 2px; }
-    .masthead-actions { display: flex; align-items: center; gap: 7px; }
 
-    .dispatch-strip {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 5px 14px; background: var(--bg-surface-alt); border-bottom: 1px solid var(--border-subtle);
-      font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-secondary);
+    /* =========================================================================
+       CONTINUOUS TOP EDITORIAL TICKER (ALL EVENT NAMES + EDITORIAL TAGS)
+       ========================================================================= */
+    .editorial-ticker {
+      display: flex; align-items: center; height: 30px; overflow: hidden;
+      background: #07080B;
+      border-bottom: 1.5px solid var(--border-strong);
+      font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+    }
+    .ticker-badge {
+      flex-shrink: 0; height: 100%; display: inline-flex; align-items: center; gap: 6px;
+      padding: 0 10px; background: var(--accent-red); color: #FFF;
+      font-size: 10px; font-weight: 800; letter-spacing: 0.06em;
+      border-right: 1.5px solid #000; z-index: 2;
+    }
+    .ticker-dot { width: 6px; height: 6px; border-radius: 99px; background: #FFF; animation: blinkDot 1s infinite; }
+    .ticker-viewport { flex: 1; overflow: hidden; position: relative; height: 100%; display: flex; align-items: center; }
+    .ticker-track {
+      display: inline-flex; align-items: center; gap: 0;
+      white-space: nowrap;
+      animation: tickerScroll 165s linear infinite;
+      will-change: transform;
+    }
+    .editorial-ticker:hover .ticker-track { animation-play-state: paused; }
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-item {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 0 14px; height: 30px;
+      background: none; border: 0; border-right: 1px solid rgba(255,255,255,0.08);
+      color: var(--ink-primary); font-family: inherit; font-size: 11px; cursor: pointer;
+      transition: background 0.12s;
+    }
+    .ticker-item:hover { background: rgba(255,255,255,0.09); color: var(--accent-sun); }
+    .t-pill {
+      padding: 1px 5px; border-radius: 2px; font-size: 9px; font-weight: 800; letter-spacing: 0.04em;
+    }
+    .t-tonight { background: #FF3B30; color: #FFF; }
+    .t-cat { color: #090A0D; }
+    .t-hood { color: var(--ink-muted); font-size: 10px; }
+
+    /* =========================================================================
+       COMPACT FLOATING FILTER DECK (EVENT TYPES, WHEN, AREA)
+       ========================================================================= */
+    .filter-bar {
+      display: flex; flex-direction: column; gap: 5px;
+      padding: 6px 14px 7px;
+      background: rgba(12, 14, 19, 0.84);
+      backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--border-strong);
+    }
+    .filter-bar.collapsed { display: none; }
+    .filter-row {
+      display: flex; align-items: center; gap: 6px;
       overflow-x: auto; scrollbar-width: none;
     }
-    .dispatch-strip::-webkit-scrollbar { display: none; }
-    .dispatch-left { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
-    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #DC2626; border: 1px solid #191815; animation: blinkDot 1.7s ease-in-out infinite; flex-shrink: 0; }
-    @keyframes blinkDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
-
-    .filter-deck { display: flex; flex-direction: column; gap: 6px; padding: 8px 14px; background: var(--bg-chrome); }
-    .filter-row { display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
     .filter-row::-webkit-scrollbar { display: none; }
-    .filter-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700; color: var(--ink-muted); letter-spacing: 0.05em; flex-shrink: 0; }
-    .filter-divider { width: 1px; height: 18px; background: var(--border-subtle); margin: 0 4px; flex-shrink: 0; }
-    .cat-dot { width: 8px; height: 8px; border-radius: 1px; border: 1px solid rgba(0,0,0,0.45); display: inline-block; flex-shrink: 0; }
+    .filter-label {
+      font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; font-weight: 700;
+      color: var(--ink-muted); letter-spacing: 0.06em; flex-shrink: 0;
+    }
+    .filter-sep { width: 1px; height: 16px; background: var(--border-strong); flex-shrink: 0; margin: 0 2px; }
 
-    .workspace { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(360px, 445px); position: relative; }
-    .map-pane { position: relative; width: 100%; height: 100%; border-right: 1.5px solid var(--border-strong); overflow: hidden; background: #D7E5EE; }
-    .map-canvas { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-
-    /* Bottom-left Map Control Bar (clear of Google Maps top-left card & right flyer drawer!) */
-    .map-bottom-hud {
-      position: absolute; bottom: 26px; left: 12px; z-index: 20;
-      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
-      max-width: calc(100% - 80px);
+    /* =========================================================================
+       CURSOR-ANCHORED HOVER PREVIEW CARD (DISPLAYS RIGHT AT CURSOR ON MAP HOVER)
+       ========================================================================= */
+    .cursor-preview {
+      position: fixed; z-index: 1200;
+      width: 348px;
+      background: rgba(13, 15, 21, 0.97);
+      backdrop-filter: blur(14px);
+      border: 2px solid #F2EFE9;
+      box-shadow: var(--shadow-float);
+      border-radius: 3px;
+      overflow: hidden;
+      pointer-events: none;
+      opacity: 0; transform: translateY(4px) scale(0.985);
+      transition: opacity 0.11s ease, transform 0.11s ease;
     }
-    .hud-pill {
-      padding: 5px 9px; background: var(--bg-surface); border: 1.5px solid var(--border-strong);
-      box-shadow: var(--shadow-sm); border-radius: 2px; font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px; font-weight: 700; color: var(--ink-primary);
+    .cursor-preview.visible { opacity: 1; transform: translateY(0) scale(1); }
+    .cp-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 5px 9px;
+      background: #08090C;
+      border-bottom: 1px solid var(--border-strong);
+      font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700;
     }
-
-    .gmaps-key-popover {
-      position: absolute; bottom: 68px; left: 12px; width: min(330px, calc(100% - 24px)); z-index: 35;
-      padding: 12px; background: var(--bg-surface); border: 2px solid var(--border-strong);
-      box-shadow: var(--shadow-md); display: flex; flex-direction: column; gap: 8px;
+    .cp-body { padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .cp-top-grid { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 10px; align-items: start; }
+    .cp-flyer {
+      width: 78px; height: 102px; object-fit: cover;
+      border: 1.5px solid var(--border-bright); border-radius: 2px; background: #191D26; display: block;
     }
-
-    /* OSINT Multi-Pin Sonar Markers (Active when Google Maps JS API Key is connected) */
-    @keyframes sonarPulse {
-      0% { transform: translate(-50%, -50%) scale(0.75); opacity: 0.9; }
-      100% { transform: translate(-50%, -50%) scale(2.7); opacity: 0; }
+    .cp-title { font-size: 14.5px; font-weight: 700; line-height: 1.18; color: #FFF; margin-top: 3px; }
+    .cp-meta { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--ink-secondary); margin-top: 4px; line-height: 1.4; }
+    .cp-summary { font-size: 12px; line-height: 1.42; color: #D1D6E0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .cp-hype-strip {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 6px 8px; background: #171B24; border: 1px solid var(--border-strong); border-left-width: 4px;
+      font-family: 'IBM Plex Mono', monospace; font-size: 10px;
     }
-    .radar-marker {
-      position: absolute; transform: translate(-50%, -100%);
-      display: inline-flex; align-items: center; gap: 4px; padding: 3px 6px;
-      border: 1.5px solid #191815; border-radius: 2px; box-shadow: 2px 2px 0 #191815;
-      background: var(--pin-color, #DE3B18); color: #FFF;
-      font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; font-weight: 700; cursor: pointer; overflow: visible;
+    .cp-sources { display: flex; flex-wrap: wrap; gap: 4px; }
+    .src-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 6px; border-radius: 2px;
+      font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; font-weight: 600;
+      background: #1C212D; color: #D8E0EE; border: 1px solid var(--border-bright);
     }
-    .radar-marker::after {
-      content: ''; position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%);
-      border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 6px solid #191815;
-    }
-    .hype-sonar-ring {
-      position: absolute; left: 50%; top: 50%; border-radius: 50%; pointer-events: none; z-index: -1;
-      transform: translate(-50%, -50%);
-      background: var(--hype-ring); border: 1.5px solid var(--hype-color);
-    }
-    .hype-tier-critical .hype-sonar-ring { width: 38px; height: 38px; animation: sonarPulse 1.5s ease-out infinite; }
-    .hype-tier-high .hype-sonar-ring { width: 32px; height: 32px; animation: sonarPulse 2.3s ease-out infinite; }
-    .hype-tier-elevated .hype-sonar-ring { width: 24px; height: 24px; opacity: 0.5; }
-    .hype-tier-lowkey .hype-sonar-ring { display: none; }
-    .hype-score-chip { padding: 0 4px; background: var(--hype-color); color: #FFF; border: 1px solid rgba(0,0,0,0.5); font-weight: 800; font-size: 10px; }
-    .radar-marker-label { display: none; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .map-zoomed-in .radar-marker-label, .radar-marker:hover .radar-marker-label, .radar-marker.selected .radar-marker-label { display: inline; }
-    .radar-marker.selected { background: #191815 !important; color: #F4C430 !important; border-color: #F4C430; z-index: 40; }
-
-    /* Right Bulletin / Signal Feed */
-    .agenda-pane { display: flex; flex-direction: column; min-height: 0; background: var(--bg-surface); overflow: hidden; }
-    .agenda-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 14px; background: var(--bg-chrome); border-bottom: 1.5px solid var(--border-strong); flex-shrink: 0; }
-    .agenda-title { font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
-    .agenda-search-wrap { padding: 8px 12px; border-bottom: 1px solid var(--border-subtle); background: var(--bg-surface-alt); flex-shrink: 0; }
-    .agenda-search-input { width: 100%; padding: 6px 10px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; background: var(--bg-input); border: 1.5px solid var(--border-strong); border-radius: 2px; outline: none; }
-    .agenda-scroll { flex: 1; overflow-y: auto; padding-bottom: 90px; }
-    .day-section-header {
-      position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between;
-      padding: 6px 14px; background: var(--bg-surface-alt); border-bottom: 1.5px solid var(--border-strong); border-top: 1px solid var(--border-subtle);
-      font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700; text-transform: uppercase;
+    .src-chip.is-ig { background: rgba(236, 72, 153, 0.16); border-color: #EC4899; color: #F9A8D4; }
+    .cp-foot {
+      padding: 4px 10px; background: #0B0D12; border-top: 1px solid var(--border-subtle);
+      font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; color: var(--accent-sun);
+      display: flex; justify-content: space-between;
     }
 
-    .event-row {
-      display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 11px;
-      padding: 11px 14px; border-bottom: 1px solid var(--border-subtle); cursor: pointer; background: var(--bg-surface);
+    /* =========================================================================
+       LOCKED DETAIL DOSSIER DRAWER (OPENED ON CLICK — FULL DETAILS + MULTI-SOURCES)
+       ========================================================================= */
+    .detail-drawer {
+      position: fixed; top: 152px; left: 14px; bottom: 52px;
+      width: min(410px, calc(100vw - 28px));
+      z-index: 750;
+      display: flex; flex-direction: column;
+      background: rgba(13, 15, 21, 0.96);
+      backdrop-filter: blur(14px);
+      border: 2px solid #F2EFE9;
+      box-shadow: var(--shadow-float);
+      border-radius: 3px;
+      overflow: hidden;
     }
-    .event-row:hover { background: var(--bg-surface-alt); }
-    .event-row.selected { background: var(--bg-highlight); box-shadow: inset 4px 0 0 var(--accent-vermilion); }
-    .event-thumb { width: 62px; height: 82px; object-fit: cover; border: 1.5px solid var(--border-strong); box-shadow: var(--shadow-sm); border-radius: 2px; display: block; background: #222; }
-    .event-row-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-    .event-row-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .tag-pill { display: inline-flex; align-items: center; padding: 1.5px 5px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700; color: #FFF; border: 1px solid #191815; border-radius: 2px; }
-    .event-row-title { font-size: 14.5px; font-weight: 800; line-height: 1.2; letter-spacing: -0.015em; }
-    .event-row-meta { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-secondary); display: flex; flex-wrap: wrap; gap: 5px; }
-    .row-signal-strip { display: flex; align-items: center; gap: 8px; margin-top: 1px; }
-    .row-signal-bars { display: grid; grid-template-columns: repeat(5, 10px); gap: 2px; height: 5px; }
-    .row-signal-bars span { display: block; border: 1px solid rgba(0,0,0,0.28); }
-    .event-row-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 2px; }
-
-    /* Flyer Preview Drawer */
-    .flyer-drawer {
-      position: absolute; top: 12px; right: 12px; width: min(392px, calc(100% - 24px)); max-height: calc(100% - 24px);
-      z-index: 30; display: flex; flex-direction: column;
-      background: var(--bg-surface); border: 2px solid var(--border-strong); box-shadow: var(--shadow-lg); border-radius: 2px; overflow: hidden;
-    }
-    .flyer-drawer.hidden { display: none; }
+    .detail-drawer.hidden { display: none; }
     .window-titlebar {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px;
-      background: var(--bg-active); color: var(--ink-inverse); border-bottom: 1.5px solid var(--border-strong);
-      font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700; text-transform: uppercase; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 11px; flex-shrink: 0;
+      background: #F2EFE9; color: #090A0D;
+      border-bottom: 1.5px solid #000;
+      font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; font-weight: 700; text-transform: uppercase;
     }
-    .window-close { width: 22px; height: 22px; background: var(--bg-surface); color: var(--ink-primary); border: 1.5px solid var(--border-strong); border-radius: 2px; cursor: pointer; font-weight: 800; }
-    .flyer-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
-    .flyer-scroll > * { flex-shrink: 0; }
-    .hype-dossier { padding: 9px 10px; background: var(--bg-surface-alt); border: 1.5px solid var(--border-strong); border-left-width: 5px; display: flex; flex-direction: column; gap: 7px; }
+    .window-close {
+      width: 22px; height: 22px; background: #090A0D; color: #FFF;
+      border: 1px solid #000; border-radius: 2px; cursor: pointer; font-weight: 800;
+    }
+    .drawer-scroll {
+      flex: 1; min-height: 0; overflow-y: auto; padding: 12px;
+      display: flex; flex-direction: column; gap: 11px;
+    }
+    .drawer-scroll > * { flex-shrink: 0; }
+    .flyer-hero {
+      position: relative; border: 1.5px solid var(--border-bright);
+      background: #090A0D; cursor: zoom-in; overflow: hidden; border-radius: 2px;
+    }
+    .flyer-hero img { width: 100%; height: 215px; object-fit: cover; display: block; }
+    .flyer-zoom-hint {
+      position: absolute; right: 8px; bottom: 8px; padding: 3px 7px;
+      background: rgba(8, 9, 12, 0.88); color: #FFF;
+      font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; border: 1px solid rgba(255,255,255,0.35);
+    }
+    .hype-dossier {
+      padding: 9px 10px; background: var(--bg-panel-alt);
+      border: 1.5px solid var(--border-strong); border-left-width: 5px;
+      display: flex; flex-direction: column; gap: 7px;
+    }
     .hype-bars-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; height: 6px; }
-    .hype-bars-5 span { border: 1px solid rgba(0,0,0,0.35); border-radius: 1px; }
-    .flyer-hero { position: relative; border: 1.5px solid var(--border-strong); box-shadow: var(--shadow-sm); background: #141414; cursor: zoom-in; overflow: hidden; }
-    .flyer-hero img { width: 100%; height: 220px; object-fit: cover; display: block; }
-    .flyer-zoom-hint { position: absolute; right: 8px; bottom: 8px; padding: 3px 7px; background: rgba(15,15,15,0.85); color: #FFF; font-family: 'IBM Plex Mono', monospace; font-size: 10px; border: 1px solid rgba(255,255,255,0.35); }
-    .meta-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 8px; background: var(--bg-surface-alt); border: 1px solid var(--border-subtle); font-family: 'IBM Plex Mono', monospace; font-size: 11px; }
-    .meta-label { font-size: 9.5px; text-transform: uppercase; color: var(--ink-muted); display: block; }
-    .insider-tip { padding: 8px 10px; background: var(--bg-highlight); border: 1.5px solid var(--border-strong); font-size: 12.5px; }
-
-    /* Dock, Modal & Toast */
-    .shortlist-dock {
-      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 45;
-      display: flex; align-items: center; gap: 10px; padding: 8px 12px;
-      background: var(--accent-sun); color: #171613; border: 2px solid #191815; box-shadow: var(--shadow-lg); border-radius: 2px;
+    .hype-bars-5 span { border-radius: 1px; }
+    .meta-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px;
+      padding: 9px; background: var(--bg-panel-alt); border: 1px solid var(--border-strong);
+      font-family: 'IBM Plex Mono', monospace; font-size: 11px;
     }
-    .shortlist-dock.hidden { display: none; }
-    .modal-backdrop { position: fixed; inset: 0; z-index: 70; background: rgba(12,12,12,0.72); display: flex; align-items: center; justify-content: center; padding: 14px; }
+    .meta-label { font-size: 9px; text-transform: uppercase; color: var(--ink-muted); display: block; margin-bottom: 1px; }
+    .insider-tip {
+      padding: 8px 10px; background: rgba(244, 196, 48, 0.11);
+      border: 1px solid rgba(244, 196, 48, 0.55); border-left: 4px solid var(--accent-sun);
+      font-size: 12px; line-height: 1.45; color: #FDE68A;
+    }
+    .ig-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 10px;
+      background: linear-gradient(90deg, rgba(236,72,153,0.14), rgba(168,85,247,0.12));
+      border: 1.5px solid rgba(236, 72, 153, 0.65); border-radius: 2px;
+      color: #FCE7F3;
+    }
+    .ig-card:hover { background: linear-gradient(90deg, rgba(236,72,153,0.24), rgba(168,85,247,0.2)); }
+
+    /* =========================================================================
+       COLLAPSIBLE FLOATING RIGHT SIGNALS PANEL
+       ========================================================================= */
+    .signals-panel {
+      position: fixed; top: 152px; right: 14px; bottom: 52px;
+      width: 344px; z-index: 600;
+      display: flex; flex-direction: column;
+      background: var(--bg-panel);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid var(--border-bright);
+      box-shadow: var(--shadow-float);
+      border-radius: 3px;
+      overflow: hidden;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .signals-panel.collapsed {
+      transform: translateX(calc(100% + 24px));
+      opacity: 0; pointer-events: none;
+    }
+    .signals-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 8px 10px; background: rgba(9, 10, 14, 0.95);
+      border-bottom: 1.5px solid var(--border-strong); flex-shrink: 0;
+    }
+    .signals-search {
+      padding: 7px 10px; border-bottom: 1px solid var(--border-subtle); flex-shrink: 0;
+      background: rgba(18, 21, 29, 0.8);
+    }
+    .signals-search input {
+      width: 100%; padding: 6px 9px;
+      background: #090B0F; color: var(--ink-primary);
+      border: 1.5px solid var(--border-strong); border-radius: 2px;
+      font-family: 'IBM Plex Mono', monospace; font-size: 11px; outline: none;
+    }
+    .signals-search input:focus { border-color: var(--accent-sun); }
+    .signals-scroll { flex: 1; min-height: 0; overflow-y: auto; padding-bottom: 24px; }
+
+    .section-divider {
+      position: sticky; top: 0; z-index: 4;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 5px 10px; background: #141822;
+      border-bottom: 1px solid var(--border-strong); border-top: 1px solid var(--border-subtle);
+      font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700; color: var(--ink-secondary);
+      text-transform: uppercase;
+    }
+    .event-row {
+      display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 9px;
+      padding: 9px 10px; border-bottom: 1px solid var(--border-subtle);
+      cursor: pointer; transition: background 0.1s;
+    }
+    .event-row:hover { background: rgba(255, 255, 255, 0.06); }
+    .event-row.selected { background: rgba(244, 196, 48, 0.12); box-shadow: inset 3px 0 0 var(--accent-sun); }
+    .event-thumb {
+      width: 52px; height: 68px; object-fit: cover;
+      border: 1px solid var(--border-bright); border-radius: 2px; background: #1A1F2B; display: block;
+    }
+    .tag-pill {
+      display: inline-flex; align-items: center; gap: 3px;
+      padding: 1.5px 5px; border-radius: 2px;
+      font-family: 'IBM Plex Mono', monospace; font-size: 9px; font-weight: 700;
+      color: #08090C;
+    }
+
+    /* =========================================================================
+       BOTTOM SOURCES MARQUEE BAR + MAP CONTROLS + LEGEND
+       ========================================================================= */
+    .bottom-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; height: 36px; z-index: 700;
+      display: flex; align-items: center;
+      background: rgba(9, 10, 14, 0.95);
+      backdrop-filter: blur(12px);
+      border-top: 1.5px solid var(--border-strong);
+      font-family: 'IBM Plex Mono', monospace; font-size: 10.5px;
+    }
+    .bottom-left-ctrl {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 0 10px; height: 100%; flex-shrink: 0;
+      border-right: 1.5px solid var(--border-strong);
+      background: #0D1017;
+    }
+    .sources-marquee-wrap {
+      flex: 1; overflow: hidden; height: 100%; display: flex; align-items: center; position: relative;
+    }
+    .sources-track {
+      display: inline-flex; align-items: center; white-space: nowrap;
+      animation: sourcesScroll 90s linear infinite;
+      will-change: transform;
+    }
+    .sources-marquee-wrap:hover .sources-track { animation-play-state: paused; }
+    @keyframes sourcesScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .src-ticker-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 0 12px; height: 36px;
+      background: none; border: 0; border-right: 1px solid rgba(255,255,255,0.07);
+      color: var(--ink-secondary); font-family: inherit; font-size: 10.5px; cursor: pointer;
+    }
+    .src-ticker-btn:hover { color: #FFF; background: rgba(255,255,255,0.07); }
+    .src-ticker-btn.active { color: var(--accent-sun); font-weight: 700; }
+    .live-green { color: #4ADE80; }
+    .ig-pink { color: #F472B6; }
+
+    /* Weekend Plan Dock */
+    .plan-dock {
+      position: fixed; left: 50%; bottom: 48px; transform: translateX(-50%); z-index: 800;
+      display: flex; align-items: center; gap: 10px; padding: 7px 12px;
+      background: #11141C; border: 2px solid var(--accent-sun); box-shadow: var(--shadow-float);
+      border-radius: 3px;
+    }
+    .plan-dock.hidden { display: none; }
+
+    /* Modals & Toast */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 1500;
+      background: rgba(4, 5, 8, 0.82); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
     .modal-backdrop.hidden { display: none; }
-    .modal-window { width: min(680px, 100%); max-height: 90dvh; display: flex; flex-direction: column; background: var(--bg-surface); border: 2px solid var(--border-strong); box-shadow: var(--shadow-lg); overflow: hidden; }
-    .modal-body { padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
-    .form-input, .form-select { width: 100%; padding: 7px 9px; font-size: 13px; background: var(--bg-input); border: 1.5px solid var(--border-strong); border-radius: 2px; }
-    .toast-banner { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 100; padding: 8px 14px; background: #191815; color: #F4C430; border: 1.5px solid #F4C430; box-shadow: var(--shadow-md); font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 700; }
+    .modal-window {
+      width: min(680px, 100%); max-height: 88vh;
+      display: flex; flex-direction: column;
+      background: var(--bg-panel-solid); border: 2px solid #F2EFE9;
+      box-shadow: var(--shadow-float); border-radius: 3px; overflow: hidden;
+    }
+    .modal-body { overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .form-input, .form-select {
+      width: 100%; padding: 7px 9px;
+      background: #090B0F; color: var(--ink-primary);
+      border: 1.5px solid var(--border-bright); border-radius: 2px;
+      font-family: 'IBM Plex Mono', monospace; font-size: 12px;
+    }
+    .toast-banner {
+      position: fixed; top: 160px; left: 50%; transform: translateX(-50%); z-index: 1600;
+      padding: 7px 14px; background: var(--accent-sun); color: #08090C;
+      border: 2px solid #000; box-shadow: var(--shadow-hard);
+      font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; font-weight: 700;
+    }
     .toast-banner.hidden { display: none; }
 
-    .mobile-toggle { display: none; }
+    /* Legend pill floating bottom-left above bottom bar */
+    .map-legend {
+      position: fixed; left: 54px; bottom: 48px; z-index: 550;
+      display: flex; align-items: center; gap: 10px;
+      padding: 5px 10px;
+      background: rgba(11, 13, 18, 0.88); backdrop-filter: blur(8px);
+      border: 1px solid var(--border-strong); border-radius: 2px;
+      font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--ink-secondary);
+    }
+    .leg-tonight {
+      display: inline-flex; align-items: center; gap: 5px; color: #FF6B6B; font-weight: 700;
+    }
+    .leg-pulse {
+      width: 8px; height: 8px; border-radius: 99px; background: #FF3B30;
+      box-shadow: 0 0 8px #FF3B30; animation: blinkDot 1s infinite;
+    }
+    .leg-future {
+      display: inline-flex; align-items: center; gap: 5px; color: #CBD5E1;
+    }
+    .leg-ring {
+      width: 8px; height: 8px; border-radius: 2px; border: 1.5px solid #3B82F6; background: #0E1016;
+    }
 
-    @media (max-width: 920px) {
-      .workspace { grid-template-columns: 1fr; }
-      .map-pane { border-right: none; }
-      .workspace[data-mobile='map'] .agenda-pane { display: none; }
-      .workspace[data-mobile='list'] .map-pane { display: none; }
-      .brand-sub { display: none; }
-      .mobile-toggle {
-        display: inline-flex; position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 40;
-        background: var(--bg-surface); border: 2px solid var(--border-strong); box-shadow: var(--shadow-md); padding: 3px; gap: 4px;
-      }
-      .flyer-drawer { top: auto; right: 8px; left: 8px; bottom: 8px; width: auto; max-height: 78dvh; z-index: 50; }
-      .map-bottom-hud { bottom: 66px; }
+    @media (max-width: 900px) {
+      .hide-md { display: none !important; }
+      .signals-panel { width: calc(100vw - 20px); right: 10px; top: auto; bottom: 44px; height: 55vh; }
+      .detail-drawer { left: 10px; right: 10px; top: auto; bottom: 44px; width: auto; height: 68vh; }
+      .cursor-preview { display: none !important; }
+      .map-legend { left: 10px; bottom: 46px; }
     }
     @media (max-width: 600px) {
       .hide-xs { display: none !important; }
-      .brand-title { font-size: 15px; }
-      .masthead-top { padding: 7px 10px; }
-      .filter-deck { padding: 6px 10px; }
+      .masthead { padding: 6px 10px; }
+      .brand-title { font-size: 14px; }
+      .weather-pill { font-size: 10px; padding: 3px 7px; }
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="masthead">
-      <div class="masthead-top">
-        <button id="brand-reset" type="button" class="brand-btn">
+  <!-- FULL-SCREEN GRAYSCALE REAL GOOGLE MAP -->
+  <div id="map-canvas" aria-label="Full-screen grayscale Google Map of Los Angeles events"></div>
+
+  <!-- FLOATING TOP HUD -->
+  <header class="top-hud">
+    <div class="masthead">
+      <div class="brand-group">
+        <button id="brand-reset" type="button" class="brand-btn" title="Reset LA Radar view">
           <span class="brand-badge">LA</span>
           <span>
             <span class="brand-title">Sup Tonight LA</span>
-            <span class="brand-sub">LOS ANGELES LIVE HYPE MONITOR // REAL GOOGLE MAPS · FLYERS · WEEKEND PLANS</span>
+            <span class="brand-sub hide-xs">LIVE LOS ANGELES OSINT EVENT RADAR · GRAYSCALE GOOGLE MAPS</span>
           </span>
         </button>
 
-        <nav class="masthead-actions">
-          <button id="btn-sources" type="button" class="r-btn r-btn-sm hide-xs">Sources (26)</button>
-          <button id="btn-sample-plan" type="button" class="r-btn r-btn-sm hide-xs">★ Sample Plan</button>
-          <button id="btn-drop-event" type="button" class="r-btn r-btn-primary r-btn-sm">+ Drop Event</button>
-          <button id="btn-theme" type="button" class="r-btn r-btn-sm" aria-label="Toggle Day or Night Mode">☾ <span class="hide-xs">Night</span></button>
-        </nav>
-      </div>
-
-      <div class="dispatch-strip">
-        <div class="dispatch-left">
-          <span class="live-dot"></span>
-          <strong id="hype-index" style="color: var(--ink-primary);">LA HYPE INDEX: 80/100</strong>
-          <span>·</span>
-          <span id="critical-count" style="color: #DC2626; font-weight: 700;">4 CRITICAL (90+)</span>
-          <span>·</span>
-          <span id="hot-zones">HOT ZONES: DTLA (96) · HOLLYWOOD (94) · EASTSIDE (92)</span>
-        </div>
-        <div class="dispatch-left">
-          <span id="tracked-nodes">LOADING LIVE LA FEED…</span>
-          <span class="hide-xs">·</span>
-          <span id="live-sync-meta" class="hide-xs">LIVE FEED: RA · LUMA · TIME OUT · OMR</span>
-          <span>·</span>
-          <button id="btn-share-view" type="button" style="background:none;border:0;color:var(--link-blue);text-decoration:underline;cursor:pointer;font-family:inherit;font-size:inherit;font-weight:700;">Copy View Link</button>
+        <!-- LIVE LA WEATHER AT TOP -->
+        <div id="weather-pill" class="weather-pill" title="Live Los Angeles weather via Open-Meteo">
+          <span id="wx-icon">☾</span>
+          <span id="wx-temp" class="weather-temp">--°F</span>
+          <span id="wx-cond">LOS ANGELES</span>
+          <span class="weather-sep hide-md">·</span>
+          <span id="wx-wind" class="hide-md">WIND -- MPH</span>
+          <span class="weather-sep hide-xs">·</span>
+          <span id="la-clock" class="hide-xs">--:-- PT</span>
         </div>
       </div>
 
-      <div class="filter-deck">
-        <div class="filter-row">
-          <span class="filter-label">WHEN:</span>
-          <div id="day-strip" style="display:flex;gap:6px;"></div>
-          <span class="filter-divider"></span>
-          <span class="filter-label">HYPE:</span>
-          <div id="hype-strip" style="display:flex;gap:6px;"></div>
-        </div>
-        <div class="filter-row">
-          <span class="filter-label">AREA:</span>
-          <div id="hood-strip" style="display:flex;gap:6px;"></div>
-          <span class="filter-divider"></span>
-          <span class="filter-label">VIBE:</span>
-          <div id="cat-strip" style="display:flex;gap:6px;"></div>
-        </div>
+      <div class="masthead-actions">
+        <button id="btn-toggle-filters" type="button" class="r-btn r-btn-sm">Filters ▾</button>
+        <button id="btn-toggle-list" type="button" class="r-btn r-btn-sm r-btn-active">Signals (<span id="hdr-count">0</span>)</button>
+        <button id="btn-sample-plan" type="button" class="r-btn r-btn-sm hide-md">★ Sample Plan</button>
+        <button id="btn-drop-event" type="button" class="r-btn r-btn-red r-btn-sm">+ Drop</button>
       </div>
-    </header>
-
-    <main id="workspace" class="workspace" data-mobile="map">
-      <section class="map-pane" aria-label="Google Maps Los Angeles Events">
-        <div id="gmaps-sdk-container" class="map-canvas" style="display:none;"></div>
-        <iframe
-          id="gmaps-embed"
-          title="Google Maps — Los Angeles"
-          class="map-canvas"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          allowfullscreen
-        ></iframe>
-
-        <div class="map-bottom-hud">
-          <span id="map-hud-pill" class="hud-pill">ALL LA | 14 SIGNALS</span>
-          <button id="layer-streets" type="button" class="r-btn r-btn-sm r-btn-active">Streets</button>
-          <button id="layer-sat" type="button" class="r-btn r-btn-sm">Satellite</button>
-          <button id="btn-gmaps-key" type="button" class="r-btn r-btn-sm">+ Multi-Pin API Key</button>
-        </div>
-
-        <form id="gmaps-key-form" class="gmaps-key-popover" style="display:none;">
-          <div class="mono" style="font-size:11px;font-weight:700;">UNLOCK MULTI-PIN OSINT SONAR ON GOOGLE MAPS</div>
-          <p style="font-size:11.5px;color:var(--ink-secondary);">
-            Real Google Maps Embed is active now. Paste a Google Maps JS API key below (stored only in your browser) to overlay all pulsing OSINT hype pins simultaneously.
-          </p>
-          <input id="gmaps-key-input" type="password" class="form-input" placeholder="AIzaSy..." />
-          <div style="display:flex;justify-content:space-between;gap:6px;">
-            <button id="btn-key-close" type="button" class="r-btn r-btn-sm">Close</button>
-            <button type="submit" class="r-btn r-btn-primary r-btn-sm">Load Google Maps JS</button>
-          </div>
-        </form>
-
-        <aside id="flyer-drawer" class="flyer-drawer hidden"></aside>
-      </section>
-
-      <section class="agenda-pane" aria-label="LA Event Signals">
-        <div class="agenda-header">
-          <span id="bulletin-title" class="agenda-title">SIGNALS · ALL LA</span>
-          <div style="display:flex;gap:5px;">
-            <button id="sort-hype" type="button" class="r-btn r-btn-sm r-btn-active">Hype ↓</button>
-            <button id="sort-date" type="button" class="r-btn r-btn-sm">Date</button>
-          </div>
-        </div>
-        <div class="agenda-search-wrap">
-          <input id="search-input" type="search" class="agenda-search-input" placeholder="Search venue, vibe, Time Out, RA, Partiful, Luma..." />
-        </div>
-        <div id="agenda-list" class="agenda-scroll"></div>
-      </section>
-    </main>
-
-    <div id="mobile-toggle" class="mobile-toggle">
-      <button id="mob-map" type="button" class="r-btn r-btn-sm r-btn-active">Google Map</button>
-      <button id="mob-list" type="button" class="r-btn r-btn-sm">Signals (14)</button>
     </div>
 
-    <div id="plan-dock" class="shortlist-dock hidden">
-      <span id="plan-dock-label" class="mono" style="font-size:12px;font-weight:700;">0 EVENTS IN PLAN</span>
-      <button id="btn-open-plan" type="button" class="r-btn r-btn-primary r-btn-sm">Share Weekend Plan →</button>
+    <!-- CONTINUOUS EDITORIAL EVENT NAME TICKER -->
+    <div class="editorial-ticker" aria-label="Live Los Angeles Events Editorial Ticker">
+      <div class="ticker-badge">
+        <span class="ticker-dot"></span>
+        <span id="ticker-label">LA WIRE</span>
+      </div>
+      <div class="ticker-viewport">
+        <div id="editorial-ticker-track" class="ticker-track">
+          <span class="ticker-item">SYNCING LIVE LOS ANGELES FEEDS (RA · 19HZ · LUMA · TIME OUT · VIDIOTS · CURATE LA)…</span>
+        </div>
+      </div>
     </div>
 
-    <div id="modal-root" class="modal-backdrop hidden"></div>
-    <div id="toast" class="toast-banner hidden"></div>
+    <!-- SPECIFIC EVENT TYPE + WHEN + AREA FILTER DECK -->
+    <div id="filter-bar" class="filter-bar">
+      <div class="filter-row">
+        <span class="filter-label">TYPE:</span>
+        <div id="cat-strip" style="display:flex;gap:5px;"></div>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">WHEN:</span>
+        <div id="day-strip" style="display:flex;gap:5px;"></div>
+        <span class="filter-sep"></span>
+        <span class="filter-label">AREA:</span>
+        <div id="hood-strip" style="display:flex;gap:5px;"></div>
+        <span class="filter-sep"></span>
+        <span class="filter-label">HYPE:</span>
+        <div id="hype-strip" style="display:flex;gap:5px;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- TONIGHT vs FUTURE MAP LEGEND -->
+  <div class="map-legend">
+    <span class="leg-tonight"><span class="leg-pulse"></span>PULSING = HAPPENING TONIGHT</span>
+    <span style="color:var(--border-bright);">|</span>
+    <span class="leg-future"><span class="leg-ring"></span>OUTLINED = UPCOMING (THU–NEXT WK)</span>
+    <span class="hide-md" style="color:var(--border-bright);">|</span>
+    <span id="legend-stats" class="hide-md">HOVER ANY PIN FOR LIVE PREVIEW</span>
   </div>
+
+  <!-- CURSOR-ANCHORED HOVER PREVIEW CARD -->
+  <div id="cursor-preview" class="cursor-preview" aria-hidden="true"></div>
+
+  <!-- CLICK-LOCKED FULL DETAIL DOSSIER DRAWER -->
+  <aside id="detail-drawer" class="detail-drawer hidden" aria-label="Event Full Dossier"></aside>
+
+  <!-- COLLAPSIBLE FLOATING RIGHT SIGNALS PANEL -->
+  <aside id="signals-panel" class="signals-panel" aria-label="LA Event Signals">
+    <div class="signals-header">
+      <div style="display:flex;align-items:center;gap:6px;">
+        <span class="mono" id="panel-title" style="font-size:11px;font-weight:700;color:var(--accent-sun);">LA SIGNALS</span>
+        <span class="mono" id="panel-tonight-badge" style="font-size:9.5px;padding:1px 5px;background:#FF3B30;color:#FFF;font-weight:700;border-radius:2px;">0 TONIGHT</span>
+      </div>
+      <div style="display:flex;gap:4px;">
+        <button id="sort-tonight" type="button" class="r-btn r-btn-sm r-btn-active" title="Tonight first, then highest hype">Live</button>
+        <button id="sort-hype" type="button" class="r-btn r-btn-sm">Hype ↓</button>
+        <button id="sort-date" type="button" class="r-btn r-btn-sm">Date</button>
+        <button id="btn-close-panel" type="button" class="r-btn r-btn-sm" title="Collapse drawer for full-screen map">✕</button>
+      </div>
+    </div>
+    <div class="signals-search">
+      <input id="search-input" type="search" placeholder="Search artist, venue, 35mm, gallery, RA, Luma, IG..." />
+    </div>
+    <div id="signals-list" class="signals-scroll"></div>
+  </aside>
+
+  <!-- WEEKEND PLAN DOCK -->
+  <div id="plan-dock" class="plan-dock hidden">
+    <span id="plan-dock-label" class="mono" style="font-size:11.5px;font-weight:700;">0 EVENTS IN PLAN</span>
+    <button id="btn-open-plan" type="button" class="r-btn r-btn-sun r-btn-sm">Share Weekend Plan →</button>
+  </div>
+
+  <!-- BOTTOM SOURCES TICKER + MAP LAYER CONTROLS -->
+  <footer class="bottom-bar" aria-label="Live Sources & Map Controls">
+    <div class="bottom-left-ctrl">
+      <button id="layer-streets" type="button" class="r-btn r-btn-sm r-btn-active">Grayscale Map</button>
+      <button id="layer-sat" type="button" class="r-btn r-btn-sm">Grayscale Sat</button>
+      <button id="btn-sources" type="button" class="r-btn r-btn-sm">All Sources (<span id="src-count">28</span>)</button>
+      <button id="btn-clear-src" type="button" class="r-btn r-btn-sun r-btn-sm" style="display:none;">Clear Source ✕</button>
+    </div>
+    <div class="sources-marquee-wrap" title="Click any source to filter the map — hover to pause">
+      <div id="sources-ticker-track" class="sources-track"></div>
+    </div>
+  </footer>
+
+  <!-- MODAL & TOAST -->
+  <div id="modal-root" class="modal-backdrop hidden"></div>
+  <div id="toast" class="toast-banner hidden"></div>
 
   <script>
     (() => {
+      // =======================================================================
+      // 8 SPECIFIC, DISTINCT LOS ANGELES EVENT CATEGORIES
+      // =======================================================================
       const CATEGORIES = {
-        nightlife: { label: 'Nightlife & Parties', short: 'Nightlife', code: 'NITE', light: '#D9381E', dark: '#FF5A36' },
-        concerts:  { label: 'Concerts',            short: 'Concerts',  code: 'LIVE', light: '#0047AB', dark: '#4EA3FF' },
-        art_film:  { label: 'Art & Film',          short: 'Art & Film',code: 'ARTS', light: '#0F766E', dark: '#2DD4BF' },
-        daytime:   { label: 'Day Events',          short: 'Day Events',code: 'DAY',  light: '#B45309', dark: '#F59E0B' },
-        meetups:   { label: 'Meetups & Pop-Ups',   short: 'Meetups',   code: 'HANG', light: '#2E6F2D', dark: '#4ADE80' },
+        warehouse:    { label: 'Warehouse & Club',     short: 'Warehouse',   icon: '⚡', color: '#FF3B30' },
+        live_music:   { label: 'Live Music & Indie',   short: 'Live Music',  icon: '🎸', color: '#3B82F6' },
+        comedy:       { label: 'Comedy & Variety',     short: 'Comedy',      icon: '🎭', color: '#EC4899' },
+        film:         { label: '35mm & Film',          short: '35mm Film',   icon: '🎞️', color: '#F59E0B' },
+        art_gallery:  { label: 'Art & Galleries',      short: 'Galleries',   icon: '🖼️', color: '#06B6D4' },
+        food_drink:   { label: 'Food, Wine & Markets', short: 'Food & Wine', icon: '🍷', color: '#F97316' },
+        party_social: { label: 'Parties & Mixers',     short: 'Parties',     icon: '🪩', color: '#A3E635' },
+        outdoors:     { label: 'Daytime & Outdoors',   short: 'Outdoors',    icon: '🌴', color: '#10B981' },
       };
 
       const HYPE_META = {
-        critical: { label: 'CRITICAL / PACKED', short: 'CRITICAL', code: 'LVL-5', color: '#DC2626', ring: 'rgba(220,38,38,0.42)', bars: 5 },
-        high:     { label: 'HIGH SIGNAL / BUZZING', short: 'HOT',  code: 'LVL-4', color: '#EA580C', ring: 'rgba(234,88,12,0.36)', bars: 4 },
-        elevated: { label: 'ELEVATED / SOLID',  short: 'WARM',     code: 'LVL-3', color: '#CA8A04', ring: 'rgba(202,138,4,0.32)', bars: 3 },
-        lowkey:   { label: 'LOW-KEY / CHILL',   short: 'CHILL',    code: 'LVL-2', color: '#15803D', ring: 'rgba(21,128,61,0.28)', bars: 2 },
+        critical: { label: 'CRITICAL / PACKED', short: 'CRIT',  code: 'LVL-5', color: '#EF4444', bars: 5 },
+        high:     { label: 'HIGH SIGNAL / HOT', short: 'HOT',   code: 'LVL-4', color: '#F97316', bars: 4 },
+        elevated: { label: 'ELEVATED / SOLID',  short: 'WARM',  code: 'LVL-3', color: '#EAB308', bars: 3 },
+        lowkey:   { label: 'LOW-KEY / CHILL',   short: 'CHILL', code: 'LVL-2', color: '#22C55E', bars: 2 },
       };
 
       const NEIGHBORHOODS = [
-        { id: 'all',       label: 'All LA',               short: 'All LA',      lat: 34.062, lng: -118.335, z: 11 },
-        { id: 'eastside',  label: 'Eastside',             short: 'Eastside',    lat: 34.092, lng: -118.268, z: 13 },
-        { id: 'nela',      label: 'NELA',                 short: 'NELA',        lat: 34.124, lng: -118.198, z: 13 },
-        { id: 'dtla',      label: 'DTLA & Arts District', short: 'DTLA',        lat: 34.044, lng: -118.238, z: 14 },
-        { id: 'hollywood', label: 'Hollywood & WeHo',     short: 'Hollywood',   lat: 34.094, lng: -118.340, z: 13 },
-        { id: 'midcity',   label: 'Mid-City & K-Town',    short: 'K-Town / Mid',lat: 34.048, lng: -118.316, z: 13 },
-        { id: 'westside',  label: 'Westside',             short: 'Westside',    lat: 34.008, lng: -118.445, z: 12 },
+        { id: 'all',       label: 'All LA',               short: 'All LA',    lat: 34.062, lng: -118.315, z: 11 },
+        { id: 'eastside',  label: 'Eastside',             short: 'Eastside',  lat: 34.088, lng: -118.268, z: 13 },
+        { id: 'nela',      label: 'NELA & Eagle Rock',    short: 'NELA',      lat: 34.122, lng: -118.202, z: 13 },
+        { id: 'dtla',      label: 'DTLA & Arts District', short: 'DTLA',      lat: 34.043, lng: -118.242, z: 14 },
+        { id: 'hollywood', label: 'Hollywood & WeHo',     short: 'Hollywood', lat: 34.094, lng: -118.342, z: 13 },
+        { id: 'midcity',   label: 'K-Town & Mid-City',    short: 'Mid-City',  lat: 34.054, lng: -118.305, z: 13 },
+        { id: 'westside',  label: 'Westside & Venice',    short: 'Westside',  lat: 34.010, lng: -118.452, z: 12 },
       ];
 
       const TRACKED_SOURCES = [
-        { kind: 'Aggregators', name: 'Time Out Los Angeles', handle: '@timeoutla', url: 'https://www.timeout.com/los-angeles/things-to-do/things-to-do-in-la-this-weekend', focus: 'Weekend roundups, seasonal pop-ups, markets, museums & citywide openings.' },
-        { kind: 'Aggregators', name: 'Resident Advisor (LA)', handle: '@resident_advisor', url: 'https://ra.co/events/us/losangeles', focus: 'Underground DTLA warehouses, house/techno/disco DJ sets & TBA afters.' },
-        { kind: 'Aggregators', name: 'Partiful', url: 'https://partiful.com/', focus: 'Friend-hosted rooftops, wine patios, creative mixers & pop-up parties.' },
-        { kind: 'Aggregators', name: 'Luma LA', url: 'https://lu.ma/la', focus: 'Supper clubs, run clubs, design/tech mixers, art talks & daytime hangs.' },
-        { kind: 'Aggregators', name: 'Oh My Rockness LA', url: 'https://losangeles.ohmyrockness.com/', focus: 'Definitive LA indie concert calendar across Eastside, NELA & Westside.' },
-        { kind: 'Aggregators', name: 'Restless Nites', handle: '@restlessnites', url: 'https://restlessnites.com/', focus: 'Curated LA indie nightlife guide, DJ lineups & underground ticketing.' },
-        { kind: 'Aggregators', name: 'Curate LA', handle: '@curate.la', url: 'https://curate.la/', focus: 'Nightly gallery openings, exhibitions & alternative art spaces across LA.' },
-        { kind: 'Aggregators', name: '19hz.info (SoCal)', url: 'https://19hz.info/', focus: 'Exhaustive underground electronic & warehouse event tracker.' },
-        { kind: 'Aggregators', name: 'DICE LA', url: 'https://dice.fm/', focus: 'Indie concerts, alt-comedy, listening rooms & curated club tickets.' },
-        { kind: 'LA Instagram Accounts', name: 'Midnight Lovers', handle: '@midnightloversla', url: 'https://www.instagram.com/midnightloversla/', focus: 'Cult DTLA warehouse/courtyard house & disco soirées (TBA locations).' },
-        { kind: 'LA Instagram Accounts', name: 'A Club Called Rhonda', handle: '@rhondaintl', url: 'https://www.instagram.com/rhondaintl/', focus: 'Iconic LA queer-friendly disco & house party series.' },
-        { kind: 'LA Instagram Accounts', name: 'Lights Down Low', handle: '@lights_down_low', url: 'https://www.instagram.com/lights_down_low/', focus: 'Underground LA electronic parties & international guest DJs.' },
-        { kind: 'LA Instagram Accounts', name: 'Into The Woods LA', handle: '@intothewoodsla', url: 'https://www.instagram.com/intothewoodsla/', focus: 'Deep house & melodic techno parties in raw DTLA spaces.' },
-        { kind: 'LA Instagram Accounts', name: 'Pangea Sound', handle: '@pangeasound', url: 'https://www.instagram.com/pangeasound/', focus: 'Global dance, Afrobeats, baile funk & rooftop vinyl parties.' },
-        { kind: 'LA Instagram Accounts', name: 'Brownies & Lemonade', handle: '@browniesandlemonade', url: 'https://www.instagram.com/browniesandlemonade/', focus: 'Surprise pop-up electronic & bass shows with unannounced guests.' },
-        { kind: 'LA Instagram Accounts', name: 'Revival Hub LA', handle: '@revivalhubla', url: 'https://www.instagram.com/revivalhubla/', focus: 'LA’s Screen Slate — daily 35mm & repertory screenings across Vidiots, Vista & New Bev.' },
-        { kind: 'LA Instagram Accounts', name: 'L.A. TACO', handle: '@lataco', url: 'https://www.instagram.com/lataco/', focus: 'Street-food pop-ups, neighborhood block parties & underground markets.' },
-        { kind: 'LA Instagram Accounts', name: 'Homage Brewing', handle: '@homagebrewing', url: 'https://www.instagram.com/homagebrewing/', focus: 'Chinatown natural wine/beer patio with vinyl DJ takeovers & food pop-ups.' },
+        { kind: 'Live Auto-Feeds', name: 'Resident Advisor', filterKey: 'Resident Advisor', handle: '@resident_advisor', url: 'https://ra.co/events/us/losangeles', focus: 'DTLA warehouses, underground techno/house/DnB & real attending telemetry.' },
+        { kind: 'Live Auto-Feeds', name: '19hz.info SoCal', filterKey: '19hz.info', handle: '@restlessnites', url: 'https://19hz.info/eventlisting_LosAngeles.php', focus: '500+ live LA electronic, club, bass & indie nights with age & ticket tiers.' },
+        { kind: 'Live Auto-Feeds', name: 'Luma LA', filterKey: 'Luma', url: 'https://lu.ma/la', focus: 'Launch parties, fashion/art mixers, supper clubs & creative pop-ups.' },
+        { kind: 'Live Auto-Feeds', name: 'Time Out LA', filterKey: 'Time Out LA', handle: '@timeoutla', url: 'https://www.timeout.com/los-angeles/things-to-do/things-to-do-in-la-this-weekend', focus: 'Weekend roundups, holiday markets, parades & citywide happenings.' },
+        { kind: 'Live Auto-Feeds', name: 'Vidiots Foundation', filterKey: 'Vidiots', handle: '@vidiots', url: 'https://vidiotsfoundation.org/coming-soon/', focus: 'Archival 35mm prints & 4K repertory cinema at Eagle Theatre.' },
+        { kind: 'Live Auto-Feeds', name: 'Curate LA', filterKey: 'Curate LA', handle: '@curate.la', url: 'https://curate.la/', focus: 'Nightly gallery opening receptions & independent LA art spaces.' },
+        { kind: 'Live Auto-Feeds', name: 'Oh My Rockness LA', filterKey: 'Oh My Rockness', handle: '@ohmyrockness', url: 'https://losangeles.ohmyrockness.com/', focus: 'Definitive LA indie rock, shoegaze & psych live music calendar.' },
+        { kind: 'LA Instagram Accounts', name: 'A Club Called Rhonda', handle: '@rhondaintl', url: 'https://www.instagram.com/rhondaintl/', focus: 'Iconic LA disco & house party institution.' },
+        { kind: 'LA Instagram Accounts', name: 'Midnight Lovers', handle: '@midnightloversla', url: 'https://www.instagram.com/midnightloversla/', focus: 'Cult DTLA underground house/disco warehouse nights.' },
+        { kind: 'LA Instagram Accounts', name: 'INCOGNITO LA', handle: '@incognito_la', url: 'https://www.instagram.com/incognito_la/', focus: 'DTLA warehouse techno, DnB & international selectors.' },
+        { kind: 'LA Instagram Accounts', name: '6AM / WORK', handle: '@6amgroup', url: 'https://www.instagram.com/6amgroup/', focus: 'Industrial DTLA techno marathons & warehouse invites.' },
+        { kind: 'LA Instagram Accounts', name: 'Revival Hub LA', handle: '@revivalhubla', url: 'https://www.instagram.com/revivalhubla/', focus: 'Daily 35mm & repertory screenings across Vidiots, Vista & New Bev.' },
+        { kind: 'LA Instagram Accounts', name: '2220 Arts + Archives', handle: '@2220arts', url: 'https://www.instagram.com/2220arts/', focus: '16mm experimental cinema, ambient live sets & lectures.' },
+        { kind: 'LA Instagram Accounts', name: 'Lights Down Low', handle: '@lights_down_low', url: 'https://www.instagram.com/lights_down_low/', focus: 'Underground LA club nights & guest international DJs.' },
+        { kind: 'LA Instagram Accounts', name: 'Into The Woods LA', handle: '@intothewoodsla', url: 'https://www.instagram.com/intothewoodsla/', focus: 'Deep house & melodic techno in raw DTLA spaces.' },
+        { kind: 'LA Instagram Accounts', name: 'Brownies & Lemonade', handle: '@browniesandlemonade', url: 'https://www.instagram.com/browniesandlemonade/', focus: 'Secret lineup electronic pop-ups across LA.' },
         { kind: 'LA Instagram Accounts', name: 'Smorgasburg LA', handle: '@smorgasburgla', url: 'https://www.instagram.com/smorgasburgla/', focus: 'Sunday ROW DTLA food incubator market & vinyl courtyard.' },
-        { kind: 'LA Instagram Accounts', name: 'Agora Records', handle: '@agorarecords', url: 'https://www.instagram.com/agorarecords/', focus: 'Record shop + gallery hosting in-store DJ sets & back-warehouse afters.' },
-        { kind: 'Substacks & Venues', name: 'LA Happenings (Camber)', handle: '@camberplaces', url: 'https://camberplaces.substack.com/s/la-happenings', focus: 'Tuesday weekly roundup of LA pop-ups, chef collabs & weekend markets.' },
-        { kind: 'Substacks & Venues', name: 'Verci Los Angeles', url: 'https://vercilosangeles.substack.com/', focus: 'Events for the creative & curious — potlucks, art hangs & listening rooms.' },
-        { kind: 'Substacks & Venues', name: 'Preoccupied LA', url: 'https://preoccupiedla.substack.com/', focus: 'Weekly LA social calendar across Eastside, DTLA & Westside.' },
-        { kind: 'Substacks & Venues', name: 'Lodge Room', handle: '@lodgeroom', url: 'https://www.lodgeroomhlp.com/', focus: 'Premier Highland Park indie rock & post-punk live room.' },
-        { kind: 'Substacks & Venues', name: 'Zebulon', handle: '@zebulonla', url: 'https://zebulonla.com/', focus: 'Frogtown experimental music, indie bands, late DJs & patio hangs.' },
-        { kind: 'Substacks & Venues', name: 'Dynasty Typewriter', handle: '@dynastytypewriter', url: 'https://www.dynastytypewriter.com/', focus: 'Westlake alt-comedy & secret drop-in headliner variety theater.' },
+        { kind: 'LA Instagram Accounts', name: 'L.A. TACO', handle: '@lataco', url: 'https://www.instagram.com/lataco/', focus: 'Street-food pop-ups, block parties & neighborhood markets.' },
+        { kind: 'LA Instagram Accounts', name: 'Homage Brewing', handle: '@homagebrewing', url: 'https://www.instagram.com/homagebrewing/', focus: 'Chinatown natural wine/beer patio & DJ takeovers.' },
+        { kind: 'Substacks & Venues', name: 'LA Happenings (Camber)', handle: '@camberplaces', url: 'https://camberplaces.substack.com/s/la-happenings', focus: 'Weekly LA pop-ups, chef collabs & weekend markets.' },
+        { kind: 'Substacks & Venues', name: 'Verci Los Angeles', url: 'https://vercilosangeles.substack.com/', focus: 'Creative potlucks, art hangs & listening rooms.' },
+        { kind: 'Substacks & Venues', name: 'Partiful LA', url: 'https://partiful.com/', focus: 'Friend-hosted rooftops, wine patios & secret parties.' },
+        { kind: 'Substacks & Venues', name: 'DICE LA', filterKey: 'Dice', url: 'https://dice.fm/', focus: 'Indie concerts, alt-comedy & curated club ticketing.' },
+        { kind: 'Substacks & Venues', name: 'Lodge Room', handle: '@lodgeroom', url: 'https://www.lodgeroomhlp.com/', focus: 'Highland Park indie rock & psych live hall.' },
+        { kind: 'Substacks & Venues', name: 'Dynasty Typewriter', handle: '@dynastytypewriter', url: 'https://www.dynastytypewriter.com/', focus: 'Westlake alt-comedy & secret drop-in headliners.' },
+        { kind: 'Substacks & Venues', name: 'Zebulon', handle: '@zebulonla', url: 'https://zebulonla.com/', focus: 'Frogtown live bands, experimental nights & patio hangs.' },
+        { kind: 'Substacks & Venues', name: 'Blue Note LA', handle: '@bluenotela', url: 'https://www.bluenotejazz.com/la/', focus: 'Hollywood flagship jazz residencies & late shows.' },
+        { kind: 'Substacks & Venues', name: 'Restless Nites', handle: '@restlessnites', url: 'https://restlessnites.com/', focus: 'Curated LA indie nightlife & underground calendar.' },
       ];
 
+      // =======================================================================
+      // LA PACIFIC TIME HELPERS (ALWAYS AMERICA/LOS_ANGELES)
+      // =======================================================================
       const LA_TZ = 'America/Los_Angeles';
       const now = new Date();
-      function laDateParts(dt) {
+      function laParts(dt) {
         const parts = new Intl.DateTimeFormat('en-US', {
           timeZone: LA_TZ, weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit', hour: 'numeric', minute: '2-digit', hour12: true,
         }).formatToParts(dt);
-        const get = (t) => parts.find(p => p.type === t)?.value || '';
-        return { weekday: get('weekday'), year: Number(get('year')), month: Number(get('month')), day: Number(get('day')), hour: get('hour'), minute: get('minute'), dayPeriod: get('dayPeriod') };
+        const g = (t) => parts.find(p => p.type === t)?.value || '';
+        return { weekday: g('weekday'), year: Number(g('year')), month: Number(g('month')), day: Number(g('day')) };
       }
-      const LA_DAYS = { Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, Sat: 5, Sun: 6 };
-      const nowLa = laDateParts(now);
-      const daysSinceMon = LA_DAYS[nowLa.weekday] ?? 0;
+      const LA_DOW = { Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, Sat: 5, Sun: 6 };
+      const nowLa = laParts(now);
+      const daysSinceMon = LA_DOW[nowLa.weekday] ?? 0;
       const monUtc = Date.UTC(nowLa.year, nowLa.month - 1, nowLa.day - daysSinceMon, 20, 0, 0);
       function dateOffset(offsetDays, h24 = 12, m = 0) {
         return new Date(monUtc + offsetDays * 86400000 + (h24 - 12) * 3600000 + m * 60000);
       }
       const laDayFmt = new Intl.DateTimeFormat('en-US', { timeZone: LA_TZ, weekday: 'short', month: 'short', day: 'numeric' });
+      const laShortDowFmt = new Intl.DateTimeFormat('en-US', { timeZone: LA_TZ, weekday: 'short' });
       const laTimeFmt = new Intl.DateTimeFormat('en-US', { timeZone: LA_TZ, hour: 'numeric', minute: '2-digit', hour12: true });
       function fmtDay(dt) { return laDayFmt.format(dt).replace(',', ''); }
+      function fmtShortDow(dt) { return laShortDowFmt.format(dt).toUpperCase(); }
       function fmtTime(dt) { return laTimeFmt.format(dt).replace(':00 ', ' '); }
       function dayKey(dt) {
         const shifted = new Date(dt.getTime() - 4 * 3600 * 1000);
-        const p = laDateParts(shifted);
+        const p = laParts(shifted);
         return `${p.year}-${String(p.month).padStart(2, '0')}-${String(p.day).padStart(2, '0')}`;
       }
+      const TODAY_KEY = dayKey(now);
+      function isTonight(ev) { return dayKey(ev.start) === TODAY_KEY; }
 
       function esc(str = '') {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       }
 
       const FALLBACK_FLYERS = {
-        nightlife: './flyers/dtla-warehouse.jpg',
-        concerts: './flyers/lodge-room.jpg',
-        art_film: './flyers/arts-gallery.jpg',
-        daytime: './flyers/echo-flea.jpg',
-        meetups: './flyers/wine-patio.jpg',
+        warehouse: './flyers/dtla-warehouse.jpg',
+        live_music: './flyers/lodge-room.jpg',
+        comedy: './flyers/dynasty-comedy.jpg',
+        film: './flyers/vidiots-35mm.jpg',
+        art_gallery: './flyers/arts-gallery.jpg',
+        food_drink: './flyers/wine-patio.jpg',
+        party_social: './flyers/hollywood-disco.jpg',
+        outdoors: './flyers/echo-flea.jpg',
       };
-      function fallbackFlyer(cat) {
-        return FALLBACK_FLYERS[cat] || './flyers/dtla-warehouse.jpg';
-      }
+      function fallbackFlyer(cat) { return FALLBACK_FLYERS[cat] || './flyers/dtla-warehouse.jpg'; }
 
       function normalizeEvent(raw) {
         const h = raw.hype || {};
+        const cat = CATEGORIES[raw.category] ? raw.category : 'warehouse';
         return {
           ...raw,
+          category: cat,
           start: new Date(raw.startIso || raw.start),
+          end: raw.endIso ? new Date(raw.endIso) : null,
           tags: Array.isArray(raw.tags) ? raw.tags : [],
-          flyerUrl: raw.flyerUrl || fallbackFlyer(raw.category),
+          lineup: Array.isArray(raw.lineup) ? raw.lineup : [],
+          sources: Array.isArray(raw.sources) && raw.sources.length
+            ? raw.sources
+            : [{ name: raw.source || 'Listing', url: raw.parentUrl || '#', kind: 'primary' }],
+          flyerUrl: raw.flyerUrl || fallbackFlyer(cat),
           hype: {
             score: Number(h.score) || 70,
             tier: h.tier || ((Number(h.score) || 70) >= 90 ? 'critical' : (Number(h.score) || 70) >= 75 ? 'high' : 'elevated'),
@@ -509,72 +881,160 @@
         };
       }
 
+      // =======================================================================
+      // APPLICATION STATE
+      // =======================================================================
       let events = [];
       let feedMeta = null;
-      let isLoadingEvents = true;
-
-      function buildSampleShortlist() {
-        const preferred = [
-          'ra-incognito-x-metalheadz-goldie-photek-drs-diverge-2536179',
-          'ra-a-club-called-rhonda-with-arlo-parks-drama-gabriels-more-2572091',
-          'timeout-unique-los-angeles-holiday-market',
-          'allah-las-lodge-room-highland-park',
-        ];
-        const found = preferred.filter((slug) => events.some((e) => e.slug === slug));
-        const slugs = found.length >= 2
-          ? found
-          : events.slice(0, 4).map((e) => e.slug);
-        return {
-          title: 'This Weekend in LA — Live Moves',
-          creatorName: 'Eric',
-          note: 'Real live LA picks pulled from Resident Advisor, Time Out LA, Luma & Oh My Rockness. Drop your vote below!',
-          eventSlugs: slugs,
-          rsvps: slugs.slice(0, 3).map((slug, idx) => ({
-            name: ['Maya', 'Devon', 'Sam'][idx] || 'Alex',
-            eventSlug: slug,
-            status: idx < 2 ? 'in' : 'maybe',
-          })),
-        };
-      }
+      let isLoading = true;
 
       const state = {
-        theme: 'light',
-        mapLayer: 'roadmap',
-        gmapsKey: '',
-        sdkLoaded: false,
-        dayFilter: 'weekend',
+        dayFilter: 'live_weekend', // Tonight + Thu–Sun so Tonight pulsing cues + Weekend future pins shine side by side
         neighborhood: 'all',
         category: 'all',
+        sourceFilter: 'all',
         minHype: 0,
-        sortBy: 'hype',
+        sortBy: 'tonight', // tonight | hype | date
         search: '',
         selectedId: null,
+        hoveredId: null,
+        panelOpen: window.innerWidth > 900,
+        filtersOpen: true,
+        mapLayer: 'streets',
         plannedSlugs: [],
-        mobileView: 'map',
       };
 
-      // Restore saved preferences
       try {
-        const savedTheme = localStorage.getItem('suptonight-theme');
-        if (savedTheme === 'dark' || savedTheme === 'light') {
-          state.theme = savedTheme;
-          document.documentElement.dataset.theme = savedTheme;
-        }
         const savedPlan = JSON.parse(localStorage.getItem('suptonight-plan') || '[]');
         if (Array.isArray(savedPlan)) state.plannedSlugs = savedPlan;
-        const savedKey = localStorage.getItem('suptonight-gmaps-key');
-        if (savedKey) state.gmapsKey = savedKey;
       } catch {}
 
-      let gMap = null;
-      let gOverlays = [];
+      // =======================================================================
+      // FULL-SCREEN GRAYSCALE GOOGLE MAPS ENGINE (LEAFLET + OFFICIAL GOOGLE TILES)
+      // =======================================================================
+      const mapEl = document.getElementById('map-canvas');
+      const map = L.map('map-canvas', {
+        center: [34.062, -118.305],
+        zoom: 12,
+        zoomControl: false,
+        preferCanvas: false,
+      });
+      L.control.zoom({ position: 'bottomleft' }).addTo(map);
 
-      const embedEl = document.getElementById('gmaps-embed');
-      const sdkEl = document.getElementById('gmaps-sdk-container');
-      const flyerDrawer = document.getElementById('flyer-drawer');
-      const agendaList = document.getElementById('agenda-list');
-      const modalRoot = document.getElementById('modal-root');
+      const googleStreets = L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+        subdomains: ['0', '1', '2', '3'],
+        maxZoom: 19,
+        attribution: 'Map data &copy; Google · Sup Tonight LA',
+      }).addTo(map);
 
+      const googleSat = L.tileLayer('https://mt{s}.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
+        subdomains: ['0', '1', '2', '3'],
+        maxZoom: 19,
+        attribution: 'Imagery &copy; Google · Sup Tonight LA',
+      });
+
+      const markerLayer = L.layerGroup().addTo(map);
+      const markersById = new Map();
+
+      map.on('click', () => {
+        if (state.selectedId) {
+          state.selectedId = null;
+          renderDetailDrawer();
+          updateMarkerStates();
+        }
+      });
+
+      // =======================================================================
+      // LIVE LA CLOCK & LIVE OPEN-METEO WEATHER
+      // =======================================================================
+      function updateLaClock() {
+        const clockEl = document.getElementById('la-clock');
+        if (clockEl) {
+          clockEl.textContent = `${new Intl.DateTimeFormat('en-US', { timeZone: LA_TZ, hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date())} PT`;
+        }
+      }
+      updateLaClock();
+      setInterval(updateLaClock, 30000);
+
+      function renderWeather(wx) {
+        if (!wx) return;
+        const icon = wx.condition?.includes('Rain') || wx.condition?.includes('Shower')
+          ? '🌧️'
+          : wx.condition?.includes('Fog') || wx.condition?.includes('Layer')
+          ? '🌫️'
+          : wx.isDay ? '☀️' : '☾';
+        document.getElementById('wx-icon').textContent = icon;
+        document.getElementById('wx-temp').textContent = `${wx.tempF}°F`;
+        document.getElementById('wx-cond').textContent = `${(wx.condition || 'LA').toUpperCase()}`;
+        document.getElementById('wx-wind').textContent = `WIND ${wx.windMph} MPH`;
+      }
+
+      async function fetchLiveWeather() {
+        try {
+          const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=34.0522&longitude=-118.2437&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,is_day&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FLos_Angeles');
+          if (!res.ok) return;
+          const j = await res.json();
+          const c = j.current;
+          const code = c.weather_code;
+          const cond = code === 0 ? (c.is_day ? 'Clear Skies' : 'Clear Night')
+            : code <= 2 ? (c.is_day ? 'Partly Cloudy' : 'Mostly Clear')
+            : code === 3 ? 'Marine Layer'
+            : code <= 48 ? 'Coastal Fog'
+            : code <= 67 ? 'Light Rain' : 'LA Mild';
+          renderWeather({
+            tempF: Math.round(c.temperature_2m),
+            windMph: Math.round(c.wind_speed_10m),
+            condition: cond,
+            isDay: Boolean(c.is_day),
+          });
+        } catch {}
+      }
+
+      // =======================================================================
+      // FILTERING & SORTING
+      // =======================================================================
+      function matchesDay(ev) {
+        if (state.dayFilter === 'all') return true;
+        const k = dayKey(ev.start);
+        if (state.dayFilter === 'tonight') return k === TODAY_KEY;
+        if (state.dayFilter === 'live_weekend') {
+          return k === TODAY_KEY || (k >= dayKey(dateOffset(3, 12)) && k <= dayKey(dateOffset(6, 12)));
+        }
+        if (state.dayFilter === 'next_week') {
+          return k >= dayKey(dateOffset(7, 12)) && k <= dayKey(dateOffset(13, 12));
+        }
+        const mapDay = { thu: 3, fri: 4, sat: 5, sun: 6 };
+        if (state.dayFilter in mapDay) return k === dayKey(dateOffset(mapDay[state.dayFilter], 12));
+        return true;
+      }
+
+      function getFiltered() {
+        const q = state.search.trim().toLowerCase();
+        const list = events.filter(ev => {
+          if (!matchesDay(ev)) return false;
+          if (state.neighborhood !== 'all' && ev.neighborhood !== state.neighborhood) return false;
+          if (state.category !== 'all' && ev.category !== state.category) return false;
+          if (state.sourceFilter !== 'all' && ev.source !== state.sourceFilter) return false;
+          if (ev.hype.score < state.minHype) return false;
+          if (q) {
+            const hay = `${ev.title} ${ev.venueName} ${ev.subNeighborhood} ${ev.summary} ${ev.source} ${ev.tags.join(' ')} ${ev.lineup.join(' ')} ${ev.instagramPost?.handle || ''}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (state.sortBy === 'tonight') {
+          return list.sort((a, b) => Number(isTonight(b)) - Number(isTonight(a)) || b.hype.score - a.hype.score);
+        }
+        if (state.sortBy === 'hype') {
+          return list.sort((a, b) => b.hype.score - a.hype.score);
+        }
+        return list.sort((a, b) => a.start - b.start);
+      }
+
+      // =======================================================================
+      // SPARKLINE + TOAST + CURSOR PREVIEW CARD
+      // =======================================================================
       let toastTimer = null;
       function showToast(msg) {
         const t = document.getElementById('toast');
@@ -585,316 +1045,468 @@
       }
 
       function makeSparkline(pts, color) {
-        const w = 92, h = 22;
+        const w = 78, h = 18;
         const poly = pts.map((v, i) => `${((i / (pts.length - 1)) * w).toFixed(1)},${(h - (v / 100) * (h - 4) - 2).toFixed(1)}`).join(' ');
-        return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${poly}"/></svg>`;
+        return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${poly}"/></svg>`;
       }
 
-      function matchesDay(ev) {
-        if (state.dayFilter === 'all') return true;
-        const k = dayKey(ev.start);
-        if (state.dayFilter === 'tonight') return k === dayKey(now);
-        if (state.dayFilter === 'weekend') return k >= dayKey(dateOffset(3, 12)) && k <= dayKey(dateOffset(6, 12));
-        if (state.dayFilter === 'next_week') return k >= dayKey(dateOffset(7, 12)) && k <= dayKey(dateOffset(13, 12));
-        const map = { thu: 3, fri: 4, sat: 5, sun: 6 };
-        if (state.dayFilter in map) return k === dayKey(dateOffset(map[state.dayFilter], 12));
-        return true;
+      const cursorPreview = document.getElementById('cursor-preview');
+      let lastMouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+
+      function positionCursorPreview(clientX, clientY) {
+        const pad = 18;
+        const cardW = 352;
+        const cardH = cursorPreview.offsetHeight || 295;
+        let x = clientX + pad;
+        let y = clientY - 36;
+        if (x + cardW > window.innerWidth - 12) x = clientX - cardW - pad;
+        if (x < 12) x = 12;
+        if (y + cardH > window.innerHeight - 46) y = window.innerHeight - cardH - 46;
+        if (y < 145) y = 145;
+        cursorPreview.style.left = `${x}px`;
+        cursorPreview.style.top = `${y}px`;
       }
 
-      function getFiltered() {
-        const q = state.search.trim().toLowerCase();
-        const list = events.filter(ev => {
-          if (!matchesDay(ev)) return false;
-          if (state.neighborhood !== 'all' && ev.neighborhood !== state.neighborhood) return false;
-          if (state.category !== 'all' && ev.category !== state.category) return false;
-          if (ev.hype.score < state.minHype) return false;
-          if (q && !`${ev.title} ${ev.venueName} ${ev.subNeighborhood} ${ev.summary} ${ev.source} ${ev.tags.join(' ')}`.toLowerCase().includes(q)) return false;
-          return true;
+      function showCursorPreview(ev, clientX, clientY) {
+        if (window.innerWidth <= 900) return;
+        const cat = CATEGORIES[ev.category] || CATEGORIES.warehouse;
+        const hype = HYPE_META[ev.hype.tier] || HYPE_META.elevated;
+        const tonight = isTonight(ev);
+        const fb = fallbackFlyer(ev.category);
+        const lineupText = ev.lineup.length ? ev.lineup.slice(0, 3).join(' · ') : '';
+
+        cursorPreview.innerHTML = `
+          <div class="cp-head" style="border-top: 3px solid ${cat.color};">
+            <span style="display:inline-flex;align-items:center;gap:6px;">
+              <span style="color:${cat.color};">${cat.icon} ${cat.label.toUpperCase()}</span>
+            </span>
+            <span style="color:${tonight ? '#FF4D4D' : '#94A3B8'};">
+              ${tonight ? '● TONIGHT · ' + fmtTime(ev.start) : fmtDay(ev.start).toUpperCase() + ' · ' + fmtTime(ev.start)}
+            </span>
+          </div>
+          <div class="cp-body">
+            <div class="cp-top-grid">
+              <img src="${esc(ev.flyerUrl)}" onerror="this.onerror=null;this.src='${fb}'" alt="${esc(ev.title)}" class="cp-flyer" />
+              <div style="min-width:0;">
+                <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                  <span class="tag-pill" style="background:${hype.color};color:#FFF;">${ev.hype.score} ${hype.short}</span>
+                  ${ev.ageOrFormat ? `<span class="tag-pill" style="background:#232836;color:#E2E8F0;border:1px solid #475060;">${esc(ev.ageOrFormat)}</span>` : ''}
+                  <span class="mono" style="font-size:10px;color:var(--accent-sun);font-weight:700;">${esc(ev.priceLabel)}</span>
+                </div>
+                <div class="cp-title">${esc(ev.title)}</div>
+                <div class="cp-meta">
+                  <strong style="color:#FFF;">${esc(ev.venueName)}</strong> · ${esc(ev.subNeighborhood)}<br/>
+                  ${lineupText ? `<span style="color:#93C5FD;">${esc(lineupText)}</span>` : `<span>${esc(ev.address)}</span>`}
+                </div>
+              </div>
+            </div>
+            <div class="cp-summary">${esc(ev.summary)}</div>
+            <div class="cp-hype-strip" style="border-left-color:${hype.color};">
+              <div>
+                <strong style="color:#FFF;">${ev.hype.rsvpCount.toLocaleString()}+</strong> RSVPs ·
+                <strong style="color:${hype.color};">${esc(ev.hype.velocityLabel)}</strong> ·
+                <strong>${ev.hype.capacityPct}%</strong> CAP
+              </div>
+              ${makeSparkline(ev.hype.sparkline, hype.color)}
+            </div>
+            <div class="cp-sources">
+              ${ev.sources.slice(0, 3).map(s => `<span class="src-chip ${s.kind === 'instagram' ? 'is-ig' : ''}">${s.kind === 'instagram' ? 'IG ' + esc(s.handle || s.name) : esc(s.name) + ' ↗'}</span>`).join('')}
+            </div>
+          </div>
+          <div class="cp-foot">
+            <span>CLICK PIN TO OPEN FULL DOSSIER & LINKS</span>
+            <span>${ev.sources.length} ${ev.sources.length === 1 ? 'SRC' : 'SRCS'}</span>
+          </div>`;
+        cursorPreview.classList.add('visible');
+        cursorPreview.setAttribute('aria-hidden', 'false');
+        positionCursorPreview(clientX, clientY);
+      }
+
+      function hideCursorPreview() {
+        cursorPreview.classList.remove('visible');
+        cursorPreview.setAttribute('aria-hidden', 'true');
+      }
+
+      // =======================================================================
+      // RENDER MAP MARKERS ON FULL-SCREEN GRAYSCALE GOOGLE MAP
+      // =======================================================================
+      function updateMarkerStates() {
+        for (const [id, m] of markersById.entries()) {
+          const el = m.getElement()?.querySelector('.la-pin');
+          if (!el) continue;
+          el.classList.toggle('is-selected', id === state.selectedId);
+          el.classList.toggle('is-highlighted', id === state.hoveredId);
+        }
+      }
+
+      function renderMapMarkers(filtered) {
+        markerLayer.clearLayers();
+        markersById.clear();
+
+        filtered.forEach(ev => {
+          const cat = CATEGORIES[ev.category] || CATEGORIES.warehouse;
+          const hype = HYPE_META[ev.hype.tier] || HYPE_META.elevated;
+          const tonight = isTonight(ev);
+          const dayShort = fmtShortDow(ev.start);
+
+          const html = tonight
+            ? `<div class="la-pin is-tonight ${ev.id === state.selectedId ? 'is-selected' : ''}" style="--cat-color:${cat.color};--hype-color:${hype.color};">
+                 <span class="pin-pulse-ring"></span>
+                 <span class="pin-pulse-ring-2"></span>
+                 <span>${cat.icon}</span>
+                 <span class="pin-tonight-tag"><span class="pin-tonight-dot"></span>TONIGHT</span>
+                 <span class="pin-score">${ev.hype.score}</span>
+               </div>`
+            : `<div class="la-pin is-future ${ev.id === state.selectedId ? 'is-selected' : ''}" style="--cat-color:${cat.color};--hype-color:${hype.color};">
+                 <span class="pin-icon">${cat.icon}</span>
+                 <span class="pin-day">${dayShort}</span>
+                 <span class="pin-score">${ev.hype.score}</span>
+               </div>`;
+
+          const icon = L.divIcon({
+            className: 'la-pin-wrapper',
+            html,
+            iconSize: [0, 0],
+            iconAnchor: [0, 0],
+          });
+
+          const marker = L.marker([ev.lat, ev.lng], {
+            icon,
+            zIndexOffset: tonight ? 900 + ev.hype.score : ev.hype.score,
+          });
+
+          marker.on('mouseover', (e) => {
+            state.hoveredId = ev.id;
+            updateMarkerStates();
+            const oe = e.originalEvent;
+            showCursorPreview(ev, oe?.clientX ?? lastMouse.x, oe?.clientY ?? lastMouse.y);
+          });
+          marker.on('mousemove', (e) => {
+            const oe = e.originalEvent;
+            if (oe) {
+              lastMouse = { x: oe.clientX, y: oe.clientY };
+              positionCursorPreview(oe.clientX, oe.clientY);
+            }
+          });
+          marker.on('mouseout', () => {
+            state.hoveredId = null;
+            updateMarkerStates();
+            hideCursorPreview();
+          });
+          marker.on('click', (e) => {
+            L.DomEvent.stopPropagation(e);
+            hideCursorPreview();
+            selectEvent(ev.id, true);
+          });
+
+          marker.addTo(markerLayer);
+          markersById.set(ev.id, marker);
         });
-        return state.sortBy === 'hype'
-          ? list.sort((a, b) => b.hype.score - a.hype.score)
-          : list.sort((a, b) => a.start - b.start);
       }
 
-      let lastEmbedUrl = '';
-      function updateGoogleMap(filtered) {
-        const sel = events.find(e => e.id === state.selectedId);
-        const hood = NEIGHBORHOODS.find(n => n.id === state.neighborhood) || NEIGHBORHOODS[0];
-
-        if (state.sdkLoaded && gMap && window.google?.maps) {
-          embedEl.style.display = 'none';
-          sdkEl.style.display = 'block';
-          gMap.setMapTypeId(state.mapLayer === 'satellite' ? 'hybrid' : 'roadmap');
-          gOverlays.forEach(o => o.setMap(null));
-          gOverlays = [];
-          filtered.forEach(ev => {
-            const cat = CATEGORIES[ev.category], hype = HYPE_META[ev.hype.tier];
-            const el = document.createElement('button');
-            el.type = 'button';
-            el.className = `radar-marker hype-tier-${ev.hype.tier} ${ev.id === state.selectedId ? 'selected' : ''}`;
-            el.style.setProperty('--pin-color', state.theme === 'dark' ? cat.dark : cat.light);
-            el.style.setProperty('--hype-color', hype.color);
-            el.style.setProperty('--hype-ring', hype.ring);
-            el.innerHTML = `<span class="hype-sonar-ring"></span><span class="hype-score-chip">${ev.hype.score}</span><span>${cat.code}</span><span class="radar-marker-label">· ${ev.venueName}</span>`;
-            el.onclick = (e) => { e.stopPropagation(); state.selectedId = ev.id; renderAll(); };
-            const ov = new window.google.maps.OverlayView();
-            ov.onAdd = () => ov.getPanes().overlayMouseTarget.appendChild(el);
-            ov.draw = () => {
-              const p = ov.getProjection()?.fromLatLngToDivPixel(new window.google.maps.LatLng(ev.lat, ev.lng));
-              if (p) { el.style.left = `${p.x}px`; el.style.top = `${p.y}px`; }
-            };
-            ov.onRemove = () => el.remove();
-            ov.setMap(gMap);
-            gOverlays.push(ov);
-          });
-          if (sel) { gMap.panTo({ lat: sel.lat, lng: sel.lng }); if (gMap.getZoom() < 13) gMap.setZoom(13); }
-          else { gMap.panTo({ lat: hood.lat, lng: hood.lng }); gMap.setZoom(hood.z); }
-          return;
+      function selectEvent(id, panMap = true) {
+        const ev = events.find(e => e.id === id);
+        if (!ev) return;
+        state.selectedId = id;
+        if (panMap) {
+          map.flyTo([ev.lat, ev.lng], Math.max(map.getZoom(), 14), { duration: 0.55 });
         }
-
-        // Genuine Google Maps Embed (zero API key required!)
-        sdkEl.style.display = 'none';
-        embedEl.style.display = 'block';
-        embedEl.style.filter = (state.theme === 'dark' && state.mapLayer === 'roadmap')
-          ? 'invert(0.92) hue-rotate(180deg) contrast(0.95)'
-          : 'none';
-        const mapType = state.mapLayer === 'satellite' ? 'k' : 'm';
-        const nextUrl = sel
-          ? `https://maps.google.com/maps?q=${encodeURIComponent(`${sel.venueName}, ${sel.address}, Los Angeles, CA`)}&ll=${sel.lat},${sel.lng}&z=15&t=${mapType}&output=embed`
-          : `https://maps.google.com/maps?q=${encodeURIComponent(hood.id === 'all' ? 'Los Angeles, CA' : `${hood.label}, Los Angeles, CA`)}&ll=${hood.lat},${hood.lng}&z=${hood.z}&t=${mapType}&output=embed`;
-        if (nextUrl !== lastEmbedUrl) {
-          lastEmbedUrl = nextUrl;
-          embedEl.src = nextUrl;
-        }
+        renderDetailDrawer();
+        updateMarkerStates();
+        document.querySelectorAll('.event-row').forEach(r => r.classList.toggle('selected', r.dataset.rowId === id));
       }
 
-      function initGoogleMapsSdk(key) {
-        if (!key) return;
-        const script = document.createElement('script');
-        script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(key)}&v=weekly`;
-        script.async = true;
-        script.onload = () => {
-          if (!window.google?.maps) return;
-          gMap = new window.google.maps.Map(sdkEl, {
-            center: { lat: 34.062, lng: -118.335 },
-            zoom: 11,
-            mapTypeId: state.mapLayer === 'satellite' ? 'hybrid' : 'roadmap',
-            streetViewControl: false, mapTypeControl: false, fullscreenControl: false,
-          });
-          gMap.addListener('zoom_changed', () => sdkEl.classList.toggle('map-zoomed-in', gMap.getZoom() >= 13));
-          state.sdkLoaded = true;
-          document.getElementById('btn-gmaps-key').textContent = '✓ Google Maps JS';
-          document.getElementById('btn-gmaps-key').classList.add('r-btn-sun');
-          renderAll();
-          showToast('Google Maps Multi-Pin OSINT Radar Active!');
-        };
-        script.onerror = () => showToast('Google Maps key failed — using Google Maps Embed.');
-        document.head.appendChild(script);
+      // =======================================================================
+      // TOP EDITORIAL TICKER & BOTTOM SOURCES TICKER
+      // =======================================================================
+      function renderEditorialTicker() {
+        const track = document.getElementById('editorial-ticker-track');
+        if (!events.length) return;
+
+        // Sort ticker with TONIGHT live events first, then highest hype across all categories
+        const ordered = [...events].sort((a, b) => Number(isTonight(b)) - Number(isTonight(a)) || b.hype.score - a.hype.score);
+        const tonightCount = ordered.filter(isTonight).length;
+        document.getElementById('ticker-label').textContent = tonightCount ? `LA WIRE · ${tonightCount} TONIGHT` : `LA WIRE · ${ordered.length} LIVE`;
+
+        const itemsHtml = ordered.map(ev => {
+          const cat = CATEGORIES[ev.category] || CATEGORIES.warehouse;
+          const tonight = isTonight(ev);
+          return `<button type="button" class="ticker-item" data-ticker-id="${esc(ev.id)}">
+            ${tonight ? `<span class="t-pill t-tonight">TONIGHT</span>` : `<span class="t-pill t-cat" style="background:${cat.color};">${cat.icon} ${cat.short.toUpperCase()}</span>`}
+            <strong>${esc(ev.title)}</strong>
+            <span class="t-hood">@ ${esc(ev.venueName)} (${esc(ev.subNeighborhood)}) · ${tonight ? fmtTime(ev.start) : fmtDay(ev.start)}</span>
+          </button>`;
+        }).join('');
+
+        // Duplicate seamlessly for continuous infinite scroll
+        track.innerHTML = itemsHtml + itemsHtml;
       }
 
-      function renderSituation() {
-        const scope = events.filter(matchesDay);
-        const avg = scope.length ? Math.round(scope.reduce((s, e) => s + e.hype.score, 0) / scope.length) : 0;
-        const crit = scope.filter(e => e.hype.tier === 'critical').length;
-        const peaks = new Map();
-        scope.forEach(e => peaks.set(e.neighborhood, Math.max(peaks.get(e.neighborhood) || 0, e.hype.score)));
-        const top = Array.from(peaks.entries())
-          .map(([id, p]) => ({ l: (NEIGHBORHOODS.find(n => n.id === id)?.short || id).toUpperCase(), p }))
-          .sort((a, b) => b.p - a.p).slice(0, 3);
-        document.getElementById('hype-index').textContent = isLoadingEvents ? 'LA HYPE INDEX: SYNCING…' : `LA HYPE INDEX: ${avg}/100`;
-        document.getElementById('critical-count').textContent = `${crit} CRITICAL (90+)`;
-        document.getElementById('hot-zones').textContent = top.length
-          ? `HOT ZONES: ${top.map(z => `${z.l} (${z.p})`).join(' · ')}`
-          : 'HOT ZONES: SCANNING LA…';
-        document.getElementById('tracked-nodes').textContent = isLoadingEvents
-          ? 'SYNCING LIVE LA FEED…'
-          : `${events.length} REAL LA SIGNALS`;
-        const syncEl = document.getElementById('live-sync-meta');
-        if (syncEl && feedMeta?.updatedAt) {
-          const dt = new Date(feedMeta.updatedAt);
-          syncEl.textContent = `SYNCED ${fmtDay(dt).toUpperCase()} ${fmtTime(dt)}`;
-        }
+      function renderSourcesTicker() {
+        const track = document.getElementById('sources-ticker-track');
+        const countsBySource = {};
+        events.forEach(ev => { countsBySource[ev.source] = (countsBySource[ev.source] || 0) + 1; });
+        document.getElementById('src-count').textContent = TRACKED_SOURCES.length;
+
+        const chips = TRACKED_SOURCES.map(s => {
+          const count = s.filterKey ? (countsBySource[s.filterKey] || 0) : 0;
+          const isActive = s.filterKey && state.sourceFilter === s.filterKey;
+          if (s.filterKey) {
+            return `<button type="button" class="src-ticker-btn ${isActive ? 'active' : ''}" data-src-filter="${esc(s.filterKey)}">
+              <span class="live-green">●</span>
+              <strong>${esc(s.name.toUpperCase())}</strong>
+              <span>(${count})</span>
+            </button>`;
+          }
+          return `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" class="src-ticker-btn">
+            <span class="ig-pink">${s.handle ? 'IG' : '↗'}</span>
+            <span>${esc(s.handle || s.name)}</span>
+          </a>`;
+        }).join('');
+
+        track.innerHTML = chips + chips;
+        document.getElementById('btn-clear-src').style.display = state.sourceFilter !== 'all' ? 'inline-flex' : 'none';
       }
 
+      // =======================================================================
+      // FILTERS, RIGHT SIGNALS PANEL & CLICK-LOCKED DETAIL DOSSIER
+      // =======================================================================
       function renderFilters() {
+        const catCounts = {};
+        events.filter(matchesDay).forEach(ev => { catCounts[ev.category] = (catCounts[ev.category] || 0) + 1; });
+
+        document.getElementById('cat-strip').innerHTML =
+          `<button type="button" data-cat="all" class="r-btn r-btn-sm ${state.category === 'all' ? 'r-btn-active' : ''}">All Types (${events.filter(matchesDay).length})</button>` +
+          Object.entries(CATEGORIES).map(([id, m]) => {
+            const c = catCounts[id] || 0;
+            const active = state.category === id;
+            return `<button type="button" data-cat="${id}" class="r-btn r-btn-sm r-btn-cat ${active ? 'active' : ''}" style="border-left-color:${m.color};--cat-bg:${m.color};">${m.icon} ${m.short} <span style="opacity:0.75;">(${c})</span></button>`;
+          }).join('');
+
+        const tonightN = events.filter(isTonight).length;
         const dayPills = [
-          { id: 'weekend', label: 'This Weekend (Thu–Sun)' },
-          { id: 'tonight', label: 'Tonight' },
+          { id: 'live_weekend', label: 'Tonight + Weekend' },
+          { id: 'tonight', label: `● Tonight (${tonightN})` },
           { id: 'thu', label: `Thu ${dateOffset(3,12).getDate()}` },
           { id: 'fri', label: `Fri ${dateOffset(4,12).getDate()}` },
           { id: 'sat', label: `Sat ${dateOffset(5,12).getDate()}` },
           { id: 'sun', label: `Sun ${dateOffset(6,12).getDate()}` },
-          { id: 'next_week', label: 'Next Week' },
-          { id: 'all', label: 'All Upcoming' },
+          { id: 'all', label: `All (${events.length})` },
         ];
         document.getElementById('day-strip').innerHTML = dayPills.map(p =>
-          `<button type="button" data-day="${p.id}" class="r-btn r-btn-sm ${state.dayFilter === p.id ? 'r-btn-active' : ''}">${p.label}</button>`
+          `<button type="button" data-day="${p.id}" class="r-btn r-btn-sm ${state.dayFilter === p.id ? (p.id === 'tonight' ? 'r-btn-red' : 'r-btn-active') : ''}">${p.label}</button>`
         ).join('');
-        document.getElementById('hype-strip').innerHTML = [
-          { m: 0, l: 'All Signals' }, { m: 75, l: '75+ Hot' }, { m: 90, l: '90+ Critical' }
-        ].map(h => `<button type="button" data-hype="${h.m}" class="r-btn r-btn-sm ${state.minHype === h.m ? 'r-btn-primary' : ''}">${h.l}</button>`).join('');
+
         document.getElementById('hood-strip').innerHTML = NEIGHBORHOODS.map(h =>
           `<button type="button" data-hood="${h.id}" class="r-btn r-btn-sm ${state.neighborhood === h.id ? 'r-btn-sun' : ''}">${h.short}</button>`
         ).join('');
-        document.getElementById('cat-strip').innerHTML = `<button type="button" data-cat="all" class="r-btn r-btn-sm ${state.category === 'all' ? 'r-btn-active' : ''}">All</button>` +
-          Object.entries(CATEGORIES).map(([id, m]) =>
-            `<button type="button" data-cat="${id}" class="r-btn r-btn-sm ${state.category === id ? 'r-btn-active' : ''}"><span class="cat-dot" style="background:${state.theme === 'dark' ? m.dark : m.light};"></span>${m.short}</button>`
-          ).join('');
+
+        document.getElementById('hype-strip').innerHTML = [
+          { m: 0, l: 'All' }, { m: 75, l: '75+ Hot' }, { m: 90, l: '90+ Crit' },
+        ].map(h => `<button type="button" data-hype="${h.m}" class="r-btn r-btn-sm ${state.minHype === h.m ? 'r-btn-red' : ''}">${h.l}</button>`).join('');
       }
 
-      function renderBulletin(filtered) {
+      function renderSignalsList(filtered) {
+        const listEl = document.getElementById('signals-list');
         const hood = NEIGHBORHOODS.find(n => n.id === state.neighborhood) || NEIGHBORHOODS[0];
-        document.getElementById('map-hud-pill').textContent = `${hood.label.toUpperCase()} | ${filtered.length} ${filtered.length === 1 ? 'SIGNAL' : 'SIGNALS'}`;
-        document.getElementById('bulletin-title').textContent = `SIGNALS · ${hood.short.toUpperCase()}`;
-        document.getElementById('mob-list').textContent = `Signals (${filtered.length})`;
+        const tonightCount = filtered.filter(isTonight).length;
+
+        document.getElementById('hdr-count').textContent = filtered.length;
+        document.getElementById('panel-title').textContent = state.sourceFilter !== 'all'
+          ? `${state.sourceFilter.toUpperCase()} · ${filtered.length}`
+          : `${hood.short.toUpperCase()} · ${filtered.length}`;
+        document.getElementById('panel-tonight-badge').textContent = `${tonightCount} TONIGHT`;
+        document.getElementById('legend-stats').textContent = `${filtered.length} ON MAP · ${tonightCount} LIVE TONIGHT · HOVER PIN TO PREVIEW`;
+
+        document.getElementById('sort-tonight').classList.toggle('r-btn-active', state.sortBy === 'tonight');
         document.getElementById('sort-hype').classList.toggle('r-btn-active', state.sortBy === 'hype');
         document.getElementById('sort-date').classList.toggle('r-btn-active', state.sortBy === 'date');
 
-        if (isLoadingEvents) {
-          agendaList.innerHTML = `<div style="padding:36px 20px;text-align:center;"><p class="mono" style="font-weight:700;">PULLING LIVE LA EVENTS…</p><p style="font-size:12.5px;color:var(--ink-secondary);margin-top:6px;">Resident Advisor · Luma · Time Out LA · Oh My Rockness</p></div>`;
+        if (isLoading) {
+          listEl.innerHTML = `<div style="padding:32px 16px;text-align:center;" class="mono"><strong style="color:var(--accent-sun);">PULLING 7 LIVE LA FEEDS…</strong><p style="font-size:11px;color:var(--ink-secondary);margin-top:6px;">RA · 19hz · Luma · Time Out · Vidiots · Curate LA</p></div>`;
           return;
         }
-
         if (!filtered.length) {
-          agendaList.innerHTML = `<div style="padding:36px 20px;text-align:center;"><p class="mono" style="font-weight:700;margin-bottom:10px;">NO SIGNALS MATCH THIS FILTER</p><button id="btn-reset-empty" type="button" class="r-btn r-btn-sun">Reset Filters</button></div>`;
+          listEl.innerHTML = `<div style="padding:32px 16px;text-align:center;"><p class="mono" style="font-size:11.5px;margin-bottom:10px;">NO LA EVENTS MATCH THIS FILTER</p><button id="btn-reset-empty" type="button" class="r-btn r-btn-sun">Reset Filters</button></div>`;
           return;
         }
 
         const groups = new Map();
         filtered.forEach(ev => {
-          const hm = HYPE_META[ev.hype.tier] || HYPE_META.elevated;
-          const key = state.sortBy === 'hype' ? `${hm.code} · ${hm.label}` : fmtDay(ev.start).toUpperCase();
+          const cat = CATEGORIES[ev.category] || CATEGORIES.warehouse;
+          const key = state.sortBy === 'tonight'
+            ? (isTonight(ev) ? '● HAPPENING TONIGHT IN LA' : `${cat.icon} ${cat.label.toUpperCase()}`)
+            : state.sortBy === 'hype'
+            ? `${HYPE_META[ev.hype.tier]?.code || 'LVL'} · ${HYPE_META[ev.hype.tier]?.label || 'SIGNALS'}`
+            : fmtDay(ev.start).toUpperCase();
           if (!groups.has(key)) groups.set(key, []);
           groups.get(key).push(ev);
         });
 
         let html = '';
-        for (const [heading, list] of groups.entries()) {
-          html += `<div class="day-section-header"><span>${esc(heading)}</span><span>${list.length}</span></div>`;
-          list.forEach(ev => {
-            const cat = CATEGORIES[ev.category] || CATEGORIES.nightlife;
+        for (const [heading, items] of groups.entries()) {
+          html += `<div class="section-divider"><span>${esc(heading)}</span><span>${items.length}</span></div>`;
+          items.forEach(ev => {
+            const cat = CATEGORIES[ev.category] || CATEGORIES.warehouse;
             const hype = HYPE_META[ev.hype.tier] || HYPE_META.elevated;
-            const sel = ev.id === state.selectedId, planned = state.plannedSlugs.includes(ev.slug);
-            const bars = [1,2,3,4,5].map(n => `<span style="background:${n <= hype.bars ? hype.color : 'var(--border-subtle)'};"></span>`).join('');
+            const tonight = isTonight(ev);
+            const planned = state.plannedSlugs.includes(ev.slug);
             const fb = fallbackFlyer(ev.category);
-            html += `
-              <article data-row-id="${esc(ev.id)}" class="event-row ${sel ? 'selected' : ''}">
-                <img src="${esc(ev.flyerUrl)}" onerror="this.onerror=null;this.src='${fb}'" alt="${esc(ev.title)}" class="event-thumb" loading="lazy" />
-                <div class="event-row-body">
-                  <div class="event-row-top">
-                    <div style="display:flex;gap:4px;">
-                      <span class="tag-pill" style="background:${hype.color};">${ev.hype.score} · ${hype.short}</span>
-                      <span class="tag-pill" style="background:${state.theme === 'dark' ? cat.dark : cat.light};">${cat.code}</span>
-                    </div>
-                    <span class="mono" style="font-size:10.5px;color:var(--ink-secondary);">${fmtDay(ev.start)} · ${fmtTime(ev.start)}</span>
+
+            html += `<article data-row-id="${esc(ev.id)}" class="event-row ${ev.id === state.selectedId ? 'selected' : ''}">
+              <img src="${esc(ev.flyerUrl)}" onerror="this.onerror=null;this.src='${fb}'" alt="${esc(ev.title)}" class="event-thumb" loading="lazy" />
+              <div style="min-width:0;display:flex;flex-direction:column;gap:3px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;">
+                  <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                    ${tonight ? `<span class="tag-pill" style="background:#FF3B30;color:#FFF;">● TONIGHT</span>` : ''}
+                    <span class="tag-pill" style="background:${cat.color};">${cat.icon} ${cat.short}</span>
+                    <span class="tag-pill" style="background:${hype.color};color:#FFF;">${ev.hype.score}</span>
                   </div>
-                  <h3 class="event-row-title">${esc(ev.title)}</h3>
-                  <div class="event-row-meta">
-                    <strong>${esc(ev.subNeighborhood)}</strong><span>·</span><span>${esc(ev.venueName)}</span><span>·</span>
-                    <strong style="color:${hype.color};">${esc(ev.hype.velocityLabel)}</strong>
-                  </div>
-                  <div class="row-signal-strip">
-                    <div class="row-signal-bars">${bars}</div>
-                    <span class="mono" style="font-size:10px;color:var(--ink-muted);">${ev.hype.rsvpCount.toLocaleString()}+ RSVPs · ${ev.hype.capacityPct}% CAP</span>
-                  </div>
-                  <div class="event-row-footer">
-                    <span class="mono" style="font-size:10.5px;color:var(--link-blue);font-weight:600;">via ${esc(ev.source)} ↗</span>
-                    <button type="button" data-plan-slug="${esc(ev.slug)}" class="r-btn r-btn-sm ${planned ? 'r-btn-sun' : ''}">${planned ? '✓ Planned' : '+ Plan'}</button>
-                  </div>
+                  <span class="mono" style="font-size:9.5px;color:var(--ink-muted);flex-shrink:0;">${tonight ? fmtTime(ev.start) : fmtShortDow(ev.start) + ' ' + fmtTime(ev.start)}</span>
                 </div>
-              </article>`;
+                <div style="font-size:13px;font-weight:700;line-height:1.2;color:#FFF;">${esc(ev.title)}</div>
+                <div class="mono" style="font-size:10px;color:var(--ink-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                  <strong>${esc(ev.subNeighborhood)}</strong> · ${esc(ev.venueName)}
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:2px;">
+                  <div style="display:flex;gap:4px;align-items:center;min-width:0;overflow:hidden;">
+                    <span class="mono" style="font-size:9.5px;color:var(--accent-link);white-space:nowrap;">${esc(ev.source)}</span>
+                    ${ev.instagramPost ? `<span class="mono" style="font-size:9.5px;color:#F472B6;white-space:nowrap;">· ${esc(ev.instagramPost.handle)}</span>` : ''}
+                  </div>
+                  <button type="button" data-plan-slug="${esc(ev.slug)}" class="r-btn r-btn-sm ${planned ? 'r-btn-sun' : ''}" style="padding:2px 6px;font-size:9.5px;">${planned ? '✓ Plan' : '+ Plan'}</button>
+                </div>
+              </div>
+            </article>`;
           });
         }
-        agendaList.innerHTML = html;
+        listEl.innerHTML = html;
       }
 
-      function renderDrawer() {
+      function renderDetailDrawer() {
+        const drawer = document.getElementById('detail-drawer');
         const ev = events.find(e => e.id === state.selectedId);
-        if (!ev) { flyerDrawer.classList.add('hidden'); return; }
-        const cat = CATEGORIES[ev.category] || CATEGORIES.nightlife;
+        if (!ev) { drawer.classList.add('hidden'); return; }
+
+        const cat = CATEGORIES[ev.category] || CATEGORIES.warehouse;
         const hype = HYPE_META[ev.hype.tier] || HYPE_META.elevated;
+        const tonight = isTonight(ev);
         const planned = state.plannedSlugs.includes(ev.slug);
-        const bars = [1,2,3,4,5].map(n => `<span style="background:${n <= hype.bars ? hype.color : 'var(--border-subtle)'};"></span>`).join('');
         const fb = fallbackFlyer(ev.category);
-        flyerDrawer.classList.remove('hidden');
-        flyerDrawer.innerHTML = `
+        const bars = [1,2,3,4,5].map(n => `<span style="background:${n <= hype.bars ? hype.color : 'rgba(255,255,255,0.12)'};"></span>`).join('');
+        const gmapsDir = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${ev.venueName}, ${ev.address}`)}`;
+
+        drawer.classList.remove('hidden');
+        drawer.innerHTML = `
           <div class="window-titlebar">
-            <span>[${hype.code} · ${ev.hype.score}] ${esc(ev.subNeighborhood)} · ${fmtDay(ev.start)}</span>
+            <span>${tonight ? '● TONIGHT · ' : ''}${cat.icon} ${cat.label} · ${esc(ev.subNeighborhood)}</span>
             <button id="drawer-close" type="button" class="window-close">✕</button>
           </div>
-          <div class="flyer-scroll">
+          <div class="drawer-scroll">
             <div class="hype-dossier" style="border-left-color:${hype.color};">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                <span class="mono" style="font-size:11px;font-weight:700;color:${hype.color};">${hype.label}</span>
+                <span class="mono" style="font-size:10.5px;font-weight:700;color:${hype.color};">${hype.code} · ${hype.label}</span>
                 <div style="display:flex;align-items:center;gap:6px;">
                   ${makeSparkline(ev.hype.sparkline, hype.color)}
-                  <span class="mono" style="font-size:14px;font-weight:900;padding:1px 6px;background:${hype.color};color:#FFF;border:1px solid #191815;">${ev.hype.score}</span>
+                  <span class="mono" style="font-size:13px;font-weight:900;padding:1px 6px;background:${hype.color};color:#FFF;">${ev.hype.score}</span>
                 </div>
               </div>
               <div class="hype-bars-5">${bars}</div>
-              <div class="mono" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:10.5px;color:var(--ink-secondary);">
-                <span><strong>${ev.hype.rsvpCount.toLocaleString()}+</strong> RSVPs</span>
-                <span>VEL <strong>${esc(ev.hype.velocityLabel)}</strong></span>
-                <span>CAP <strong>${ev.hype.capacityPct}%</strong></span>
-                <span><strong>${ev.hype.sourceMentions}</strong> SRC</span>
+              <div class="mono" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:10px;color:var(--ink-secondary);">
+                <span><strong style="color:#FFF;">${ev.hype.rsvpCount.toLocaleString()}+</strong> RSVPs</span>
+                <span>VEL <strong style="color:${hype.color};">${esc(ev.hype.velocityLabel)}</strong></span>
+                <span>CAP <strong style="color:#FFF;">${ev.hype.capacityPct}%</strong></span>
+                <span><strong style="color:#FFF;">${ev.sources.length}</strong> SOURCES</span>
               </div>
             </div>
+
             <div id="drawer-zoom" class="flyer-hero">
               <img src="${esc(ev.flyerUrl)}" onerror="this.onerror=null;this.src='${fb}'" alt="${esc(ev.title)} flyer" />
               <span class="flyer-zoom-hint">CLICK FLYER TO EXPAND</span>
             </div>
-            <h2 style="font-size:19px;font-weight:900;line-height:1.15;">${esc(ev.title)}</h2>
-            <div class="meta-grid">
-              <div><span class="meta-label">WHEN</span><strong>${fmtDay(ev.start)} · ${fmtTime(ev.start)}</strong></div>
-              <div><span class="meta-label">COVER / TIX</span><strong>${esc(ev.priceLabel)}</strong></div>
-              <div><span class="meta-label">VENUE</span><strong>${esc(ev.venueName)}</strong></div>
-              <div><span class="meta-label">SOURCE</span><strong>${esc(ev.source)} · [${cat.code}]</strong></div>
+
+            <div>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px;">
+                ${tonight ? `<span class="tag-pill" style="background:#FF3B30;color:#FFF;">● HAPPENING TONIGHT</span>` : `<span class="tag-pill" style="background:#262C3A;color:#E2E8F0;border:1px solid #4D5668;">UPCOMING · ${fmtDay(ev.start).toUpperCase()}</span>`}
+                <span class="tag-pill" style="background:${cat.color};">${cat.icon} ${cat.label}</span>
+                ${ev.ageOrFormat ? `<span class="tag-pill" style="background:#1E2430;color:#E2E8F0;border:1px solid #4D5668;">${esc(ev.ageOrFormat)}</span>` : ''}
+              </div>
+              <h2 style="font-size:19px;font-weight:700;line-height:1.18;color:#FFF;">${esc(ev.title)}</h2>
             </div>
-            <p style="font-size:13.5px;line-height:1.48;">${esc(ev.summary)}</p>
-            ${ev.curatedNote ? `<div class="insider-tip"><span class="mono" style="font-size:10px;font-weight:700;display:block;margin-bottom:2px;">SIGNAL NOTE</span>${esc(ev.curatedNote)}</div>` : ''}
-            <div style="display:flex;flex-direction:column;gap:7px;">
-              <a href="${esc(ev.parentUrl)}" target="_blank" rel="noopener noreferrer" class="r-btn r-btn-primary" style="width:100%;padding:9px 12px;">Open Event Page (${esc(ev.source)}) ↗</a>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
-                <button id="drawer-plan" type="button" class="r-btn ${planned ? 'r-btn-sun' : ''}">${planned ? '✓ In Weekend Plan' : '+ Add to Plan'}</button>
-                <button id="drawer-blurb" type="button" class="r-btn">Copy iMessage Blurb</button>
+
+            <div class="meta-grid">
+              <div><span class="meta-label">DATE &amp; TIME (LA PT)</span><strong style="color:#FFF;">${fmtDay(ev.start)} · ${fmtTime(ev.start)}${ev.end ? ` – ${fmtTime(ev.end)}` : ''}</strong></div>
+              <div><span class="meta-label">TICKETS / COVER</span><strong style="color:var(--accent-sun);">${esc(ev.priceLabel)}</strong></div>
+              <div><span class="meta-label">VENUE</span><strong style="color:#FFF;">${esc(ev.venueName)}</strong></div>
+              <div><span class="meta-label">ADDRESS</span><span>${esc(ev.address)}</span></div>
+            </div>
+
+            ${ev.lineup.length ? `<div>
+              <span class="meta-label mono">LINEUP / ARTISTS / HOSTS</span>
+              <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:4px;">
+                ${ev.lineup.map(a => `<span class="src-chip" style="color:#93C5FD;border-color:#3B82F6;">${esc(a)}</span>`).join('')}
+              </div>
+            </div>` : ''}
+
+            <p style="font-size:13px;line-height:1.52;color:#D6DCE6;">${esc(ev.summary)}</p>
+
+            ${ev.curatedNote ? `<div class="insider-tip"><span class="mono" style="font-size:9.5px;font-weight:700;display:block;margin-bottom:2px;">EDITORIAL SIGNAL NOTE</span>${esc(ev.curatedNote)}</div>` : ''}
+
+            ${ev.instagramPost ? `
+              <a href="${esc(ev.instagramPost.url)}" target="_blank" rel="noopener noreferrer" class="ig-card">
+                <div>
+                  <div class="mono" style="font-size:9.5px;font-weight:700;color:#F472B6;">INSTAGRAM FLYER / PROMOTER FEED</div>
+                  <div style="font-size:13px;font-weight:700;color:#FFF;margin-top:1px;">${esc(ev.instagramPost.handle)} · ${esc(ev.instagramPost.label)}</div>
+                </div>
+                <span class="mono" style="font-size:11px;font-weight:700;color:#F472B6;">OPEN IG ↗</span>
+              </a>` : ''}
+
+            <div>
+              <span class="meta-label mono" style="margin-bottom:5px;">MULTI-SOURCE LINKS (${ev.sources.length})</span>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                ${ev.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" class="r-btn r-btn-sm ${s.kind === 'primary' ? 'r-btn-red' : ''}">${s.kind === 'instagram' ? 'IG ' + esc(s.handle || s.name) : esc(s.name)} ↗</a>`).join('')}
+                <a href="${gmapsDir}" target="_blank" rel="noopener noreferrer" class="r-btn r-btn-sm">Google Maps Directions ↗</a>
               </div>
             </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;padding-top:4px;">
+              <button id="drawer-plan" type="button" class="r-btn ${planned ? 'r-btn-sun' : ''}">${planned ? '✓ In Weekend Plan' : '+ Add to Plan'}</button>
+              <button id="drawer-blurb" type="button" class="r-btn">Copy iMessage Blurb</button>
+            </div>
           </div>`;
-        document.getElementById('drawer-close').onclick = () => { state.selectedId = null; renderAll(); };
+
+        document.getElementById('drawer-close').onclick = () => { state.selectedId = null; renderDetailDrawer(); updateMarkerStates(); };
         document.getElementById('drawer-plan').onclick = () => togglePlan(ev.slug);
         document.getElementById('drawer-blurb').onclick = () => {
-          const txt = `[HYPE ${ev.hype.score}/100 · ${hype.short}] ${fmtDay(ev.start)} · ${fmtTime(ev.start)} · ${ev.subNeighborhood} — ${ev.title} @ ${ev.venueName} (${ev.priceLabel})\n${ev.parentUrl}`;
+          const txt = `[${tonight ? 'TONIGHT' : fmtDay(ev.start)} · ${fmtTime(ev.start)} · HYPE ${ev.hype.score}] ${ev.title} @ ${ev.venueName} (${ev.subNeighborhood}) — ${ev.priceLabel}\n${ev.parentUrl}${ev.instagramPost ? `\nIG: ${ev.instagramPost.url}` : ''}`;
           navigator.clipboard?.writeText(txt).catch(() => {});
           showToast('Copied iMessage / WhatsApp blurb!');
         };
         document.getElementById('drawer-zoom').onclick = () => {
-          modalRoot.classList.remove('hidden');
-          modalRoot.innerHTML = `<img src="${esc(ev.flyerUrl)}" onerror="this.onerror=null;this.src='${fb}'" alt="${esc(ev.title)}" style="max-width:min(92vw,540px);max-height:88vh;border:2px solid #FCFBF7;cursor:zoom-out;" />`;
-          modalRoot.onclick = closeModal;
+          const modal = document.getElementById('modal-root');
+          modal.classList.remove('hidden');
+          modal.innerHTML = `<img src="${esc(ev.flyerUrl)}" onerror="this.onerror=null;this.src='${fb}'" alt="${esc(ev.title)}" style="max-width:min(92vw,560px);max-height:88vh;border:2px solid #FFF;cursor:zoom-out;" />`;
+          modal.onclick = closeModal;
         };
       }
 
       function renderDock() {
         const dock = document.getElementById('plan-dock');
-        const mob = document.getElementById('mobile-toggle');
         if (state.plannedSlugs.length) {
           dock.classList.remove('hidden');
           document.getElementById('plan-dock-label').textContent = `${state.plannedSlugs.length} ${state.plannedSlugs.length === 1 ? 'EVENT' : 'EVENTS'} IN PLAN`;
-          mob.style.bottom = '66px';
         } else {
           dock.classList.add('hidden');
-          mob.style.bottom = '16px';
         }
       }
 
       function renderAll() {
         const filtered = getFiltered();
-        renderSituation();
         renderFilters();
-        renderBulletin(filtered);
-        renderDrawer();
+        renderSignalsList(filtered);
+        renderMapMarkers(filtered);
+        renderDetailDrawer();
+        renderSourcesTicker();
         renderDock();
-        updateGoogleMap(filtered);
       }
 
       function togglePlan(slug) {
@@ -904,52 +1516,75 @@
         renderAll();
       }
 
-      function closeModal() { modalRoot.classList.add('hidden'); modalRoot.innerHTML = ''; }
+      function closeModal() {
+        const m = document.getElementById('modal-root');
+        m.classList.add('hidden'); m.innerHTML = '';
+      }
 
       function openSourcesModal() {
-        const kinds = ['Aggregators', 'LA Instagram Accounts', 'Substacks & Venues'];
-        const liveCounts = feedMeta?.liveSourcesFetched;
-        modalRoot.classList.remove('hidden');
-        modalRoot.innerHTML = `
+        const modal = document.getElementById('modal-root');
+        const kinds = ['Live Auto-Feeds', 'LA Instagram Accounts', 'Substacks & Venues'];
+        const counts = feedMeta?.liveSourcesFetched;
+        modal.classList.remove('hidden');
+        modal.innerHTML = `
           <div id="src-box" class="modal-window">
             <div class="window-titlebar">
-              <span>TRACKED LA SIGNAL SOURCES (${TRACKED_SOURCES.length})</span>
+              <span>TRACKED LOS ANGELES SOURCES &amp; INSTAGRAM FEEDS (${TRACKED_SOURCES.length})</span>
               <button id="src-close" type="button" class="window-close">✕</button>
             </div>
             <div class="modal-body">
-              ${liveCounts ? `<div class="insider-tip mono" style="font-size:11px;"><strong>AUTO-INGEST PIPELINE ACTIVE:</strong> Pulled ${liveCounts.residentAdvisor || 0} RA · ${liveCounts.luma || 0} Luma · ${liveCounts.timeOutLA || 0} Time Out LA · ${liveCounts.ohMyRockness || 0} Oh My Rockness live listings (auto-refreshes twice daily via GitHub Actions).</div>` : ''}
+              ${counts ? `<div class="insider-tip mono" style="font-size:10.5px;"><strong>7 LIVE AUTO-FEEDS ACTIVE:</strong> RA (${counts.residentAdvisor || 0}) · 19hz (${counts.hz19 || 0}) · Luma (${counts.luma || 0}) · Time Out LA (${counts.timeOutLA || 0}) · Curate LA (${counts.curateLA || 0}) · Vidiots 35mm (${counts.vidiots || 0}) · Auto-refreshed twice daily via GitHub Actions.</div>` : ''}
               ${kinds.map(k => {
                 const list = TRACKED_SOURCES.filter(s => s.kind === k);
                 return `<div>
-                  <h3 style="font-size:15px;font-weight:900;border-bottom:1.5px solid var(--border-strong);padding-bottom:4px;margin-bottom:8px;">${k}</h3>
-                  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;">
-                    ${list.map(s => `
-                      <div style="padding:9px;background:var(--bg-surface-alt);border:1.5px solid var(--border-strong);display:flex;flex-direction:column;justify-content:space-between;gap:6px;">
-                        <div>
-                          <div style="display:flex;justify-content:space-between;gap:6px;">
-                            <strong style="font-size:13.5px;">${s.name}</strong>
-                            ${s.handle ? `<span class="mono" style="font-size:10.5px;color:var(--accent-vermilion);font-weight:700;">${s.handle}</span>` : ''}
-                          </div>
-                          <p style="font-size:12px;color:var(--ink-secondary);margin-top:3px;">${s.focus}</p>
+                  <h3 class="mono" style="font-size:12px;color:var(--accent-sun);border-bottom:1px solid var(--border-strong);padding-bottom:4px;margin-bottom:8px;">${k.toUpperCase()}</h3>
+                  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;">
+                    ${list.map(s => `<div style="padding:9px;background:var(--bg-panel-alt);border:1px solid var(--border-strong);display:flex;flex-direction:column;justify-content:space-between;gap:6px;">
+                      <div>
+                        <div style="display:flex;justify-content:space-between;gap:6px;">
+                          <strong style="font-size:13px;color:#FFF;">${esc(s.name)}</strong>
+                          ${s.handle ? `<span class="mono" style="font-size:10px;color:#F472B6;">${esc(s.handle)}</span>` : ''}
                         </div>
-                        <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="r-btn r-btn-sm" style="align-self:flex-end;">Open ↗</a>
-                      </div>`).join('')}
+                        <p style="font-size:11.5px;color:var(--ink-secondary);margin-top:3px;">${esc(s.focus)}</p>
+                      </div>
+                      <div style="display:flex;justify-content:flex-end;gap:5px;">
+                        ${s.filterKey ? `<button type="button" data-modal-src="${esc(s.filterKey)}" class="r-btn r-btn-sm r-btn-sun">Filter Map</button>` : ''}
+                        <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" class="r-btn r-btn-sm">Open ↗</a>
+                      </div>
+                    </div>`).join('')}
                   </div>
                 </div>`;
               }).join('')}
             </div>
           </div>`;
-        modalRoot.onclick = closeModal;
+        modal.onclick = closeModal;
         document.getElementById('src-box').onclick = e => e.stopPropagation();
         document.getElementById('src-close').onclick = closeModal;
+        modal.querySelectorAll('[data-modal-src]').forEach(b => {
+          b.onclick = () => { state.sourceFilter = b.dataset.modalSrc; state.dayFilter = 'all'; closeModal(); renderAll(); showToast(`Filtered to ${state.sourceFilter}`); };
+        });
+      }
+
+      function buildSamplePlan() {
+        const tonightFirst = events.filter(isTonight).slice(0, 1);
+        const topOthers = events.filter(e => !isTonight(e)).slice(0, 3);
+        const picks = [...tonightFirst, ...topOthers].slice(0, 4);
+        return {
+          title: 'This Week in LA — Live Moves',
+          creatorName: 'Eric',
+          note: 'Tonight + Weekend picks pulled live from RA, 19hz, Vidiots, Curate LA & Time Out LA.',
+          eventSlugs: picks.map(e => e.slug),
+          rsvps: picks.slice(0, 3).map((e, i) => ({ name: ['Maya', 'Devon', 'Sam'][i], eventSlug: e.slug, status: i < 2 ? 'in' : 'maybe' })),
+        };
       }
 
       function openPlanModal(planObj) {
+        const modal = document.getElementById('modal-root');
         const picks = planObj.eventSlugs.map(slug => events.find(e => e.slug === slug)).filter(Boolean);
-        modalRoot.classList.remove('hidden');
+        modal.classList.remove('hidden');
         function draw() {
           const shareLink = `${window.location.origin}${window.location.pathname}#plan=${encodeURIComponent(planObj.eventSlugs.join(','))}`;
-          modalRoot.innerHTML = `
+          modal.innerHTML = `
             <div id="plan-box" class="modal-window">
               <div class="window-titlebar">
                 <span>WEEKEND SHORTLIST BY ${esc(planObj.creatorName).toUpperCase()} (${picks.length} PICKS)</span>
@@ -958,34 +1593,34 @@
               <div class="modal-body">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
                   <div>
-                    <h2 style="font-size:20px;font-weight:900;">${esc(planObj.title)}</h2>
-                    ${planObj.note ? `<p style="font-size:13px;color:var(--ink-secondary);">"${esc(planObj.note)}" — <strong>${esc(planObj.creatorName)}</strong></p>` : ''}
+                    <h2 style="font-size:19px;font-weight:700;color:#FFF;">${esc(planObj.title)}</h2>
+                    ${planObj.note ? `<p style="font-size:12.5px;color:var(--ink-secondary);">"${esc(planObj.note)}"</p>` : ''}
                   </div>
                   <div style="display:flex;gap:6px;">
                     <button id="p-copy-url" type="button" class="r-btn r-btn-sun r-btn-sm">Copy Share Link</button>
-                    <button id="p-copy-txt" type="button" class="r-btn r-btn-sm">Copy Lineup Text</button>
+                    <button id="p-copy-txt" type="button" class="r-btn r-btn-sm">Copy Group Text</button>
                   </div>
                 </div>
-                <div style="padding:9px;background:var(--bg-highlight);border:1.5px solid var(--border-strong);display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
-                  <label class="mono" style="font-size:11px;font-weight:700;">YOUR NAME TO VOTE:</label>
+                <div style="padding:8px;background:var(--bg-panel-alt);border:1px solid var(--border-strong);display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+                  <label class="mono" style="font-size:10.5px;font-weight:700;">YOUR NAME TO VOTE:</label>
                   <input id="vote-name" class="form-input" style="width:170px;padding:4px 8px;" placeholder="e.g. Jordan" value="${esc(window.__voterName || '')}" />
-                  <span class="mono" style="font-size:11px;color:var(--ink-secondary);">Zero login required</span>
+                  <span class="mono" style="font-size:10.5px;color:var(--ink-muted);">Zero login required</span>
                 </div>
                 ${picks.map(ev => {
-                  const hype = HYPE_META[ev.hype.tier] || HYPE_META.elevated;
+                  const cat = CATEGORIES[ev.category] || CATEGORIES.warehouse;
                   const votes = planObj.rsvps.filter(r => r.eventSlug === ev.slug);
                   const fb = fallbackFlyer(ev.category);
-                  return `<div style="display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;padding:10px;border:1.5px solid var(--border-strong);background:var(--bg-surface);">
-                    <img src="${esc(ev.flyerUrl)}" onerror="this.onerror=null;this.src='${fb}'" alt="${esc(ev.title)}" style="width:56px;height:74px;object-fit:cover;border:1px solid var(--border-strong);" />
+                  return `<div style="display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px;padding:10px;border:1px solid var(--border-strong);background:var(--bg-panel-alt);">
+                    <img src="${esc(ev.flyerUrl)}" onerror="this.onerror=null;this.src='${fb}'" alt="${esc(ev.title)}" style="width:54px;height:70px;object-fit:cover;border:1px solid var(--border-bright);" />
                     <div>
-                      <div class="mono" style="font-size:11px;font-weight:700;color:${hype.color};">[HYPE ${ev.hype.score}] ${fmtDay(ev.start)} · ${fmtTime(ev.start)} · ${esc(ev.subNeighborhood)}</div>
-                      <div style="font-size:14.5px;font-weight:800;margin:2px 0;">${esc(ev.title)}</div>
+                      <div class="mono" style="font-size:10.5px;color:${cat.color};font-weight:700;">${cat.icon} ${fmtDay(ev.start)} · ${fmtTime(ev.start)} · ${esc(ev.subNeighborhood)}</div>
+                      <div style="font-size:14px;font-weight:700;color:#FFF;margin:2px 0;">${esc(ev.title)}</div>
                       <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:5px;">
                         <button type="button" data-vs="${esc(ev.slug)}" data-st="in" class="r-btn r-btn-sm">I'm in</button>
                         <button type="button" data-vs="${esc(ev.slug)}" data-st="maybe" class="r-btn r-btn-sm">Maybe</button>
                         <a href="${esc(ev.parentUrl)}" target="_blank" rel="noopener noreferrer" class="r-btn r-btn-sm">${esc(ev.source)} ↗</a>
                       </div>
-                      ${votes.length ? `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;">${votes.map(v => `<span class="mono" style="font-size:10.5px;padding:2px 6px;border:1px solid #191815;background:${v.status === 'in' ? '#D9F7E4' : '#FEF0C7'};color:${v.status === 'in' ? '#114B29' : '#6B4405'};">${esc(v.name)}: ${v.status === 'in' ? "I'm in" : 'Maybe'}</span>`).join('')}</div>` : ''}
+                      ${votes.length ? `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;">${votes.map(v => `<span class="mono" style="font-size:10px;padding:2px 6px;border:1px solid #000;background:${v.status === 'in' ? '#166534' : '#854D0E'};color:#FFF;">${esc(v.name)}: ${v.status === 'in' ? "I'm in" : 'Maybe'}</span>`).join('')}</div>` : ''}
                     </div>
                   </div>`;
                 }).join('')}
@@ -1000,7 +1635,7 @@
             navigator.clipboard?.writeText(`${planObj.title}\n${lines.join('\n')}\n\n${shareLink}`).catch(() => {});
             showToast('Copied lineup text for the group chat!');
           };
-          modalRoot.querySelectorAll('[data-vs]').forEach(b => {
+          modal.querySelectorAll('[data-vs]').forEach(b => {
             b.onclick = () => {
               const name = (document.getElementById('vote-name').value || '').trim();
               if (!name) { showToast('Enter your name first!'); document.getElementById('vote-name').focus(); return; }
@@ -1012,7 +1647,7 @@
             };
           });
         }
-        modalRoot.onclick = closeModal;
+        modal.onclick = closeModal;
         draw();
       }
 
@@ -1026,34 +1661,46 @@
           { name: 'Koreatown', hood: 'midcity', lat: 34.062, lng: -118.301 },
           { name: 'Venice', hood: 'westside', lat: 33.990, lng: -118.470 },
         ];
-        modalRoot.classList.remove('hidden');
-        modalRoot.innerHTML = `
+        const modal = document.getElementById('modal-root');
+        modal.classList.remove('hidden');
+        modal.innerHTML = `
           <div id="drop-box" class="modal-window" style="width:min(520px,100%);">
-            <div class="window-titlebar"><span>DROP A NEW LA EVENT</span><button id="d-close" type="button" class="window-close">✕</button></div>
+            <div class="window-titlebar"><span>DROP A NEW LA EVENT ON THE RADAR</span><button id="d-close" type="button" class="window-close">✕</button></div>
             <form id="drop-form" class="modal-body">
-              <div><label class="meta-label mono">EVENT TITLE *</label><input id="d-title" required class="form-input" placeholder="e.g. Echo Park Roof Disco" /></div>
+              <div><label class="meta-label mono">EVENT TITLE *</label><input id="d-title" required class="form-input" placeholder="e.g. Echo Park Roof Vinyl Set" /></div>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
                 <div><label class="meta-label mono">VENUE *</label><input id="d-venue" required class="form-input" placeholder="e.g. Bar Flores" /></div>
                 <div><label class="meta-label mono">NEIGHBORHOOD</label><select id="d-area" class="form-select">${subAreas.map((a,i)=>`<option value="${i}">${a.name}</option>`).join('')}</select></div>
               </div>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-                <div><label class="meta-label mono">CATEGORY</label><select id="d-cat" class="form-select"><option value="nightlife">Nightlife &amp; Parties</option><option value="concerts">Concerts</option><option value="art_film">Art &amp; Film</option><option value="daytime">Day Events</option><option value="meetups">Meetups &amp; Pop-Ups</option></select></div>
-                <div><label class="meta-label mono">EXPECTED HYPE (30-100)</label><input id="d-hype" type="number" min="30" max="100" value="90" class="form-input" /></div>
+                <div><label class="meta-label mono">SPECIFIC TYPE</label><select id="d-cat" class="form-select">${Object.entries(CATEGORIES).map(([id,m])=>`<option value="${id}">${m.icon} ${m.label}</option>`).join('')}</select></div>
+                <div><label class="meta-label mono">WHEN</label><select id="d-when" class="form-select"><option value="tonight">● Happening Tonight</option><option value="fri">Friday Night</option><option value="sat">Saturday Night</option></select></div>
               </div>
-              <div><label class="meta-label mono">PARENT LINK (PARTIFUL / LUMA / RA / TIME OUT / IG)</label><input id="d-url" class="form-input" value="https://partiful.com/" /></div>
-              <div style="display:flex;justify-content:flex-end;"><button type="submit" class="r-btn r-btn-primary">Pin Event to Google Map →</button></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <div><label class="meta-label mono">PARENT LINK</label><input id="d-url" class="form-input" value="https://partiful.com/" /></div>
+                <div><label class="meta-label mono">INSTAGRAM HANDLE (OPTIONAL)</label><input id="d-ig" class="form-input" placeholder="@promoter" /></div>
+              </div>
+              <div style="display:flex;justify-content:flex-end;"><button type="submit" class="r-btn r-btn-red">Pin Event to Grayscale Google Map →</button></div>
             </form>
           </div>`;
-        modalRoot.onclick = closeModal;
+        modal.onclick = closeModal;
         document.getElementById('drop-box').onclick = e => e.stopPropagation();
         document.getElementById('d-close').onclick = closeModal;
         document.getElementById('drop-form').onsubmit = e => {
           e.preventDefault();
           const area = subAreas[Number(document.getElementById('d-area').value)];
           const cat = document.getElementById('d-cat').value;
-          const score = Math.max(30, Math.min(100, Number(document.getElementById('d-hype').value) || 85));
-          const tier = score >= 90 ? 'critical' : score >= 75 ? 'high' : score >= 58 ? 'elevated' : 'lowkey';
+          const when = document.getElementById('d-when').value;
+          const startDate = when === 'tonight' ? new Date(Date.now() + 3600000) : dateOffset(when === 'sat' ? 5 : 4, 21, 0);
           const url = document.getElementById('d-url').value.trim() || 'https://partiful.com/';
+          const igHandle = document.getElementById('d-ig').value.trim();
+          const sources = [{ name: url.includes('ra.co') ? 'Resident Advisor' : url.includes('lu.ma') ? 'Luma' : 'Partiful', url, kind: 'primary' }];
+          let instagramPost = null;
+          if (igHandle) {
+            const clean = igHandle.startsWith('@') ? igHandle : '@' + igHandle;
+            instagramPost = { handle: clean, url: `https://www.instagram.com/${clean.slice(1)}/`, label: `${clean} (IG)` };
+            sources.push({ name: instagramPost.label, handle: clean, url: instagramPost.url, kind: 'instagram' });
+          }
           const ev = normalizeEvent({
             id: `ev-u-${Date.now()}`, slug: `drop-${Date.now()}`,
             title: document.getElementById('d-title').value.trim(),
@@ -1061,95 +1708,151 @@
             curatedNote: 'Dropped live onto Sup Tonight LA.',
             category: cat, venueName: document.getElementById('d-venue').value.trim(),
             address: `${area.name}, Los Angeles`, neighborhood: area.hood, subNeighborhood: area.name,
-            lat: area.lat, lng: area.lng, startIso: dateOffset(4, 21, 0).toISOString(), priceLabel: 'Free w/ RSVP',
-            source: url.includes('timeout') ? 'Time Out LA' : url.includes('ra.co') ? 'Resident Advisor' : url.includes('lu.ma') ? 'Luma' : 'Partiful',
-            parentUrl: url, flyerUrl: fallbackFlyer(cat), tags: ['Friend Pick', area.name],
-            hype: { score, tier, rsvpCount: 185, velocityLabel: '+32/hr', sourceMentions: 2, capacityPct: 84, sparkline: [28,40,54,66,76,84,score] },
+            lat: area.lat, lng: area.lng, startIso: startDate.toISOString(), priceLabel: 'Free w/ RSVP',
+            ageOrFormat: 'Friend Drop', source: sources[0].name, parentUrl: url, sources, instagramPost,
+            flyerUrl: fallbackFlyer(cat), tags: ['Friend Drop', area.name],
+            hype: { score: 92, tier: 'critical', rsvpCount: 165, velocityLabel: '+34/hr', sourceMentions: sources.length, capacityPct: 86, sparkline: [32,45,58,70,80,87,92] },
           });
           events.unshift(ev);
-          state.dayFilter = 'weekend'; state.neighborhood = 'all'; state.category = 'all'; state.minHype = 0; state.selectedId = ev.id;
-          closeModal(); renderAll(); showToast(`Pinned "${ev.title}" onto Google Maps!`);
+          state.dayFilter = 'live_weekend'; state.neighborhood = 'all'; state.category = 'all'; state.sourceFilter = 'all'; state.minHype = 0;
+          closeModal(); renderEditorialTicker(); renderAll(); selectEvent(ev.id, true);
+          showToast(`Pinned "${ev.title}" onto Google Maps!`);
         };
       }
 
-      // Wire events
+      // =======================================================================
+      // EVENT LISTENERS
+      // =======================================================================
+      document.getElementById('cat-strip').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (!b) return; state.category = b.dataset.cat; renderAll(); });
       document.getElementById('day-strip').addEventListener('click', e => { const b = e.target.closest('[data-day]'); if (!b) return; state.dayFilter = b.dataset.day; renderAll(); });
       document.getElementById('hype-strip').addEventListener('click', e => { const b = e.target.closest('[data-hype]'); if (!b) return; state.minHype = Number(b.dataset.hype); renderAll(); });
-      document.getElementById('hood-strip').addEventListener('click', e => { const b = e.target.closest('[data-hood]'); if (!b) return; state.neighborhood = b.dataset.hood; state.selectedId = null; renderAll(); });
-      document.getElementById('cat-strip').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (!b) return; state.category = b.dataset.cat; renderAll(); });
-      document.getElementById('search-input').addEventListener('input', e => { state.search = e.target.value; renderAll(); });
-      document.getElementById('sort-hype').onclick = () => { state.sortBy = 'hype'; renderAll(); };
-      document.getElementById('sort-date').onclick = () => { state.sortBy = 'date'; renderAll(); };
-
-      agendaList.addEventListener('click', e => {
-        if (e.target.id === 'btn-reset-empty') { state.dayFilter = 'all'; state.neighborhood = 'all'; state.category = 'all'; state.minHype = 0; state.search = ''; document.getElementById('search-input').value = ''; renderAll(); return; }
-        const pb = e.target.closest('[data-plan-slug]'); if (pb) { e.stopPropagation(); togglePlan(pb.dataset.planSlug); return; }
-        const r = e.target.closest('[data-row-id]'); if (!r) return;
-        state.selectedId = r.dataset.rowId; state.mobileView = 'map';
-        document.getElementById('workspace').dataset.mobile = 'map';
-        document.getElementById('mob-map').classList.add('r-btn-active'); document.getElementById('mob-list').classList.remove('r-btn-active');
+      document.getElementById('hood-strip').addEventListener('click', e => {
+        const b = e.target.closest('[data-hood]'); if (!b) return;
+        state.neighborhood = b.dataset.hood;
+        const h = NEIGHBORHOODS.find(n => n.id === state.neighborhood) || NEIGHBORHOODS[0];
+        map.flyTo([h.lat, h.lng], h.z, { duration: 0.55 });
         renderAll();
       });
 
-      document.getElementById('brand-reset').onclick = () => { state.dayFilter = 'weekend'; state.neighborhood = 'all'; state.category = 'all'; state.minHype = 0; state.selectedId = null; renderAll(); };
-      document.getElementById('btn-sources').onclick = openSourcesModal;
-      document.getElementById('btn-sample-plan').onclick = () => openPlanModal(buildSampleShortlist());
-      document.getElementById('btn-drop-event').onclick = openDropModal;
-      document.getElementById('btn-open-plan').onclick = () => openPlanModal({ title: 'Thu–Sun LA Moves', creatorName: 'You', note: 'Curated from Sup Tonight LA', eventSlugs: [...state.plannedSlugs], rsvps: [] });
-      document.getElementById('btn-share-view').onclick = () => { navigator.clipboard?.writeText(window.location.href).catch(() => {}); showToast('Copied Sup Tonight LA link!'); };
+      document.getElementById('search-input').addEventListener('input', e => { state.search = e.target.value; renderAll(); });
+      document.getElementById('sort-tonight').onclick = () => { state.sortBy = 'tonight'; renderAll(); };
+      document.getElementById('sort-hype').onclick = () => { state.sortBy = 'hype'; renderAll(); };
+      document.getElementById('sort-date').onclick = () => { state.sortBy = 'date'; renderAll(); };
 
-      document.getElementById('btn-theme').onclick = () => {
-        state.theme = state.theme === 'light' ? 'dark' : 'light';
-        document.documentElement.dataset.theme = state.theme;
-        try { localStorage.setItem('suptonight-theme', state.theme); } catch {}
-        document.getElementById('btn-theme').innerHTML = state.theme === 'light' ? '☾ <span class="hide-xs">Night</span>' : '☀ <span class="hide-xs">Day</span>';
+      // Top Editorial Ticker click -> fly directly to event & open dossier
+      document.getElementById('editorial-ticker-track').addEventListener('click', e => {
+        const b = e.target.closest('[data-ticker-id]'); if (!b) return;
+        const id = b.dataset.tickerId;
+        state.dayFilter = 'all'; state.neighborhood = 'all'; state.category = 'all'; state.sourceFilter = 'all'; state.minHype = 0;
+        renderAll();
+        selectEvent(id, true);
+      });
+
+      // Bottom Sources Ticker click -> filter map by that live source
+      document.getElementById('sources-ticker-track').addEventListener('click', e => {
+        const b = e.target.closest('[data-src-filter]'); if (!b) return;
+        const src = b.dataset.srcFilter;
+        state.sourceFilter = state.sourceFilter === src ? 'all' : src;
+        if (state.sourceFilter !== 'all') state.dayFilter = 'all';
+        renderAll();
+        showToast(state.sourceFilter === 'all' ? 'Showing all LA sources' : `Filtered map to ${state.sourceFilter}`);
+      });
+      document.getElementById('btn-clear-src').onclick = () => { state.sourceFilter = 'all'; renderAll(); };
+
+      // Signals list hover highlights pin on map; click selects & flies map
+      const signalsListEl = document.getElementById('signals-list');
+      signalsListEl.addEventListener('mouseover', e => {
+        const r = e.target.closest('[data-row-id]');
+        const id = r?.dataset.rowId || null;
+        if (id !== state.hoveredId) {
+          state.hoveredId = id;
+          updateMarkerStates();
+        }
+      });
+      signalsListEl.addEventListener('mouseleave', () => { state.hoveredId = null; updateMarkerStates(); });
+      signalsListEl.addEventListener('click', e => {
+        if (e.target.id === 'btn-reset-empty') {
+          state.dayFilter = 'all'; state.neighborhood = 'all'; state.category = 'all'; state.sourceFilter = 'all'; state.minHype = 0; state.search = '';
+          document.getElementById('search-input').value = '';
+          renderAll(); return;
+        }
+        const pb = e.target.closest('[data-plan-slug]'); if (pb) { e.stopPropagation(); togglePlan(pb.dataset.planSlug); return; }
+        const r = e.target.closest('[data-row-id]'); if (!r) return;
+        selectEvent(r.dataset.rowId, true);
+      });
+
+      // Panel & Filter toggles for 100% unobstructed full-screen map
+      const signalsPanel = document.getElementById('signals-panel');
+      const filterBar = document.getElementById('filter-bar');
+      function syncPanel() {
+        signalsPanel.classList.toggle('collapsed', !state.panelOpen);
+        document.getElementById('btn-toggle-list').classList.toggle('r-btn-active', state.panelOpen);
+      }
+      syncPanel();
+      document.getElementById('btn-toggle-list').onclick = () => { state.panelOpen = !state.panelOpen; syncPanel(); };
+      document.getElementById('btn-close-panel').onclick = () => { state.panelOpen = false; syncPanel(); };
+      document.getElementById('btn-toggle-filters').onclick = () => {
+        state.filtersOpen = !state.filtersOpen;
+        filterBar.classList.toggle('collapsed', !state.filtersOpen);
+        document.getElementById('btn-toggle-filters').textContent = state.filtersOpen ? 'Filters ▾' : 'Filters ▸';
+      };
+
+      // Grayscale Google Streets vs Grayscale Google Satellite
+      document.getElementById('layer-streets').onclick = () => {
+        state.mapLayer = 'streets';
+        mapEl.classList.remove('sat-mode');
+        if (map.hasLayer(googleSat)) map.removeLayer(googleSat);
+        if (!map.hasLayer(googleStreets)) googleStreets.addTo(map);
+        document.getElementById('layer-streets').classList.add('r-btn-active');
+        document.getElementById('layer-sat').classList.remove('r-btn-active');
+      };
+      document.getElementById('layer-sat').onclick = () => {
+        state.mapLayer = 'satellite';
+        mapEl.classList.add('sat-mode');
+        if (map.hasLayer(googleStreets)) map.removeLayer(googleStreets);
+        if (!map.hasLayer(googleSat)) googleSat.addTo(map);
+        document.getElementById('layer-sat').classList.add('r-btn-active');
+        document.getElementById('layer-streets').classList.remove('r-btn-active');
+      };
+
+      document.getElementById('brand-reset').onclick = () => {
+        state.dayFilter = 'live_weekend'; state.neighborhood = 'all'; state.category = 'all'; state.sourceFilter = 'all'; state.minHype = 0; state.selectedId = null;
+        map.flyTo([34.062, -118.305], 12, { duration: 0.55 });
         renderAll();
       };
+      document.getElementById('btn-sources').onclick = openSourcesModal;
+      document.getElementById('btn-sample-plan').onclick = () => openPlanModal(buildSamplePlan());
+      document.getElementById('btn-drop-event').onclick = openDropModal;
+      document.getElementById('btn-open-plan').onclick = () => openPlanModal({ title: 'My LA Moves', creatorName: 'You', note: 'Curated from Sup Tonight LA', eventSlugs: [...state.plannedSlugs], rsvps: [] });
 
-      document.getElementById('layer-streets').onclick = () => { state.mapLayer = 'roadmap'; document.getElementById('layer-streets').classList.add('r-btn-active'); document.getElementById('layer-sat').classList.remove('r-btn-active'); renderAll(); };
-      document.getElementById('layer-sat').onclick = () => { state.mapLayer = 'satellite'; document.getElementById('layer-sat').classList.add('r-btn-active'); document.getElementById('layer-streets').classList.remove('r-btn-active'); renderAll(); };
-
-      document.getElementById('btn-gmaps-key').onclick = () => {
-        const f = document.getElementById('gmaps-key-form');
-        f.style.display = f.style.display === 'none' ? 'flex' : 'none';
-      };
-      document.getElementById('btn-key-close').onclick = () => { document.getElementById('gmaps-key-form').style.display = 'none'; };
-      document.getElementById('gmaps-key-form').onsubmit = e => {
-        e.preventDefault();
-        const k = document.getElementById('gmaps-key-input').value.trim();
-        if (!k) return;
-        state.gmapsKey = k;
-        try { localStorage.setItem('suptonight-gmaps-key', k); } catch {}
-        document.getElementById('gmaps-key-form').style.display = 'none';
-        initGoogleMapsSdk(k);
-      };
-
-      document.getElementById('mob-map').onclick = () => { state.mobileView = 'map'; document.getElementById('workspace').dataset.mobile = 'map'; document.getElementById('mob-map').classList.add('r-btn-active'); document.getElementById('mob-list').classList.remove('r-btn-active'); };
-      document.getElementById('mob-list').onclick = () => { state.mobileView = 'list'; document.getElementById('workspace').dataset.mobile = 'list'; document.getElementById('mob-list').classList.add('r-btn-active'); document.getElementById('mob-map').classList.remove('r-btn-active'); };
-
-      async function loadLiveEvents() {
+      // =======================================================================
+      // BOOTSTRAP: LOAD LIVE 7-SOURCE LA FEED + LIVE WEATHER
+      // =======================================================================
+      async function boot() {
+        fetchLiveWeather();
         try {
           const res = await fetch(`./data/live-events.json?v=${Math.floor(Date.now() / 60000)}`);
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const data = await res.json();
           feedMeta = data;
+          if (data.weather) renderWeather(data.weather);
           events = (Array.isArray(data.events) ? data.events : []).map(normalizeEvent);
         } catch (err) {
-          console.error('[Sup Tonight LA] Failed to load live-events.json:', err);
-          showToast('Could not load live-events.json — retrying...');
+          console.error('[Sup Tonight LA] Load error:', err);
+          showToast('Error loading live LA events feed');
         } finally {
-          isLoadingEvents = false;
+          isLoading = false;
+          renderEditorialTicker();
           renderAll();
           if (window.location.hash.startsWith('#plan=')) {
             const slugs = decodeURIComponent(window.location.hash.slice(6)).split(',').filter(Boolean);
-            if (slugs.length) openPlanModal({ title: 'Shared LA Weekend Plan', creatorName: 'Your Friend', note: 'Drop a vote below!', eventSlugs: slugs, rsvps: [] });
+            if (slugs.length) openPlanModal({ title: 'Shared LA Weekend Plan', creatorName: 'Your Friend', note: 'Drop your vote below!', eventSlugs: slugs, rsvps: [] });
           }
         }
       }
 
-      if (state.gmapsKey) initGoogleMapsSdk(state.gmapsKey);
       renderAll();
-      loadLiveEvents();
+      boot();
     })();
   </script>
 </body>
