@@ -1,24 +1,127 @@
 {
-  "updatedAt": "2026-12-10T04:47:23.895Z",
+  "updatedAt": "2026-12-10T05:10:58.336Z",
   "weather": {
     "tempF": 60,
-    "feelsLikeF": 54,
+    "feelsLikeF": 53,
     "windMph": 7,
     "condition": "Clear Night",
     "isDay": false,
-    "updatedAt": "2026-12-09T20:45"
+    "updatedAt": "2026-12-09T21:00"
   },
   "liveSourcesFetched": {
     "residentAdvisor": 28,
     "hz19": 22,
     "luma": 21,
     "foundersTech": 10,
+    "substacks": 27,
+    "substackPubs": 9,
     "timeOutLA": 17,
     "vidiots": 10,
     "curateLA": 16,
     "verifiedBaseline": 22
   },
-  "totalEvents": 100,
+  "substackDispatches": [
+    {
+      "name": "The Eastside Rag",
+      "author": "John Fulton",
+      "siteUrl": "https://eastsiderag.substack.com/",
+      "focus": "Eastside LA scene reports (Silver Lake, Echo Park, Los Feliz), new bars, venues, pop-ups & local media buzz.",
+      "latestTitle": "Popcast is coming to LA.",
+      "latestUrl": "https://eastsiderag.substack.com/p/popcast-is-coming-to-la",
+      "latestDate": "2026-12-05T00:08:45.000Z",
+      "latestSnippet": "Plus an Emily Dawn Long scene report, Sony heads to the Magic Castle, and a play in an office building lobby.",
+      "eventsParsed": 0
+    },
+    {
+      "name": "Verci LA",
+      "author": "Verci Arts District",
+      "siteUrl": "https://vercilosangeles.substack.com/",
+      "focus": "Weekly creative LA parties, founder dinners, listening rooms, markets & Arts District salons.",
+      "latestTitle": "la events for the creative & curious (12/09-12/13)",
+      "latestUrl": "https://vercilosangeles.substack.com/p/la-events-for-the-creative-and-curious-10a",
+      "latestDate": "2026-12-09T05:23:42.000Z",
+      "latestSnippet": "a riverside set from dylan brady, a poker x mahjong night at verci & creative jobs in la",
+      "eventsParsed": 11
+    },
+    {
+      "name": "Camber",
+      "author": "Mady Maio",
+      "siteUrl": "https://camberplaces.substack.com/",
+      "focus": "Weekly day-by-day LA pop-ups, Partiful parties, supper clubs, holiday markets & Camber IRL.",
+      "latestTitle": "✨ Things to do in LA: Dec 8 - Dec 14, 2026",
+      "latestUrl": "https://camberplaces.substack.com/p/things-to-do-in-la-dec-8-dec-14-2026",
+      "latestDate": "2026-12-08T17:32:12.000Z",
+      "latestSnippet": "Plus where to host a holiday party for every crowd, mulled wine at Max & Helen’s, & the Venice Canals boat parade",
+      "eventsParsed": 16
+    },
+    {
+      "name": "LA unfolded",
+      "author": "LA unfolded",
+      "siteUrl": "https://launfolded.substack.com/",
+      "focus": "Weekly Weekend Ideas roundups covering LA concerts, exhibitions, pop-ups & openings.",
+      "latestTitle": "WEEKEND IDEAS: December 11–14",
+      "latestUrl": "https://launfolded.substack.com/p/things-to-do-in-la-this-weekend-december-11-14-2026-1114",
+      "latestDate": "2026-12-10T03:15:52.000Z",
+      "latestSnippet": "From Stars Hollow in Burbank to lit-up boats in the Marina, LA is going all in on the holidays this weekend.",
+      "eventsParsed": 0
+    },
+    {
+      "name": "Lomargs List",
+      "author": "Lomargs List",
+      "siteUrl": "https://lomargslist.substack.com/",
+      "focus": "Weekly LA weekend guides to parties, beauty/fashion pop-ups, markets & social nights.",
+      "latestTitle": "LA HOT GIRL WEEKEND GUIDE: 12/9-12/13",
+      "latestUrl": "https://lomargslist.substack.com/p/la-hot-girl-weekend-guide-129-1213",
+      "latestDate": "2026-12-09T17:07:42.000Z",
+      "latestSnippet": "many many markets. shop small and local, finish those lists",
+      "eventsParsed": 0
+    },
+    {
+      "name": "Preoccupied LA",
+      "author": "Preoccupied Los Angeles",
+      "siteUrl": "https://preoccupiedla.substack.com/",
+      "focus": "Weekly LA bookish social calendar — 80+ indie bookstore talks, readings & literary salons.",
+      "latestTitle": "Your LA Weekly Social Calendar (12/7-12/13)",
+      "latestUrl": "https://preoccupiedla.substack.com/p/your-la-weekly-social-calendar-127",
+      "latestDate": "2026-12-06T15:45:33.000Z",
+      "latestSnippet": "50+ book events to add to your calendar this week!",
+      "eventsParsed": 0
+    },
+    {
+      "name": "L.A. Roam",
+      "author": "L.A. Roam",
+      "siteUrl": "https://eroams.substack.com/",
+      "focus": "Weekly cool & cultured LA guide to dining, art, hotels, style & design.",
+      "latestTitle": "This Week’s L.A. Roam *by Voice!* | December 7 - December 13",
+      "latestUrl": "https://eroams.substack.com/p/this-weeks-la-roam-by-voice-december",
+      "latestDate": "2026-12-08T16:09:01.000Z",
+      "latestSnippet": "An L.A.-themed movie night with city views, Ken Fulk X Charlie Chaplin, and the newest digital art museum from South Korea.",
+      "eventsParsed": 0
+    },
+    {
+      "name": "No Bad Days in LA",
+      "author": "No Bad Days in LA",
+      "siteUrl": "https://nobaddaysinla.substack.com/",
+      "focus": "LA nightlife, historic dive bars, Eastside culture & late-night street food dispatches.",
+      "latestTitle": "What is the real “Eastside” of Los Angeles?",
+      "latestUrl": "https://nobaddaysinla.substack.com/p/what-is-the-real-eastside-of-los",
+      "latestDate": "2026-12-05T00:10:50.000Z",
+      "latestSnippet": "Plus, an interview with Eastside icon Guadalupe Rosales.",
+      "eventsParsed": 0
+    },
+    {
+      "name": "Esotouric",
+      "author": "Esotouric Secret LA",
+      "siteUrl": "https://esotouric.substack.com/",
+      "focus": "Historic LA walking tours, underground preservation & secret Southern California lore.",
+      "latestTitle": "Registration now open to attend the 2026 LA County Burial of the Unclaimed Dead on Thursday 12/10 in Boyle Heights",
+      "latestUrl": "https://esotouric.substack.com/p/unclaimed2026",
+      "latestDate": "2026-12-07T16:36:53.000Z",
+      "latestSnippet": "Gentle reader,",
+      "eventsParsed": 0
+    }
+  ],
+  "totalEvents": 122,
   "events": [
     {
       "id": "ra-2536179",
@@ -48,13 +151,13 @@
       "flyerUrl": "https://images.ra.co/45a3b26332d62eb49397a37e67773f146e9e634b.jpg",
       "tags": [
         "RA Live",
-        "1063+ on RA",
+        "1064+ on RA",
         "Goldie"
       ],
       "hype": {
         "score": 99,
         "tier": "critical",
-        "rsvpCount": 1063,
+        "rsvpCount": 1064,
         "velocityLabel": "+90/hr",
         "sourceMentions": 4,
         "capacityPct": 94,
@@ -92,8 +195,8 @@
       "id": "ra-2556546",
       "slug": "ra-work-presents-999999999-invites-999999999-annika-wolfe-b-2556546",
       "title": "WORK presents 999999999 Invites: 999999999, Annika Wolfe, Boston 168 [Live], & Kaiser",
-      "summary": "Resident Advisor LA listing featuring 999999999, Annika Wolfe, Boston 168, Kaiser (K S R) at TBA - Los Angeles (DTLA). 1,392 people tracking this event on RA.",
-      "curatedNote": "1,392+ RSVPs & interested on Resident Advisor.",
+      "summary": "Resident Advisor LA listing featuring 999999999, Annika Wolfe, Boston 168, Kaiser (K S R) at TBA - Los Angeles (DTLA). 1,393 people tracking this event on RA.",
+      "curatedNote": "1,393+ RSVPs & interested on Resident Advisor.",
       "category": "warehouse",
       "venueName": "TBA - Los Angeles",
       "address": "DTLA, Los Angeles",
@@ -116,13 +219,13 @@
       "flyerUrl": "https://images.ra.co/950aecbefbc043f7110fa32b079590bbdc928043.png",
       "tags": [
         "RA Live",
-        "1392+ on RA",
+        "1393+ on RA",
         "999999999"
       ],
       "hype": {
         "score": 99,
         "tier": "critical",
-        "rsvpCount": 1392,
+        "rsvpCount": 1393,
         "velocityLabel": "+118/hr",
         "sourceMentions": 4,
         "capacityPct": 94,
@@ -157,6 +260,72 @@
       }
     },
     {
+      "id": "ra-2593023",
+      "slug": "ra-smd-massimiliano-pagliara-miracles-2593023",
+      "title": "SMD - Massimiliano Pagliara & Miracles",
+      "summary": "The house beats fold in as the local deviants slip into something cosier, with Berlin's Massimiliano Pagliara and Los Angeles's own Miracles behind the decks.",
+      "curatedNote": "Resident Advisor Editor Pick",
+      "category": "warehouse",
+      "venueName": "TBA",
+      "address": "DTLA, Los Angeles",
+      "neighborhood": "dtla",
+      "subNeighborhood": "DTLA",
+      "lat": 34.0432,
+      "lng": -118.2412,
+      "startIso": "2026-12-12T23:59:00-08:00",
+      "endIso": "2026-12-13T05:00:00-08:00",
+      "priceLabel": "$20–$40",
+      "ageOrFormat": "21+",
+      "lineup": [
+        "Massimiliano Pagliara",
+        "Miracles"
+      ],
+      "source": "Resident Advisor",
+      "parentUrl": "https://ra.co/events/2593023",
+      "flyerUrl": "https://images.ra.co/21e6044163a80fa613993f56bd6406aeec12f739.png",
+      "tags": [
+        "RA Live",
+        "600+ on RA",
+        "Massimiliano Pagliara"
+      ],
+      "hype": {
+        "score": 98,
+        "tier": "critical",
+        "rsvpCount": 600,
+        "velocityLabel": "+51/hr",
+        "sourceMentions": 3,
+        "capacityPct": 94,
+        "sparkline": [
+          54,
+          61,
+          69,
+          76,
+          83,
+          91,
+          98
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Resident Advisor",
+          "url": "https://ra.co/events/2593023",
+          "kind": "primary"
+        },
+        {
+          "name": "Resident Advisor (IG)",
+          "handle": "@resident_advisor",
+          "url": "https://www.instagram.com/resident_advisor/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@resident_advisor",
+        "url": "https://www.instagram.com/resident_advisor/",
+        "label": "Resident Advisor (IG)"
+      }
+    },
+    {
       "id": "ra-2572091",
       "slug": "ra-a-club-called-rhonda-with-arlo-parks-drama-gabriels-more-2572091",
       "title": "A Club Called Rhonda with Arlo Parks, DRAMA, Gabriels & More",
@@ -185,14 +354,14 @@
       "flyerUrl": "https://images.ra.co/dd4df4acb2e6c9e7342c157b10461ee0488e0eb3.png",
       "tags": [
         "RA Live",
-        "569+ on RA",
+        "571+ on RA",
         "Arlo Parks"
       ],
       "hype": {
         "score": 97,
         "tier": "critical",
-        "rsvpCount": 569,
-        "velocityLabel": "+48/hr",
+        "rsvpCount": 571,
+        "velocityLabel": "+49/hr",
         "sourceMentions": 4,
         "capacityPct": 91,
         "sparkline": [
@@ -229,8 +398,8 @@
       "id": "ra-2524625",
       "slug": "ra-i-love-dnb-kings-of-the-rollers-serum-b2b-bladerunner-b2-2524625",
       "title": "I LOVE DNB: Kings of the Rollers (Serum b2b Bladerunner b2b Voltage)",
-      "summary": "Resident Advisor LA listing featuring Kings of the Rollers, Serum (UK), Bladerunner, Voltage at The Beehive (South LA / DTLA). 678 people tracking this event on RA.",
-      "curatedNote": "678+ RSVPs & interested on Resident Advisor.",
+      "summary": "Resident Advisor LA listing featuring Kings of the Rollers, Serum (UK), Bladerunner, Voltage at The Beehive (South LA / DTLA). 680 people tracking this event on RA.",
+      "curatedNote": "680+ RSVPs & interested on Resident Advisor.",
       "category": "warehouse",
       "venueName": "The Beehive",
       "address": "1000 E 60th St, Los Angeles",
@@ -254,13 +423,13 @@
       "flyerUrl": "https://images.ra.co/d7713fe76de4605d3d526d784685031d541b2b2a.png",
       "tags": [
         "RA Live",
-        "678+ on RA",
+        "680+ on RA",
         "Kings of the Rollers"
       ],
       "hype": {
         "score": 96,
         "tier": "critical",
-        "rsvpCount": 678,
+        "rsvpCount": 680,
         "velocityLabel": "+58/hr",
         "sourceMentions": 3,
         "capacityPct": 92,
@@ -279,72 +448,6 @@
         {
           "name": "Resident Advisor",
           "url": "https://ra.co/events/2524625",
-          "kind": "primary"
-        },
-        {
-          "name": "Resident Advisor (IG)",
-          "handle": "@resident_advisor",
-          "url": "https://www.instagram.com/resident_advisor/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@resident_advisor",
-        "url": "https://www.instagram.com/resident_advisor/",
-        "label": "Resident Advisor (IG)"
-      }
-    },
-    {
-      "id": "ra-2593023",
-      "slug": "ra-smd-massimiliano-pagliara-miracles-2593023",
-      "title": "SMD - Massimiliano Pagliara & Miracles",
-      "summary": "The house beats fold in as the local deviants slip into something cosier, with Berlin's Massimiliano Pagliara and Los Angeles's own Miracles behind the decks.",
-      "curatedNote": "Resident Advisor Editor Pick",
-      "category": "warehouse",
-      "venueName": "TBA",
-      "address": "DTLA, Los Angeles",
-      "neighborhood": "dtla",
-      "subNeighborhood": "DTLA",
-      "lat": 34.0432,
-      "lng": -118.2412,
-      "startIso": "2026-12-12T23:59:00-08:00",
-      "endIso": "2026-12-13T05:00:00-08:00",
-      "priceLabel": "$20–$40",
-      "ageOrFormat": "21+",
-      "lineup": [
-        "Massimiliano Pagliara",
-        "Miracles"
-      ],
-      "source": "Resident Advisor",
-      "parentUrl": "https://ra.co/events/2593023",
-      "flyerUrl": "https://images.ra.co/21e6044163a80fa613993f56bd6406aeec12f739.png",
-      "tags": [
-        "RA Live",
-        "596+ on RA",
-        "Massimiliano Pagliara"
-      ],
-      "hype": {
-        "score": 95,
-        "tier": "critical",
-        "rsvpCount": 596,
-        "velocityLabel": "+51/hr",
-        "sourceMentions": 3,
-        "capacityPct": 91,
-        "sparkline": [
-          51,
-          58,
-          66,
-          73,
-          80,
-          88,
-          95
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Resident Advisor",
-          "url": "https://ra.co/events/2593023",
           "kind": "primary"
         },
         {
@@ -541,6 +644,213 @@
       }
     },
     {
+      "id": "sub-verci-a-pass-around-founders-dinner-129",
+      "slug": "verci-a-pass-around-founders-dinner",
+      "title": "A Pass Around: Founders Dinner",
+      "summary": "A Pass Around brings its founders dinner to Verci, an evening built around passing around stories and food. If you’re building something, DM us ( at verci.la on instagram ) with what you’re building to request an invite!",
+      "curatedNote": "Picked by Verci LA Substack · Wednesday, Dec 9 • 7pm • Invite only",
+      "category": "networking",
+      "venueName": "Invite only",
+      "address": "Invite only",
+      "neighborhood": "dtla",
+      "subNeighborhood": "DTLA",
+      "lat": 34.0124,
+      "lng": -118.2516,
+      "startIso": "2026-12-09T19:00:00-08:00",
+      "priceLabel": "Invite / Approval",
+      "ageOrFormat": "Curated RSVP",
+      "lineup": [
+        "Verci LA Substack"
+      ],
+      "source": "Verci LA",
+      "parentUrl": "https://partiful.com/e/3fwUkiD1C2ceYCkFTdLQ?c=RCJQ58g4",
+      "flyerUrl": "https://substackcdn.com/image/fetch/$s_!qb0b!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5efd5be8-15d0-4693-b1a5-2972d02a65a3_1800x1200.jpeg",
+      "tags": [
+        "Substack Pick",
+        "Verci LA",
+        "DTLA"
+      ],
+      "hype": {
+        "score": 89,
+        "tier": "high",
+        "rsvpCount": 260,
+        "velocityLabel": "+22/hr",
+        "sourceMentions": 3,
+        "capacityPct": 85,
+        "sparkline": [
+          45,
+          52,
+          60,
+          67,
+          74,
+          82,
+          89
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Verci LA",
+          "url": "https://partiful.com/e/3fwUkiD1C2ceYCkFTdLQ?c=RCJQ58g4",
+          "kind": "primary"
+        },
+        {
+          "name": "Substack Issue",
+          "url": "https://vercilosangeles.substack.com/p/la-events-for-the-creative-and-curious-10a",
+          "kind": "aggregator"
+        },
+        {
+          "name": "Verci LA (IG)",
+          "handle": "@verci.la",
+          "url": "https://www.instagram.com/verci.la/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@verci.la",
+        "url": "https://www.instagram.com/verci.la/",
+        "label": "Verci LA (IG)"
+      }
+    },
+    {
+      "id": "sub-verci-silver-lake-village-holiday-nigh-1210",
+      "slug": "verci-silver-lake-village-holiday-night",
+      "title": "Silver Lake Village holiday night",
+      "summary": "The shops on the 1600 and 1700 blocks of Silver Lake Blvd stay open late for a neighborhood holiday night, organized by Ramstad Collection. Botanica’s patio turns into an ornament-crafting station with Noel’s Bells and the Disco Elves.",
+      "curatedNote": "Picked by Verci LA Substack · Thursday, Dec 10 • 5-8pm • Silver Lake Blvd, Silver Lake",
+      "category": "party_social",
+      "venueName": "Silver Lake Blvd",
+      "address": "1600–1700 Silver Lake Blvd, Silver Lake",
+      "neighborhood": "eastside",
+      "subNeighborhood": "Silver Lake",
+      "lat": 34.0884,
+      "lng": -118.2615,
+      "startIso": "2026-12-10T17:00:00-08:00",
+      "priceLabel": "Free w/ RSVP",
+      "ageOrFormat": "Substack Pick",
+      "lineup": [
+        "Verci LA Substack"
+      ],
+      "source": "Verci LA",
+      "parentUrl": "https://www.instagram.com/p/DgdHMHUEvN2/",
+      "flyerUrl": "https://substackcdn.com/image/fetch/$s_!Z-86!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa6e688da-5c4c-45b6-89b6-50829d56c65d_1035x690.jpeg",
+      "tags": [
+        "Substack Pick",
+        "Verci LA",
+        "Silver Lake"
+      ],
+      "hype": {
+        "score": 89,
+        "tier": "high",
+        "rsvpCount": 260,
+        "velocityLabel": "+22/hr",
+        "sourceMentions": 3,
+        "capacityPct": 85,
+        "sparkline": [
+          45,
+          52,
+          60,
+          67,
+          74,
+          82,
+          89
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Verci LA",
+          "url": "https://www.instagram.com/p/DgdHMHUEvN2/",
+          "kind": "primary"
+        },
+        {
+          "name": "Substack Issue",
+          "url": "https://vercilosangeles.substack.com/p/la-events-for-the-creative-and-curious-10a",
+          "kind": "aggregator"
+        },
+        {
+          "name": "Verci LA (IG)",
+          "handle": "@verci.la",
+          "url": "https://www.instagram.com/verci.la/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@verci.la",
+        "url": "https://www.instagram.com/verci.la/",
+        "label": "Verci LA (IG)"
+      }
+    },
+    {
+      "id": "sub-verci-yalda-winter-solstice-party-1210",
+      "slug": "verci-yalda-winter-solstice-party",
+      "title": "Yalda Winter Solstice Party",
+      "summary": "Verci throws its Shab-e Yalda party for the longest night of the year, hosted with Makaya Tome. Come hungry for bites and drinks, stay for Persian poetry and live music, and get into it over backgammon and rummy, with tea of course. Fortunes get told with Hafez, Iran’s ",
+      "curatedNote": "Picked by Verci LA Substack · Thursday, Dec 10 • 7-10pm • Verci LA, Arts District",
+      "category": "party_social",
+      "venueName": "Verci LA",
+      "address": "Arts District, Los Angeles",
+      "neighborhood": "dtla",
+      "subNeighborhood": "Arts District",
+      "lat": 34.0412,
+      "lng": -118.2348,
+      "startIso": "2026-12-10T19:00:00-08:00",
+      "priceLabel": "Ticketed (See Link)",
+      "ageOrFormat": "Substack Pick",
+      "lineup": [
+        "Verci LA Substack"
+      ],
+      "source": "Verci LA",
+      "parentUrl": "https://luma.com/vercila-ekns",
+      "flyerUrl": "https://substackcdn.com/image/fetch/$s_!EWBE!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F386ff290-75b1-45ac-a4d6-c1f13440b03d_1200x800.jpeg",
+      "tags": [
+        "Substack Pick",
+        "Verci LA",
+        "Arts District"
+      ],
+      "hype": {
+        "score": 89,
+        "tier": "high",
+        "rsvpCount": 260,
+        "velocityLabel": "+22/hr",
+        "sourceMentions": 3,
+        "capacityPct": 85,
+        "sparkline": [
+          45,
+          52,
+          60,
+          67,
+          74,
+          82,
+          89
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Verci LA",
+          "url": "https://luma.com/vercila-ekns",
+          "kind": "primary"
+        },
+        {
+          "name": "Substack Issue",
+          "url": "https://vercilosangeles.substack.com/p/la-events-for-the-creative-and-curious-10a",
+          "kind": "aggregator"
+        },
+        {
+          "name": "Verci LA (IG)",
+          "handle": "@verci.la",
+          "url": "https://www.instagram.com/verci.la/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@verci.la",
+        "url": "https://www.instagram.com/verci.la/",
+        "label": "Verci LA (IG)"
+      }
+    },
+    {
       "id": "ra-2588049",
       "slug": "ra-csw-loidis-b2b-lis-dalton-all-night-2588049",
       "title": "CSW - Loidis b2b Lis Dalton All Night",
@@ -666,6 +976,75 @@
         "handle": "@uniquemarkets",
         "url": "https://www.instagram.com/uniquemarkets/",
         "label": "Unique Markets LA (IG)"
+      }
+    },
+    {
+      "id": "sub-verci-dylan-brady-and-friends-at-the-l-1212",
+      "slug": "verci-dylan-brady-and-friends-at-the-la-ri",
+      "title": "Dylan Brady and Friends at the LA River",
+      "summary": "Dylan Brady, the producer and one half of 100 gecs, throws a free afternoon show on the bank of the LA River in Elysian Valley. It’s all ages, there are free hot dogs, and the flyer promises friends and enemies as guests.",
+      "curatedNote": "Picked by Verci LA Substack · Saturday, Dec 12 • 2-6pm • LA River, Elysian Valley",
+      "category": "outdoors",
+      "venueName": "LA River",
+      "address": "LA River Bike Path, Elysian Valley",
+      "neighborhood": "eastside",
+      "subNeighborhood": "Elysian Valley",
+      "lat": 34.0982,
+      "lng": -118.2414,
+      "startIso": "2026-12-12T14:00:00-08:00",
+      "priceLabel": "Free w/ RSVP",
+      "ageOrFormat": "Substack Pick",
+      "lineup": [
+        "Verci LA Substack"
+      ],
+      "source": "Verci LA",
+      "parentUrl": "https://www.guestcount.com/dylan-brady-and-friends-and-enemies",
+      "flyerUrl": "https://substackcdn.com/image/fetch/$s_!YQ_a!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5c059310-72bb-4a8d-96f3-b4f4b40a968b_2487x1658.jpeg",
+      "tags": [
+        "Substack Pick",
+        "Verci LA",
+        "Elysian Valley"
+      ],
+      "hype": {
+        "score": 89,
+        "tier": "high",
+        "rsvpCount": 260,
+        "velocityLabel": "+22/hr",
+        "sourceMentions": 3,
+        "capacityPct": 85,
+        "sparkline": [
+          45,
+          52,
+          60,
+          67,
+          74,
+          82,
+          89
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Verci LA",
+          "url": "https://www.guestcount.com/dylan-brady-and-friends-and-enemies",
+          "kind": "primary"
+        },
+        {
+          "name": "Substack Issue",
+          "url": "https://vercilosangeles.substack.com/p/la-events-for-the-creative-and-curious-10a",
+          "kind": "aggregator"
+        },
+        {
+          "name": "Verci LA (IG)",
+          "handle": "@verci.la",
+          "url": "https://www.instagram.com/verci.la/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@verci.la",
+        "url": "https://www.instagram.com/verci.la/",
+        "label": "Verci LA (IG)"
       }
     },
     {
@@ -987,6 +1366,75 @@
         "handle": "@resident_advisor",
         "url": "https://www.instagram.com/resident_advisor/",
         "label": "Resident Advisor (IG)"
+      }
+    },
+    {
+      "id": "sub-verci-usal-holiday-market-at-cafe-tond-1213",
+      "slug": "verci-usal-holiday-market-at-cafe-tondo",
+      "title": "Usal Holiday Market at Cafe Tondo",
+      "summary": "Usal, the LA run club and outdoor community, takes over Cafe Tondo for a holiday market of independent brands, artists and makers: vintage, clothing, ceramics, jewelry and homewares.",
+      "curatedNote": "Picked by Verci LA Substack · Sunday, Dec 13 • 1-5pm • Cafe Tondo, Chinatown",
+      "category": "outdoors",
+      "venueName": "Cafe Tondo",
+      "address": "934 N Broadway, Chinatown",
+      "neighborhood": "dtla",
+      "subNeighborhood": "Chinatown",
+      "lat": 34.0631,
+      "lng": -118.2389,
+      "startIso": "2026-12-13T13:00:00-08:00",
+      "priceLabel": "Free w/ RSVP",
+      "ageOrFormat": "Substack Pick",
+      "lineup": [
+        "Verci LA Substack"
+      ],
+      "source": "Verci LA",
+      "parentUrl": "https://partiful.com/e/mKvg2wUX4Obfwl4ETtXD?c=0v7B1RAW",
+      "flyerUrl": "https://substackcdn.com/image/fetch/$s_!Qd5D!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F883059c2-c4b9-4282-9f13-a4116af669df_1280x853.jpeg",
+      "tags": [
+        "Substack Pick",
+        "Verci LA",
+        "Chinatown"
+      ],
+      "hype": {
+        "score": 89,
+        "tier": "high",
+        "rsvpCount": 260,
+        "velocityLabel": "+22/hr",
+        "sourceMentions": 3,
+        "capacityPct": 85,
+        "sparkline": [
+          45,
+          52,
+          60,
+          67,
+          74,
+          82,
+          89
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Verci LA",
+          "url": "https://partiful.com/e/mKvg2wUX4Obfwl4ETtXD?c=0v7B1RAW",
+          "kind": "primary"
+        },
+        {
+          "name": "Substack Issue",
+          "url": "https://vercilosangeles.substack.com/p/la-events-for-the-creative-and-curious-10a",
+          "kind": "aggregator"
+        },
+        {
+          "name": "Verci LA (IG)",
+          "handle": "@verci.la",
+          "url": "https://www.instagram.com/verci.la/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@verci.la",
+        "url": "https://www.instagram.com/verci.la/",
+        "label": "Verci LA (IG)"
       }
     },
     {
@@ -1555,6 +2003,282 @@
       }
     },
     {
+      "id": "sub-verci-verci-caf-with-no-jumper-cafe-129",
+      "slug": "verci-verci-caf-with-no-jumper-cafe",
+      "title": "Verci Café with No Jumper Cafe",
+      "summary": "We’re opening up our doors for creative working this Wednesday. No more computer dying, no more hunting around for table space, no more slow wifi: all you have to do is work on something creative. No Jumper Cafe is back at the Verci counter for the last Wednesday of the",
+      "curatedNote": "Picked by Verci LA Substack · Wednesday, Dec 9 • 9am-3pm • Verci LA, Arts District",
+      "category": "food_drink",
+      "venueName": "Verci LA",
+      "address": "Arts District, Los Angeles",
+      "neighborhood": "dtla",
+      "subNeighborhood": "Arts District",
+      "lat": 34.0412,
+      "lng": -118.2348,
+      "startIso": "2026-12-09T09:00:00-08:00",
+      "priceLabel": "Free w/ RSVP",
+      "ageOrFormat": "Substack Pick",
+      "lineup": [
+        "Verci LA Substack"
+      ],
+      "source": "Verci LA",
+      "parentUrl": "https://luma.com/qme13xdm",
+      "flyerUrl": "https://substackcdn.com/image/fetch/$s_!EJPI!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F97ff3205-2828-4059-9a8a-ef3ab1e3cafa_780x494.jpeg",
+      "tags": [
+        "Substack Pick",
+        "Verci LA",
+        "Arts District"
+      ],
+      "hype": {
+        "score": 84,
+        "tier": "high",
+        "rsvpCount": 165,
+        "velocityLabel": "+14/hr",
+        "sourceMentions": 3,
+        "capacityPct": 81,
+        "sparkline": [
+          40,
+          47,
+          55,
+          62,
+          69,
+          77,
+          84
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Verci LA",
+          "url": "https://luma.com/qme13xdm",
+          "kind": "primary"
+        },
+        {
+          "name": "Substack Issue",
+          "url": "https://vercilosangeles.substack.com/p/la-events-for-the-creative-and-curious-10a",
+          "kind": "aggregator"
+        },
+        {
+          "name": "Verci LA (IG)",
+          "handle": "@verci.la",
+          "url": "https://www.instagram.com/verci.la/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@verci.la",
+        "url": "https://www.instagram.com/verci.la/",
+        "label": "Verci LA (IG)"
+      }
+    },
+    {
+      "id": "sub-verci-friday-meditation-with-jessica-p-1211",
+      "slug": "verci-friday-meditation-with-jessica-pei",
+      "title": "Friday Meditation with Jessica Pei",
+      "summary": "Jessica Pei leads this week’s Friday meditation at Verci, a session to pause, ground and recenter if your thoughts are racing by the end of the week. No meditation experience required, just bring yourself and an open mind. Tea after. Members only.",
+      "curatedNote": "Picked by Verci LA Substack · Friday, Dec 11 • 2-2:45pm • Verci LA, Arts District",
+      "category": "party_social",
+      "venueName": "Verci LA",
+      "address": "Arts District, Los Angeles",
+      "neighborhood": "dtla",
+      "subNeighborhood": "Arts District",
+      "lat": 34.0412,
+      "lng": -118.2348,
+      "startIso": "2026-12-11T14:00:00-08:00",
+      "priceLabel": "Invite / Approval",
+      "ageOrFormat": "Curated RSVP",
+      "lineup": [
+        "Verci LA Substack"
+      ],
+      "source": "Verci LA",
+      "parentUrl": "https://luma.com/ksexrsti",
+      "flyerUrl": "https://substackcdn.com/image/fetch/$s_!cvk2!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7cf97679-ebcc-4840-9ca0-e51aab0d6223_772x514.jpeg",
+      "tags": [
+        "Substack Pick",
+        "Verci LA",
+        "Arts District"
+      ],
+      "hype": {
+        "score": 84,
+        "tier": "high",
+        "rsvpCount": 165,
+        "velocityLabel": "+14/hr",
+        "sourceMentions": 3,
+        "capacityPct": 81,
+        "sparkline": [
+          40,
+          47,
+          55,
+          62,
+          69,
+          77,
+          84
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Verci LA",
+          "url": "https://luma.com/ksexrsti",
+          "kind": "primary"
+        },
+        {
+          "name": "Substack Issue",
+          "url": "https://vercilosangeles.substack.com/p/la-events-for-the-creative-and-curious-10a",
+          "kind": "aggregator"
+        },
+        {
+          "name": "Verci LA (IG)",
+          "handle": "@verci.la",
+          "url": "https://www.instagram.com/verci.la/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@verci.la",
+        "url": "https://www.instagram.com/verci.la/",
+        "label": "Verci LA (IG)"
+      }
+    },
+    {
+      "id": "sub-verci-brekky-by-txoko-1212",
+      "slug": "verci-brekky-by-txoko",
+      "title": "Brekky by Txoko",
+      "summary": "Txoko, the LA social club built around Basque sobremesa culture, brings back Brekky, its bagel breakfast popup, for a fifth round. It started as a neighborhood cafe run out of a home kitchen, and the bagels now come loaded with seasonal farmers market produce.",
+      "curatedNote": "Picked by Verci LA Substack · Saturday, Dec 12 • 9am-2pm • One Cedar, Santa Monica",
+      "category": "food_drink",
+      "venueName": "One Cedar",
+      "address": "Santa Monica, CA",
+      "neighborhood": "westside",
+      "subNeighborhood": "Santa Monica",
+      "lat": 34.015,
+      "lng": -118.4912,
+      "startIso": "2026-12-12T09:00:00-08:00",
+      "priceLabel": "Free w/ RSVP",
+      "ageOrFormat": "Substack Pick",
+      "lineup": [
+        "Verci LA Substack"
+      ],
+      "source": "Verci LA",
+      "parentUrl": "https://partiful.com/e/CqPM0WhxYHkSRqM880kI?c=jCurenH2",
+      "flyerUrl": "https://substackcdn.com/image/fetch/$s_!O2TG!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ff4dbeda2-b8e6-4477-99b1-7fa73895a4f4_1200x800.jpeg",
+      "tags": [
+        "Substack Pick",
+        "Verci LA",
+        "Santa Monica"
+      ],
+      "hype": {
+        "score": 84,
+        "tier": "high",
+        "rsvpCount": 165,
+        "velocityLabel": "+14/hr",
+        "sourceMentions": 3,
+        "capacityPct": 81,
+        "sparkline": [
+          40,
+          47,
+          55,
+          62,
+          69,
+          77,
+          84
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Verci LA",
+          "url": "https://partiful.com/e/CqPM0WhxYHkSRqM880kI?c=jCurenH2",
+          "kind": "primary"
+        },
+        {
+          "name": "Substack Issue",
+          "url": "https://vercilosangeles.substack.com/p/la-events-for-the-creative-and-curious-10a",
+          "kind": "aggregator"
+        },
+        {
+          "name": "Verci LA (IG)",
+          "handle": "@verci.la",
+          "url": "https://www.instagram.com/verci.la/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@verci.la",
+        "url": "https://www.instagram.com/verci.la/",
+        "label": "Verci LA (IG)"
+      }
+    },
+    {
+      "id": "sub-verci-breakfast-at-the-western-with-pi-1212",
+      "slug": "verci-breakfast-at-the-western-with-pin-up",
+      "title": "Breakfast at The Western with PIN-UP",
+      "summary": "PIN-UP comes to LA for a special edition of Breakfast at The Western at the Kiko Kostadinov store, celebrating the release of Issue 41, XXL: The Architecture of Fashion. Artist Oscar Tuazon joins PIN-UP’s editors for a conversation, hosted with rocky’s matcha. Complimen",
+      "curatedNote": "Picked by Verci LA Substack · Saturday, Dec 12 • 10am-12pm • Kiko Kostadinov, East Hollywood",
+      "category": "food_drink",
+      "venueName": "Kiko Kostadinov",
+      "address": "719 N Western Ave, East Hollywood",
+      "neighborhood": "hollywood",
+      "subNeighborhood": "East Hollywood",
+      "lat": 34.0835,
+      "lng": -118.3089,
+      "startIso": "2026-12-12T10:00:00-08:00",
+      "priceLabel": "Free w/ RSVP",
+      "ageOrFormat": "Substack Pick",
+      "lineup": [
+        "Verci LA Substack"
+      ],
+      "source": "Verci LA",
+      "parentUrl": "https://www.instagram.com/pinupmagazine/p/DgqB4hVSLia/",
+      "flyerUrl": "https://substackcdn.com/image/fetch/$s_!kldt!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe8ff5e77-bbf8-4fcb-9b81-d67c79a3d28a_1276x828.png",
+      "tags": [
+        "Substack Pick",
+        "Verci LA",
+        "East Hollywood"
+      ],
+      "hype": {
+        "score": 84,
+        "tier": "high",
+        "rsvpCount": 165,
+        "velocityLabel": "+14/hr",
+        "sourceMentions": 3,
+        "capacityPct": 81,
+        "sparkline": [
+          40,
+          47,
+          55,
+          62,
+          69,
+          77,
+          84
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Verci LA",
+          "url": "https://www.instagram.com/pinupmagazine/p/DgqB4hVSLia/",
+          "kind": "primary"
+        },
+        {
+          "name": "Substack Issue",
+          "url": "https://vercilosangeles.substack.com/p/la-events-for-the-creative-and-curious-10a",
+          "kind": "aggregator"
+        },
+        {
+          "name": "Verci LA (IG)",
+          "handle": "@verci.la",
+          "url": "https://www.instagram.com/verci.la/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@verci.la",
+        "url": "https://www.instagram.com/verci.la/",
+        "label": "Verci LA (IG)"
+      }
+    },
+    {
       "id": "vidiots-grumpy-old-men-on-35mm",
       "slug": "vidiots-grumpy-old-men-on-35mm",
       "title": "Grumpy Old Men on 35mm — Vidiots",
@@ -1744,6 +2468,144 @@
         "handle": "@timeoutla",
         "url": "https://www.instagram.com/timeoutla/",
         "label": "Time Out LA (IG)"
+      }
+    },
+    {
+      "id": "sub-verci-poker-x-mahjong-night-at-verci-1212",
+      "slug": "verci-poker-x-mahjong-night-at-verci",
+      "title": "Poker x Mahjong Night at Verci",
+      "summary": "East Never Loses, GoodEnough, CasinoLA and Verci go all in on a poker and mahjong night at the Verci warehouse, the final East Never Loses event of the year. Three full-size poker tables with live dealers run from beginner to invitation-only advanced, and the mahjong ta",
+      "curatedNote": "Picked by Verci LA Substack · Saturday, Dec 12 • 8pm-12am • Verci LA, Arts District",
+      "category": "warehouse",
+      "venueName": "Verci LA",
+      "address": "Arts District, Los Angeles",
+      "neighborhood": "dtla",
+      "subNeighborhood": "Arts District",
+      "lat": 34.0412,
+      "lng": -118.2348,
+      "startIso": "2026-12-12T20:00:00-08:00",
+      "priceLabel": "Ticketed (See Link)",
+      "ageOrFormat": "Substack Pick",
+      "lineup": [
+        "Verci LA Substack"
+      ],
+      "source": "Verci LA",
+      "parentUrl": "https://www.tickettailor.com/events/eastneverloses/2535914",
+      "flyerUrl": "https://substackcdn.com/image/fetch/$s_!aN5n!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7e1e69bf-75fa-46d4-8cf2-68b9cafe1a24_668x445.jpeg",
+      "tags": [
+        "Substack Pick",
+        "Verci LA",
+        "Arts District"
+      ],
+      "hype": {
+        "score": 84,
+        "tier": "high",
+        "rsvpCount": 165,
+        "velocityLabel": "+14/hr",
+        "sourceMentions": 3,
+        "capacityPct": 81,
+        "sparkline": [
+          40,
+          47,
+          55,
+          62,
+          69,
+          77,
+          84
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Verci LA",
+          "url": "https://www.tickettailor.com/events/eastneverloses/2535914",
+          "kind": "primary"
+        },
+        {
+          "name": "Substack Issue",
+          "url": "https://vercilosangeles.substack.com/p/la-events-for-the-creative-and-curious-10a",
+          "kind": "aggregator"
+        },
+        {
+          "name": "Verci LA (IG)",
+          "handle": "@verci.la",
+          "url": "https://www.instagram.com/verci.la/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@verci.la",
+        "url": "https://www.instagram.com/verci.la/",
+        "label": "Verci LA (IG)"
+      }
+    },
+    {
+      "id": "sub-verci-good-listener-2-1213",
+      "slug": "verci-good-listener-2",
+      "title": "Good Listener #2",
+      "summary": "Will Portman’s Good Listener series is back for a second round of deep listening, this time, we’re listening wintry ambient and dub techno . It’s built for sinking into music in a meditative state, and you’re welcome to bring a project or hobby and get cozy.",
+      "curatedNote": "Picked by Verci LA Substack · Sunday, Dec 13 • 2pm • Secret location, LA",
+      "category": "warehouse",
+      "venueName": "Secret location",
+      "address": "Secret location, LA",
+      "neighborhood": "dtla",
+      "subNeighborhood": "DTLA",
+      "lat": 34.0256,
+      "lng": -118.2516,
+      "startIso": "2026-12-13T14:00:00-08:00",
+      "priceLabel": "Free w/ RSVP",
+      "ageOrFormat": "Substack Pick",
+      "lineup": [
+        "Verci LA Substack"
+      ],
+      "source": "Verci LA",
+      "parentUrl": "https://partiful.com/e/26hm3dC6CcBzbtXBGvLn?c=5wP6J-G5",
+      "flyerUrl": "https://substackcdn.com/image/fetch/$s_!gpbE!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F73c5325a-1859-41c5-89f9-802096a91786_750x500.jpeg",
+      "tags": [
+        "Substack Pick",
+        "Verci LA",
+        "DTLA"
+      ],
+      "hype": {
+        "score": 84,
+        "tier": "high",
+        "rsvpCount": 165,
+        "velocityLabel": "+14/hr",
+        "sourceMentions": 3,
+        "capacityPct": 81,
+        "sparkline": [
+          40,
+          47,
+          55,
+          62,
+          69,
+          77,
+          84
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Verci LA",
+          "url": "https://partiful.com/e/26hm3dC6CcBzbtXBGvLn?c=5wP6J-G5",
+          "kind": "primary"
+        },
+        {
+          "name": "Substack Issue",
+          "url": "https://vercilosangeles.substack.com/p/la-events-for-the-creative-and-curious-10a",
+          "kind": "aggregator"
+        },
+        {
+          "name": "Verci LA (IG)",
+          "handle": "@verci.la",
+          "url": "https://www.instagram.com/verci.la/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@verci.la",
+        "url": "https://www.instagram.com/verci.la/",
+        "label": "Verci LA (IG)"
       }
     },
     {
@@ -1992,6 +2854,420 @@
         "handle": "@timeoutla",
         "url": "https://www.instagram.com/timeoutla/",
         "label": "Time Out LA (IG)"
+      }
+    },
+    {
+      "id": "sub-camber-comedy-show-mar-vista-129",
+      "slug": "camber-comedy-show-mar-vista",
+      "title": "Comedy show (Mar Vista)",
+      "summary": "A comedy show in a super cozy bookstore? Easy yes!",
+      "curatedNote": "Featured in Camber LA Happenings Substack (Wednesday 12/9).",
+      "category": "comedy",
+      "venueName": "Mar Vista",
+      "address": "Mar Vista, Los Angeles",
+      "neighborhood": "westside",
+      "subNeighborhood": "Mar Vista",
+      "lat": 33.9774,
+      "lng": -118.4936,
+      "startIso": "2026-12-09T19:00:00-08:00",
+      "priceLabel": "See Link / RSVP",
+      "ageOrFormat": "Substack Pick",
+      "lineup": [
+        "Camber Substack"
+      ],
+      "source": "Camber",
+      "parentUrl": "https://www.eventbrite.com/e/supersets-comedy-holiday-spectacular-tickets-2004082597999?aff=oddtdtcreator",
+      "flyerUrl": "https://www.eventbrite.com/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F687012109%252F1181264430413%252F1%252Foriginal.20240131-194810%3Fw%3D940%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26s%3Dcb2658d74508469725da3162e00a9cdc&amp;w=940&amp;q=75",
+      "tags": [
+        "Substack Pick",
+        "Camber",
+        "Mar Vista"
+      ],
+      "hype": {
+        "score": 81,
+        "tier": "high",
+        "rsvpCount": 210,
+        "velocityLabel": "+18/hr",
+        "sourceMentions": 3,
+        "capacityPct": 78,
+        "sparkline": [
+          37,
+          44,
+          52,
+          59,
+          66,
+          74,
+          81
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Camber",
+          "url": "https://www.eventbrite.com/e/supersets-comedy-holiday-spectacular-tickets-2004082597999?aff=oddtdtcreator",
+          "kind": "primary"
+        },
+        {
+          "name": "Substack Issue",
+          "url": "https://camberplaces.substack.com/p/things-to-do-in-la-dec-8-dec-14-2026",
+          "kind": "aggregator"
+        },
+        {
+          "name": "Camber LA (IG)",
+          "handle": "@camberplaces",
+          "url": "https://www.instagram.com/camberplaces/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@camberplaces",
+        "url": "https://www.instagram.com/camberplaces/",
+        "label": "Camber LA (IG)"
+      }
+    },
+    {
+      "id": "sub-camber-chess-night-venice-129",
+      "slug": "camber-chess-night-venice",
+      "title": "Chess night (Venice)",
+      "summary": "It’s a chess night just for beginners at El Chucho!",
+      "curatedNote": "Featured in Camber LA Happenings Substack (Wednesday 12/9).",
+      "category": "party_social",
+      "venueName": "Venice",
+      "address": "Venice, Los Angeles",
+      "neighborhood": "westside",
+      "subNeighborhood": "Venice",
+      "lat": 33.9774,
+      "lng": -118.478,
+      "startIso": "2026-12-09T19:00:00-08:00",
+      "priceLabel": "Free / Partiful RSVP",
+      "ageOrFormat": "Partiful RSVP",
+      "lineup": [
+        "Camber Substack"
+      ],
+      "source": "Camber",
+      "parentUrl": "https://partiful.com/e/me0CYTxU7oyVbjPk24qY?source=discover",
+      "flyerUrl": "https://partiful.imgix.net/external/user/41aJ5ZpnWZMMYAhtU7mPbMuFzPr1/yJ97wMTqZNSKG-cCkjQrt?w=1000&amp;h=1414&amp;fit=clip",
+      "tags": [
+        "Substack Pick",
+        "Camber",
+        "Venice"
+      ],
+      "hype": {
+        "score": 81,
+        "tier": "high",
+        "rsvpCount": 210,
+        "velocityLabel": "+18/hr",
+        "sourceMentions": 3,
+        "capacityPct": 78,
+        "sparkline": [
+          37,
+          44,
+          52,
+          59,
+          66,
+          74,
+          81
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Camber",
+          "url": "https://partiful.com/e/me0CYTxU7oyVbjPk24qY?source=discover",
+          "kind": "primary"
+        },
+        {
+          "name": "Substack Issue",
+          "url": "https://camberplaces.substack.com/p/things-to-do-in-la-dec-8-dec-14-2026",
+          "kind": "aggregator"
+        },
+        {
+          "name": "Camber LA (IG)",
+          "handle": "@camberplaces",
+          "url": "https://www.instagram.com/camberplaces/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@camberplaces",
+        "url": "https://www.instagram.com/camberplaces/",
+        "label": "Camber LA (IG)"
+      }
+    },
+    {
+      "id": "sub-camber-night-of-stand-up-santa-monica-129",
+      "slug": "camber-night-of-stand-up-santa-monica",
+      "title": "Night of stand-up (Santa Monica)",
+      "summary": "Celebrate Hanukkah with a night of stand-up from Jewish comedians you’ve seen on HBO, Comedy Central, and Netflix!",
+      "curatedNote": "Featured in Camber LA Happenings Substack (Wednesday 12/9).",
+      "category": "comedy",
+      "venueName": "Santa Monica",
+      "address": "Santa Monica, CA",
+      "neighborhood": "westside",
+      "subNeighborhood": "Santa Monica",
+      "lat": 34.015,
+      "lng": -118.4912,
+      "startIso": "2026-12-09T19:00:00-08:00",
+      "priceLabel": "See Link / RSVP",
+      "ageOrFormat": "Substack Pick",
+      "lineup": [
+        "Camber Substack"
+      ],
+      "source": "Camber",
+      "parentUrl": "https://www.eventbrite.com/e/ha-ha-hanukkah-tickets-2003837471820?aff=oddtdtcreator",
+      "flyerUrl": "https://www.eventbrite.com/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1196466531%252F2479366483941%252F1%252Foriginal.20261023-191922%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D940%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.504%26fp-y%3D0.485%26s%3Da4e1cb7bc8842204ecda674cf04de80a&amp;w=940&amp;q=75",
+      "tags": [
+        "Substack Pick",
+        "Camber",
+        "Santa Monica"
+      ],
+      "hype": {
+        "score": 81,
+        "tier": "high",
+        "rsvpCount": 210,
+        "velocityLabel": "+18/hr",
+        "sourceMentions": 3,
+        "capacityPct": 78,
+        "sparkline": [
+          37,
+          44,
+          52,
+          59,
+          66,
+          74,
+          81
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Camber",
+          "url": "https://www.eventbrite.com/e/ha-ha-hanukkah-tickets-2003837471820?aff=oddtdtcreator",
+          "kind": "primary"
+        },
+        {
+          "name": "Substack Issue",
+          "url": "https://camberplaces.substack.com/p/things-to-do-in-la-dec-8-dec-14-2026",
+          "kind": "aggregator"
+        },
+        {
+          "name": "Camber LA (IG)",
+          "handle": "@camberplaces",
+          "url": "https://www.instagram.com/camberplaces/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@camberplaces",
+        "url": "https://www.instagram.com/camberplaces/",
+        "label": "Camber LA (IG)"
+      }
+    },
+    {
+      "id": "sub-camber-night-market-venice-1210",
+      "slug": "camber-night-market-venice",
+      "title": "Night market (Venice)",
+      "summary": "Saba Surf’s neighborhood night market is back with gifts for the season!",
+      "curatedNote": "Featured in Camber LA Happenings Substack (Thursday 12/10).",
+      "category": "food_drink",
+      "venueName": "Venice",
+      "address": "Venice, Los Angeles",
+      "neighborhood": "westside",
+      "subNeighborhood": "Venice",
+      "lat": 33.9994,
+      "lng": -118.4728,
+      "startIso": "2026-12-10T11:00:00-08:00",
+      "priceLabel": "Free / Partiful RSVP",
+      "ageOrFormat": "Partiful RSVP",
+      "lineup": [
+        "Camber Substack"
+      ],
+      "source": "Camber",
+      "parentUrl": "https://partiful.com/e/be4PcWUEKqXaR7BKCmJS",
+      "flyerUrl": "https://partiful.imgix.net/external/user/zPI46NFOoGjTqWQFbHSW/Kz-cEfdutmPKR-Rj-hO5O?w=1000&amp;h=1250&amp;fit=clip",
+      "tags": [
+        "Substack Pick",
+        "Camber",
+        "Venice"
+      ],
+      "hype": {
+        "score": 81,
+        "tier": "high",
+        "rsvpCount": 210,
+        "velocityLabel": "+18/hr",
+        "sourceMentions": 3,
+        "capacityPct": 78,
+        "sparkline": [
+          37,
+          44,
+          52,
+          59,
+          66,
+          74,
+          81
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Camber",
+          "url": "https://partiful.com/e/be4PcWUEKqXaR7BKCmJS",
+          "kind": "primary"
+        },
+        {
+          "name": "Substack Issue",
+          "url": "https://camberplaces.substack.com/p/things-to-do-in-la-dec-8-dec-14-2026",
+          "kind": "aggregator"
+        },
+        {
+          "name": "Camber LA (IG)",
+          "handle": "@camberplaces",
+          "url": "https://www.instagram.com/camberplaces/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@camberplaces",
+        "url": "https://www.instagram.com/camberplaces/",
+        "label": "Camber LA (IG)"
+      }
+    },
+    {
+      "id": "sub-camber-last-dance-party-of-the-year-1210",
+      "slug": "camber-last-dance-party-of-the-year",
+      "title": "Last dance party of the year",
+      "summary": "Stella Groove is taking over Florence Osteria for its last dance party of the year . An excuse to get dressed up (formal attire required!).",
+      "curatedNote": "Featured in Camber LA Happenings Substack (Thursday 12/10).",
+      "category": "party_social",
+      "venueName": "West Hollywood",
+      "address": "West Hollywood, Los Angeles",
+      "neighborhood": "hollywood",
+      "subNeighborhood": "West Hollywood",
+      "lat": 34.0804,
+      "lng": -118.368,
+      "startIso": "2026-12-10T19:00:00-08:00",
+      "priceLabel": "See Link / RSVP",
+      "ageOrFormat": "Substack Pick",
+      "lineup": [
+        "Camber Substack"
+      ],
+      "source": "Camber",
+      "parentUrl": "https://www.instagram.com/p/DgoNWr4j_lp/?img_index=1",
+      "flyerUrl": "",
+      "tags": [
+        "Substack Pick",
+        "Camber",
+        "West Hollywood"
+      ],
+      "hype": {
+        "score": 81,
+        "tier": "high",
+        "rsvpCount": 210,
+        "velocityLabel": "+18/hr",
+        "sourceMentions": 3,
+        "capacityPct": 78,
+        "sparkline": [
+          37,
+          44,
+          52,
+          59,
+          66,
+          74,
+          81
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Camber",
+          "url": "https://www.instagram.com/p/DgoNWr4j_lp/?img_index=1",
+          "kind": "primary"
+        },
+        {
+          "name": "Substack Issue",
+          "url": "https://camberplaces.substack.com/p/things-to-do-in-la-dec-8-dec-14-2026",
+          "kind": "aggregator"
+        },
+        {
+          "name": "Camber LA (IG)",
+          "handle": "@camberplaces",
+          "url": "https://www.instagram.com/camberplaces/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@camberplaces",
+        "url": "https://www.instagram.com/camberplaces/",
+        "label": "Camber LA (IG)"
+      }
+    },
+    {
+      "id": "sub-camber-house-dance-party-hollywood-1210",
+      "slug": "camber-house-dance-party-hollywood",
+      "title": "House dance party (Hollywood)",
+      "summary": "Who’s down for a house dance party at Gold Diggers?",
+      "curatedNote": "Featured in Camber LA Happenings Substack (Thursday 12/10).",
+      "category": "party_social",
+      "venueName": "Hollywood",
+      "address": "5632 Santa Monica Blvd, East Hollywood",
+      "neighborhood": "hollywood",
+      "subNeighborhood": "Hollywood",
+      "lat": 34.0908,
+      "lng": -118.3125,
+      "startIso": "2026-12-10T19:00:00-08:00",
+      "priceLabel": "See Link / RSVP",
+      "ageOrFormat": "Substack Pick",
+      "lineup": [
+        "Camber Substack"
+      ],
+      "source": "Camber",
+      "parentUrl": "https://dice.fm/event/bvl8em-a-very-cater-2-u-holiday-10th-dec-gold-diggers-los-angeles-tickets?pid=74589ab9&_branch_match_id=1581507551601469735&utm_medium=partners_api&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXz8nMy9ZLyUxO1UvL1S8yS000Tko2Mrcws7QvyEyxNTcxtbBMTLJUqytKTUstKsrMS49PKsovL04tsg1OTEssygQA2CYa%2BUgAAAA%3D&lng=en-US",
+      "flyerUrl": "https://dice-media.imgix.net/attachments/2026-11-18/ada6dba7-24de-4805-b989-309a7e16471e.jpg?rect=0%2C200%2C1000%2C600&amp;w=1300&amp;h=630&amp;auto=compress",
+      "tags": [
+        "Substack Pick",
+        "Camber",
+        "Hollywood"
+      ],
+      "hype": {
+        "score": 81,
+        "tier": "high",
+        "rsvpCount": 210,
+        "velocityLabel": "+18/hr",
+        "sourceMentions": 3,
+        "capacityPct": 78,
+        "sparkline": [
+          37,
+          44,
+          52,
+          59,
+          66,
+          74,
+          81
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Camber",
+          "url": "https://dice.fm/event/bvl8em-a-very-cater-2-u-holiday-10th-dec-gold-diggers-los-angeles-tickets?pid=74589ab9&_branch_match_id=1581507551601469735&utm_medium=partners_api&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXz8nMy9ZLyUxO1UvL1S8yS000Tko2Mrcws7QvyEyxNTcxtbBMTLJUqytKTUstKsrMS49PKsovL04tsg1OTEssygQA2CYa%2BUgAAAA%3D&lng=en-US",
+          "kind": "primary"
+        },
+        {
+          "name": "Substack Issue",
+          "url": "https://camberplaces.substack.com/p/things-to-do-in-la-dec-8-dec-14-2026",
+          "kind": "aggregator"
+        },
+        {
+          "name": "Camber LA (IG)",
+          "handle": "@camberplaces",
+          "url": "https://www.instagram.com/camberplaces/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@camberplaces",
+        "url": "https://www.instagram.com/camberplaces/",
+        "label": "Camber LA (IG)"
       }
     },
     {
@@ -2393,7 +3669,7 @@
       "title": "Will Geer Theatricum Botanicum Holiday Family Faire",
       "summary": "The outdoor Topanga theater is already pretty magical, but on December 12 it'll turn into a winter wonderland, with carolers and singing madrigals roaming the grounds, holiday storytelling, an artisan market selling gifts and crafts, festive food and drink, an",
       "curatedNote": "Editorial highlight in Time Out Los Angeles Weekend Picks.",
-      "category": "food_drink",
+      "category": "outdoors",
       "venueName": "Topanga",
       "address": "Topanga Canyon, CA",
       "neighborhood": "westside",
@@ -2715,7 +3991,7 @@
       "title": "Santa Monica Pier: Swiss Winter Village",
       "summary": "Around 30 European-style food & holiday market chalets right on the Santa Monica Pier — featured in Time Out Los Angeles Weekend Picks.",
       "curatedNote": "Runs Dec 8–Jan 3; sunset on the pier at 4:45 PM is the move.",
-      "category": "food_drink",
+      "category": "outdoors",
       "venueName": "Santa Monica Pier",
       "address": "200 Santa Monica Pier, Santa Monica",
       "neighborhood": "westside",
@@ -3548,6 +4824,75 @@
       }
     },
     {
+      "id": "sub-camber-prince-street-pizza-is-giving--129",
+      "slug": "camber-prince-street-pizza-is-giving-away-1",
+      "title": "Prince Street Pizza is giving away 100 slices at",
+      "summary": "Prince Street Pizza is giving away 100 slices at MOTA’s free outdoor screening of Elf at Sunset Triangle Plaza! RSVP here.",
+      "curatedNote": "Featured in Camber LA Happenings Substack (Wednesday 12/9).",
+      "category": "film",
+      "venueName": "Silver Lake",
+      "address": "Silver Lake, Los Angeles",
+      "neighborhood": "eastside",
+      "subNeighborhood": "Silver Lake",
+      "lat": 34.0818,
+      "lng": -118.2572,
+      "startIso": "2026-12-09T19:00:00-08:00",
+      "priceLabel": "Free Entry",
+      "ageOrFormat": "Substack Pick",
+      "lineup": [
+        "Camber Substack"
+      ],
+      "source": "Camber",
+      "parentUrl": "https://docs.google.com/forms/d/1Ygi0PXEFVah7xlPm2KhSZzOTMU1wl1zCh5fBmSRcQEw/viewform?edit_requested=true",
+      "flyerUrl": "",
+      "tags": [
+        "Substack Pick",
+        "Camber",
+        "Silver Lake"
+      ],
+      "hype": {
+        "score": 75,
+        "tier": "high",
+        "rsvpCount": 145,
+        "velocityLabel": "+12/hr",
+        "sourceMentions": 3,
+        "capacityPct": 72,
+        "sparkline": [
+          31,
+          38,
+          46,
+          53,
+          60,
+          68,
+          75
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Camber",
+          "url": "https://docs.google.com/forms/d/1Ygi0PXEFVah7xlPm2KhSZzOTMU1wl1zCh5fBmSRcQEw/viewform?edit_requested=true",
+          "kind": "primary"
+        },
+        {
+          "name": "Substack Issue",
+          "url": "https://camberplaces.substack.com/p/things-to-do-in-la-dec-8-dec-14-2026",
+          "kind": "aggregator"
+        },
+        {
+          "name": "Camber LA (IG)",
+          "handle": "@camberplaces",
+          "url": "https://www.instagram.com/camberplaces/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@camberplaces",
+        "url": "https://www.instagram.com/camberplaces/",
+        "label": "Camber LA (IG)"
+      }
+    },
+    {
       "id": "19hz-20261209-intro-to-music-production-",
       "slug": "19hz-intro-to-music-production-w-josh-1209",
       "title": "Intro To Music Production w/ Josh Wen",
@@ -3892,6 +5237,75 @@
       }
     },
     {
+      "id": "sub-camber-3-mile-run-marina-del-rey-1210",
+      "slug": "camber-3-mile-run-marina-del-rey",
+      "title": "3-mile run (Marina del Rey)",
+      "summary": "Your Mother’s Run Crew makes its LA debut with a 3-mile run , plus food, drinks, and New Balance giveaways. All paces welcome!",
+      "curatedNote": "Featured in Camber LA Happenings Substack (Thursday 12/10).",
+      "category": "outdoors",
+      "venueName": "Marina del Rey",
+      "address": "Burton Chace Park, Marina del Rey",
+      "neighborhood": "westside",
+      "subNeighborhood": "Marina del Rey",
+      "lat": 33.9803,
+      "lng": -118.4517,
+      "startIso": "2026-12-10T11:00:00-08:00",
+      "priceLabel": "See Link / RSVP",
+      "ageOrFormat": "Substack Pick",
+      "lineup": [
+        "Camber Substack"
+      ],
+      "source": "Camber",
+      "parentUrl": "https://www.instagram.com/p/DgQIPsjER1W/?img_index=1",
+      "flyerUrl": "",
+      "tags": [
+        "Substack Pick",
+        "Camber",
+        "Marina del Rey"
+      ],
+      "hype": {
+        "score": 75,
+        "tier": "high",
+        "rsvpCount": 145,
+        "velocityLabel": "+12/hr",
+        "sourceMentions": 3,
+        "capacityPct": 72,
+        "sparkline": [
+          31,
+          38,
+          46,
+          53,
+          60,
+          68,
+          75
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Camber",
+          "url": "https://www.instagram.com/p/DgQIPsjER1W/?img_index=1",
+          "kind": "primary"
+        },
+        {
+          "name": "Substack Issue",
+          "url": "https://camberplaces.substack.com/p/things-to-do-in-la-dec-8-dec-14-2026",
+          "kind": "aggregator"
+        },
+        {
+          "name": "Camber LA (IG)",
+          "handle": "@camberplaces",
+          "url": "https://www.instagram.com/camberplaces/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@camberplaces",
+        "url": "https://www.instagram.com/camberplaces/",
+        "label": "Camber LA (IG)"
+      }
+    },
+    {
       "id": "luma-evt-weTi6f5FskqxBNC",
       "slug": "luma-magnific-originals-hollywood-premiere",
       "title": "Magnific Originals · Hollywood Premiere",
@@ -4099,7 +5513,7 @@
       "hype": {
         "score": 75,
         "tier": "high",
-        "rsvpCount": 98,
+        "rsvpCount": 99,
         "velocityLabel": "+8/hr",
         "sourceMentions": 2,
         "capacityPct": 72,
@@ -4197,7 +5611,7 @@
       "title": "Full Crate",
       "summary": "r&b, hip-hop, uk garage, global club night at The Regent Theater (Historic Core). Tracked via 19hz.info SoCal.",
       "curatedNote": "Sound: r&b, hip-hop, uk garage, global club",
-      "category": "warehouse",
+      "category": "live_music",
       "venueName": "The Regent Theater",
       "address": "448 S Main St, DTLA",
       "neighborhood": "dtla",
@@ -4340,7 +5754,7 @@
       ],
       "source": "19hz.info",
       "parentUrl": "https://www.ticketweb.com/event/afterlife-afterparty-frost-children-dj-bardot-tickets/15052563",
-      "flyerUrl": "https://i.ticketweb.com/i/00/13/64/91/93_Edp.jpg?v=10",
+      "flyerUrl": "",
       "tags": [
         "19hz Live",
         "hyperpop",
@@ -4466,7 +5880,7 @@
       "lineup": [],
       "source": "19hz.info",
       "parentUrl": "https://link.dice.fm/c568e429f12d",
-      "flyerUrl": "",
+      "flyerUrl": "https://dice-media.imgix.net/attachments/2026-11-18/ada6dba7-24de-4805-b989-309a7e16471e.jpg?rect=0%2C200%2C1000%2C600&amp;w=1300&amp;h=630&amp;auto=compress",
       "tags": [
         "19hz Live",
         "pop",
@@ -4579,6 +5993,144 @@
         "handle": "@restlessnites",
         "url": "https://www.instagram.com/restlessnites/",
         "label": "Restless Nites LA (IG)"
+      }
+    },
+    {
+      "id": "sub-camber-self-care-night-out-santa-moni-1211",
+      "slug": "camber-self-care-night-out-santa-monica",
+      "title": "Self-care night out (Santa Monica)",
+      "summary": "Coffee & Chill is hosting the ultimate self-care night out with so many wellness activities (like plunge pool dips, sauna time, and face masks).",
+      "curatedNote": "Featured in Camber LA Happenings Substack (Friday 12/11).",
+      "category": "food_drink",
+      "venueName": "Santa Monica",
+      "address": "Santa Monica, CA",
+      "neighborhood": "westside",
+      "subNeighborhood": "Santa Monica",
+      "lat": 34.015,
+      "lng": -118.4912,
+      "startIso": "2026-12-11T11:00:00-08:00",
+      "priceLabel": "See Link / RSVP",
+      "ageOrFormat": "Substack Pick",
+      "lineup": [
+        "Camber Substack"
+      ],
+      "source": "Camber",
+      "parentUrl": "https://www.instagram.com/p/DgdYHi0Ekxu/?img_index=1",
+      "flyerUrl": "",
+      "tags": [
+        "Substack Pick",
+        "Camber",
+        "Santa Monica"
+      ],
+      "hype": {
+        "score": 75,
+        "tier": "high",
+        "rsvpCount": 145,
+        "velocityLabel": "+12/hr",
+        "sourceMentions": 3,
+        "capacityPct": 72,
+        "sparkline": [
+          31,
+          38,
+          46,
+          53,
+          60,
+          68,
+          75
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Camber",
+          "url": "https://www.instagram.com/p/DgdYHi0Ekxu/?img_index=1",
+          "kind": "primary"
+        },
+        {
+          "name": "Substack Issue",
+          "url": "https://camberplaces.substack.com/p/things-to-do-in-la-dec-8-dec-14-2026",
+          "kind": "aggregator"
+        },
+        {
+          "name": "Camber LA (IG)",
+          "handle": "@camberplaces",
+          "url": "https://www.instagram.com/camberplaces/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@camberplaces",
+        "url": "https://www.instagram.com/camberplaces/",
+        "label": "Camber LA (IG)"
+      }
+    },
+    {
+      "id": "sub-camber-winter-wreath-workshop-dtla-1211",
+      "slug": "camber-winter-wreath-workshop-dtla",
+      "title": "Winter wreath workshop (DTLA)",
+      "summary": "Create a wreath from winter greens and dried florals at this winter wreath workshop !",
+      "curatedNote": "Featured in Camber LA Happenings Substack (Friday 12/11).",
+      "category": "party_social",
+      "venueName": "DTLA",
+      "address": "DTLA, Los Angeles",
+      "neighborhood": "dtla",
+      "subNeighborhood": "DTLA",
+      "lat": 34.0344,
+      "lng": -118.2308,
+      "startIso": "2026-12-11T11:00:00-08:00",
+      "priceLabel": "See Link / RSVP",
+      "ageOrFormat": "Substack Pick",
+      "lineup": [
+        "Camber Substack"
+      ],
+      "source": "Camber",
+      "parentUrl": "https://www.rowdtla.com/events/wreath-workshop",
+      "flyerUrl": "https://cdn.prod.website-files.com/6626868004d74f207c899e52/6af5049c74436b1a2ce93f6f_Wreath.jpg",
+      "tags": [
+        "Substack Pick",
+        "Camber",
+        "DTLA"
+      ],
+      "hype": {
+        "score": 75,
+        "tier": "high",
+        "rsvpCount": 145,
+        "velocityLabel": "+12/hr",
+        "sourceMentions": 3,
+        "capacityPct": 72,
+        "sparkline": [
+          31,
+          38,
+          46,
+          53,
+          60,
+          68,
+          75
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Camber",
+          "url": "https://www.rowdtla.com/events/wreath-workshop",
+          "kind": "primary"
+        },
+        {
+          "name": "Substack Issue",
+          "url": "https://camberplaces.substack.com/p/things-to-do-in-la-dec-8-dec-14-2026",
+          "kind": "aggregator"
+        },
+        {
+          "name": "Camber LA (IG)",
+          "handle": "@camberplaces",
+          "url": "https://www.instagram.com/camberplaces/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@camberplaces",
+        "url": "https://www.instagram.com/camberplaces/",
+        "label": "Camber LA (IG)"
       }
     },
     {
@@ -4717,6 +6269,144 @@
         "handle": "@curate.la",
         "url": "https://www.instagram.com/curate.la/",
         "label": "Curate LA (IG)"
+      }
+    },
+    {
+      "id": "sub-camber-weho-winter-ice-rink-west-holl-1211",
+      "slug": "camber-weho-winter-ice-rink-west-hollywood",
+      "title": "WeHo winter ice rink (West Hollywood)",
+      "summary": "The WeHo winter ice rink is hosting dozens of diverse artisan shops all weekend long!",
+      "curatedNote": "Featured in Camber LA Happenings Substack (Friday 12/11).",
+      "category": "party_social",
+      "venueName": "West Hollywood",
+      "address": "West Hollywood, Los Angeles",
+      "neighborhood": "hollywood",
+      "subNeighborhood": "West Hollywood",
+      "lat": 34.0738,
+      "lng": -118.3602,
+      "startIso": "2026-12-11T19:00:00-08:00",
+      "priceLabel": "See Link / RSVP",
+      "ageOrFormat": "Substack Pick",
+      "lineup": [
+        "Camber Substack"
+      ],
+      "source": "Camber",
+      "parentUrl": "https://rainbowdistrictweho.com/events/rainbow-district-winter-market",
+      "flyerUrl": "https://storage.googleapis.com/gpt-engineer-file-uploads/NiSgPrBH3uhFneJXNaqIndq4pgI2/social-images/social-1772756768841-Rainbow_District__Brand.webp",
+      "tags": [
+        "Substack Pick",
+        "Camber",
+        "West Hollywood"
+      ],
+      "hype": {
+        "score": 75,
+        "tier": "high",
+        "rsvpCount": 145,
+        "velocityLabel": "+12/hr",
+        "sourceMentions": 3,
+        "capacityPct": 72,
+        "sparkline": [
+          31,
+          38,
+          46,
+          53,
+          60,
+          68,
+          75
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Camber",
+          "url": "https://rainbowdistrictweho.com/events/rainbow-district-winter-market",
+          "kind": "primary"
+        },
+        {
+          "name": "Substack Issue",
+          "url": "https://camberplaces.substack.com/p/things-to-do-in-la-dec-8-dec-14-2026",
+          "kind": "aggregator"
+        },
+        {
+          "name": "Camber LA (IG)",
+          "handle": "@camberplaces",
+          "url": "https://www.instagram.com/camberplaces/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@camberplaces",
+        "url": "https://www.instagram.com/camberplaces/",
+        "label": "Camber LA (IG)"
+      }
+    },
+    {
+      "id": "sub-camber-hand-drawn-ornament-dtla-1211",
+      "slug": "camber-hand-drawn-ornament-dtla",
+      "title": "Hand-drawn ornament (DTLA)",
+      "summary": "Design a hand-drawn ornament with Steve’s Backhouse at ROW DTLA!",
+      "curatedNote": "Featured in Camber LA Happenings Substack (Friday 12/11).",
+      "category": "party_social",
+      "venueName": "DTLA",
+      "address": "777 S Alameda St, Arts District",
+      "neighborhood": "dtla",
+      "subNeighborhood": "DTLA",
+      "lat": 34.0329,
+      "lng": -118.24,
+      "startIso": "2026-12-11T19:00:00-08:00",
+      "priceLabel": "See Link / RSVP",
+      "ageOrFormat": "Substack Pick",
+      "lineup": [
+        "Camber Substack"
+      ],
+      "source": "Camber",
+      "parentUrl": "https://www.rowdtla.com/events/tattoo-an-ornament",
+      "flyerUrl": "https://cdn.prod.website-files.com/6626868004d74f207c899e52/6aed220237f06d0d1b4720ec_02f94b40-ef02-46b4-b18b-841b4a71f643.png",
+      "tags": [
+        "Substack Pick",
+        "Camber",
+        "DTLA"
+      ],
+      "hype": {
+        "score": 75,
+        "tier": "high",
+        "rsvpCount": 145,
+        "velocityLabel": "+12/hr",
+        "sourceMentions": 3,
+        "capacityPct": 72,
+        "sparkline": [
+          31,
+          38,
+          46,
+          53,
+          60,
+          68,
+          75
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Camber",
+          "url": "https://www.rowdtla.com/events/tattoo-an-ornament",
+          "kind": "primary"
+        },
+        {
+          "name": "Substack Issue",
+          "url": "https://camberplaces.substack.com/p/things-to-do-in-la-dec-8-dec-14-2026",
+          "kind": "aggregator"
+        },
+        {
+          "name": "Camber LA (IG)",
+          "handle": "@camberplaces",
+          "url": "https://www.instagram.com/camberplaces/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@camberplaces",
+        "url": "https://www.instagram.com/camberplaces/",
+        "label": "Camber LA (IG)"
       }
     },
     {
@@ -5320,7 +7010,7 @@
       "title": "ALO Wellness Club + 1 Hotel: Winter Yoga Flow with Josh Kramer",
       "summary": "Live Luma Los Angeles event at 1 Hotel West Hollywood (Hollywood).",
       "curatedNote": "Hosted by ALO on Luma LA.",
-      "category": "warehouse",
+      "category": "party_social",
       "venueName": "1 Hotel West Hollywood",
       "address": "1 Hotel West Hollywood, 8490 W Sunset Blvd, West Hollywood, CA 90069, USA",
       "neighborhood": "hollywood",
@@ -5617,7 +7307,7 @@
       "title": "Survivor Made Market",
       "summary": "Live Luma Los Angeles event at MG Studio (Mid-City).",
       "curatedNote": "Hosted by Survivor Made Market on Luma LA.",
-      "category": "food_drink",
+      "category": "party_social",
       "venueName": "MG Studio",
       "address": "MG Studio, 1319 W 11th St, Los Angeles, CA 90015, USA",
       "neighborhood": "midcity",
@@ -6148,96 +7838,31 @@
       }
     },
     {
-      "id": "ra-2562773",
-      "slug": "ra-t4t-wrestling-x-trans-cendent-present-t4t-combat-rave-2562773",
-      "title": "T4T WRESTLING X Trans*cendent Present: T4T Combat Rave",
-      "summary": "Resident Advisor LA listing featuring BHAOUNCEOUT, VILENA at TBA - DTLA (DTLA). 134 people tracking this event on RA.",
-      "category": "warehouse",
-      "venueName": "TBA - DTLA",
-      "address": "DTLA, Los Angeles",
+      "id": "sub-camber-double-patty-melt-across-la-1212",
+      "slug": "camber-double-patty-melt-across-la",
+      "title": "Double patty melt (Across LA)",
+      "summary": "Huge news for the smash burger crowd!! Burger She Wrote and Mish Deli teamed up on the ultimate double patty melt made with New School American cheese, available from 12/12 to 12/19.",
+      "curatedNote": "Featured in Camber LA Happenings Substack (Saturday 12/12).",
+      "category": "party_social",
+      "venueName": "Across LA",
+      "address": "Across LA, Los Angeles",
       "neighborhood": "dtla",
-      "subNeighborhood": "DTLA",
-      "lat": 34.019,
-      "lng": -118.2516,
+      "subNeighborhood": "Across LA",
+      "lat": 34.0146,
+      "lng": -118.2646,
       "startIso": "2026-12-12T19:00:00-08:00",
-      "endIso": "2026-12-13T03:00:00-08:00",
-      "priceLabel": "$35",
-      "ageOrFormat": "21+",
+      "priceLabel": "See Link / RSVP",
+      "ageOrFormat": "Substack Pick",
       "lineup": [
-        "BHAOUNCEOUT",
-        "VILENA"
+        "Camber Substack"
       ],
-      "source": "Resident Advisor",
-      "parentUrl": "https://ra.co/events/2562773",
-      "flyerUrl": "https://images.ra.co/0eb4b6c9b452fdf82fff5ad114e5410d6efcfbba.jpg",
+      "source": "Camber",
+      "parentUrl": "https://www.instagram.com/p/Dgf0cIxT6A2/",
+      "flyerUrl": "",
       "tags": [
-        "RA Live",
-        "DTLA",
-        "BHAOUNCEOUT"
-      ],
-      "hype": {
-        "score": 75,
-        "tier": "high",
-        "rsvpCount": 134,
-        "velocityLabel": "+11/hr",
-        "sourceMentions": 2,
-        "capacityPct": 72,
-        "sparkline": [
-          31,
-          38,
-          46,
-          53,
-          60,
-          68,
-          75
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Resident Advisor",
-          "url": "https://ra.co/events/2562773",
-          "kind": "primary"
-        },
-        {
-          "name": "Resident Advisor (IG)",
-          "handle": "@resident_advisor",
-          "url": "https://www.instagram.com/resident_advisor/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@resident_advisor",
-        "url": "https://www.instagram.com/resident_advisor/",
-        "label": "Resident Advisor (IG)"
-      }
-    },
-    {
-      "id": "curate-34454",
-      "slug": "curate-momen-ahmed-charcoal-under-fire-diarie-34454",
-      "title": "Momen Ahmed: Charcoal Under Fire, Diaries of an Artist From Gaza Benefit Art Show",
-      "summary": "Performances start 8pm: Artist Talk via video 9pm Performances after Talk until 11pm with music by Nora Keyes, Karim Shuquem, Liz Walsh and readings by Neelam Sharma , Earl Park, and more TBA Artist Rachid Bouhamidi will be drawing portraits for donations to Momen's fun",
-      "curatedNote": "Opening reception 7:00 PM–11:00 PM · Free & open to the public.",
-      "category": "art_gallery",
-      "venueName": "LAST Projects",
-      "address": "206 S Ave 20 Los Angeles CA 90031",
-      "neighborhood": "eastside",
-      "subNeighborhood": "Eastside",
-      "lat": 34.07235,
-      "lng": -118.21985,
-      "startIso": "2026-12-12T19:00:00-08:00",
-      "priceLabel": "Free Opening",
-      "ageOrFormat": "Gallery Reception",
-      "lineup": [
-        "LAST Projects"
-      ],
-      "source": "Curate LA",
-      "parentUrl": "http://www.lastprojects.org",
-      "flyerUrl": "https://storage.googleapis.com/curate-la-uploads-prod/34454.jpg",
-      "tags": [
-        "Curate LA",
-        "Art Opening",
-        "Eastside"
+        "Substack Pick",
+        "Camber",
+        "Across LA"
       ],
       "hype": {
         "score": 75,
@@ -6259,26 +7884,26 @@
       "realEvent": true,
       "sources": [
         {
-          "name": "Curate LA",
-          "url": "http://www.lastprojects.org",
+          "name": "Camber",
+          "url": "https://www.instagram.com/p/Dgf0cIxT6A2/",
           "kind": "primary"
         },
         {
-          "name": "Curate LA",
-          "url": "https://curate.la/",
+          "name": "Substack Issue",
+          "url": "https://camberplaces.substack.com/p/things-to-do-in-la-dec-8-dec-14-2026",
           "kind": "aggregator"
         },
         {
-          "name": "Curate LA (IG)",
-          "handle": "@curate.la",
-          "url": "https://www.instagram.com/curate.la/",
+          "name": "Camber LA (IG)",
+          "handle": "@camberplaces",
+          "url": "https://www.instagram.com/camberplaces/",
           "kind": "instagram"
         }
       ],
       "instagramPost": {
-        "handle": "@curate.la",
-        "url": "https://www.instagram.com/curate.la/",
-        "label": "Curate LA (IG)"
+        "handle": "@camberplaces",
+        "url": "https://www.instagram.com/camberplaces/",
+        "label": "Camber LA (IG)"
       }
     },
     {

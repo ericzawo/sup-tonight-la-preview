@@ -86,6 +86,15 @@ const LA_VENUES = {
   'baja cantina': { lat: 33.9817, lng: -118.4632, neighborhood: 'westside', sub: 'Marina del Rey', address: '311 Washington Blvd, Marina del Rey' },
   'the bungalow santa monica': { lat: 34.0176, lng: -118.5005, neighborhood: 'westside', sub: 'Santa Monica', address: '101 Wilshire Blvd, Santa Monica' },
   'highland park brewery': { lat: 34.0657, lng: -118.2333, neighborhood: 'dtla', sub: 'Chinatown', address: '1220 N Spring St, Chinatown' },
+  'verci la': { lat: 34.0412, lng: -118.2348, neighborhood: 'dtla', sub: 'Arts District', address: 'Arts District, Los Angeles' },
+  'cafe tondo': { lat: 34.0631, lng: -118.2389, neighborhood: 'dtla', sub: 'Chinatown', address: '934 N Broadway, Chinatown' },
+  'la river': { lat: 34.0982, lng: -118.2414, neighborhood: 'eastside', sub: 'Elysian Valley', address: 'LA River Bike Path, Elysian Valley' },
+  'botanica': { lat: 34.0879, lng: -118.2618, neighborhood: 'eastside', sub: 'Silver Lake', address: '1620 Silver Lake Blvd, Silver Lake' },
+  'silver lake blvd': { lat: 34.0884, lng: -118.2615, neighborhood: 'eastside', sub: 'Silver Lake', address: '1600–1700 Silver Lake Blvd, Silver Lake' },
+  'kiko kostadinov': { lat: 34.0835, lng: -118.3089, neighborhood: 'hollywood', sub: 'East Hollywood', address: '719 N Western Ave, East Hollywood' },
+  'one cedar': { lat: 34.0135, lng: -118.4812, neighborhood: 'westside', sub: 'Santa Monica', address: 'Santa Monica, CA' },
+  'max & helen': { lat: 34.0742, lng: -118.3237, neighborhood: 'midcity', sub: 'Larchmont', address: 'Larchmont Village, Los Angeles' },
+  'nico\'s': { lat: 34.1173, lng: -118.2613, neighborhood: 'eastside', sub: 'Atwater Village', address: '3152 Glendale Blvd, Atwater Village' },
 };
 
 // Real LA Instagram handles mapped to venues, promoters, and aggregators for multi-source linking
@@ -119,6 +128,7 @@ const LA_INSTAGRAM_MAP = [
   { match: /ai la|physical ai|ai policy/i, handle: '@ai_losangeles', url: 'https://www.instagram.com/ai_losangeles/', label: 'AI LA (IG)' },
   { match: /founders running club/i, handle: '@foundersrunningclub', url: 'https://www.instagram.com/foundersrunningclub/', label: 'Founders Running Club (IG)' },
   { match: /la tech|startup arena|nerdstage/i, handle: '@latechevents', url: 'https://www.instagram.com/latechevents/', label: 'LA Tech Events (IG)' },
+  { match: /verci/i, handle: '@verci.la', url: 'https://www.instagram.com/verci.la/', label: 'Verci LA (IG)' },
 ];
 
 const SOURCE_DEFAULT_IG = {
@@ -130,6 +140,8 @@ const SOURCE_DEFAULT_IG = {
   'Oh My Rockness': { handle: '@ohmyrockness', url: 'https://www.instagram.com/ohmyrockness/', label: 'Oh My Rockness (IG)' },
   'LA Tech Events': { handle: '@latechevents', url: 'https://www.instagram.com/latechevents/', label: 'LA Tech Events (IG)' },
   'AI LA': { handle: '@ai_losangeles', url: 'https://www.instagram.com/ai_losangeles/', label: 'AI LA (IG)' },
+  'Verci LA': { handle: '@verci.la', url: 'https://www.instagram.com/verci.la/', label: 'Verci LA (IG)' },
+  'Camber': { handle: '@camberplaces', url: 'https://www.instagram.com/camberplaces/', label: 'Camber LA (IG)' },
 };
 
 function findInstagramForEvent(title, venue, source, summary = '') {
@@ -142,13 +154,21 @@ function findInstagramForEvent(title, venue, source, summary = '') {
 
 function decodeHtml(str = '') {
   return String(str)
+    .replace(/&#(\d+);/g, (_, code) => {
+      const n = Number(code);
+      return Number.isFinite(n) ? String.fromCodePoint(n) : '';
+    })
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => {
+      const n = parseInt(hex, 16);
+      return Number.isFinite(n) ? String.fromCodePoint(n) : '';
+    })
     .replace(/&amp;/g, '&')
     .replace(/&quot;/g, '"')
-    .replace(/&#39;|&#8217;|&rsquo;|&lsquo;/g, "'")
-    .replace(/&#8220;|&#8221;|&ldquo;|&rdquo;/g, '"')
+    .replace(/&#39;|&rsquo;|&lsquo;/g, "'")
+    .replace(/&ldquo;|&rdquo;/g, '"')
     .replace(/&nbsp;/g, ' ')
-    .replace(/&#8211;|&ndash;/g, '–')
-    .replace(/&#8212;|&mdash;/g, '—')
+    .replace(/&ndash;/g, '–')
+    .replace(/&mdash;/g, '—')
     .replace(/<[^>]+>/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
@@ -228,11 +248,11 @@ function classifyCategory(text, fallback = 'party_social') {
   if (/35mm|16mm|screening|cinema|vidiots|new beverly|film strip|movie|premiere|documentary|restoration/.test(s)) return 'film';
   if (/comedy|stand-?up|improv|dynasty typewriter|largo|drunk theatre|variety show|laugh/.test(s)) return 'comedy';
   if (/gallery|exhibition|sculpture|fine art|museum|art opening|serigraphy|curate|photography show|fine arts|2220 arts/.test(s)) return 'art_gallery';
-  if (/warehouse|techno|drum & bass|dnb|acid|rave|afterhours|after-hours|all night|house music|deep house|\bclub\b|rhonda|b2b|dj set|resident advisor|sound nightclub|exchange la|1720|los globos|tba -/.test(s)) return 'warehouse';
-  if (/smorgasburg|market|food|wine|oyster|taco|supper|dinner|pub crawl|brewery|tasting|coffee|matcha|pop-up market|artisan fair|holiday market/.test(s)) return 'food_drink';
-  if (/boat parade|run club|\bhike\b|stroll|\bbeach\b|\bpier\b|outdoor|winter village|festival|faire|botanical|theatricum/.test(s)) return 'outdoors';
+  if (/warehouse|techno|drum & bass|dnb|acid|rave|afterhours|after-hours|all night|house music|deep house|nightclub|club night|club called|rhonda|b2b|dj set|resident advisor|sound nightclub|exchange la|1720|los globos|tba -/.test(s)) return 'warehouse';
+  if (/run crew|run club|\d+-mile run|boat parade|\bhike\b|stroll|\bbeach\b|\bpier\b|outdoor|winter village|festival|faire|botanical|theatricum|la river/.test(s)) return 'outdoors';
+  if (/smorgasburg|breakfast|brekky|pizza|feast|holiday market|night market|food|wine|oyster|taco|supper|dinner|pub crawl|brewery|tasting|coffee|matcha|pop-up market|artisan fair|umami mart/.test(s)) return 'food_drink';
   if (/live at|concert|band|shoegaze|psych|indie rock|jazz|blue note|lodge room|teragram|fonda|troubadour|regent|zebulon|echoplex|chorus|symphony|acoustic/.test(s)) return 'live_music';
-  if (/party|mixer|launch|social|poetry|hang|meetup|rooftop|fashion/.test(s)) return 'party_social';
+  if (/party|mixer|launch|social|poetry|hang|meetup|rooftop|fashion|chess|mahjong|trivia|meditation/.test(s)) return 'party_social';
   return fallback;
 }
 
@@ -985,6 +1005,346 @@ async function fetchCurateLA() {
   }
 }
 
+// -----------------------------------------------------------------------------
+// SOURCE 9: Live Los Angeles Substack RSS Feeds (9 Curated LA Substacks)
+// Parses structured event listings from Verci LA & Camber directly onto the map,
+// and captures fresh live dispatches from The Eastside Rag, LA unfolded, Lomargs
+// List, Preoccupied LA, L.A. Roam, No Bad Days in LA, and Esotouric!
+// -----------------------------------------------------------------------------
+const LA_SUBSTACK_FEEDS = [
+  {
+    name: 'The Eastside Rag',
+    feedUrl: 'https://eastsiderag.substack.com/feed',
+    siteUrl: 'https://eastsiderag.substack.com/',
+    author: 'John Fulton',
+    focus: 'Eastside LA scene reports (Silver Lake, Echo Park, Los Feliz), new bars, venues, pop-ups & local media buzz.',
+    parseMode: 'dispatch',
+  },
+  {
+    name: 'Verci LA',
+    feedUrl: 'https://vercilosangeles.substack.com/feed',
+    siteUrl: 'https://vercilosangeles.substack.com/',
+    author: 'Verci Arts District',
+    focus: 'Weekly creative LA parties, founder dinners, listening rooms, markets & Arts District salons.',
+    parseMode: 'verci',
+  },
+  {
+    name: 'Camber',
+    feedUrl: 'https://camberplaces.substack.com/feed',
+    siteUrl: 'https://camberplaces.substack.com/',
+    author: 'Mady Maio',
+    focus: 'Weekly day-by-day LA pop-ups, Partiful parties, supper clubs, holiday markets & Camber IRL.',
+    parseMode: 'camber',
+  },
+  {
+    name: 'LA unfolded',
+    feedUrl: 'https://launfolded.substack.com/feed',
+    siteUrl: 'https://launfolded.substack.com/',
+    author: 'LA unfolded',
+    focus: 'Weekly Weekend Ideas roundups covering LA concerts, exhibitions, pop-ups & openings.',
+    parseMode: 'dispatch',
+  },
+  {
+    name: 'Lomargs List',
+    feedUrl: 'https://lomargslist.substack.com/feed',
+    siteUrl: 'https://lomargslist.substack.com/',
+    author: 'Lomargs List',
+    focus: 'Weekly LA weekend guides to parties, beauty/fashion pop-ups, markets & social nights.',
+    parseMode: 'dispatch',
+  },
+  {
+    name: 'Preoccupied LA',
+    feedUrl: 'https://preoccupiedla.substack.com/feed',
+    siteUrl: 'https://preoccupiedla.substack.com/',
+    author: 'Preoccupied Los Angeles',
+    focus: 'Weekly LA bookish social calendar — 80+ indie bookstore talks, readings & literary salons.',
+    parseMode: 'dispatch',
+  },
+  {
+    name: 'L.A. Roam',
+    feedUrl: 'https://eroams.substack.com/feed',
+    siteUrl: 'https://eroams.substack.com/',
+    author: 'L.A. Roam',
+    focus: 'Weekly cool & cultured LA guide to dining, art, hotels, style & design.',
+    parseMode: 'dispatch',
+  },
+  {
+    name: 'No Bad Days in LA',
+    feedUrl: 'https://nobaddaysinla.substack.com/feed',
+    siteUrl: 'https://nobaddaysinla.substack.com/',
+    author: 'No Bad Days in LA',
+    focus: 'LA nightlife, historic dive bars, Eastside culture & late-night street food dispatches.',
+    parseMode: 'dispatch',
+  },
+  {
+    name: 'Esotouric',
+    feedUrl: 'https://esotouric.substack.com/feed',
+    siteUrl: 'https://esotouric.substack.com/',
+    author: 'Esotouric Secret LA',
+    focus: 'Historic LA walking tours, underground preservation & secret Southern California lore.',
+    parseMode: 'dispatch',
+  },
+];
+
+const MONTH_MAP = {
+  jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6,
+  jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12,
+};
+
+function resolveUpcomingPtIso(monthNum, dayNum, hour = 19, min = 0) {
+  const now = new Date();
+  let year = now.getUTCFullYear();
+  const candidate = Date.UTC(year, monthNum - 1, dayNum, 12);
+  const diffDays = (candidate - now.getTime()) / 86400000;
+  if (diffDays < -180) year += 1;
+  else if (diffDays > 180) year -= 1;
+  return `${year}-${String(monthNum).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}T${String(hour).padStart(2, '0')}:${String(min).padStart(2, '0')}:00-08:00`;
+}
+
+function parseStartTimeFromText(text, fallbackHour = 19) {
+  const m = String(text || '').match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\s*(?:[-–]\s*\d{1,2}(?::\d{2})?\s*(am|pm))?/i);
+  if (!m) return { hour: fallbackHour, min: 0 };
+  let hour = Number(m[1]);
+  const min = Number(m[2] || 0);
+  const ampm = (m[3] || m[4] || '').toLowerCase();
+  if (ampm === 'pm' && hour < 12) hour += 12;
+  else if (ampm === 'am' && hour === 12) hour = 0;
+  else if (!ampm && hour < 12) hour += 12;
+  return { hour: Math.min(23, Math.max(0, hour)), min };
+}
+
+function parseVerciPostEvents(html, postLink) {
+  const blocks = html.split(/<h2[^>]*>/i).slice(1);
+  const out = [];
+  for (const block of blocks) {
+    const titleRaw = block.match(/^([\s\S]*?)<\/h2>/i)?.[1] || '';
+    const title = decodeHtml(titleRaw);
+    if (!title || /opportunities|jobs|subscribe|about verci/i.test(title)) continue;
+
+    const strongRaw = block.match(/<strong>([\s\S]*?)<\/strong>/i)?.[1] || '';
+    const metaLine = decodeHtml(strongRaw);
+    // e.g. "Thursday, Dec 10 • 7-10pm • Verci LA, Arts District"
+    const dateM = metaLine.match(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2})\b/i);
+    if (!dateM) continue;
+    const monthNum = MONTH_MAP[dateM[1].slice(0, 3).toLowerCase()];
+    const dayNum = Number(dateM[2]);
+    const parts = metaLine.split(/[•·]/).map((s) => s.trim()).filter(Boolean);
+    const timePart = parts[1] || '';
+    const locPart = parts[2] || 'Arts District, Los Angeles';
+    const { hour, min } = parseStartTimeFromText(timePart, 19);
+    const startIso = resolveUpcomingPtIso(monthNum, dayNum, hour, min);
+
+    const imgM = block.match(/<img[^>]+src="([^"]+)"/i);
+    const flyerUrl = imgM && imgM[1].startsWith('http') ? imgM[1] : '';
+
+    // Grab first real event URL (skip substackcdn lightbox URLs)
+    const allLinks = [...block.matchAll(/<a[^>]+href="(https?:\/\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)]
+      .map((m) => ({ url: m[1].replace(/&amp;/g, '&'), text: decodeHtml(m[2]) }))
+      .filter((l) => !/substackcdn\.com|vercilosangeles\.substack\.com\/subscribe/i.test(l.url));
+    const bestLink =
+      allLinks.find((l) => /luma\.com|lu\.ma|partiful\.com|dice\.fm|ra\.co|eventbrite\.com|instagram\.com/i.test(l.url)) ||
+      allLinks[0];
+    const parentUrl = bestLink ? bestLink.url : postLink;
+
+    // Extract descriptive paragraph (skip the metadata strong paragraph and short RSVP link paragraph)
+    const paras = [...block.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)]
+      .map((m) => decodeHtml(m[1]))
+      .filter((t) => t.length > 35 && t !== metaLine);
+    const summary = (paras[0] || `Curated LA event featured in Verci Los Angeles Substack (${metaLine}).`).slice(0, 270);
+
+    const venueName = locPart.split(',')[0]?.trim() || locPart;
+    const geo = matchVenue(`${venueName} ${locPart} ${title}`, locPart);
+    const cat = classifyCategory(`${title} ${summary} ${locPart}`, /dinner|breakfast|brekky|cafe|market/i.test(title) ? 'food_drink' : 'party_social');
+    const isInvite = /invite only|members only/i.test(`${metaLine} ${summary}`);
+    const dollarM = summary.match(/\$\d+(?:\s*[-–]\s*\$?\d+)?/);
+    const priceLabel = dollarM
+      ? dollarM[0]
+      : isInvite
+      ? 'Invite / Approval'
+      : /tickets/i.test(bestLink?.text || '')
+      ? 'Ticketed (See Link)'
+      : 'Free w/ RSVP';
+
+    out.push({
+      id: `sub-verci-${slugify(title).slice(0, 32)}-${monthNum}${dayNum}`,
+      slug: `verci-${slugify(title).slice(0, 36)}`,
+      title,
+      summary,
+      curatedNote: `Picked by Verci LA Substack · ${metaLine}`,
+      category: cat,
+      venueName,
+      address: geo.address,
+      neighborhood: geo.neighborhood,
+      subNeighborhood: geo.sub,
+      lat: geo.lat,
+      lng: geo.lng,
+      startIso,
+      priceLabel,
+      ageOrFormat: isInvite ? 'Curated RSVP' : 'Substack Pick',
+      lineup: ['Verci LA Substack'],
+      source: 'Verci LA',
+      parentUrl,
+      extraUrl: postLink,
+      flyerUrl,
+      tags: ['Substack Pick', 'Verci LA', geo.sub],
+      hype: scoreHype(/dylan brady|founders|solstice|holiday/i.test(title) ? 260 : 165, 2, true),
+      realEvent: true,
+    });
+  }
+  return out;
+}
+
+function parseCamberPostEvents(html, postLink) {
+  const out = [];
+  const dayBlockRegex = /<p[^>]*>\s*(?:<strong>)?\s*(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\s+(\d{1,2})\/(\d{1,2})\s*(?:<\/strong>)?\s*<\/p>\s*<ul[^>]*>([\s\S]*?)<\/ul>/gi;
+  let dm;
+  while ((dm = dayBlockRegex.exec(html)) !== null) {
+    const monthNum = Number(dm[2]);
+    const dayNum = Number(dm[3]);
+    const listHtml = dm[4];
+    const lis = [...listHtml.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/gi)];
+
+    let perDayCount = 0;
+    for (const li of lis) {
+      if (perDayCount >= 4) break;
+      const liHtml = li[1];
+      const fullText = decodeHtml(liHtml);
+      if (fullText.length < 24) continue;
+
+      const hoodM = liHtml.match(/<strong>([\s\S]*?)<\/strong>/i);
+      const hoodFirstPart = decodeHtml(hoodM?.[1] || '').split(/[^\w\s&'-]/)[0].trim();
+      const hoodRaw = (hoodFirstPart.length >= 3 && hoodFirstPart.length <= 24 ? hoodFirstPart : 'Los Angeles');
+      if (!isInGreaterLA(null, null, `${hoodRaw} ${fullText}`)) continue;
+
+      const links = [...liHtml.matchAll(/<a[^>]+href="(https?:\/\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)]
+        .map((m) => ({ url: m[1].replace(/&amp;/g, '&'), text: decodeHtml(m[2]) }))
+        .filter((l) => !/camberplaces\.com|substackcdn\.com/i.test(l.url));
+      const bestLink =
+        links.find((l) => /partiful\.com|dice\.fm|luma\.com|lu\.ma|ra\.co|eventbrite\.com/i.test(l.url)) ||
+        links.find((l) => !/instagram\.com/i.test(l.url)) ||
+        links[0];
+      if (!bestLink) continue;
+
+      // Strip leading neighborhood + emoji from summary
+      const cleanDesc = fullText.replace(new RegExp(`^${hoodRaw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*`, 'i'), '').replace(/^[^\w"'(]+/, '').trim();
+      const linkTextClean = bestLink.text.replace(/^(a|an|the|its|this)\s+/i, '').trim();
+      // Build a concise readable title
+      let title = linkTextClean.length >= 6 && linkTextClean.length <= 44
+        ? linkTextClean.charAt(0).toUpperCase() + linkTextClean.slice(1)
+        : cleanDesc.split(/[.!?]/)[0].slice(0, 48).trim();
+      if (!title.toLowerCase().includes(hoodRaw.toLowerCase()) && title.length < 28) {
+        title = `${title} (${hoodRaw})`;
+      }
+
+      const defaultHour = /breakfast|brunch|run|morning|coffee|market|wreath|flea/i.test(cleanDesc) ? 11 : 19;
+      const startIso = resolveUpcomingPtIso(monthNum, dayNum, defaultHour, 0);
+      const geo = matchVenue(`${hoodRaw} ${cleanDesc}`, `${hoodRaw}, Los Angeles`);
+      const cat = classifyCategory(`${title} ${cleanDesc}`, 'party_social');
+      const dollarM = cleanDesc.match(/\$\d+(?:\s*[-–]\s*\$?\d+)?/);
+      const priceLabel = dollarM
+        ? dollarM[0]
+        : /free\b/i.test(cleanDesc)
+        ? 'Free Entry'
+        : /partiful\.com/i.test(bestLink.url)
+        ? 'Free / Partiful RSVP'
+        : 'See Link / RSVP';
+
+      out.push({
+        id: `sub-camber-${slugify(title).slice(0, 30)}-${monthNum}${dayNum}`,
+        slug: `camber-${slugify(title).slice(0, 36)}`,
+        title,
+        summary: cleanDesc.slice(0, 260),
+        curatedNote: `Featured in Camber LA Happenings Substack (${dm[1]} ${monthNum}/${dayNum}).`,
+        category: cat,
+        venueName: hoodRaw,
+        address: geo.address,
+        neighborhood: geo.neighborhood,
+        subNeighborhood: hoodRaw,
+        lat: geo.lat,
+        lng: geo.lng,
+        startIso,
+        priceLabel,
+        ageOrFormat: /partiful/i.test(bestLink.url) ? 'Partiful RSVP' : 'Substack Pick',
+        lineup: ['Camber Substack'],
+        source: 'Camber',
+        parentUrl: bestLink.url,
+        extraUrl: postLink,
+        flyerUrl: '',
+        tags: ['Substack Pick', 'Camber', hoodRaw],
+        hype: scoreHype(/partiful|dice\.fm|dance party|night market|comedy/i.test(`${bestLink.url} ${cleanDesc}`) ? 210 : 145, 2, false),
+        realEvent: true,
+      });
+      perDayCount++;
+      if (out.length >= 16) return out;
+    }
+  }
+  return out;
+}
+
+async function fetchLaSubstacks() {
+  const parsedEvents = [];
+  const dispatches = [];
+
+  await Promise.all(
+    LA_SUBSTACK_FEEDS.map(async (pub) => {
+      try {
+        const res = await fetch(pub.feedUrl, {
+          headers: { 'User-Agent': 'Mozilla/5.0 (compatible; SupTonightLA/1.0)' },
+        });
+        if (!res.ok) return;
+        const xml = await res.text();
+        const item = xml.match(/<item>([\s\S]*?)<\/item>/i)?.[1];
+        if (!item) return;
+
+        const title = decodeHtml(
+          item.match(/<title><!\[CDATA\[([\s\S]*?)\]\]><\/title>/i)?.[1] ||
+            item.match(/<title>([\s\S]*?)<\/title>/i)?.[1] ||
+            pub.name
+        );
+        const link = (item.match(/<link>([\s\S]*?)<\/link>/i)?.[1] || pub.siteUrl).trim();
+        const pubDate = (item.match(/<pubDate>([\s\S]*?)<\/pubDate>/i)?.[1] || '').trim();
+        const desc = decodeHtml(
+          item.match(/<description><!\[CDATA\[([\s\S]*?)\]\]><\/description>/i)?.[1] ||
+            item.match(/<description>([\s\S]*?)<\/description>/i)?.[1] ||
+            pub.focus
+        ).slice(0, 180);
+        const content = item.match(/<content:encoded><!\[CDATA\[([\s\S]*?)\]\]><\/content:encoded>/i)?.[1] || '';
+
+        let evCount = 0;
+        if (pub.parseMode === 'verci' && content) {
+          const evs = parseVerciPostEvents(content, link);
+          evCount = evs.length;
+          parsedEvents.push(...evs);
+        } else if (pub.parseMode === 'camber' && content) {
+          const evs = parseCamberPostEvents(content, link);
+          evCount = evs.length;
+          parsedEvents.push(...evs);
+        }
+
+        dispatches.push({
+          name: pub.name,
+          author: pub.author,
+          siteUrl: pub.siteUrl,
+          focus: pub.focus,
+          latestTitle: title,
+          latestUrl: link,
+          latestDate: pubDate ? new Date(pubDate).toISOString() : undefined,
+          latestSnippet: desc,
+          eventsParsed: evCount,
+        });
+      } catch (err) {
+        console.warn(`[ingest] Substack ${pub.name} skipped:`, err.message);
+      }
+    })
+  );
+
+  // Preserve curated publication order (Eastside Rag, Verci LA, Camber first!)
+  const order = LA_SUBSTACK_FEEDS.map((p) => p.name);
+  dispatches.sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name));
+
+  return { events: parsedEvents, dispatches };
+}
+
 function attachMultiSources(ev) {
   const sources = Array.isArray(ev.sources) ? [...ev.sources] : [];
   if (!sources.some((s) => s.name === ev.source)) {
@@ -994,6 +1354,8 @@ function attachMultiSources(ev) {
     sources.push({
       name: ev.extraUrl.includes('curate.la')
         ? 'Curate LA'
+        : ev.extraUrl.includes('substack.com')
+        ? 'Substack Issue'
         : ev.extraUrl.includes('lu.ma')
         ? 'Luma Calendar'
         : ev.extraUrl.includes('facebook')
@@ -1015,8 +1377,8 @@ function attachMultiSources(ev) {
 }
 
 async function main() {
-  console.log('[ingest] Pulling 8 live LA feeds + live Open-Meteo weather...');
-  const [weather, raEvents, hzEvents, lumaEvents, founderEvents, timeoutEvents, vidiotsEvents, curateEvents] = await Promise.all([
+  console.log('[ingest] Pulling 9 live LA feeds (incl. 9 LA Substacks) + live Open-Meteo weather...');
+  const [weather, raEvents, hzEvents, lumaEvents, founderEvents, timeoutEvents, vidiotsEvents, curateEvents, substackResult] = await Promise.all([
     fetchLaWeather(),
     fetchResidentAdvisorLA(),
     fetch19hzLA(),
@@ -1025,11 +1387,15 @@ async function main() {
     fetchTimeOutLA(),
     fetchVidiotsLA(),
     fetchCurateLA(),
+    fetchLaSubstacks(),
   ]);
 
-  // Enrich 19hz events with real og:image posters from their ticket pages where available
+  const substackEvents = substackResult.events || [];
+  const substackDispatches = substackResult.dispatches || [];
+
+  // Enrich 19hz & Camber Substack events with real og:image posters from their ticket/Partiful pages where available
   await Promise.all(
-    hzEvents.map(async (ev) => {
+    [...hzEvents, ...substackEvents].map(async (ev) => {
       if (!ev.flyerUrl && ev.parentUrl) {
         const og = await fetchOgImage(ev.parentUrl);
         if (og) ev.flyerUrl = og;
@@ -1057,12 +1423,13 @@ async function main() {
   }
 
   console.log(
-    `[ingest] Pulled LIVE: RA=${raEvents.length}, 19hz=${hzEvents.length}, Luma=${lumaEvents.length}, Founders/Tech=${founderEvents.length}, TimeOut=${timeoutEvents.length}, Vidiots=${vidiotsEvents.length}, CurateLA=${curateEvents.length}, Baseline=${baseline.length}`
+    `[ingest] Pulled LIVE: RA=${raEvents.length}, 19hz=${hzEvents.length}, Luma=${lumaEvents.length}, Founders/Tech=${founderEvents.length}, Substacks=${substackEvents.length} (${substackDispatches.length} pubs), TimeOut=${timeoutEvents.length}, Vidiots=${vidiotsEvents.length}, CurateLA=${curateEvents.length}, Baseline=${baseline.length}`
   );
 
   // Interleave sources with rich CDN flyers first, then 19hz & verified baseline
   const combined = [
     ...raEvents,
+    ...substackEvents,
     ...founderEvents,
     ...curateEvents,
     ...vidiotsEvents,
@@ -1104,12 +1471,13 @@ async function main() {
   }
 
   const allDeduped = Array.from(dedup.values());
-  const networkingKeep = allDeduped.filter((e) => e.category === 'networking');
+  const protectedKeep = allDeduped.filter((e) => e.category === 'networking' || e.source === 'Verci LA' || e.source === 'Camber');
+  const protectedIds = new Set(protectedKeep.map((e) => e.id));
   const otherKeep = allDeduped
-    .filter((e) => e.category !== 'networking')
+    .filter((e) => !protectedIds.has(e.id))
     .sort((a, b) => b.hype.score - a.hype.score || Date.parse(a.startIso) - Date.parse(b.startIso))
-    .slice(0, 90);
-  const finalEvents = [...networkingKeep, ...otherKeep].sort(
+    .slice(0, 88);
+  const finalEvents = [...protectedKeep, ...otherKeep].sort(
     (a, b) => b.hype.score - a.hype.score || Date.parse(a.startIso) - Date.parse(b.startIso)
   );
 
@@ -1121,18 +1489,21 @@ async function main() {
       hz19: hzEvents.length,
       luma: lumaEvents.length,
       foundersTech: founderEvents.length,
+      substacks: substackEvents.length,
+      substackPubs: substackDispatches.length,
       timeOutLA: timeoutEvents.length,
       vidiots: vidiotsEvents.length,
       curateLA: curateEvents.length,
       verifiedBaseline: baseline.length,
     },
+    substackDispatches,
     totalEvents: finalEvents.length,
     events: finalEvents,
   };
 
   fs.mkdirSync(path.dirname(OUT_PATH), { recursive: true });
   fs.writeFileSync(OUT_PATH, JSON.stringify(payload, null, 2), 'utf-8');
-  console.log(`[ingest] Wrote ${finalEvents.length} 100% real LA events across 9 categories (${networkingKeep.length} Founders & Networking) to ${OUT_PATH}`);
+  console.log(`[ingest] Wrote ${finalEvents.length} 100% real LA events + ${substackDispatches.length} live LA Substack dispatches to ${OUT_PATH}`);
 }
 
 main().catch((err) => {
