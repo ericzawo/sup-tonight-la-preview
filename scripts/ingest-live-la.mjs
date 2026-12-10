@@ -216,9 +216,9 @@ function classifyCategory(text, fallback = 'party_social') {
   if (/35mm|16mm|screening|cinema|vidiots|new beverly|film strip|movie|premiere|documentary|restoration/.test(s)) return 'film';
   if (/comedy|stand-?up|improv|dynasty typewriter|largo|drunk theatre|variety show|laugh/.test(s)) return 'comedy';
   if (/gallery|exhibition|sculpture|fine art|museum|art opening|serigraphy|curate|photography show|fine arts|2220 arts/.test(s)) return 'art_gallery';
+  if (/warehouse|techno|drum & bass|dnb|acid|rave|afterhours|after-hours|all night|house music|deep house|\bclub\b|rhonda|b2b|dj set|resident advisor|sound nightclub|exchange la|1720|los globos|tba -/.test(s)) return 'warehouse';
   if (/smorgasburg|market|food|wine|oyster|taco|supper|dinner|pub crawl|brewery|tasting|coffee|matcha|pop-up market|artisan fair|holiday market/.test(s)) return 'food_drink';
-  if (/boat parade|run club|hike|stroll|beach|pier|outdoor|winter village|festival|faire|park|garden/.test(s)) return 'outdoors';
-  if (/warehouse|techno|drum & bass|dnb|acid|rave|afterhours|after-hours|all night|house music|deep house|club|b2b|dj set|resident advisor|sound nightclub|exchange la|1720|tba -/.test(s)) return 'warehouse';
+  if (/boat parade|run club|\bhike\b|stroll|\bbeach\b|\bpier\b|outdoor|winter village|festival|faire|botanical|theatricum/.test(s)) return 'outdoors';
   if (/live at|concert|band|shoegaze|psych|indie rock|jazz|blue note|lodge room|teragram|fonda|troubadour|regent|zebulon|echoplex|chorus|symphony|acoustic/.test(s)) return 'live_music';
   if (/party|mixer|launch|social|networking|poetry|hang|meetup|rooftop|fashion/.test(s)) return 'party_social';
   return fallback;

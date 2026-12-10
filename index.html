@@ -239,7 +239,7 @@
     }
     .r-btn:hover { background: var(--bg-panel-hover); border-color: var(--border-bright); }
     .r-btn:active { transform: translate(1px, 1px); box-shadow: none; }
-    .r-btn-sm { padding: 3.5px 8px; font-size: 10.5px; }
+    .r-btn-sm { padding: 3px 6.5px; font-size: 10px; }
     .r-btn-active { background: var(--bg-active); color: var(--ink-inverse); border-color: #FFFFFF; }
     .r-btn-active:hover { background: #FFFFFF; color: #000; }
     .r-btn-red { background: var(--accent-red); color: #FFF; border-color: #FF8A80; }
@@ -306,7 +306,7 @@
     }
     .filter-bar.collapsed { display: none; }
     .filter-row {
-      display: flex; align-items: center; gap: 6px;
+      display: flex; align-items: center; gap: 5px;
       overflow-x: auto; scrollbar-width: none;
     }
     .filter-row::-webkit-scrollbar { display: none; }
@@ -372,8 +372,8 @@
        LOCKED DETAIL DOSSIER DRAWER (OPENED ON CLICK — FULL DETAILS + MULTI-SOURCES)
        ========================================================================= */
     .detail-drawer {
-      position: fixed; top: 152px; left: 14px; bottom: 52px;
-      width: min(410px, calc(100vw - 28px));
+      position: fixed; top: 150px; left: 14px; bottom: 118px;
+      width: min(404px, calc(100vw - 28px));
       z-index: 750;
       display: flex; flex-direction: column;
       background: rgba(13, 15, 21, 0.96);
@@ -702,11 +702,11 @@
   <!-- COLLAPSIBLE FLOATING RIGHT SIGNALS PANEL -->
   <aside id="signals-panel" class="signals-panel" aria-label="LA Event Signals">
     <div class="signals-header">
-      <div style="display:flex;align-items:center;gap:6px;">
-        <span class="mono" id="panel-title" style="font-size:11px;font-weight:700;color:var(--accent-sun);">LA SIGNALS</span>
-        <span class="mono" id="panel-tonight-badge" style="font-size:9.5px;padding:1px 5px;background:#FF3B30;color:#FFF;font-weight:700;border-radius:2px;">0 TONIGHT</span>
+      <div style="display:flex;align-items:center;gap:6px;white-space:nowrap;min-width:0;">
+        <span class="mono" id="panel-title" style="font-size:10.5px;font-weight:700;color:var(--accent-sun);white-space:nowrap;">LA SIGNALS</span>
+        <span class="mono" id="panel-tonight-badge" style="font-size:9px;padding:1.5px 5px;background:#FF3B30;color:#FFF;font-weight:700;border-radius:2px;white-space:nowrap;">0 LIVE</span>
       </div>
-      <div style="display:flex;gap:4px;">
+      <div style="display:flex;gap:3px;flex-shrink:0;">
         <button id="sort-tonight" type="button" class="r-btn r-btn-sm r-btn-active" title="Tonight first, then highest hype">Live</button>
         <button id="sort-hype" type="button" class="r-btn r-btn-sm">Hype ↓</button>
         <button id="sort-date" type="button" class="r-btn r-btn-sm">Date</button>
@@ -714,7 +714,7 @@
       </div>
     </div>
     <div class="signals-search">
-      <input id="search-input" type="search" placeholder="Search artist, venue, 35mm, gallery, RA, Luma, IG..." />
+      <input id="search-input" type="search" placeholder="Search artist, venue, 35mm, gallery, RA, IG..." />
     </div>
     <div id="signals-list" class="signals-scroll"></div>
   </aside>

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T04:02:12.455Z",
+  "updatedAt": "2026-12-10T04:09:20.822Z",
   "weather": {
     "tempF": 61,
     "feelsLikeF": 55,
@@ -161,7 +161,7 @@
       "title": "A Club Called Rhonda with Arlo Parks, DRAMA, Gabriels & More",
       "summary": "Fresh off her global tour, indie-dance-rock phenom Arlo Parks stops by Silver Lake sex club Rhonda to DJ alongside Los Angeles favourites KNOXDOTMP3, Shaun Ross, and more.",
       "curatedNote": "Resident Advisor Editor Pick",
-      "category": "outdoors",
+      "category": "warehouse",
       "venueName": "Los Globos",
       "address": "3040 Sunset Blvd, Silver Lake",
       "neighborhood": "eastside",
@@ -419,7 +419,7 @@
       "title": "Allah-Las (Live at Lodge Room)",
       "summary": "LA garage-psych favorites Allah-Las headline Highland Park's historic Masonic hall — featured in Oh My Rockness Best LA Shows of the Week.",
       "curatedNote": "Oh My Rockness LA Pick (Dec 7–13); grab drinks on Figueroa before doors.",
-      "category": "outdoors",
+      "category": "live_music",
       "venueName": "Lodge Room",
       "address": "104 N Ave 56, Highland Park",
       "neighborhood": "nela",
@@ -1532,7 +1532,7 @@
       "hype": {
         "score": 86,
         "tier": "high",
-        "rsvpCount": 386,
+        "rsvpCount": 387,
         "velocityLabel": "+33/hr",
         "sourceMentions": 2,
         "capacityPct": 83,
@@ -1882,7 +1882,7 @@
       "title": "Together Pangea w/ Sad Park & Healing Gems",
       "summary": "LA garage-punk staples Together Pangea headline DTLA's Regent Theater alongside locals Sad Park and Healing Gems.",
       "curatedNote": "High-energy Friday night Main St. bill — grab a slice at Prufrock next door.",
-      "category": "outdoors",
+      "category": "live_music",
       "venueName": "The Regent Theater",
       "address": "448 S Main St, DTLA",
       "neighborhood": "dtla",
@@ -2701,6 +2701,71 @@
         "handle": "@vidiots",
         "url": "https://www.instagram.com/vidiots/",
         "label": "Vidiots Eagle Rock (IG)"
+      }
+    },
+    {
+      "id": "ra-2596027",
+      "slug": "ra-axis-geminid-with-tedd-patterson-and-jack-faulkner-2596027",
+      "title": "AXIS: Geminid, with Tedd Patterson and JACK FAULKNER",
+      "summary": "Resident Advisor LA listing featuring JACK FAULKNER, Tedd Patterson at TBA (DTLA). 150 people tracking this event on RA.",
+      "category": "warehouse",
+      "venueName": "TBA",
+      "address": "DTLA, Los Angeles",
+      "neighborhood": "dtla",
+      "subNeighborhood": "DTLA",
+      "lat": 34.0432,
+      "lng": -118.2412,
+      "startIso": "2026-12-18T23:00:00-08:00",
+      "endIso": "2026-12-19T06:00:00-08:00",
+      "priceLabel": "Tickets on RA",
+      "ageOrFormat": "21+",
+      "lineup": [
+        "JACK FAULKNER",
+        "Tedd Patterson"
+      ],
+      "source": "Resident Advisor",
+      "parentUrl": "https://ra.co/events/2596027",
+      "flyerUrl": "https://images.ra.co/ea6789d0327ee00c08f65418631a03dd428834ef.png",
+      "tags": [
+        "RA Live",
+        "DTLA",
+        "JACK FAULKNER"
+      ],
+      "hype": {
+        "score": 81,
+        "tier": "high",
+        "rsvpCount": 150,
+        "velocityLabel": "+13/hr",
+        "sourceMentions": 2,
+        "capacityPct": 78,
+        "sparkline": [
+          37,
+          44,
+          52,
+          59,
+          66,
+          74,
+          81
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Resident Advisor",
+          "url": "https://ra.co/events/2596027",
+          "kind": "primary"
+        },
+        {
+          "name": "Resident Advisor (IG)",
+          "handle": "@resident_advisor",
+          "url": "https://www.instagram.com/resident_advisor/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@resident_advisor",
+        "url": "https://www.instagram.com/resident_advisor/",
+        "label": "Resident Advisor (IG)"
       }
     },
     {
@@ -5351,75 +5416,6 @@
         {
           "name": "Curate LA",
           "url": "https://marcianoartfoundation.org",
-          "kind": "primary"
-        },
-        {
-          "name": "Curate LA",
-          "url": "https://curate.la/",
-          "kind": "aggregator"
-        },
-        {
-          "name": "Curate LA (IG)",
-          "handle": "@curate.la",
-          "url": "https://www.instagram.com/curate.la/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@curate.la",
-        "url": "https://www.instagram.com/curate.la/",
-        "label": "Curate LA (IG)"
-      }
-    },
-    {
-      "id": "curate-34440",
-      "slug": "curate-heart-of-a-heartless-world-performance-34440",
-      "title": "“heart of a heartless world” - Performance by Ione Wang",
-      "summary": "Join us for the final week of Jen Liu’s MEAT GHOST. Ione Wang activates the installation with “heart of a heartless world,” a new performance commissioned for the show in collaboration with BAD ASIANS. Wang’s piece is preceded by an exclusive exhibition tour for former ",
-      "curatedNote": "Opening reception 4:30 PM–6:00 PM · Free & open to the public.",
-      "category": "art_gallery",
-      "venueName": "Jeni Abramson Gallery",
-      "address": "461 N Western Ave, Los Angeles, CA 90004, USA",
-      "neighborhood": "eastside",
-      "subNeighborhood": "Eastside",
-      "lat": 34.0797,
-      "lng": -118.30932,
-      "startIso": "2026-12-12T16:30:00-08:00",
-      "priceLabel": "Free Opening",
-      "ageOrFormat": "Gallery Reception",
-      "lineup": [
-        "Jeni Abramson Gallery"
-      ],
-      "source": "Curate LA",
-      "parentUrl": "https://jeniabramson.com/",
-      "flyerUrl": "https://storage.googleapis.com/curate-la-uploads-prod/34440.jpg",
-      "tags": [
-        "Curate LA",
-        "Art Opening",
-        "Eastside"
-      ],
-      "hype": {
-        "score": 75,
-        "tier": "high",
-        "rsvpCount": 145,
-        "velocityLabel": "+12/hr",
-        "sourceMentions": 3,
-        "capacityPct": 72,
-        "sparkline": [
-          31,
-          38,
-          46,
-          53,
-          60,
-          68,
-          75
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Curate LA",
-          "url": "https://jeniabramson.com/",
           "kind": "primary"
         },
         {
