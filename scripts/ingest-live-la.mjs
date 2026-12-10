@@ -95,6 +95,20 @@ const LA_VENUES = {
   'one cedar': { lat: 34.0135, lng: -118.4812, neighborhood: 'westside', sub: 'Santa Monica', address: 'Santa Monica, CA' },
   'max & helen': { lat: 34.0742, lng: -118.3237, neighborhood: 'midcity', sub: 'Larchmont', address: 'Larchmont Village, Los Angeles' },
   'nico\'s': { lat: 34.1173, lng: -118.2613, neighborhood: 'eastside', sub: 'Atwater Village', address: '3152 Glendale Blvd, Atwater Village' },
+  'bar flores': { lat: 34.0768, lng: -118.2571, neighborhood: 'eastside', sub: 'Echo Park', address: '1542 Sunset Blvd, Echo Park' },
+  '4100': { lat: 34.0914, lng: -118.2817, neighborhood: 'eastside', sub: 'Silver Lake', address: '1087 Manzanita St, Silver Lake' },
+  'little joy': { lat: 34.0764, lng: -118.2557, neighborhood: 'eastside', sub: 'Echo Park', address: '1477 Sunset Blvd, Echo Park' },
+  'justine': { lat: 34.1016, lng: -118.2435, neighborhood: 'eastside', sub: 'Frogtown', address: '2925 Knox Ave, Frogtown' },
+  'a good used book': { lat: 34.0699, lng: -118.2633, neighborhood: 'eastside', sub: 'Historic Filipinotown', address: '1324 W Temple St, HiFi' },
+  'honey': { lat: 34.0908, lng: -118.3089, neighborhood: 'hollywood', sub: 'East Hollywood', address: '4665 Hollywood Blvd, Hollywood' },
+  'bar next door': { lat: 34.0886, lng: -118.3854, neighborhood: 'hollywood', sub: 'West Hollywood', address: '9159 Sunset Blvd, West Hollywood' },
+  'clark street': { lat: 34.0965, lng: -118.3266, neighborhood: 'hollywood', sub: 'Hollywood', address: '1424 N Vine St, Hollywood' },
+  'kombu': { lat: 34.0901, lng: -118.2788, neighborhood: 'eastside', sub: 'Silver Lake', address: '3719 Sunset Blvd, Silver Lake' },
+  'venice canals': { lat: 33.9835, lng: -118.4682, neighborhood: 'westside', sub: 'Venice', address: 'Venice Canals, Venice' },
+  'abbott kinney': { lat: 33.9912, lng: -118.4694, neighborhood: 'westside', sub: 'Venice', address: 'Abbot Kinney Blvd, Venice' },
+  'abbot kinney': { lat: 33.9912, lng: -118.4694, neighborhood: 'westside', sub: 'Venice', address: 'Abbot Kinney Blvd, Venice' },
+  'boyle heights': { lat: 34.0439, lng: -118.2116, neighborhood: 'dtla', sub: 'Boyle Heights', address: 'Boyle Heights, Los Angeles' },
+  'glassell park': { lat: 34.1172, lng: -118.2323, neighborhood: 'nela', sub: 'Glassell Park', address: 'Glassell Park, Los Angeles' },
 };
 
 // Real LA Instagram handles mapped to venues, promoters, and aggregators for multi-source linking
@@ -142,6 +156,7 @@ const SOURCE_DEFAULT_IG = {
   'AI LA': { handle: '@ai_losangeles', url: 'https://www.instagram.com/ai_losangeles/', label: 'AI LA (IG)' },
   'Verci LA': { handle: '@verci.la', url: 'https://www.instagram.com/verci.la/', label: 'Verci LA (IG)' },
   'Camber': { handle: '@camberplaces', url: 'https://www.instagram.com/camberplaces/', label: 'Camber LA (IG)' },
+  'Camber Places': { handle: '@camberplaces', url: 'https://www.instagram.com/camberplaces/', label: 'Camber Places (IG)' },
 };
 
 function findInstagramForEvent(title, venue, source, summary = '') {
@@ -1034,7 +1049,7 @@ const LA_SUBSTACK_FEEDS = [
     siteUrl: 'https://camberplaces.substack.com/',
     author: 'Mady Maio',
     focus: 'Weekly day-by-day LA pop-ups, Partiful parties, supper clubs, holiday markets & Camber IRL.',
-    parseMode: 'camber',
+    parseMode: 'dispatch',
   },
   {
     name: 'LA unfolded',
@@ -1345,6 +1360,167 @@ async function fetchLaSubstacks() {
   return { events: parsedEvents, dispatches };
 }
 
+// -----------------------------------------------------------------------------
+// SOURCE 10: Camber Places Weekly Things To Do (camberplaces.com/weekly-things-to-do)
+// Extracts full structured weekly LA events JSON from Next.js App Router RSC payload!
+// -----------------------------------------------------------------------------
+async function fetchCamberPlacesWeekly() {
+  const PAGE_URL = 'https://www.camberplaces.com/weekly-things-to-do';
+  try {
+    const res = await fetch(PAGE_URL, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
+      },
+    });
+    if (!res.ok) throw new Error(`CamberPlaces HTTP ${res.status}`);
+    const html = await res.text();
+    const chunks = [...html.matchAll(/self\.__next_f\.push\(\[1,"([\s\S]*?)"\]\)/g)].map((m) => {
+      try {
+        return JSON.parse(`"${m[1]}"`);
+      } catch {
+        return m[1];
+      }
+    });
+    const combinedRsc = chunks.join('\n');
+    const start = combinedRsc.indexOf('{"events":[');
+    if (start === -1) return [];
+
+    // Extract balanced JSON object containing the weekly events array
+    let depth = 0;
+    let inStr = false;
+    let escaped = false;
+    let end = -1;
+    for (let i = start; i < combinedRsc.length; i++) {
+      const ch = combinedRsc[i];
+      if (escaped) {
+        escaped = false;
+        continue;
+      }
+      if (ch === '\\') {
+        escaped = true;
+        continue;
+      }
+      if (ch === '"') {
+        inStr = !inStr;
+        continue;
+      }
+      if (!inStr) {
+        if (ch === '{') depth++;
+        else if (ch === '}') {
+          depth--;
+          if (depth === 0) {
+            end = i + 1;
+            break;
+          }
+        }
+      }
+    }
+    if (end === -1) return [];
+
+    const parsed = JSON.parse(combinedRsc.slice(start, end));
+    const rawEvents = Array.isArray(parsed?.events) ? parsed.events : [];
+    const cutoffMs = Date.now() - 24 * 3600 * 1000;
+    const maxMs = Date.now() + 14 * 86400000;
+
+    // Sort chronologically (earliest upcoming first) so Thu/Fri/Sat/Sun/Mon are all well represented
+    const valid = rawEvents
+      .map((e) => ({ ...e, cleanDate: String(e.dateAt || '').replace(/^\$D/, '') }))
+      .filter((e) => {
+        if (!e.name || !e.cleanDate) return false;
+        const ms = Date.parse(e.cleanDate);
+        if (Number.isNaN(ms) || ms < cutoffMs || ms > maxMs) return false;
+        const area = e.neighborhood?.name || e.location || '';
+        return isInGreaterLA(null, null, `${e.name} ${area} ${e.description || ''}`);
+      })
+      .sort((a, b) => Date.parse(a.cleanDate) - Date.parse(b.cleanDate));
+
+    const items = [];
+    const perDay = new Map();
+
+    for (const e of valid) {
+      const dateYmd = e.cleanDate.slice(0, 10);
+      const dayCount = perDay.get(dateYmd) || 0;
+      if (dayCount >= 7) continue;
+
+      const title = decodeHtml(e.name);
+      const desc = decodeHtml(e.description || '');
+      const hoodName = decodeHtml(e.neighborhood?.name || e.location || 'Los Angeles');
+      const link = typeof e.link === 'string' && e.link.startsWith('http') ? e.link : PAGE_URL;
+
+      // Pick realistic start hour based on daytime vs evening event cues
+      const isDaytime = /flea|market|breakfast|brunch|run crew|matcha|coffee|workshop|wreath|painting|ceramic|book|cookie|boat parade|shopping|village|patty melt/i.test(
+        `${title} ${desc}`
+      );
+      const hour = isDaytime ? 12 : 19;
+      const startIso = `${dateYmd}T${String(hour).padStart(2, '0')}:00:00-08:00`;
+
+      const geo = matchVenue(`${title} ${hoodName} ${desc}`, `${hoodName}, Los Angeles`);
+      const cat = classifyCategory(`${title} ${desc}`, isDaytime ? 'food_drink' : 'party_social');
+
+      // Use Camber CDN photo ONLY if it's a custom uploaded flyer (skip their repeated DEFAULT placeholder)
+      const firstImg = e.images?.[0]?.s3File;
+      const flyerUrl =
+        firstImg?.bucketKey && firstImg?.source !== 'DEFAULT'
+          ? `https://main-camber-places.b-cdn.net/${firstImg.bucketKey}`
+          : '';
+
+      const dollarM = desc.match(/\$\d+(?:\s*[-–]\s*\$?\d+)?/);
+      const isPartiful = /partiful\.com/i.test(link);
+      const isLuma = /luma\.com|lu\.ma/i.test(link);
+      const isDice = /dice\.fm/i.test(link);
+      const priceLabel = dollarM
+        ? dollarM[0]
+        : /\bfree\b/i.test(`${title} ${desc}`)
+        ? 'Free Entry'
+        : isPartiful
+        ? 'Free / Partiful RSVP'
+        : isLuma
+        ? 'RSVP on Luma'
+        : isDice
+        ? 'Ticketed (DICE)'
+        : 'See Link / RSVP';
+
+      const venueDisplay = LA_VENUES[Object.keys(LA_VENUES).find((k) => `${title} ${desc}`.toLowerCase().includes(k))]
+        ? title.split(/\s+at\s+|\s+@\s+/i)[1]?.trim() || hoodName
+        : hoodName;
+
+      items.push({
+        id: `camberw-${e.id || slugify(title).slice(0, 28)}`,
+        slug: `camber-${slugify(title).slice(0, 38)}`,
+        title,
+        summary: desc || `Curated LA weekly pick in ${hoodName} from Camber Places.`,
+        curatedNote: `Camber Places Weekly Things To Do (${hoodName}) · Auto-synced from camberplaces.com.`,
+        category: cat,
+        venueName: venueDisplay,
+        address: geo.address,
+        neighborhood: geo.neighborhood,
+        subNeighborhood: hoodName === 'All Across LA' ? geo.sub : hoodName,
+        lat: geo.lat,
+        lng: geo.lng,
+        startIso,
+        priceLabel,
+        ageOrFormat: isPartiful ? 'Partiful RSVP' : isLuma ? 'Luma RSVP' : isDice ? 'DICE Tickets' : 'Camber Pick',
+        lineup: ['Camber Places'],
+        source: 'Camber Places',
+        parentUrl: link,
+        extraUrl: PAGE_URL,
+        flyerUrl,
+        tags: ['Camber Weekly', hoodName === 'All Across LA' ? 'LA Wide' : hoodName, isPartiful ? 'Partiful' : 'Curated'].filter(Boolean),
+        hype: scoreHype(isPartiful || isDice || /rager|party|flea|parade|comedy|movie/i.test(title) ? 235 : 155, 2, isPartiful),
+        realEvent: true,
+      });
+
+      perDay.set(dateYmd, dayCount + 1);
+      if (items.length >= 28) break;
+    }
+
+    return items;
+  } catch (err) {
+    console.warn('[ingest] Camber Places Weekly fetch skipped:', err.message);
+    return [];
+  }
+}
+
 function attachMultiSources(ev) {
   const sources = Array.isArray(ev.sources) ? [...ev.sources] : [];
   if (!sources.some((s) => s.name === ev.source)) {
@@ -1354,6 +1530,8 @@ function attachMultiSources(ev) {
     sources.push({
       name: ev.extraUrl.includes('curate.la')
         ? 'Curate LA'
+        : ev.extraUrl.includes('camberplaces.com')
+        ? 'Camber Places Weekly'
         : ev.extraUrl.includes('substack.com')
         ? 'Substack Issue'
         : ev.extraUrl.includes('lu.ma')
@@ -1377,13 +1555,14 @@ function attachMultiSources(ev) {
 }
 
 async function main() {
-  console.log('[ingest] Pulling 9 live LA feeds (incl. 9 LA Substacks) + live Open-Meteo weather...');
-  const [weather, raEvents, hzEvents, lumaEvents, founderEvents, timeoutEvents, vidiotsEvents, curateEvents, substackResult] = await Promise.all([
+  console.log('[ingest] Pulling 10 live LA feeds (incl. Camber Places Weekly & 9 LA Substacks) + live Open-Meteo weather...');
+  const [weather, raEvents, hzEvents, lumaEvents, founderEvents, camberWeeklyEvents, timeoutEvents, vidiotsEvents, curateEvents, substackResult] = await Promise.all([
     fetchLaWeather(),
     fetchResidentAdvisorLA(),
     fetch19hzLA(),
     fetchLumaLA(),
     fetchLumaFounderCalendars(),
+    fetchCamberPlacesWeekly(),
     fetchTimeOutLA(),
     fetchVidiotsLA(),
     fetchCurateLA(),
@@ -1393,9 +1572,9 @@ async function main() {
   const substackEvents = substackResult.events || [];
   const substackDispatches = substackResult.dispatches || [];
 
-  // Enrich 19hz & Camber Substack events with real og:image posters from their ticket/Partiful pages where available
+  // Enrich 19hz, Substack & Camber Places Weekly events with real og:image posters from Partiful/Luma/DICE/ticket links
   await Promise.all(
-    [...hzEvents, ...substackEvents].map(async (ev) => {
+    [...hzEvents, ...substackEvents, ...camberWeeklyEvents].map(async (ev) => {
       if (!ev.flyerUrl && ev.parentUrl) {
         const og = await fetchOgImage(ev.parentUrl);
         if (og) ev.flyerUrl = og;
@@ -1423,13 +1602,14 @@ async function main() {
   }
 
   console.log(
-    `[ingest] Pulled LIVE: RA=${raEvents.length}, 19hz=${hzEvents.length}, Luma=${lumaEvents.length}, Founders/Tech=${founderEvents.length}, Substacks=${substackEvents.length} (${substackDispatches.length} pubs), TimeOut=${timeoutEvents.length}, Vidiots=${vidiotsEvents.length}, CurateLA=${curateEvents.length}, Baseline=${baseline.length}`
+    `[ingest] Pulled LIVE: RA=${raEvents.length}, 19hz=${hzEvents.length}, Luma=${lumaEvents.length}, Founders/Tech=${founderEvents.length}, CamberWeekly=${camberWeeklyEvents.length}, Substacks=${substackEvents.length} (${substackDispatches.length} pubs), TimeOut=${timeoutEvents.length}, Vidiots=${vidiotsEvents.length}, CurateLA=${curateEvents.length}, Baseline=${baseline.length}`
   );
 
-  // Interleave sources with rich CDN flyers first, then 19hz & verified baseline
+  // Interleave sources with rich CDN flyers first, then Camber Weekly, 19hz & verified baseline
   const combined = [
     ...raEvents,
     ...substackEvents,
+    ...camberWeeklyEvents,
     ...founderEvents,
     ...curateEvents,
     ...vidiotsEvents,
@@ -1471,7 +1651,9 @@ async function main() {
   }
 
   const allDeduped = Array.from(dedup.values());
-  const protectedKeep = allDeduped.filter((e) => e.category === 'networking' || e.source === 'Verci LA' || e.source === 'Camber');
+  const protectedKeep = allDeduped.filter(
+    (e) => e.category === 'networking' || e.source === 'Verci LA' || e.source === 'Camber Places'
+  );
   const protectedIds = new Set(protectedKeep.map((e) => e.id));
   const otherKeep = allDeduped
     .filter((e) => !protectedIds.has(e.id))
@@ -1481,6 +1663,13 @@ async function main() {
     (a, b) => b.hype.score - a.hype.score || Date.parse(a.startIso) - Date.parse(b.startIso)
   );
 
+  // Sync Camber Substack dispatch count to reflect live Camber Places Weekly items mapped
+  const camberDispatch = substackDispatches.find((d) => d.name === 'Camber');
+  if (camberDispatch) {
+    camberDispatch.eventsParsed = finalEvents.filter((e) => e.source === 'Camber Places').length;
+    camberDispatch.filterSource = 'Camber Places';
+  }
+
   const payload = {
     updatedAt: new Date().toISOString(),
     weather,
@@ -1489,6 +1678,7 @@ async function main() {
       hz19: hzEvents.length,
       luma: lumaEvents.length,
       foundersTech: founderEvents.length,
+      camberPlaces: camberWeeklyEvents.length,
       substacks: substackEvents.length,
       substackPubs: substackDispatches.length,
       timeOutLA: timeoutEvents.length,

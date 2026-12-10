@@ -1005,7 +1005,7 @@
         { kind: 'Live Auto-Feeds', name: '19hz.info SoCal', filterKey: '19hz.info', handle: '@restlessnites', url: 'https://19hz.info/eventlisting_LosAngeles.php', focus: '500+ live LA electronic, club, bass & indie nights with age & ticket tiers.' },
         { kind: 'Live Auto-Feeds', name: 'Luma LA', filterKey: 'Luma', url: 'https://lu.ma/la', focus: 'Launch parties, fashion/art mixers, supper clubs & creative pop-ups.' },
         { kind: 'Live Auto-Feeds', name: 'Verci LA (Substack)', filterKey: 'Verci LA', handle: '@verci.la', url: 'https://vercilosangeles.substack.com/', focus: 'Live-parsed creative LA parties, founder dinners, listening rooms & markets.' },
-        { kind: 'Live Auto-Feeds', name: 'Camber (Substack)', filterKey: 'Camber', handle: '@camberplaces', url: 'https://camberplaces.substack.com/', focus: 'Live-parsed weekly LA pop-ups, Partiful invites, dance parties & markets.' },
+        { kind: 'Live Auto-Feeds', name: 'Camber Places Weekly', filterKey: 'Camber Places', handle: '@camberplaces', url: 'https://www.camberplaces.com/weekly-things-to-do', focus: 'Live-synced weekly LA events list from camberplaces.com (Partiful parties, fleas, markets & pop-ups).' },
         { kind: 'Live Auto-Feeds', name: 'LA Tech Events', filterKey: 'LA Tech Events', handle: '@latechevents', url: 'https://lu.ma/latechevents', focus: 'Live LA startup happy hours, founder cafes, pitch nights & VC networking.' },
         { kind: 'Live Auto-Feeds', name: 'AI LA', filterKey: 'AI LA', handle: '@ai_losangeles', url: 'https://lu.ma/aila-events', focus: 'Los Angeles AI builders, physical AI workshops, policy meetups & founder mixers.' },
         { kind: 'Live Auto-Feeds', name: 'Time Out LA', filterKey: 'Time Out LA', handle: '@timeoutla', url: 'https://www.timeout.com/los-angeles/things-to-do/things-to-do-in-la-this-weekend', focus: 'Weekend roundups, holiday markets, parades & citywide happenings.' },
@@ -1014,7 +1014,7 @@
         { kind: 'Live Auto-Feeds', name: 'Oh My Rockness LA', filterKey: 'Oh My Rockness', handle: '@ohmyrockness', url: 'https://losangeles.ohmyrockness.com/', focus: 'Definitive LA indie rock, shoegaze & psych live music calendar.' },
         { kind: 'LA Substacks (RSS)', name: 'The Eastside Rag', url: 'https://eastsiderag.substack.com/', focus: 'By John Fulton — Eastside LA scene reports (Silver Lake, Echo Park, Los Feliz), new bars, venues & pop-ups.' },
         { kind: 'LA Substacks (RSS)', name: 'Verci Los Angeles', filterKey: 'Verci LA', handle: '@verci.la', url: 'https://vercilosangeles.substack.com/', focus: 'Weekly LA events for the creative & curious — founder dinners, solstice parties & Arts District salons.' },
-        { kind: 'LA Substacks (RSS)', name: 'Camber (LA Happenings)', filterKey: 'Camber', handle: '@camberplaces', url: 'https://camberplaces.substack.com/', focus: 'By Mady Maio — day-by-day LA pop-ups, Partiful mixers, supper clubs & weekend markets.' },
+        { kind: 'LA Substacks (RSS)', name: 'Camber (LA Happenings)', filterKey: 'Camber Places', handle: '@camberplaces', url: 'https://camberplaces.substack.com/', focus: 'By Mady Maio — paired with camberplaces.com/weekly-things-to-do for Partiful mixers, fleas & markets.' },
         { kind: 'LA Substacks (RSS)', name: 'LA unfolded', url: 'https://launfolded.substack.com/', focus: 'Weekly structured Weekend Ideas covering LA concerts, exhibitions & pop-ups.' },
         { kind: 'LA Substacks (RSS)', name: 'Lomargs List', url: 'https://lomargslist.substack.com/', focus: 'Weekly LA weekend guides to parties, beauty/fashion pop-ups, concerts & markets.' },
         { kind: 'LA Substacks (RSS)', name: 'Preoccupied LA', url: 'https://preoccupiedla.substack.com/', focus: 'Weekly LA bookish social calendar — 80+ indie bookstore talks, readings & literary hangs.' },
@@ -2222,7 +2222,7 @@
               <button id="src-close" type="button" class="window-close">✕</button>
             </div>
             <div class="modal-body">
-              ${counts ? `<div class="insider-tip mono" style="font-size:10.5px;"><strong>9 LIVE AUTO-FEEDS ACTIVE:</strong> RA (${counts.residentAdvisor || 0}) · 19hz (${counts.hz19 || 0}) · Luma (${counts.luma || 0}) · Substacks (${counts.substacks || 0} events / ${counts.substackPubs || 0} pubs) · Founders/Tech (${counts.foundersTech || 0}) · Time Out (${counts.timeOutLA || 0}) · Curate LA (${counts.curateLA || 0}) · Vidiots (${counts.vidiots || 0}) · Auto-refreshed twice daily via GitHub Actions.</div>` : ''}
+              ${counts ? `<div class="insider-tip mono" style="font-size:10.5px;"><strong>10 LIVE AUTO-FEEDS ACTIVE:</strong> RA (${counts.residentAdvisor || 0}) · 19hz (${counts.hz19 || 0}) · Luma (${counts.luma || 0}) · Camber Places (${counts.camberPlaces || 0}) · Substacks (${counts.substacks || 0} events / ${counts.substackPubs || 0} pubs) · Founders/Tech (${counts.foundersTech || 0}) · Time Out (${counts.timeOutLA || 0}) · Curate LA (${counts.curateLA || 0}) · Vidiots (${counts.vidiots || 0}) · Auto-refreshed twice daily via GitHub Actions.</div>` : ''}
               ${dispatches.length ? `<div>
                 <h3 class="mono" style="font-size:12px;color:#FB923C;border-bottom:1px solid var(--border-strong);padding-bottom:4px;margin-bottom:8px;">📰 LATEST LA SUBSTACK DISPATCHES (LIVE RSS)</h3>
                 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;">
@@ -2236,7 +2236,7 @@
                       <p style="font-size:11px;color:var(--ink-secondary);margin-top:3px;line-height:1.35;">${esc(d.latestSnippet || d.focus)}</p>
                     </div>
                     <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-                      ${d.eventsParsed ? `<button type="button" data-modal-src="${esc(d.name)}" class="r-btn r-btn-sm r-btn-sun">${d.eventsParsed} Events on Map</button>` : `<span class="mono" style="font-size:9.5px;color:var(--ink-muted);">${esc(d.author || 'Substack')}</span>`}
+                      ${d.eventsParsed ? `<button type="button" data-modal-src="${esc(d.filterSource || d.name)}" class="r-btn r-btn-sm r-btn-sun">${d.eventsParsed} Events on Map</button>` : `<span class="mono" style="font-size:9.5px;color:var(--ink-muted);">${esc(d.author || 'Substack')}</span>`}
                       <a href="${esc(d.latestUrl || d.siteUrl)}" target="_blank" rel="noopener noreferrer" class="r-btn r-btn-sm">Read Issue ↗</a>
                     </div>
                   </div>`).join('')}
