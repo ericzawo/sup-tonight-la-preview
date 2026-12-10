@@ -335,6 +335,18 @@ async function fetchLaWeather() {
   }
 }
 
+function formatRaCost(rawCost, isTicketed) {
+  const s = String(rawCost || '').trim();
+  if (!s) return isTicketed ? 'Ticketed (RA)' : 'Door / See RA';
+  if (/^free$|^0(\.00)?$/i.test(s)) return 'Free';
+  // Normalize "40-70" -> "$40–$70", "$20 - $60" -> "$20–$60", "35" -> "$35"
+  const rangeM = s.match(/\$?\s*(\d+(?:\.\d{2})?)\s*[-–]\s*\$?\s*(\d+(?:\.\d{2})?)/);
+  if (rangeM) return `$${rangeM[1]}–$${rangeM[2]}`;
+  const singleM = s.match(/^\$?\s*(\d+(?:\.\d{2})?)$/);
+  if (singleM) return `$${singleM[1]}`;
+  return s.startsWith('$') ? s : `$${s}`;
+}
+
 // -----------------------------------------------------------------------------
 // SOURCE 1: Resident Advisor LA GraphQL (Area 23, sorted by real attending)
 // -----------------------------------------------------------------------------
@@ -354,6 +366,7 @@ async function fetchResidentAdvisorLA() {
             startTime
             endTime
             contentUrl
+            cost
             images { filename type }
             interestedCount
             isTicketed
@@ -406,6 +419,7 @@ async function fetchResidentAdvisorLA() {
           ? ev.contentUrl
           : `https://ra.co${ev.contentUrl || `/events/${ev.id}`}`;
         const cat = classifyCategory(`${ev.title} ${venueName} ${ev.pick?.blurb || ''}`, 'warehouse');
+        const priceLabel = formatRaCost(ev.cost, ev.isTicketed);
         const summary =
           ev.pick?.blurb ||
           (artists.length
@@ -431,7 +445,7 @@ async function fetchResidentAdvisorLA() {
           lng: geo.lng,
           startIso: ensurePtIso(ev.startTime),
           endIso: ev.endTime ? ensurePtIso(ev.endTime) : undefined,
-          priceLabel: ev.isTicketed ? 'Tickets on RA' : 'See RA',
+          priceLabel,
           ageOrFormat: '21+',
           lineup: artists,
           source: 'Resident Advisor',
@@ -575,6 +589,29 @@ async function fetchLumaLA() {
         const guests = Number(entry.guest_count) || 85;
         const hosts = (entry.hosts || []).map((h) => h.name).filter(Boolean).slice(0, 3);
 
+        const ti = entry.ticket_info || {};
+        const fmtUsd = (cents) => `$${Math.round(cents / 100)}`;
+        let priceLabel = 'Free w/ RSVP';
+        if (ti.is_free && ti.max_price?.cents) {
+          priceLabel = `Free–${fmtUsd(ti.max_price.cents)}`;
+        } else if (ti.is_free) {
+          priceLabel = ti.require_approval ? 'Free (Approval)' : 'Free w/ RSVP';
+        } else if (ti.price?.cents) {
+          if (ti.price.min_cents && ti.price.min_cents !== ti.price.cents) {
+            priceLabel = `${fmtUsd(ti.price.min_cents)}–${fmtUsd(ti.price.cents)}`;
+          } else if (ti.max_price?.cents && ti.max_price.cents !== ti.price.cents) {
+            priceLabel = `${fmtUsd(ti.price.cents)}–${fmtUsd(ti.max_price.cents)}`;
+          } else {
+            priceLabel = fmtUsd(ti.price.cents);
+          }
+        } else {
+          priceLabel = 'Ticketed (Luma)';
+        }
+        if (ti.is_sold_out) priceLabel += ' · Sold Out';
+        else if (typeof ti.spots_remaining === 'number' && ti.spots_remaining > 0 && ti.spots_remaining <= 20) {
+          priceLabel += ` (${ti.spots_remaining} left)`;
+        }
+
         return {
           id: `luma-${ev.api_id}`,
           slug: `luma-${slugify(ev.name)}`,
@@ -590,8 +627,8 @@ async function fetchLumaLA() {
           lng: geo.lng,
           startIso: ensurePtIso(ev.start_at),
           endIso: ev.end_at ? ensurePtIso(ev.end_at) : undefined,
-          priceLabel: entry.ticket_info?.is_free ? 'Free w/ RSVP' : 'Tickets on Luma',
-          ageOrFormat: entry.ticket_info?.is_free ? 'RSVP Only' : 'Ticketed',
+          priceLabel,
+          ageOrFormat: ti.is_free ? 'RSVP Only' : 'Ticketed',
           lineup: hosts,
           source: 'Luma',
           parentUrl: ev.url ? `https://lu.ma/${ev.url}` : 'https://lu.ma/la',
@@ -639,12 +676,23 @@ async function fetchTimeOutLA() {
       const geo = matchVenue(`${title} ${areaHint}`, areaHint);
       const cat = classifyCategory(`${title} ${tagMatches.join(' ')}`, 'outdoors');
       const estAttending = idx < 3 ? 340 : idx < 8 ? 220 : idx < 14 ? 140 : 85;
+      const cleanSummary = summaryM ? decodeHtml(summaryM[1]).slice(0, 260) : `Featured in Time Out Los Angeles weekend guide (${areaHint}).`;
+      const hasBuyBtn = /buy-now-button_testID/i.test(block);
+      const dollarM = cleanSummary.match(/\$\d+(?:\s*[-–]\s*\$?\d+)?/);
+      const isFreeMention = /\bfree\b/i.test(`${title} ${cleanSummary}`) && !/free\s+(?:parking|portrait|gift|photo)/i.test(cleanSummary);
+      const priceLabel = dollarM
+        ? dollarM[0]
+        : isFreeMention
+        ? 'Free Entry'
+        : hasBuyBtn
+        ? 'Ticketed (See Link)'
+        : 'Free / See Link';
 
       items.push({
         id: `timeout-${slugify(title)}`,
         slug: `timeout-${slugify(title)}`,
         title,
-        summary: summaryM ? decodeHtml(summaryM[1]).slice(0, 260) : `Featured in Time Out Los Angeles weekend guide (${areaHint}).`,
+        summary: cleanSummary,
         curatedNote: 'Editorial highlight in Time Out Los Angeles Weekend Picks.',
         category: cat,
         venueName: areaHint,
@@ -654,7 +702,7 @@ async function fetchTimeOutLA() {
         lat: geo.lat,
         lng: geo.lng,
         startIso,
-        priceLabel: 'See Time Out LA',
+        priceLabel,
         ageOrFormat: 'All Ages',
         lineup: [],
         source: 'Time Out LA',

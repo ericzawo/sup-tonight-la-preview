@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-10T04:23:12.384Z",
+  "updatedAt": "2026-12-10T04:31:45.526Z",
   "weather": {
     "tempF": 60,
     "feelsLikeF": 54,
     "windMph": 7,
     "condition": "Clear Night",
     "isDay": false,
-    "updatedAt": "2026-12-09T20:15"
+    "updatedAt": "2026-12-09T20:30"
   },
   "liveSourcesFetched": {
     "residentAdvisor": 28,
@@ -34,7 +34,7 @@
       "lng": -118.2386,
       "startIso": "2026-12-11T23:00:00-08:00",
       "endIso": "2026-12-12T05:00:00-08:00",
-      "priceLabel": "Tickets on RA",
+      "priceLabel": "$20–$60",
       "ageOrFormat": "21+",
       "lineup": [
         "Goldie",
@@ -47,13 +47,13 @@
       "flyerUrl": "https://images.ra.co/45a3b26332d62eb49397a37e67773f146e9e634b.jpg",
       "tags": [
         "RA Live",
-        "1061+ on RA",
+        "1062+ on RA",
         "Goldie"
       ],
       "hype": {
         "score": 99,
         "tier": "critical",
-        "rsvpCount": 1061,
+        "rsvpCount": 1062,
         "velocityLabel": "+90/hr",
         "sourceMentions": 4,
         "capacityPct": 94,
@@ -102,7 +102,7 @@
       "lng": -118.2282,
       "startIso": "2026-12-19T23:00:00-08:00",
       "endIso": "2026-12-20T06:00:00-08:00",
-      "priceLabel": "Tickets on RA",
+      "priceLabel": "$40–$70",
       "ageOrFormat": "21+",
       "lineup": [
         "999999999",
@@ -170,7 +170,7 @@
       "lng": -118.2735,
       "startIso": "2026-12-12T21:30:00-08:00",
       "endIso": "2026-12-13T04:00:00-08:00",
-      "priceLabel": "Tickets on RA",
+      "priceLabel": "$10–$40",
       "ageOrFormat": "21+",
       "lineup": [
         "Arlo Parks",
@@ -239,7 +239,7 @@
       "lng": -118.2738,
       "startIso": "2026-12-12T21:00:00-08:00",
       "endIso": "2026-12-13T02:00:00-08:00",
-      "priceLabel": "Tickets on RA",
+      "priceLabel": "$35",
       "ageOrFormat": "21+",
       "lineup": [
         "Kings of the Rollers",
@@ -308,7 +308,7 @@
       "lng": -118.2412,
       "startIso": "2026-12-12T23:59:00-08:00",
       "endIso": "2026-12-13T05:00:00-08:00",
-      "priceLabel": "Tickets on RA",
+      "priceLabel": "$20–$40",
       "ageOrFormat": "21+",
       "lineup": [
         "Massimiliano Pagliara",
@@ -374,7 +374,7 @@
       "lng": -118.36975,
       "startIso": "2026-12-12T18:00:00.000Z",
       "endIso": "2026-12-12T22:00:00.000Z",
-      "priceLabel": "Free w/ RSVP",
+      "priceLabel": "Free (Approval)",
       "ageOrFormat": "RSVP Only",
       "lineup": [
         "BROSKIN STUDIO",
@@ -489,7 +489,7 @@
       "lng": -118.2412,
       "startIso": "2026-12-12T22:00:00-08:00",
       "endIso": "2026-12-13T05:00:00-08:00",
-      "priceLabel": "Tickets on RA",
+      "priceLabel": "$20–$40",
       "ageOrFormat": "21+",
       "lineup": [
         "Dusky"
@@ -554,7 +554,7 @@
       "lng": -118.2724,
       "startIso": "2026-12-11T22:00:00-08:00",
       "endIso": "2026-12-12T04:00:00-08:00",
-      "priceLabel": "Tickets on RA",
+      "priceLabel": "$15 / 25 / 30 / 35",
       "ageOrFormat": "21+",
       "lineup": [
         "Loidis",
@@ -619,7 +619,7 @@
       "lat": 34.0389,
       "lng": -118.2564,
       "startIso": "2026-12-12T10:00:00-08:00",
-      "priceLabel": "See Time Out LA",
+      "priceLabel": "Ticketed (See Link)",
       "ageOrFormat": "All Ages",
       "lineup": [],
       "source": "Time Out LA",
@@ -681,7 +681,7 @@
       "lat": 34.015,
       "lng": -118.4912,
       "startIso": "2026-12-12T17:00:00-08:00",
-      "priceLabel": "See Time Out LA",
+      "priceLabel": "Ticketed (See Link)",
       "ageOrFormat": "All Ages",
       "lineup": [],
       "source": "Time Out LA",
@@ -743,7 +743,7 @@
       "lat": 33.9803,
       "lng": -118.4517,
       "startIso": "2026-12-12T17:45:00-08:00",
-      "priceLabel": "See Time Out LA",
+      "priceLabel": "Free / See Link",
       "ageOrFormat": "All Ages",
       "lineup": [],
       "source": "Time Out LA",
@@ -867,7 +867,7 @@
       "lng": -118.2516,
       "startIso": "2026-12-12T23:00:00-08:00",
       "endIso": "2026-12-13T05:00:00-08:00",
-      "priceLabel": "Tickets on RA",
+      "priceLabel": "$12.12",
       "ageOrFormat": "21+",
       "lineup": [
         "Nguzunguzu",
@@ -937,7 +937,7 @@
       "lng": -118.2516,
       "startIso": "2026-12-12T23:59:00-08:00",
       "endIso": "2026-12-13T06:00:00-08:00",
-      "priceLabel": "Tickets on RA",
+      "priceLabel": "$30–$50",
       "ageOrFormat": "21+",
       "lineup": [
         "AMORAL",
@@ -1372,137 +1372,6 @@
       }
     },
     {
-      "id": "19hz-20261211-cyberpunk-2077-resist-and-",
-      "slug": "19hz-cyberpunk-2077-resist-and-disord-1211",
-      "title": "Cyberpunk 2077 : Resist and Disorder",
-      "summary": "synthwave, dubstep, pop EDM night at 1720 (Arts District). Tracked via 19hz.info SoCal.",
-      "curatedNote": "Sound: synthwave, dubstep, pop EDM",
-      "category": "warehouse",
-      "venueName": "1720",
-      "address": "1720 E 16th St, DTLA",
-      "neighborhood": "dtla",
-      "subNeighborhood": "Arts District",
-      "lat": 34.0226,
-      "lng": -118.2349,
-      "startIso": "2026-12-11T20:00:00-08:00",
-      "priceLabel": "$15.45",
-      "ageOrFormat": "18+",
-      "lineup": [],
-      "source": "19hz.info",
-      "parentUrl": "https://dice.fm/event/6abc33b6e26fe50001b6cc29",
-      "flyerUrl": "https://dice-media.imgix.net/attachments/2026-09-29/069bb211-5915-49db-8a3c-e5e3cd98c765.jpg?rect=0%2C600%2C3000%2C1800&amp;w=1300&amp;h=630&amp;auto=compress",
-      "tags": [
-        "19hz Live",
-        "synthwave",
-        "18+"
-      ],
-      "hype": {
-        "score": 86,
-        "tier": "high",
-        "rsvpCount": 260,
-        "velocityLabel": "+22/hr",
-        "sourceMentions": 2,
-        "capacityPct": 83,
-        "sparkline": [
-          42,
-          49,
-          57,
-          64,
-          71,
-          79,
-          86
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "19hz.info",
-          "url": "https://dice.fm/event/6abc33b6e26fe50001b6cc29",
-          "kind": "primary"
-        },
-        {
-          "name": "Restless Nites LA (IG)",
-          "handle": "@restlessnites",
-          "url": "https://www.instagram.com/restlessnites/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@restlessnites",
-        "url": "https://www.instagram.com/restlessnites/",
-        "label": "Restless Nites LA (IG)"
-      }
-    },
-    {
-      "id": "19hz-20261211-frost-children",
-      "slug": "19hz-frost-children-1211",
-      "title": "Frost Children",
-      "summary": "hyperpop night at Fonda Theatre (Hollywood) presented by Goldenvoice. Tracked via 19hz.info SoCal.",
-      "curatedNote": "Presented by Goldenvoice · hyperpop.",
-      "category": "live_music",
-      "venueName": "Fonda Theatre",
-      "address": "6126 Hollywood Blvd, Hollywood",
-      "neighborhood": "hollywood",
-      "subNeighborhood": "Hollywood",
-      "lat": 34.1017,
-      "lng": -118.3232,
-      "startIso": "2026-12-11T21:00:00-08:00",
-      "priceLabel": "$95+",
-      "ageOrFormat": "18+",
-      "lineup": [
-        "Frost Children"
-      ],
-      "source": "19hz.info",
-      "parentUrl": "https://www.axs.com/events/1559242/frost-children-2nd-show-added-tickets?cid=afffboea",
-      "flyerUrl": "",
-      "tags": [
-        "19hz Live",
-        "hyperpop",
-        "18+"
-      ],
-      "hype": {
-        "score": 86,
-        "tier": "high",
-        "rsvpCount": 260,
-        "velocityLabel": "+22/hr",
-        "sourceMentions": 3,
-        "capacityPct": 83,
-        "sparkline": [
-          42,
-          49,
-          57,
-          64,
-          71,
-          79,
-          86
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "19hz.info",
-          "url": "https://www.axs.com/events/1559242/frost-children-2nd-show-added-tickets?cid=afffboea",
-          "kind": "primary"
-        },
-        {
-          "name": "Facebook Event",
-          "url": "https://www.facebook.com/events/1321217690086694/",
-          "kind": "aggregator"
-        },
-        {
-          "name": "Fonda Theatre (IG)",
-          "handle": "@fondatheatre",
-          "url": "https://www.instagram.com/fondatheatre/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@fondatheatre",
-        "url": "https://www.instagram.com/fondatheatre/",
-        "label": "Fonda Theatre (IG)"
-      }
-    },
-    {
       "id": "luma-evt-iYVxG2rkHtQ9FZr",
       "slug": "luma-trinket-mart",
       "title": "Trinket Mart",
@@ -1570,7 +1439,7 @@
       "lng": -118.2438,
       "startIso": "2026-12-12T23:00:00-08:00",
       "endIso": "2026-12-13T08:00:00-08:00",
-      "priceLabel": "Tickets on RA",
+      "priceLabel": "Ticketed (RA)",
       "ageOrFormat": "21+",
       "lineup": [
         "Maher Daniel",
@@ -1828,7 +1697,7 @@
       "lat": 34.109,
       "lng": -118.3212,
       "startIso": "2026-12-12T19:00:00-08:00",
-      "priceLabel": "See Time Out LA",
+      "priceLabel": "Ticketed (See Link)",
       "ageOrFormat": "All Ages",
       "lineup": [],
       "source": "Time Out LA",
@@ -1940,7 +1809,7 @@
       "lng": -118.2698,
       "startIso": "2026-12-12T23:59:00-08:00",
       "endIso": "2026-12-13T05:00:00-08:00",
-      "priceLabel": "Tickets on RA",
+      "priceLabel": "$20–$40",
       "ageOrFormat": "21+",
       "lineup": [
         "Axel Boman",
@@ -2392,7 +2261,7 @@
       "lng": -118.249,
       "startIso": "2026-12-11T22:00:00-08:00",
       "endIso": "2026-12-12T05:00:00-08:00",
-      "priceLabel": "Tickets on RA",
+      "priceLabel": "Ticketed (RA)",
       "ageOrFormat": "21+",
       "lineup": [
         "Karsten Sollors",
@@ -2460,7 +2329,7 @@
       "lat": 34.09,
       "lng": -118.6042,
       "startIso": "2026-12-12T11:00:00-08:00",
-      "priceLabel": "See Time Out LA",
+      "priceLabel": "Ticketed (See Link)",
       "ageOrFormat": "All Ages",
       "lineup": [],
       "source": "Time Out LA",
@@ -2717,7 +2586,7 @@
       "lng": -118.2412,
       "startIso": "2026-12-18T23:00:00-08:00",
       "endIso": "2026-12-19T06:00:00-08:00",
-      "priceLabel": "Tickets on RA",
+      "priceLabel": "$50",
       "ageOrFormat": "21+",
       "lineup": [
         "JACK FAULKNER",
@@ -2843,7 +2712,7 @@
       "lat": 34.1808,
       "lng": -118.309,
       "startIso": "2026-12-12T00:00:00-08:00",
-      "priceLabel": "See Time Out LA",
+      "priceLabel": "Ticketed (See Link)",
       "ageOrFormat": "All Ages",
       "lineup": [],
       "source": "Time Out LA",
@@ -2905,7 +2774,7 @@
       "lat": 34.0126,
       "lng": -118.4624,
       "startIso": "2026-12-12T16:00:00-08:00",
-      "priceLabel": "See Time Out LA",
+      "priceLabel": "Ticketed (See Link)",
       "ageOrFormat": "All Ages",
       "lineup": [],
       "source": "Time Out LA",
@@ -2967,7 +2836,7 @@
       "lat": 34.0212,
       "lng": -118.2516,
       "startIso": "2026-12-13T23:59:59-08:00",
-      "priceLabel": "See Time Out LA",
+      "priceLabel": "Free / See Link",
       "ageOrFormat": "All Ages",
       "lineup": [],
       "source": "Time Out LA",
@@ -3030,7 +2899,7 @@
       "lng": -118.2412,
       "startIso": "2026-12-11T22:00:00-08:00",
       "endIso": "2026-12-12T06:00:00-08:00",
-      "priceLabel": "Tickets on RA",
+      "priceLabel": "$50",
       "ageOrFormat": "21+",
       "lineup": [
         "AVA (4)",
@@ -3462,6 +3331,79 @@
       }
     },
     {
+      "id": "19hz-20261209-clinic-ft-amore-luigi-amor",
+      "slug": "19hz-clinic-ft-amore-luigi-amore-akil-1209",
+      "title": "Clinic Ft. Amore: Luigi Amore, Akilla, Amory, Lola, Gio Oliva, Dailo",
+      "summary": "house, tech house night at Jungle Hollywood (Hollywood) presented by Clinic Wednesdays. Tracked via 19hz.info SoCal.",
+      "curatedNote": "Presented by Clinic Wednesdays · house, tech house.",
+      "category": "warehouse",
+      "venueName": "Jungle Hollywood",
+      "address": "Los Angeles",
+      "neighborhood": "hollywood",
+      "subNeighborhood": "Hollywood",
+      "lat": 34.087,
+      "lng": -118.3472,
+      "startIso": "2026-12-09T21:00:00-08:00",
+      "priceLabel": "free w/rsvp b4 11pm / 15+",
+      "ageOrFormat": "21+",
+      "lineup": [
+        "Clinic Ft. Amore: Luigi Amore",
+        "Akilla",
+        "Amory",
+        "Lola",
+        "Gio Oliva"
+      ],
+      "source": "19hz.info",
+      "parentUrl": "https://www.eventbrite.com/e/clinic-ft-amore-tickets-2005045857133",
+      "flyerUrl": "https://www.eventbrite.com/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1198543574%252F473461263511%252F1%252Foriginal.20261123-165024%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D940%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.5%26fp-y%3D0.5%26s%3D338db7d48def9e019d327fd507770401&amp;w=940&amp;q=75",
+      "tags": [
+        "19hz Live",
+        "house",
+        "21+"
+      ],
+      "hype": {
+        "score": 75,
+        "tier": "high",
+        "rsvpCount": 120,
+        "velocityLabel": "+10/hr",
+        "sourceMentions": 3,
+        "capacityPct": 72,
+        "sparkline": [
+          31,
+          38,
+          46,
+          53,
+          60,
+          68,
+          75
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "19hz.info",
+          "url": "https://www.eventbrite.com/e/clinic-ft-amore-tickets-2005045857133",
+          "kind": "primary"
+        },
+        {
+          "name": "Facebook Event",
+          "url": "https://www.facebook.com/events/1015122914241257/",
+          "kind": "aggregator"
+        },
+        {
+          "name": "Restless Nites LA (IG)",
+          "handle": "@restlessnites",
+          "url": "https://www.instagram.com/restlessnites/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@restlessnites",
+        "url": "https://www.instagram.com/restlessnites/",
+        "label": "Restless Nites LA (IG)"
+      }
+    },
+    {
       "id": "19hz-20261209-ritual",
       "slug": "19hz-ritual-1209",
       "title": "Ritual",
@@ -3540,7 +3482,7 @@
       "lng": -118.3304,
       "startIso": "2026-12-11T00:30:00.000Z",
       "endIso": "2026-12-11T05:00:00.000Z",
-      "priceLabel": "Free w/ RSVP",
+      "priceLabel": "Free (Approval)",
       "ageOrFormat": "RSVP Only",
       "lineup": [
         "Enrique Lopez",
@@ -3595,7 +3537,7 @@
       "lng": -118.46920188543052,
       "startIso": "2026-12-11T01:30:00.000Z",
       "endIso": "2026-12-11T04:00:00.000Z",
-      "priceLabel": "Free w/ RSVP",
+      "priceLabel": "Free w/ RSVP (7 left)",
       "ageOrFormat": "RSVP Only",
       "lineup": [
         "HWA Construction"
@@ -4492,6 +4434,72 @@
       }
     },
     {
+      "id": "19hz-20261211-pranks-don-t-be-a-toy-driv",
+      "slug": "19hz-pranks-don-t-be-a-toy-drive-2-ba-1211",
+      "title": "Pranks! Don't Be A Toy Drive 2: Bad Trippers (adam o, lil ricky), bbennett, Kins",
+      "summary": "hip-hop, beats night at Blipsy Bar (DTLA). Tracked via 19hz.info SoCal.",
+      "curatedNote": "Sound: hip-hop, beats",
+      "category": "warehouse",
+      "venueName": "Blipsy Bar",
+      "address": "Los Angeles",
+      "neighborhood": "dtla",
+      "subNeighborhood": "DTLA",
+      "lat": 34.0234,
+      "lng": -118.249,
+      "startIso": "2026-12-11T19:00:00-08:00",
+      "priceLabel": "free",
+      "ageOrFormat": "21+",
+      "lineup": [
+        "lil ricky)",
+        "bbennett",
+        "Kins"
+      ],
+      "source": "19hz.info",
+      "parentUrl": "https://ra.co/events/2601304",
+      "flyerUrl": "",
+      "tags": [
+        "19hz Live",
+        "hip-hop",
+        "LA"
+      ],
+      "hype": {
+        "score": 75,
+        "tier": "high",
+        "rsvpCount": 120,
+        "velocityLabel": "+10/hr",
+        "sourceMentions": 2,
+        "capacityPct": 72,
+        "sparkline": [
+          31,
+          38,
+          46,
+          53,
+          60,
+          68,
+          75
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "19hz.info",
+          "url": "https://ra.co/events/2601304",
+          "kind": "primary"
+        },
+        {
+          "name": "Restless Nites LA (IG)",
+          "handle": "@restlessnites",
+          "url": "https://www.instagram.com/restlessnites/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@restlessnites",
+        "url": "https://www.instagram.com/restlessnites/",
+        "label": "Restless Nites LA (IG)"
+      }
+    },
+    {
       "id": "luma-evt-a4U3oBc7hrp0NoI",
       "slug": "luma-reunion-co-holiday-party",
       "title": "Reunion & Co Holiday Party",
@@ -5016,7 +5024,7 @@
       "lng": -118.24073949999999,
       "startIso": "2026-12-12T20:00:00.000Z",
       "endIso": "2026-12-12T23:00:00.000Z",
-      "priceLabel": "Tickets on Luma",
+      "priceLabel": "$30",
       "ageOrFormat": "Ticketed",
       "lineup": [
         "Adrianna Adarme"

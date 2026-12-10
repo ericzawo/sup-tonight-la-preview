@@ -1256,7 +1256,9 @@
                 </div>
               </div>
             </div>
-            <div class="cp-summary">${esc(ev.summary)}</div>
+            <div class="cp-summary">
+              <strong class="mono" style="color:${/^free/i.test(ev.priceLabel) ? '#4ADE80' : '#F4C430'};">🎟 ${/^free/i.test(ev.priceLabel) ? 'ENTRY:' : 'COVER / TIX:'} ${esc(ev.priceLabel)}</strong> — ${esc(ev.summary)}
+            </div>
             <div class="cp-hype-strip" style="border-left-color:${hype.color};">
               <div>
                 <strong style="color:#FFF;">${ev.hype.rsvpCount.toLocaleString()}+</strong> RSVPs ·
@@ -1675,8 +1677,9 @@
                   <span class="mono" style="font-size:9.5px;color:var(--ink-muted);flex-shrink:0;">${tonight ? fmtTime(ev.start) : fmtShortDow(ev.start) + ' ' + fmtTime(ev.start)}</span>
                 </div>
                 <div style="font-size:13px;font-weight:700;line-height:1.2;color:#FFF;">${esc(ev.title)}</div>
-                <div class="mono" style="font-size:10px;color:var(--ink-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-                  <strong>${esc(ev.subNeighborhood)}</strong> · ${esc(ev.venueName)}
+                <div class="mono" style="font-size:10px;color:var(--ink-secondary);display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                  <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><strong>${esc(ev.subNeighborhood)}</strong> · ${esc(ev.venueName)}</span>
+                  <span style="flex-shrink:0;padding:1px 5px;border-radius:2px;font-size:9.5px;font-weight:700;background:${/^free/i.test(ev.priceLabel) ? 'rgba(34,197,94,0.16)' : 'rgba(244,196,48,0.16)'};color:${/^free/i.test(ev.priceLabel) ? '#4ADE80' : '#F4C430'};border:1px solid ${/^free/i.test(ev.priceLabel) ? 'rgba(34,197,94,0.45)' : 'rgba(244,196,48,0.45)'};">🎟 ${esc(ev.priceLabel)}</span>
                 </div>
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:2px;">
                   <div style="display:flex;gap:4px;align-items:center;min-width:0;overflow:hidden;">
@@ -1799,7 +1802,12 @@
               </div>
             </div>` : ''}
 
-            <p style="font-size:13px;line-height:1.52;color:#D6DCE6;">${esc(ev.summary)}</p>
+            <div style="padding:9px 10px;background:#151923;border:1px solid var(--border-strong);border-left:4px solid ${/^free/i.test(ev.priceLabel) ? '#22C55E' : '#F4C430'};display:flex;flex-direction:column;gap:5px;">
+              <div class="mono" style="font-size:11px;font-weight:700;color:${/^free/i.test(ev.priceLabel) ? '#4ADE80' : '#F4C430'};">
+                🎟 ${/^free/i.test(ev.priceLabel) ? 'ENTRY / COVER' : 'COVER / TICKETS'}: ${esc(ev.priceLabel)}${ev.ageOrFormat ? ` · ${esc(ev.ageOrFormat)}` : ''}
+              </div>
+              <p style="font-size:13px;line-height:1.52;color:#D6DCE6;margin:0;">${esc(ev.summary)}</p>
+            </div>
 
             ${ev.curatedNote ? `<div class="insider-tip"><span class="mono" style="font-size:9.5px;font-weight:700;display:block;margin-bottom:2px;">EDITORIAL SIGNAL NOTE</span>${esc(ev.curatedNote)}</div>` : ''}
 
