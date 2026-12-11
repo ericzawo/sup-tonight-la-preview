@@ -1,136 +1,35 @@
 {
-  "updatedAt": "2026-12-10T16:56:45.604Z",
+  "updatedAt": "2026-12-11T07:28:53.410Z",
   "weather": {
-    "tempF": 63,
-    "feelsLikeF": 56,
+    "tempF": 56,
+    "feelsLikeF": 50,
     "windMph": 6,
-    "condition": "Clear Skies",
-    "isDay": true,
-    "updatedAt": "2026-12-10T08:45"
+    "condition": "Clear Night",
+    "isDay": false,
+    "updatedAt": "2026-12-10T23:15"
   },
   "liveSourcesFetched": {
     "residentAdvisor": 28,
     "hz19": 22,
-    "luma": 21,
-    "foundersTech": 10,
+    "luma": 22,
+    "foundersTech": 9,
     "camberPlaces": 28,
-    "substacks": 11,
-    "substackPubs": 9,
+    "substacks": 0,
+    "substackPubs": 0,
     "timeOutLA": 17,
     "vidiots": 10,
     "curateLA": 16,
     "verifiedBaseline": 22
   },
-  "substackDispatches": [
-    {
-      "name": "The Eastside Rag",
-      "author": "John Fulton",
-      "siteUrl": "https://eastsiderag.substack.com/",
-      "focus": "Eastside LA scene reports (Silver Lake, Echo Park, Los Feliz), new bars, venues, pop-ups & local media buzz.",
-      "latestTitle": "Popcast is coming to LA.",
-      "latestUrl": "https://eastsiderag.substack.com/p/popcast-is-coming-to-la",
-      "latestDate": "2026-12-05T00:08:45.000Z",
-      "latestSnippet": "Plus an Emily Dawn Long scene report, Sony heads to the Magic Castle, and a play in an office building lobby.",
-      "eventsParsed": 0
-    },
-    {
-      "name": "Verci LA",
-      "author": "Verci Arts District",
-      "siteUrl": "https://vercilosangeles.substack.com/",
-      "focus": "Weekly creative LA parties, founder dinners, listening rooms, markets & Arts District salons.",
-      "latestTitle": "la events for the creative & curious (12/09-12/13)",
-      "latestUrl": "https://vercilosangeles.substack.com/p/la-events-for-the-creative-and-curious-10a",
-      "latestDate": "2026-12-09T05:23:42.000Z",
-      "latestSnippet": "a riverside set from dylan brady, a poker x mahjong night at verci & creative jobs in la",
-      "eventsParsed": 11
-    },
-    {
-      "name": "Camber",
-      "author": "Mady Maio",
-      "siteUrl": "https://camberplaces.substack.com/",
-      "focus": "Weekly day-by-day LA pop-ups, Partiful parties, supper clubs, holiday markets & Camber IRL.",
-      "latestTitle": "🍸 Friend of Camber: Ben Shenassafar (AKA Ben Hundreds)",
-      "latestUrl": "https://camberplaces.substack.com/p/friend-of-camber-ben-shenassafar",
-      "latestDate": "2026-12-10T13:02:22.000Z",
-      "latestSnippet": "Coffee inside a Beachwood Canyon home, focaccia worth crossing the 405 for, & a Glendale Persian food institution",
-      "eventsParsed": 28,
-      "filterSource": "Camber Places"
-    },
-    {
-      "name": "LA unfolded",
-      "author": "LA unfolded",
-      "siteUrl": "https://launfolded.substack.com/",
-      "focus": "Weekly Weekend Ideas roundups covering LA concerts, exhibitions, pop-ups & openings.",
-      "latestTitle": "WEEKEND IDEAS: December 11–14",
-      "latestUrl": "https://launfolded.substack.com/p/things-to-do-in-la-this-weekend-december-11-14-2026-1114",
-      "latestDate": "2026-12-10T03:15:52.000Z",
-      "latestSnippet": "From Stars Hollow in Burbank to lit-up boats in the Marina, LA is going all in on the holidays this weekend.",
-      "eventsParsed": 0
-    },
-    {
-      "name": "Lomargs List",
-      "author": "Lomargs List",
-      "siteUrl": "https://lomargslist.substack.com/",
-      "focus": "Weekly LA weekend guides to parties, beauty/fashion pop-ups, markets & social nights.",
-      "latestTitle": "LA HOT GIRL WEEKEND GUIDE: 12/9-12/13",
-      "latestUrl": "https://lomargslist.substack.com/p/la-hot-girl-weekend-guide-129-1213",
-      "latestDate": "2026-12-09T17:07:42.000Z",
-      "latestSnippet": "many many markets. shop small and local, finish those lists",
-      "eventsParsed": 0
-    },
-    {
-      "name": "Preoccupied LA",
-      "author": "Preoccupied Los Angeles",
-      "siteUrl": "https://preoccupiedla.substack.com/",
-      "focus": "Weekly LA bookish social calendar — 80+ indie bookstore talks, readings & literary salons.",
-      "latestTitle": "Your LA Weekly Social Calendar (12/7-12/13)",
-      "latestUrl": "https://preoccupiedla.substack.com/p/your-la-weekly-social-calendar-127",
-      "latestDate": "2026-12-06T15:45:33.000Z",
-      "latestSnippet": "50+ book events to add to your calendar this week!",
-      "eventsParsed": 0
-    },
-    {
-      "name": "L.A. Roam",
-      "author": "L.A. Roam",
-      "siteUrl": "https://eroams.substack.com/",
-      "focus": "Weekly cool & cultured LA guide to dining, art, hotels, style & design.",
-      "latestTitle": "The PERFECT DAY in Pasadena",
-      "latestUrl": "https://eroams.substack.com/p/the-perfect-day-in-pasadena",
-      "latestDate": "2026-12-10T15:01:57.000Z",
-      "latestSnippet": "your monthly hour-by-hour itinerary for delicious eats, pretty vibes, a bit of nature, a bit of wellness, and always the best highly caffeinated beverages.",
-      "eventsParsed": 0
-    },
-    {
-      "name": "No Bad Days in LA",
-      "author": "No Bad Days in LA",
-      "siteUrl": "https://nobaddaysinla.substack.com/",
-      "focus": "LA nightlife, historic dive bars, Eastside culture & late-night street food dispatches.",
-      "latestTitle": "What is the real “Eastside” of Los Angeles?",
-      "latestUrl": "https://nobaddaysinla.substack.com/p/what-is-the-real-eastside-of-los",
-      "latestDate": "2026-12-05T00:10:50.000Z",
-      "latestSnippet": "Plus, an interview with Eastside icon Guadalupe Rosales.",
-      "eventsParsed": 0
-    },
-    {
-      "name": "Esotouric",
-      "author": "Esotouric Secret LA",
-      "siteUrl": "https://esotouric.substack.com/",
-      "focus": "Historic LA walking tours, underground preservation & secret Southern California lore.",
-      "latestTitle": "Registration now open to attend the 2026 LA County Burial of the Unclaimed Dead on Thursday 12/10 in Boyle Heights",
-      "latestUrl": "https://esotouric.substack.com/p/unclaimed2026",
-      "latestDate": "2026-12-07T16:36:53.000Z",
-      "latestSnippet": "Gentle reader,",
-      "eventsParsed": 0
-    }
-  ],
-  "totalEvents": 136,
+  "substackDispatches": [],
+  "totalEvents": 125,
   "events": [
     {
       "id": "ra-2536179",
       "slug": "ra-incognito-x-metalheadz-goldie-photek-drs-diverge-2536179",
       "title": "INCOGNITO x Metalheadz: Goldie, Photek, DRS, Diverge",
-      "summary": "With global superstar Goldie at the helm, this well-decorated lineup promises a drum & bass dancefloor that just won't quit.",
-      "curatedNote": "Resident Advisor Editor Pick",
+      "summary": "Resident Advisor LA listing featuring Goldie, Photek, DRS, Diverge at TBA - Los Angeles (Warehouse) (DTLA). 1,126 people tracking this event on RA.",
+      "curatedNote": "1,126+ RSVPs & interested on Resident Advisor.",
       "category": "warehouse",
       "venueName": "TBA - Los Angeles (Warehouse)",
       "address": "DTLA, Los Angeles",
@@ -153,14 +52,14 @@
       "flyerUrl": "https://images.ra.co/45a3b26332d62eb49397a37e67773f146e9e634b.jpg",
       "tags": [
         "RA Live",
-        "1072+ on RA",
+        "1126+ on RA",
         "Goldie"
       ],
       "hype": {
         "score": 99,
         "tier": "critical",
-        "rsvpCount": 1072,
-        "velocityLabel": "+91/hr",
+        "rsvpCount": 1126,
+        "velocityLabel": "+96/hr",
         "sourceMentions": 4,
         "capacityPct": 94,
         "sparkline": [
@@ -194,11 +93,80 @@
       }
     },
     {
+      "id": "ra-2572091",
+      "slug": "ra-a-club-called-rhonda-with-arlo-parks-drama-gabriels-more-2572091",
+      "title": "A Club Called Rhonda with Arlo Parks, DRAMA, Gabriels & More",
+      "summary": "Fresh off her global tour, indie-dance-rock phenom Arlo Parks stops by Rhonda to DJ alongside Los Angeles favourites KNOXDOTMP3, Shaun Ross and more.",
+      "curatedNote": "Resident Advisor Editor Pick",
+      "category": "warehouse",
+      "venueName": "Los Globos",
+      "address": "3040 Sunset Blvd, Silver Lake",
+      "neighborhood": "eastside",
+      "subNeighborhood": "Silver Lake",
+      "lat": 34.0837,
+      "lng": -118.2735,
+      "startIso": "2026-12-12T21:30:00-08:00",
+      "endIso": "2026-12-13T04:00:00-08:00",
+      "priceLabel": "$10–$40",
+      "ageOrFormat": "21+",
+      "lineup": [
+        "Arlo Parks",
+        "KNOXDOTMP3",
+        "PUFFIE",
+        "Shaun Ross",
+        "Zach Witness"
+      ],
+      "source": "Resident Advisor",
+      "parentUrl": "https://ra.co/events/2572091",
+      "flyerUrl": "https://images.ra.co/31880155b7fa59db1563a6ae60c7edbfb4b0b5e5.png",
+      "tags": [
+        "RA Live",
+        "621+ on RA",
+        "Arlo Parks"
+      ],
+      "hype": {
+        "score": 99,
+        "tier": "critical",
+        "rsvpCount": 621,
+        "velocityLabel": "+53/hr",
+        "sourceMentions": 4,
+        "capacityPct": 94,
+        "sparkline": [
+          54,
+          61,
+          69,
+          76,
+          83,
+          91,
+          98
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Resident Advisor",
+          "url": "https://ra.co/events/2572091",
+          "kind": "primary"
+        },
+        {
+          "name": "Rhonda Intl (IG)",
+          "handle": "@rhondaintl",
+          "url": "https://www.instagram.com/rhondaintl/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@rhondaintl",
+        "url": "https://www.instagram.com/rhondaintl/",
+        "label": "Rhonda Intl (IG)"
+      }
+    },
+    {
       "id": "ra-2556546",
       "slug": "ra-work-presents-999999999-invites-999999999-annika-wolfe-b-2556546",
       "title": "WORK presents 999999999 Invites: 999999999, Annika Wolfe, Boston 168 [Live], & Kaiser",
-      "summary": "Resident Advisor LA listing featuring 999999999, Annika Wolfe, Boston 168, Kaiser (K S R) at TBA - Los Angeles (DTLA). 1,401 people tracking this event on RA.",
-      "curatedNote": "1,401+ RSVPs & interested on Resident Advisor.",
+      "summary": "Resident Advisor LA listing featuring 999999999, Annika Wolfe, Boston 168, Kaiser (K S R) at TBA - Los Angeles (DTLA). 1,417 people tracking this event on RA.",
+      "curatedNote": "1,417+ RSVPs & interested on Resident Advisor.",
       "category": "warehouse",
       "venueName": "TBA - Los Angeles",
       "address": "DTLA, Los Angeles",
@@ -221,14 +189,14 @@
       "flyerUrl": "https://images.ra.co/950aecbefbc043f7110fa32b079590bbdc928043.png",
       "tags": [
         "RA Live",
-        "1401+ on RA",
+        "1417+ on RA",
         "999999999"
       ],
       "hype": {
         "score": 99,
         "tier": "critical",
-        "rsvpCount": 1401,
-        "velocityLabel": "+119/hr",
+        "rsvpCount": 1417,
+        "velocityLabel": "+120/hr",
         "sourceMentions": 4,
         "capacityPct": 94,
         "sparkline": [
@@ -287,14 +255,14 @@
       "flyerUrl": "https://images.ra.co/21e6044163a80fa613993f56bd6406aeec12f739.png",
       "tags": [
         "RA Live",
-        "611+ on RA",
+        "640+ on RA",
         "Massimiliano Pagliara"
       ],
       "hype": {
         "score": 98,
         "tier": "critical",
-        "rsvpCount": 611,
-        "velocityLabel": "+52/hr",
+        "rsvpCount": 640,
+        "velocityLabel": "+54/hr",
         "sourceMentions": 3,
         "capacityPct": 94,
         "sparkline": [
@@ -328,80 +296,11 @@
       }
     },
     {
-      "id": "ra-2572091",
-      "slug": "ra-a-club-called-rhonda-with-arlo-parks-drama-gabriels-more-2572091",
-      "title": "A Club Called Rhonda with Arlo Parks, DRAMA, Gabriels & More",
-      "summary": "Fresh off her global tour, indie-dance-rock phenom Arlo Parks stops by Silver Lake sex club Rhonda to DJ alongside Los Angeles favourites KNOXDOTMP3, Shaun Ross, and more.",
-      "curatedNote": "Resident Advisor Editor Pick",
-      "category": "warehouse",
-      "venueName": "Los Globos",
-      "address": "3040 Sunset Blvd, Silver Lake",
-      "neighborhood": "eastside",
-      "subNeighborhood": "Silver Lake",
-      "lat": 34.0837,
-      "lng": -118.2735,
-      "startIso": "2026-12-12T21:30:00-08:00",
-      "endIso": "2026-12-13T04:00:00-08:00",
-      "priceLabel": "$10–$40",
-      "ageOrFormat": "21+",
-      "lineup": [
-        "Arlo Parks",
-        "KNOXDOTMP3",
-        "PUFFIE",
-        "Shaun Ross",
-        "Zach Witness"
-      ],
-      "source": "Resident Advisor",
-      "parentUrl": "https://ra.co/events/2572091",
-      "flyerUrl": "https://images.ra.co/31880155b7fa59db1563a6ae60c7edbfb4b0b5e5.png",
-      "tags": [
-        "RA Live",
-        "579+ on RA",
-        "Arlo Parks"
-      ],
-      "hype": {
-        "score": 97,
-        "tier": "critical",
-        "rsvpCount": 579,
-        "velocityLabel": "+49/hr",
-        "sourceMentions": 4,
-        "capacityPct": 91,
-        "sparkline": [
-          51,
-          58,
-          66,
-          73,
-          80,
-          88,
-          95
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Resident Advisor",
-          "url": "https://ra.co/events/2572091",
-          "kind": "primary"
-        },
-        {
-          "name": "Rhonda Intl (IG)",
-          "handle": "@rhondaintl",
-          "url": "https://www.instagram.com/rhondaintl/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@rhondaintl",
-        "url": "https://www.instagram.com/rhondaintl/",
-        "label": "Rhonda Intl (IG)"
-      }
-    },
-    {
       "id": "ra-2524625",
       "slug": "ra-i-love-dnb-kings-of-the-rollers-serum-b2b-bladerunner-b2-2524625",
       "title": "I LOVE DNB: Kings of the Rollers (Serum b2b Bladerunner b2b Voltage)",
-      "summary": "Resident Advisor LA listing featuring Kings of the Rollers, Serum (UK), Bladerunner, Voltage at The Beehive (South LA / DTLA). 690 people tracking this event on RA.",
-      "curatedNote": "690+ RSVPs & interested on Resident Advisor.",
+      "summary": "Resident Advisor LA listing featuring Kings of the Rollers, Serum (UK), Bladerunner, Voltage at The Beehive (South LA / DTLA). 721 people tracking this event on RA.",
+      "curatedNote": "721+ RSVPs & interested on Resident Advisor.",
       "category": "warehouse",
       "venueName": "The Beehive",
       "address": "1000 E 60th St, Los Angeles",
@@ -425,14 +324,14 @@
       "flyerUrl": "https://images.ra.co/d7713fe76de4605d3d526d784685031d541b2b2a.png",
       "tags": [
         "RA Live",
-        "690+ on RA",
+        "721+ on RA",
         "Kings of the Rollers"
       ],
       "hype": {
         "score": 96,
         "tier": "critical",
-        "rsvpCount": 690,
-        "velocityLabel": "+59/hr",
+        "rsvpCount": 721,
+        "velocityLabel": "+61/hr",
         "sourceMentions": 3,
         "capacityPct": 92,
         "sparkline": [
@@ -496,8 +395,8 @@
       "hype": {
         "score": 94,
         "tier": "critical",
-        "rsvpCount": 716,
-        "velocityLabel": "+61/hr",
+        "rsvpCount": 760,
+        "velocityLabel": "+65/hr",
         "sourceMentions": 2,
         "capacityPct": 90,
         "sparkline": [
@@ -581,11 +480,64 @@
       }
     },
     {
+      "id": "luma-evt-iYVxG2rkHtQ9FZr",
+      "slug": "luma-trinket-mart",
+      "title": "Trinket Mart",
+      "summary": "Live Luma Los Angeles event at 850 N Virgil Ave (Eastside).",
+      "curatedNote": "Hosted by house mouse on Luma LA.",
+      "category": "party_social",
+      "venueName": "850 N Virgil Ave",
+      "address": "850 N Virgil Ave, Los Angeles, CA 90029, USA",
+      "neighborhood": "eastside",
+      "subNeighborhood": "Eastside",
+      "lat": 34.08678,
+      "lng": -118.28667,
+      "startIso": "2026-12-12T20:00:00.000Z",
+      "endIso": "2026-12-13T02:00:00.000Z",
+      "priceLabel": "Free w/ RSVP",
+      "ageOrFormat": "RSVP Only",
+      "lineup": [
+        "house mouse"
+      ],
+      "source": "Luma",
+      "parentUrl": "https://lu.ma/niwldy3q",
+      "flyerUrl": "https://images.lumacdn.com/uploads/5d/1b9c9257-3d62-4bf2-86c9-14bd7b78cf62.jpg",
+      "tags": [
+        "Luma Live",
+        "Eastside"
+      ],
+      "hype": {
+        "score": 90,
+        "tier": "critical",
+        "rsvpCount": 417,
+        "velocityLabel": "+35/hr",
+        "sourceMentions": 2,
+        "capacityPct": 86,
+        "sparkline": [
+          46,
+          53,
+          61,
+          68,
+          75,
+          83,
+          90
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Luma",
+          "url": "https://lu.ma/niwldy3q",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
       "id": "ra-2474812",
       "slug": "ra-into-the-woods-presents-dusky-2474812",
       "title": "Into The Woods presents Dusky",
-      "summary": "Resident Advisor LA listing featuring Dusky at TBA (DTLA). 404 people tracking this event on RA.",
-      "curatedNote": "404+ RSVPs & interested on Resident Advisor.",
+      "summary": "Resident Advisor LA listing featuring Dusky at TBA (DTLA). 420 people tracking this event on RA.",
+      "curatedNote": "420+ RSVPs & interested on Resident Advisor.",
       "category": "warehouse",
       "venueName": "TBA",
       "address": "DTLA, Los Angeles",
@@ -611,8 +563,8 @@
       "hype": {
         "score": 90,
         "tier": "critical",
-        "rsvpCount": 404,
-        "velocityLabel": "+34/hr",
+        "rsvpCount": 420,
+        "velocityLabel": "+36/hr",
         "sourceMentions": 2,
         "capacityPct": 86,
         "sparkline": [
@@ -646,217 +598,78 @@
       }
     },
     {
-      "id": "sub-verci-a-pass-around-founders-dinner-129",
-      "slug": "verci-a-pass-around-founders-dinner",
-      "title": "A Pass Around: Founders Dinner",
-      "summary": "A Pass Around brings its founders dinner to Verci, an evening built around passing around stories and food. If you’re building something, DM us ( at verci.la on instagram ) with what you’re building to request an invite!",
-      "curatedNote": "Picked by Verci LA Substack · Wednesday, Dec 9 • 7pm • Invite only",
-      "category": "networking",
-      "venueName": "Invite only",
-      "address": "Invite only",
+      "id": "ra-2576579",
+      "slug": "ra-certified-groovers-maher-daniel-2576579",
+      "title": "Certified Groovers: Maher Daniel",
+      "summary": "Resident Advisor LA listing featuring Maher Daniel, Federico Daiup, Ian Llorens, Gilbert0 at TBA - Downtown Los Angeles (DTLA). 417 people tracking this event on RA.",
+      "curatedNote": "417+ RSVPs & interested on Resident Advisor.",
+      "category": "warehouse",
+      "venueName": "TBA - Downtown Los Angeles",
+      "address": "DTLA, Los Angeles",
       "neighborhood": "dtla",
       "subNeighborhood": "DTLA",
-      "lat": 34.0124,
-      "lng": -118.2516,
-      "startIso": "2026-12-09T19:00:00-08:00",
-      "priceLabel": "Invite / Approval",
-      "ageOrFormat": "Curated RSVP",
+      "lat": 34.0322,
+      "lng": -118.2438,
+      "startIso": "2026-12-12T23:00:00-08:00",
+      "endIso": "2026-12-13T08:00:00-08:00",
+      "priceLabel": "Ticketed (RA)",
+      "ageOrFormat": "21+",
       "lineup": [
-        "Verci LA Substack"
+        "Maher Daniel",
+        "Federico Daiup",
+        "Ian Llorens",
+        "Gilbert0"
       ],
-      "source": "Verci LA",
-      "parentUrl": "https://partiful.com/e/3fwUkiD1C2ceYCkFTdLQ?c=RCJQ58g4",
-      "flyerUrl": "https://substackcdn.com/image/fetch/$s_!qb0b!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5efd5be8-15d0-4693-b1a5-2972d02a65a3_1800x1200.jpeg",
+      "source": "Resident Advisor",
+      "parentUrl": "https://ra.co/events/2576579",
+      "flyerUrl": "https://images.ra.co/3a6d11c0aa0dbca3e931b1bd7787ab41a7a85228.jpg",
       "tags": [
-        "Substack Pick",
-        "Verci LA",
-        "DTLA"
+        "RA Live",
+        "DTLA",
+        "Maher Daniel"
       ],
       "hype": {
-        "score": 89,
-        "tier": "high",
-        "rsvpCount": 260,
-        "velocityLabel": "+22/hr",
-        "sourceMentions": 3,
-        "capacityPct": 85,
+        "score": 90,
+        "tier": "critical",
+        "rsvpCount": 417,
+        "velocityLabel": "+35/hr",
+        "sourceMentions": 2,
+        "capacityPct": 86,
         "sparkline": [
-          45,
-          52,
-          60,
-          67,
-          74,
-          82,
-          89
+          46,
+          53,
+          61,
+          68,
+          75,
+          83,
+          90
         ]
       },
       "realEvent": true,
       "sources": [
         {
-          "name": "Verci LA",
-          "url": "https://partiful.com/e/3fwUkiD1C2ceYCkFTdLQ?c=RCJQ58g4",
+          "name": "Resident Advisor",
+          "url": "https://ra.co/events/2576579",
           "kind": "primary"
         },
         {
-          "name": "Substack Issue",
-          "url": "https://vercilosangeles.substack.com/p/la-events-for-the-creative-and-curious-10a",
-          "kind": "aggregator"
-        },
-        {
-          "name": "Verci LA (IG)",
-          "handle": "@verci.la",
-          "url": "https://www.instagram.com/verci.la/",
+          "name": "Resident Advisor (IG)",
+          "handle": "@resident_advisor",
+          "url": "https://www.instagram.com/resident_advisor/",
           "kind": "instagram"
         }
       ],
       "instagramPost": {
-        "handle": "@verci.la",
-        "url": "https://www.instagram.com/verci.la/",
-        "label": "Verci LA (IG)"
-      }
-    },
-    {
-      "id": "sub-verci-silver-lake-village-holiday-nigh-1210",
-      "slug": "verci-silver-lake-village-holiday-night",
-      "title": "Silver Lake Village holiday night",
-      "summary": "The shops on the 1600 and 1700 blocks of Silver Lake Blvd stay open late for a neighborhood holiday night, organized by Ramstad Collection. Botanica’s patio turns into an ornament-crafting station with Noel’s Bells and the Disco Elves.",
-      "curatedNote": "Picked by Verci LA Substack · Thursday, Dec 10 • 5-8pm • Silver Lake Blvd, Silver Lake",
-      "category": "party_social",
-      "venueName": "Silver Lake Blvd",
-      "address": "1600–1700 Silver Lake Blvd, Silver Lake",
-      "neighborhood": "eastside",
-      "subNeighborhood": "Silver Lake",
-      "lat": 34.0884,
-      "lng": -118.2615,
-      "startIso": "2026-12-10T17:00:00-08:00",
-      "priceLabel": "Free w/ RSVP",
-      "ageOrFormat": "Substack Pick",
-      "lineup": [
-        "Verci LA Substack"
-      ],
-      "source": "Verci LA",
-      "parentUrl": "https://www.instagram.com/p/DgdHMHUEvN2/",
-      "flyerUrl": "https://substackcdn.com/image/fetch/$s_!Z-86!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa6e688da-5c4c-45b6-89b6-50829d56c65d_1035x690.jpeg",
-      "tags": [
-        "Substack Pick",
-        "Verci LA",
-        "Silver Lake"
-      ],
-      "hype": {
-        "score": 89,
-        "tier": "high",
-        "rsvpCount": 260,
-        "velocityLabel": "+22/hr",
-        "sourceMentions": 3,
-        "capacityPct": 85,
-        "sparkline": [
-          45,
-          52,
-          60,
-          67,
-          74,
-          82,
-          89
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Verci LA",
-          "url": "https://www.instagram.com/p/DgdHMHUEvN2/",
-          "kind": "primary"
-        },
-        {
-          "name": "Substack Issue",
-          "url": "https://vercilosangeles.substack.com/p/la-events-for-the-creative-and-curious-10a",
-          "kind": "aggregator"
-        },
-        {
-          "name": "Verci LA (IG)",
-          "handle": "@verci.la",
-          "url": "https://www.instagram.com/verci.la/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@verci.la",
-        "url": "https://www.instagram.com/verci.la/",
-        "label": "Verci LA (IG)"
-      }
-    },
-    {
-      "id": "sub-verci-yalda-winter-solstice-party-1210",
-      "slug": "verci-yalda-winter-solstice-party",
-      "title": "Yalda Winter Solstice Party",
-      "summary": "Verci throws its Shab-e Yalda party for the longest night of the year, hosted with Makaya Tome. Come hungry for bites and drinks, stay for Persian poetry and live music, and get into it over backgammon and rummy, with tea of course. Fortunes get told with Hafez, Iran’s ",
-      "curatedNote": "Picked by Verci LA Substack · Thursday, Dec 10 • 7-10pm • Verci LA, Arts District",
-      "category": "party_social",
-      "venueName": "Verci LA",
-      "address": "Arts District, Los Angeles",
-      "neighborhood": "dtla",
-      "subNeighborhood": "Arts District",
-      "lat": 34.0412,
-      "lng": -118.2348,
-      "startIso": "2026-12-10T19:00:00-08:00",
-      "priceLabel": "Ticketed (See Link)",
-      "ageOrFormat": "Substack Pick",
-      "lineup": [
-        "Verci LA Substack"
-      ],
-      "source": "Verci LA",
-      "parentUrl": "https://luma.com/vercila-ekns",
-      "flyerUrl": "https://substackcdn.com/image/fetch/$s_!EWBE!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F386ff290-75b1-45ac-a4d6-c1f13440b03d_1200x800.jpeg",
-      "tags": [
-        "Substack Pick",
-        "Verci LA",
-        "Arts District"
-      ],
-      "hype": {
-        "score": 89,
-        "tier": "high",
-        "rsvpCount": 260,
-        "velocityLabel": "+22/hr",
-        "sourceMentions": 3,
-        "capacityPct": 85,
-        "sparkline": [
-          45,
-          52,
-          60,
-          67,
-          74,
-          82,
-          89
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Verci LA",
-          "url": "https://luma.com/vercila-ekns",
-          "kind": "primary"
-        },
-        {
-          "name": "Substack Issue",
-          "url": "https://vercilosangeles.substack.com/p/la-events-for-the-creative-and-curious-10a",
-          "kind": "aggregator"
-        },
-        {
-          "name": "Verci LA (IG)",
-          "handle": "@verci.la",
-          "url": "https://www.instagram.com/verci.la/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@verci.la",
-        "url": "https://www.instagram.com/verci.la/",
-        "label": "Verci LA (IG)"
+        "handle": "@resident_advisor",
+        "url": "https://www.instagram.com/resident_advisor/",
+        "label": "Resident Advisor (IG)"
       }
     },
     {
       "id": "ra-2588049",
       "slug": "ra-csw-loidis-b2b-lis-dalton-all-night-2588049",
       "title": "CSW - Loidis b2b Lis Dalton All Night",
-      "summary": "Montreal's spellbinding Lis Dalton make their Los Angeles debut alongside Philly's dub techno wizard Loidis at this intimate year end closer.",
+      "summary": "Montreal's spellbinding Lis Dalton make their Los Angeles debut, joining Philly dub techno wizard Loidis for an intimate b2b at this year-end closer.",
       "curatedNote": "Resident Advisor Editor Pick",
       "category": "warehouse",
       "venueName": "TBA - Downtown",
@@ -884,8 +697,8 @@
       "hype": {
         "score": 89,
         "tier": "high",
-        "rsvpCount": 276,
-        "velocityLabel": "+23/hr",
+        "rsvpCount": 289,
+        "velocityLabel": "+25/hr",
         "sourceMentions": 2,
         "capacityPct": 85,
         "sparkline": [
@@ -978,75 +791,6 @@
         "handle": "@uniquemarkets",
         "url": "https://www.instagram.com/uniquemarkets/",
         "label": "Unique Markets LA (IG)"
-      }
-    },
-    {
-      "id": "sub-verci-dylan-brady-and-friends-at-the-l-1212",
-      "slug": "verci-dylan-brady-and-friends-at-the-la-ri",
-      "title": "Dylan Brady and Friends at the LA River",
-      "summary": "Dylan Brady, the producer and one half of 100 gecs, throws a free afternoon show on the bank of the LA River in Elysian Valley. It’s all ages, there are free hot dogs, and the flyer promises friends and enemies as guests.",
-      "curatedNote": "Picked by Verci LA Substack · Saturday, Dec 12 • 2-6pm • LA River, Elysian Valley",
-      "category": "outdoors",
-      "venueName": "LA River",
-      "address": "LA River Bike Path, Elysian Valley",
-      "neighborhood": "eastside",
-      "subNeighborhood": "Elysian Valley",
-      "lat": 34.0982,
-      "lng": -118.2414,
-      "startIso": "2026-12-12T14:00:00-08:00",
-      "priceLabel": "Free w/ RSVP",
-      "ageOrFormat": "Substack Pick",
-      "lineup": [
-        "Verci LA Substack"
-      ],
-      "source": "Verci LA",
-      "parentUrl": "https://www.guestcount.com/dylan-brady-and-friends-and-enemies",
-      "flyerUrl": "https://substackcdn.com/image/fetch/$s_!YQ_a!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5c059310-72bb-4a8d-96f3-b4f4b40a968b_2487x1658.jpeg",
-      "tags": [
-        "Substack Pick",
-        "Verci LA",
-        "Elysian Valley"
-      ],
-      "hype": {
-        "score": 89,
-        "tier": "high",
-        "rsvpCount": 260,
-        "velocityLabel": "+22/hr",
-        "sourceMentions": 3,
-        "capacityPct": 85,
-        "sparkline": [
-          45,
-          52,
-          60,
-          67,
-          74,
-          82,
-          89
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Verci LA",
-          "url": "https://www.guestcount.com/dylan-brady-and-friends-and-enemies",
-          "kind": "primary"
-        },
-        {
-          "name": "Substack Issue",
-          "url": "https://vercilosangeles.substack.com/p/la-events-for-the-creative-and-curious-10a",
-          "kind": "aggregator"
-        },
-        {
-          "name": "Verci LA (IG)",
-          "handle": "@verci.la",
-          "url": "https://www.instagram.com/verci.la/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@verci.la",
-        "url": "https://www.instagram.com/verci.la/",
-        "label": "Verci LA (IG)"
       }
     },
     {
@@ -1270,8 +1014,8 @@
       "hype": {
         "score": 89,
         "tier": "high",
-        "rsvpCount": 291,
-        "velocityLabel": "+25/hr",
+        "rsvpCount": 310,
+        "velocityLabel": "+26/hr",
         "sourceMentions": 2,
         "capacityPct": 85,
         "sparkline": [
@@ -1336,8 +1080,8 @@
       "hype": {
         "score": 89,
         "tier": "high",
-        "rsvpCount": 294,
-        "velocityLabel": "+25/hr",
+        "rsvpCount": 305,
+        "velocityLabel": "+26/hr",
         "sourceMentions": 2,
         "capacityPct": 85,
         "sparkline": [
@@ -1368,75 +1112,6 @@
         "handle": "@resident_advisor",
         "url": "https://www.instagram.com/resident_advisor/",
         "label": "Resident Advisor (IG)"
-      }
-    },
-    {
-      "id": "sub-verci-usal-holiday-market-at-cafe-tond-1213",
-      "slug": "verci-usal-holiday-market-at-cafe-tondo",
-      "title": "Usal Holiday Market at Cafe Tondo",
-      "summary": "Usal, the LA run club and outdoor community, takes over Cafe Tondo for a holiday market of independent brands, artists and makers: vintage, clothing, ceramics, jewelry and homewares.",
-      "curatedNote": "Picked by Verci LA Substack · Sunday, Dec 13 • 1-5pm • Cafe Tondo, Chinatown",
-      "category": "outdoors",
-      "venueName": "Cafe Tondo",
-      "address": "934 N Broadway, Chinatown",
-      "neighborhood": "dtla",
-      "subNeighborhood": "Chinatown",
-      "lat": 34.0631,
-      "lng": -118.2389,
-      "startIso": "2026-12-13T13:00:00-08:00",
-      "priceLabel": "Free w/ RSVP",
-      "ageOrFormat": "Substack Pick",
-      "lineup": [
-        "Verci LA Substack"
-      ],
-      "source": "Verci LA",
-      "parentUrl": "https://partiful.com/e/mKvg2wUX4Obfwl4ETtXD?c=0v7B1RAW",
-      "flyerUrl": "https://substackcdn.com/image/fetch/$s_!Qd5D!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F883059c2-c4b9-4282-9f13-a4116af669df_1280x853.jpeg",
-      "tags": [
-        "Substack Pick",
-        "Verci LA",
-        "Chinatown"
-      ],
-      "hype": {
-        "score": 89,
-        "tier": "high",
-        "rsvpCount": 260,
-        "velocityLabel": "+22/hr",
-        "sourceMentions": 3,
-        "capacityPct": 85,
-        "sparkline": [
-          45,
-          52,
-          60,
-          67,
-          74,
-          82,
-          89
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Verci LA",
-          "url": "https://partiful.com/e/mKvg2wUX4Obfwl4ETtXD?c=0v7B1RAW",
-          "kind": "primary"
-        },
-        {
-          "name": "Substack Issue",
-          "url": "https://vercilosangeles.substack.com/p/la-events-for-the-creative-and-curious-10a",
-          "kind": "aggregator"
-        },
-        {
-          "name": "Verci LA (IG)",
-          "handle": "@verci.la",
-          "url": "https://www.instagram.com/verci.la/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@verci.la",
-        "url": "https://www.instagram.com/verci.la/",
-        "label": "Verci LA (IG)"
       }
     },
     {
@@ -1885,124 +1560,70 @@
       }
     },
     {
-      "id": "luma-evt-iYVxG2rkHtQ9FZr",
-      "slug": "luma-trinket-mart",
-      "title": "Trinket Mart",
-      "summary": "Live Luma Los Angeles event at 850 N Virgil Ave (Eastside).",
-      "curatedNote": "Hosted by house mouse on Luma LA.",
-      "category": "party_social",
-      "venueName": "850 N Virgil Ave",
-      "address": "850 N Virgil Ave, Los Angeles, CA 90029, USA",
-      "neighborhood": "eastside",
-      "subNeighborhood": "Eastside",
-      "lat": 34.08678,
-      "lng": -118.28667,
-      "startIso": "2026-12-12T20:00:00.000Z",
-      "endIso": "2026-12-13T02:00:00.000Z",
-      "priceLabel": "Free w/ RSVP",
-      "ageOrFormat": "RSVP Only",
-      "lineup": [
-        "house mouse"
-      ],
-      "source": "Luma",
-      "parentUrl": "https://lu.ma/niwldy3q",
-      "flyerUrl": "https://images.lumacdn.com/uploads/5d/1b9c9257-3d62-4bf2-86c9-14bd7b78cf62.jpg",
-      "tags": [
-        "Luma Live",
-        "Eastside"
-      ],
-      "hype": {
-        "score": 86,
-        "tier": "high",
-        "rsvpCount": 396,
-        "velocityLabel": "+34/hr",
-        "sourceMentions": 2,
-        "capacityPct": 83,
-        "sparkline": [
-          42,
-          49,
-          57,
-          64,
-          71,
-          79,
-          86
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Luma",
-          "url": "https://lu.ma/niwldy3q",
-          "kind": "primary"
-        }
-      ]
-    },
-    {
-      "id": "ra-2576579",
-      "slug": "ra-certified-groovers-maher-daniel-2576579",
-      "title": "Certified Groovers: Maher Daniel",
-      "summary": "Resident Advisor LA listing featuring Maher Daniel, Federico Daiup, Ian Llorens, Gilbert0 at TBA - Downtown Los Angeles (DTLA). 378 people tracking this event on RA.",
-      "curatedNote": "378+ RSVPs & interested on Resident Advisor.",
+      "id": "ra-2581127",
+      "slug": "ra-midnight-lovers-axel-boman-b2b-superpitcher-all-night-2581127",
+      "title": "Midnight Lovers: Axel Boman b2b Superpitcher - All Night",
+      "summary": "Both these acts are known for their love of dreamy harmonies and low-slung grooves. Their combined magic is sure to elevate dopamine levels.",
+      "curatedNote": "Resident Advisor Editor Pick",
       "category": "warehouse",
-      "venueName": "TBA - Downtown Los Angeles",
+      "venueName": "TBA - New Location, DTLA",
       "address": "DTLA, Los Angeles",
       "neighborhood": "dtla",
       "subNeighborhood": "DTLA",
-      "lat": 34.0322,
-      "lng": -118.2438,
-      "startIso": "2026-12-12T23:00:00-08:00",
-      "endIso": "2026-12-13T08:00:00-08:00",
-      "priceLabel": "Ticketed (RA)",
+      "lat": 34.019,
+      "lng": -118.2698,
+      "startIso": "2026-12-12T23:59:00-08:00",
+      "endIso": "2026-12-13T05:00:00-08:00",
+      "priceLabel": "$20–$40",
       "ageOrFormat": "21+",
       "lineup": [
-        "Maher Daniel",
-        "Federico Daiup",
-        "Ian Llorens",
-        "Gilbert0"
+        "Axel Boman",
+        "Superpitcher",
+        "Pachanga Boys"
       ],
       "source": "Resident Advisor",
-      "parentUrl": "https://ra.co/events/2576579",
-      "flyerUrl": "https://images.ra.co/3a6d11c0aa0dbca3e931b1bd7787ab41a7a85228.jpg",
+      "parentUrl": "https://ra.co/events/2581127",
+      "flyerUrl": "https://images.ra.co/98cc20f3f00e629ef1d6d1272a5d95cab15aff68.png",
       "tags": [
         "RA Live",
         "DTLA",
-        "Maher Daniel"
+        "Axel Boman"
       ],
       "hype": {
         "score": 86,
         "tier": "high",
-        "rsvpCount": 378,
-        "velocityLabel": "+32/hr",
-        "sourceMentions": 2,
-        "capacityPct": 83,
+        "rsvpCount": 241,
+        "velocityLabel": "+20/hr",
+        "sourceMentions": 3,
+        "capacityPct": 81,
         "sparkline": [
-          42,
-          49,
-          57,
-          64,
-          71,
-          79,
-          86
+          40,
+          47,
+          55,
+          62,
+          69,
+          77,
+          84
         ]
       },
       "realEvent": true,
       "sources": [
         {
           "name": "Resident Advisor",
-          "url": "https://ra.co/events/2576579",
+          "url": "https://ra.co/events/2581127",
           "kind": "primary"
         },
         {
-          "name": "Resident Advisor (IG)",
-          "handle": "@resident_advisor",
-          "url": "https://www.instagram.com/resident_advisor/",
+          "name": "Midnight Lovers (IG)",
+          "handle": "@midnightloversla",
+          "url": "https://www.instagram.com/midnightloversla/",
           "kind": "instagram"
         }
       ],
       "instagramPost": {
-        "handle": "@resident_advisor",
-        "url": "https://www.instagram.com/resident_advisor/",
-        "label": "Resident Advisor (IG)"
+        "handle": "@midnightloversla",
+        "url": "https://www.instagram.com/midnightloversla/",
+        "label": "Midnight Lovers (IG)"
       }
     },
     {
@@ -2205,75 +1826,6 @@
       }
     },
     {
-      "id": "sub-verci-friday-meditation-with-jessica-p-1211",
-      "slug": "verci-friday-meditation-with-jessica-pei",
-      "title": "Friday Meditation with Jessica Pei",
-      "summary": "Jessica Pei leads this week’s Friday meditation at Verci, a session to pause, ground and recenter if your thoughts are racing by the end of the week. No meditation experience required, just bring yourself and an open mind. Tea after. Members only.",
-      "curatedNote": "Picked by Verci LA Substack · Friday, Dec 11 • 2-2:45pm • Verci LA, Arts District",
-      "category": "party_social",
-      "venueName": "Verci LA",
-      "address": "Arts District, Los Angeles",
-      "neighborhood": "dtla",
-      "subNeighborhood": "Arts District",
-      "lat": 34.0412,
-      "lng": -118.2348,
-      "startIso": "2026-12-11T14:00:00-08:00",
-      "priceLabel": "Invite / Approval",
-      "ageOrFormat": "Curated RSVP",
-      "lineup": [
-        "Verci LA Substack"
-      ],
-      "source": "Verci LA",
-      "parentUrl": "https://luma.com/ksexrsti",
-      "flyerUrl": "https://substackcdn.com/image/fetch/$s_!cvk2!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7cf97679-ebcc-4840-9ca0-e51aab0d6223_772x514.jpeg",
-      "tags": [
-        "Substack Pick",
-        "Verci LA",
-        "Arts District"
-      ],
-      "hype": {
-        "score": 84,
-        "tier": "high",
-        "rsvpCount": 165,
-        "velocityLabel": "+14/hr",
-        "sourceMentions": 3,
-        "capacityPct": 81,
-        "sparkline": [
-          40,
-          47,
-          55,
-          62,
-          69,
-          77,
-          84
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Verci LA",
-          "url": "https://luma.com/ksexrsti",
-          "kind": "primary"
-        },
-        {
-          "name": "Substack Issue",
-          "url": "https://vercilosangeles.substack.com/p/la-events-for-the-creative-and-curious-10a",
-          "kind": "aggregator"
-        },
-        {
-          "name": "Verci LA (IG)",
-          "handle": "@verci.la",
-          "url": "https://www.instagram.com/verci.la/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@verci.la",
-        "url": "https://www.instagram.com/verci.la/",
-        "label": "Verci LA (IG)"
-      }
-    },
-    {
       "id": "camberw-about-my-friend-party-0dfd3e67",
       "slug": "camber-about-my-friend-party",
       "title": "About My Friend Party",
@@ -2340,144 +1892,6 @@
         "handle": "@camberplaces",
         "url": "https://www.instagram.com/camberplaces/",
         "label": "Camber Places (IG)"
-      }
-    },
-    {
-      "id": "sub-verci-brekky-by-txoko-1212",
-      "slug": "verci-brekky-by-txoko",
-      "title": "Brekky by Txoko",
-      "summary": "Txoko, the LA social club built around Basque sobremesa culture, brings back Brekky, its bagel breakfast popup, for a fifth round. It started as a neighborhood cafe run out of a home kitchen, and the bagels now come loaded with seasonal farmers market produce.",
-      "curatedNote": "Picked by Verci LA Substack · Saturday, Dec 12 • 9am-2pm • One Cedar, Santa Monica",
-      "category": "food_drink",
-      "venueName": "One Cedar",
-      "address": "Santa Monica, CA",
-      "neighborhood": "westside",
-      "subNeighborhood": "Santa Monica",
-      "lat": 34.015,
-      "lng": -118.4912,
-      "startIso": "2026-12-12T09:00:00-08:00",
-      "priceLabel": "Free w/ RSVP",
-      "ageOrFormat": "Substack Pick",
-      "lineup": [
-        "Verci LA Substack"
-      ],
-      "source": "Verci LA",
-      "parentUrl": "https://partiful.com/e/CqPM0WhxYHkSRqM880kI?c=jCurenH2",
-      "flyerUrl": "https://substackcdn.com/image/fetch/$s_!O2TG!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ff4dbeda2-b8e6-4477-99b1-7fa73895a4f4_1200x800.jpeg",
-      "tags": [
-        "Substack Pick",
-        "Verci LA",
-        "Santa Monica"
-      ],
-      "hype": {
-        "score": 84,
-        "tier": "high",
-        "rsvpCount": 165,
-        "velocityLabel": "+14/hr",
-        "sourceMentions": 3,
-        "capacityPct": 81,
-        "sparkline": [
-          40,
-          47,
-          55,
-          62,
-          69,
-          77,
-          84
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Verci LA",
-          "url": "https://partiful.com/e/CqPM0WhxYHkSRqM880kI?c=jCurenH2",
-          "kind": "primary"
-        },
-        {
-          "name": "Substack Issue",
-          "url": "https://vercilosangeles.substack.com/p/la-events-for-the-creative-and-curious-10a",
-          "kind": "aggregator"
-        },
-        {
-          "name": "Verci LA (IG)",
-          "handle": "@verci.la",
-          "url": "https://www.instagram.com/verci.la/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@verci.la",
-        "url": "https://www.instagram.com/verci.la/",
-        "label": "Verci LA (IG)"
-      }
-    },
-    {
-      "id": "sub-verci-breakfast-at-the-western-with-pi-1212",
-      "slug": "verci-breakfast-at-the-western-with-pin-up",
-      "title": "Breakfast at The Western with PIN-UP",
-      "summary": "PIN-UP comes to LA for a special edition of Breakfast at The Western at the Kiko Kostadinov store, celebrating the release of Issue 41, XXL: The Architecture of Fashion. Artist Oscar Tuazon joins PIN-UP’s editors for a conversation, hosted with rocky’s matcha. Complimen",
-      "curatedNote": "Picked by Verci LA Substack · Saturday, Dec 12 • 10am-12pm • Kiko Kostadinov, East Hollywood",
-      "category": "food_drink",
-      "venueName": "Kiko Kostadinov",
-      "address": "719 N Western Ave, East Hollywood",
-      "neighborhood": "hollywood",
-      "subNeighborhood": "East Hollywood",
-      "lat": 34.0835,
-      "lng": -118.3089,
-      "startIso": "2026-12-12T10:00:00-08:00",
-      "priceLabel": "Free w/ RSVP",
-      "ageOrFormat": "Substack Pick",
-      "lineup": [
-        "Verci LA Substack"
-      ],
-      "source": "Verci LA",
-      "parentUrl": "https://www.instagram.com/pinupmagazine/p/DgqB4hVSLia/",
-      "flyerUrl": "https://substackcdn.com/image/fetch/$s_!kldt!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe8ff5e77-bbf8-4fcb-9b81-d67c79a3d28a_1276x828.png",
-      "tags": [
-        "Substack Pick",
-        "Verci LA",
-        "East Hollywood"
-      ],
-      "hype": {
-        "score": 84,
-        "tier": "high",
-        "rsvpCount": 165,
-        "velocityLabel": "+14/hr",
-        "sourceMentions": 3,
-        "capacityPct": 81,
-        "sparkline": [
-          40,
-          47,
-          55,
-          62,
-          69,
-          77,
-          84
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Verci LA",
-          "url": "https://www.instagram.com/pinupmagazine/p/DgqB4hVSLia/",
-          "kind": "primary"
-        },
-        {
-          "name": "Substack Issue",
-          "url": "https://vercilosangeles.substack.com/p/la-events-for-the-creative-and-curious-10a",
-          "kind": "aggregator"
-        },
-        {
-          "name": "Verci LA (IG)",
-          "handle": "@verci.la",
-          "url": "https://www.instagram.com/verci.la/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@verci.la",
-        "url": "https://www.instagram.com/verci.la/",
-        "label": "Verci LA (IG)"
       }
     },
     {
@@ -2880,75 +2294,6 @@
       }
     },
     {
-      "id": "sub-verci-poker-x-mahjong-night-at-verci-1212",
-      "slug": "verci-poker-x-mahjong-night-at-verci",
-      "title": "Poker x Mahjong Night at Verci",
-      "summary": "East Never Loses, GoodEnough, CasinoLA and Verci go all in on a poker and mahjong night at the Verci warehouse, the final East Never Loses event of the year. Three full-size poker tables with live dealers run from beginner to invitation-only advanced, and the mahjong ta",
-      "curatedNote": "Picked by Verci LA Substack · Saturday, Dec 12 • 8pm-12am • Verci LA, Arts District",
-      "category": "warehouse",
-      "venueName": "Verci LA",
-      "address": "Arts District, Los Angeles",
-      "neighborhood": "dtla",
-      "subNeighborhood": "Arts District",
-      "lat": 34.0412,
-      "lng": -118.2348,
-      "startIso": "2026-12-12T20:00:00-08:00",
-      "priceLabel": "Ticketed (See Link)",
-      "ageOrFormat": "Substack Pick",
-      "lineup": [
-        "Verci LA Substack"
-      ],
-      "source": "Verci LA",
-      "parentUrl": "https://www.tickettailor.com/events/eastneverloses/2535914",
-      "flyerUrl": "https://substackcdn.com/image/fetch/$s_!aN5n!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7e1e69bf-75fa-46d4-8cf2-68b9cafe1a24_668x445.jpeg",
-      "tags": [
-        "Substack Pick",
-        "Verci LA",
-        "Arts District"
-      ],
-      "hype": {
-        "score": 84,
-        "tier": "high",
-        "rsvpCount": 165,
-        "velocityLabel": "+14/hr",
-        "sourceMentions": 3,
-        "capacityPct": 81,
-        "sparkline": [
-          40,
-          47,
-          55,
-          62,
-          69,
-          77,
-          84
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Verci LA",
-          "url": "https://www.tickettailor.com/events/eastneverloses/2535914",
-          "kind": "primary"
-        },
-        {
-          "name": "Substack Issue",
-          "url": "https://vercilosangeles.substack.com/p/la-events-for-the-creative-and-curious-10a",
-          "kind": "aggregator"
-        },
-        {
-          "name": "Verci LA (IG)",
-          "handle": "@verci.la",
-          "url": "https://www.instagram.com/verci.la/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@verci.la",
-        "url": "https://www.instagram.com/verci.la/",
-        "label": "Verci LA (IG)"
-      }
-    },
-    {
       "id": "camberw-holiday-flea-at-4100-738be9b0",
       "slug": "camber-holiday-flea-at-4100",
       "title": "Holiday Flea at 4100",
@@ -3084,75 +2429,6 @@
         "handle": "@camberplaces",
         "url": "https://www.instagram.com/camberplaces/",
         "label": "Camber Places (IG)"
-      }
-    },
-    {
-      "id": "sub-verci-good-listener-2-1213",
-      "slug": "verci-good-listener-2",
-      "title": "Good Listener #2",
-      "summary": "Will Portman’s Good Listener series is back for a second round of deep listening, this time, we’re listening wintry ambient and dub techno . It’s built for sinking into music in a meditative state, and you’re welcome to bring a project or hobby and get cozy.",
-      "curatedNote": "Picked by Verci LA Substack · Sunday, Dec 13 • 2pm • Secret location, LA",
-      "category": "warehouse",
-      "venueName": "Secret location",
-      "address": "Secret location, LA",
-      "neighborhood": "dtla",
-      "subNeighborhood": "DTLA",
-      "lat": 34.0256,
-      "lng": -118.2516,
-      "startIso": "2026-12-13T14:00:00-08:00",
-      "priceLabel": "Free w/ RSVP",
-      "ageOrFormat": "Substack Pick",
-      "lineup": [
-        "Verci LA Substack"
-      ],
-      "source": "Verci LA",
-      "parentUrl": "https://partiful.com/e/26hm3dC6CcBzbtXBGvLn?c=5wP6J-G5",
-      "flyerUrl": "https://substackcdn.com/image/fetch/$s_!gpbE!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F73c5325a-1859-41c5-89f9-802096a91786_750x500.jpeg",
-      "tags": [
-        "Substack Pick",
-        "Verci LA",
-        "DTLA"
-      ],
-      "hype": {
-        "score": 84,
-        "tier": "high",
-        "rsvpCount": 165,
-        "velocityLabel": "+14/hr",
-        "sourceMentions": 3,
-        "capacityPct": 81,
-        "sparkline": [
-          40,
-          47,
-          55,
-          62,
-          69,
-          77,
-          84
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Verci LA",
-          "url": "https://partiful.com/e/26hm3dC6CcBzbtXBGvLn?c=5wP6J-G5",
-          "kind": "primary"
-        },
-        {
-          "name": "Substack Issue",
-          "url": "https://vercilosangeles.substack.com/p/la-events-for-the-creative-and-curious-10a",
-          "kind": "aggregator"
-        },
-        {
-          "name": "Verci LA (IG)",
-          "handle": "@verci.la",
-          "url": "https://www.instagram.com/verci.la/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@verci.la",
-        "url": "https://www.instagram.com/verci.la/",
-        "label": "Verci LA (IG)"
       }
     },
     {
@@ -3363,77 +2639,6 @@
       }
     },
     {
-      "id": "founder-evt-yXkQOtXLOU1pViq",
-      "slug": "founder-ai-la-2026-holiday-party",
-      "title": "AI LA 2026 Holiday Party",
-      "summary": "Los Angeles founder, startup & tech networking gathering at Venice (RSVP for Address) (Venice). Hosted by AI LA, Joerg Rose. Tracked live from AI LA on Luma.",
-      "curatedNote": "AI LA calendar pick · Host approval required — RSVP early.",
-      "category": "networking",
-      "venueName": "Venice (RSVP for Address)",
-      "address": "Los Angeles, CA",
-      "neighborhood": "westside",
-      "subNeighborhood": "Venice",
-      "lat": 33.98878,
-      "lng": -118.45908,
-      "startIso": "2026-12-16T02:00:00.000Z",
-      "endIso": "2026-12-16T05:00:00.000Z",
-      "priceLabel": "$25 (16 left)",
-      "ageOrFormat": "Founders · Approval",
-      "lineup": [
-        "AI LA",
-        "Joerg Rose"
-      ],
-      "source": "AI LA",
-      "parentUrl": "https://lu.ma/2026holidayparty",
-      "flyerUrl": "https://images.lumacdn.com/uploads/6r/98567be4-7685-43fe-820a-90b7cf41c33b.png",
-      "tags": [
-        "Founders & Net",
-        "AI LA",
-        "Venice"
-      ],
-      "hype": {
-        "score": 84,
-        "tier": "high",
-        "rsvpCount": 205,
-        "velocityLabel": "+17/hr",
-        "sourceMentions": 3,
-        "capacityPct": 81,
-        "sparkline": [
-          40,
-          47,
-          55,
-          62,
-          69,
-          77,
-          84
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "AI LA",
-          "url": "https://lu.ma/2026holidayparty",
-          "kind": "primary"
-        },
-        {
-          "name": "Luma Calendar",
-          "url": "https://lu.ma/aila-events",
-          "kind": "aggregator"
-        },
-        {
-          "name": "AI LA (IG)",
-          "handle": "@ai_losangeles",
-          "url": "https://www.instagram.com/ai_losangeles/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@ai_losangeles",
-        "url": "https://www.instagram.com/ai_losangeles/",
-        "label": "AI LA (IG)"
-      }
-    },
-    {
       "id": "camberw-a-very-cater-2-u-holiday-051b77f2",
       "slug": "camber-a-very-cater-2-u-holiday",
       "title": "A Very Cater 2 U Holiday",
@@ -3635,72 +2840,6 @@
         "handle": "@camberplaces",
         "url": "https://www.instagram.com/camberplaces/",
         "label": "Camber Places (IG)"
-      }
-    },
-    {
-      "id": "ra-2581127",
-      "slug": "ra-midnight-lovers-axel-boman-b2b-superpitcher-all-night-2581127",
-      "title": "Midnight Lovers: Axel Boman b2b Superpitcher - All Night",
-      "summary": "Resident Advisor LA listing featuring Axel Boman, Superpitcher, Pachanga Boys at TBA - New Location, DTLA (DTLA). 212 people tracking this event on RA.",
-      "category": "warehouse",
-      "venueName": "TBA - New Location, DTLA",
-      "address": "DTLA, Los Angeles",
-      "neighborhood": "dtla",
-      "subNeighborhood": "DTLA",
-      "lat": 34.019,
-      "lng": -118.2698,
-      "startIso": "2026-12-12T23:59:00-08:00",
-      "endIso": "2026-12-13T05:00:00-08:00",
-      "priceLabel": "$20–$40",
-      "ageOrFormat": "21+",
-      "lineup": [
-        "Axel Boman",
-        "Superpitcher",
-        "Pachanga Boys"
-      ],
-      "source": "Resident Advisor",
-      "parentUrl": "https://ra.co/events/2581127",
-      "flyerUrl": "https://images.ra.co/98cc20f3f00e629ef1d6d1272a5d95cab15aff68.png",
-      "tags": [
-        "RA Live",
-        "DTLA",
-        "Axel Boman"
-      ],
-      "hype": {
-        "score": 83,
-        "tier": "high",
-        "rsvpCount": 212,
-        "velocityLabel": "+18/hr",
-        "sourceMentions": 3,
-        "capacityPct": 78,
-        "sparkline": [
-          37,
-          44,
-          52,
-          59,
-          66,
-          74,
-          81
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Resident Advisor",
-          "url": "https://ra.co/events/2581127",
-          "kind": "primary"
-        },
-        {
-          "name": "Midnight Lovers (IG)",
-          "handle": "@midnightloversla",
-          "url": "https://www.instagram.com/midnightloversla/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@midnightloversla",
-        "url": "https://www.instagram.com/midnightloversla/",
-        "label": "Midnight Lovers (IG)"
       }
     },
     {
@@ -4783,7 +3922,7 @@
       "id": "ra-2554992",
       "slug": "ra-putivuelta-2554992",
       "title": "Putivuelta",
-      "summary": "Resident Advisor LA listing featuring Karsten Sollors, C:3, dustn, TOAD (LA) at District 7 (DTLA). 221 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring Karsten Sollors, C:3, dustn, TOAD (LA) at District 7 (DTLA). 238 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "District 7",
       "address": "1926 E 7th Pl, Los Angeles, CA  90021, USA",
@@ -4813,8 +3952,8 @@
       "hype": {
         "score": 81,
         "tier": "high",
-        "rsvpCount": 221,
-        "velocityLabel": "+19/hr",
+        "rsvpCount": 238,
+        "velocityLabel": "+20/hr",
         "sourceMentions": 2,
         "capacityPct": 78,
         "sparkline": [
@@ -5182,6 +4321,137 @@
       }
     },
     {
+      "id": "ra-2562773",
+      "slug": "ra-t4t-wrestling-x-trans-cendent-present-t4t-combat-rave-2562773",
+      "title": "T4T WRESTLING X Trans*cendent Present: T4T Combat Rave",
+      "summary": "Resident Advisor LA listing featuring BHAOUNCEOUT, VILENA at TBA - DTLA (DTLA). 156 people tracking this event on RA.",
+      "category": "warehouse",
+      "venueName": "TBA - DTLA",
+      "address": "DTLA, Los Angeles",
+      "neighborhood": "dtla",
+      "subNeighborhood": "DTLA",
+      "lat": 34.019,
+      "lng": -118.2516,
+      "startIso": "2026-12-12T19:00:00-08:00",
+      "endIso": "2026-12-13T03:00:00-08:00",
+      "priceLabel": "$35",
+      "ageOrFormat": "21+",
+      "lineup": [
+        "BHAOUNCEOUT",
+        "VILENA"
+      ],
+      "source": "Resident Advisor",
+      "parentUrl": "https://ra.co/events/2562773",
+      "flyerUrl": "https://images.ra.co/0eb4b6c9b452fdf82fff5ad114e5410d6efcfbba.jpg",
+      "tags": [
+        "RA Live",
+        "DTLA",
+        "BHAOUNCEOUT"
+      ],
+      "hype": {
+        "score": 81,
+        "tier": "high",
+        "rsvpCount": 156,
+        "velocityLabel": "+13/hr",
+        "sourceMentions": 2,
+        "capacityPct": 78,
+        "sparkline": [
+          37,
+          44,
+          52,
+          59,
+          66,
+          74,
+          81
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Resident Advisor",
+          "url": "https://ra.co/events/2562773",
+          "kind": "primary"
+        },
+        {
+          "name": "Resident Advisor (IG)",
+          "handle": "@resident_advisor",
+          "url": "https://www.instagram.com/resident_advisor/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@resident_advisor",
+        "url": "https://www.instagram.com/resident_advisor/",
+        "label": "Resident Advisor (IG)"
+      }
+    },
+    {
+      "id": "ra-2601770",
+      "slug": "ra-mostly-vinyl-la-with-kana-hishiya-louiv-cena-2601770",
+      "title": "Mostly Vinyl LA with Kana Hishiya, Louiv & Cena",
+      "summary": "Resident Advisor LA listing featuring Kana Hishiya, Louiv, Cena at Wurstküche Restaurant Venice Beach (Westside). 158 people tracking this event on RA.",
+      "category": "outdoors",
+      "venueName": "Wurstküche Restaurant Venice Beach",
+      "address": "625 Lincoln Blvd, Venice, CA 90291",
+      "neighborhood": "westside",
+      "subNeighborhood": "Westside",
+      "lat": 33.9818,
+      "lng": -118.4858,
+      "startIso": "2026-12-12T21:00:00-08:00",
+      "endIso": "2026-12-13T02:00:00-08:00",
+      "priceLabel": "Free",
+      "ageOrFormat": "21+",
+      "lineup": [
+        "Kana Hishiya",
+        "Louiv",
+        "Cena"
+      ],
+      "source": "Resident Advisor",
+      "parentUrl": "https://ra.co/events/2601770",
+      "flyerUrl": "https://images.ra.co/a34bab1b73210f8aa7787c8a7e389ed0eb71c750.png",
+      "tags": [
+        "RA Live",
+        "Westside",
+        "Kana Hishiya"
+      ],
+      "hype": {
+        "score": 81,
+        "tier": "high",
+        "rsvpCount": 158,
+        "velocityLabel": "+13/hr",
+        "sourceMentions": 2,
+        "capacityPct": 78,
+        "sparkline": [
+          37,
+          44,
+          52,
+          59,
+          66,
+          74,
+          81
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Resident Advisor",
+          "url": "https://ra.co/events/2601770",
+          "kind": "primary"
+        },
+        {
+          "name": "Resident Advisor (IG)",
+          "handle": "@resident_advisor",
+          "url": "https://www.instagram.com/resident_advisor/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@resident_advisor",
+        "url": "https://www.instagram.com/resident_advisor/",
+        "label": "Resident Advisor (IG)"
+      }
+    },
+    {
       "id": "vidiots-twin-peaks-fire-walk-with-me",
       "slug": "vidiots-twin-peaks-fire-walk-with-me",
       "title": "Twin Peaks: Fire Walk with Me — Vidiots",
@@ -5453,7 +4723,7 @@
       "id": "ra-2596027",
       "slug": "ra-axis-geminid-with-tedd-patterson-and-jack-faulkner-2596027",
       "title": "AXIS: Geminid, with Tedd Patterson and JACK FAULKNER",
-      "summary": "Resident Advisor LA listing featuring JACK FAULKNER, Tedd Patterson at TBA (DTLA). 151 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring JACK FAULKNER, Tedd Patterson at TBA (DTLA). 161 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "TBA",
       "address": "DTLA, Los Angeles",
@@ -5480,8 +4750,8 @@
       "hype": {
         "score": 81,
         "tier": "high",
-        "rsvpCount": 151,
-        "velocityLabel": "+13/hr",
+        "rsvpCount": 161,
+        "velocityLabel": "+14/hr",
         "sourceMentions": 2,
         "capacityPct": 78,
         "sparkline": [
@@ -5796,7 +5066,7 @@
       "hype": {
         "score": 78,
         "tier": "high",
-        "rsvpCount": 125,
+        "rsvpCount": 129,
         "velocityLabel": "+11/hr",
         "sourceMentions": 2,
         "capacityPct": 75,
@@ -5889,6 +5159,77 @@
         "handle": "@thevenicewest",
         "url": "https://www.instagram.com/thevenicewest/",
         "label": "The Venice West (IG)"
+      }
+    },
+    {
+      "id": "founder-evt-yXkQOtXLOU1pViq",
+      "slug": "founder-ai-la-2026-holiday-party",
+      "title": "AI LA 2026 Holiday Party",
+      "summary": "Los Angeles founder, startup & tech networking gathering at Venice (RSVP for Address) (Venice). Hosted by AI LA, Joerg Rose. Tracked live from AI LA on Luma.",
+      "curatedNote": "AI LA calendar pick · Host approval required — RSVP early.",
+      "category": "networking",
+      "venueName": "Venice (RSVP for Address)",
+      "address": "Los Angeles, CA",
+      "neighborhood": "westside",
+      "subNeighborhood": "Venice",
+      "lat": 33.98878,
+      "lng": -118.45908,
+      "startIso": "2026-12-16T02:00:00.000Z",
+      "endIso": "2026-12-16T05:00:00.000Z",
+      "priceLabel": "$25",
+      "ageOrFormat": "Founders · Approval",
+      "lineup": [
+        "AI LA",
+        "Joerg Rose"
+      ],
+      "source": "AI LA",
+      "parentUrl": "https://lu.ma/2026holidayparty",
+      "flyerUrl": "https://images.lumacdn.com/uploads/6r/98567be4-7685-43fe-820a-90b7cf41c33b.png",
+      "tags": [
+        "Founders & Net",
+        "AI LA",
+        "Venice"
+      ],
+      "hype": {
+        "score": 78,
+        "tier": "high",
+        "rsvpCount": 135,
+        "velocityLabel": "+11/hr",
+        "sourceMentions": 3,
+        "capacityPct": 75,
+        "sparkline": [
+          34,
+          41,
+          49,
+          56,
+          63,
+          71,
+          78
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "AI LA",
+          "url": "https://lu.ma/2026holidayparty",
+          "kind": "primary"
+        },
+        {
+          "name": "Luma Calendar",
+          "url": "https://lu.ma/aila-events",
+          "kind": "aggregator"
+        },
+        {
+          "name": "AI LA (IG)",
+          "handle": "@ai_losangeles",
+          "url": "https://www.instagram.com/ai_losangeles/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@ai_losangeles",
+        "url": "https://www.instagram.com/ai_losangeles/",
+        "label": "AI LA (IG)"
       }
     },
     {
@@ -6173,6 +5514,72 @@
       }
     },
     {
+      "id": "ra-2576635",
+      "slug": "ra-melt-winter-solstice-with-raphael-carrau-clovis-capes-2576635",
+      "title": "MELT: Winter Solstice with Raphael Carrau, Clovis, Capes",
+      "summary": "Resident Advisor LA listing featuring Raphael Carrau, Clovis, Capes at TBA (DTLA). 83 people tracking this event on RA.",
+      "category": "warehouse",
+      "venueName": "TBA",
+      "address": "DTLA, Los Angeles",
+      "neighborhood": "dtla",
+      "subNeighborhood": "DTLA",
+      "lat": 34.0432,
+      "lng": -118.2412,
+      "startIso": "2026-12-19T23:59:00-08:00",
+      "endIso": "2026-12-20T09:00:00-08:00",
+      "priceLabel": "Ticketed (RA)",
+      "ageOrFormat": "21+",
+      "lineup": [
+        "Raphael Carrau",
+        "Clovis",
+        "Capes"
+      ],
+      "source": "Resident Advisor",
+      "parentUrl": "https://ra.co/events/2576635",
+      "flyerUrl": "https://images.ra.co/2e1be398994c21897b6b0304ea618f9a57905604.png",
+      "tags": [
+        "RA Live",
+        "DTLA",
+        "Raphael Carrau"
+      ],
+      "hype": {
+        "score": 77,
+        "tier": "high",
+        "rsvpCount": 83,
+        "velocityLabel": "+8/hr",
+        "sourceMentions": 3,
+        "capacityPct": 72,
+        "sparkline": [
+          31,
+          38,
+          46,
+          53,
+          60,
+          68,
+          75
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Resident Advisor",
+          "url": "https://ra.co/events/2576635",
+          "kind": "primary"
+        },
+        {
+          "name": "Resident Advisor (IG)",
+          "handle": "@resident_advisor",
+          "url": "https://www.instagram.com/resident_advisor/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@resident_advisor",
+        "url": "https://www.instagram.com/resident_advisor/",
+        "label": "Resident Advisor (IG)"
+      }
+    },
+    {
       "id": "otbla-loose-frames-echo-park",
       "slug": "loose-frames-7th-anniversary-animation-screening",
       "title": "Loose Frames 7th Anniversary Indie Animation Screening",
@@ -6284,210 +5691,31 @@
       }
     },
     {
-      "id": "founder-evt-AvdWv6uoHpZnhz9",
-      "slug": "founder-ai-cafe-your-ai-knows-about-the-security-holes-in-your-a",
-      "title": "AI Cafe: Your AI Knows About the Security Holes in Your App. It Just Isn't Telling You.",
-      "summary": "Los Angeles founder, startup & tech networking gathering at The KINN (Venice). Hosted by KINN, Nerdstage. Tracked live from LA Tech Events on Luma.",
-      "curatedNote": "LA Tech Events calendar pick · Open registration for LA founders, builders & operators.",
-      "category": "networking",
-      "venueName": "The KINN",
-      "address": "150 Horizon Ave, Venice",
-      "neighborhood": "westside",
-      "subNeighborhood": "Venice",
-      "lat": 33.9891503,
-      "lng": -118.4722678,
-      "startIso": "2026-12-10T16:45:00.000Z",
-      "endIso": "2026-12-10T18:30:00.000Z",
-      "priceLabel": "Free w/ RSVP",
-      "ageOrFormat": "Founders & Tech",
-      "lineup": [
-        "KINN",
-        "Nerdstage"
-      ],
-      "source": "LA Tech Events",
-      "parentUrl": "https://lu.ma/AICafeDec10",
-      "flyerUrl": "https://images.lumacdn.com/uploads/ft/cb3e4407-8072-46a8-907d-e8f51294f60c.png",
-      "tags": [
-        "Founders & Net",
-        "LA Tech Events",
-        "Venice"
-      ],
-      "hype": {
-        "score": 75,
-        "tier": "high",
-        "rsvpCount": 135,
-        "velocityLabel": "+11/hr",
-        "sourceMentions": 3,
-        "capacityPct": 72,
-        "sparkline": [
-          31,
-          38,
-          46,
-          53,
-          60,
-          68,
-          75
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "LA Tech Events",
-          "url": "https://lu.ma/AICafeDec10",
-          "kind": "primary"
-        },
-        {
-          "name": "Luma Calendar",
-          "url": "https://lu.ma/latechevents",
-          "kind": "aggregator"
-        },
-        {
-          "name": "The KINN Venice (IG)",
-          "handle": "@thekinn.co",
-          "url": "https://www.instagram.com/thekinn.co/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@thekinn.co",
-        "url": "https://www.instagram.com/thekinn.co/",
-        "label": "The KINN Venice (IG)"
-      }
-    },
-    {
-      "id": "luma-evt-weTi6f5FskqxBNC",
-      "slug": "luma-magnific-originals-hollywood-premiere",
-      "title": "Magnific Originals · Hollywood Premiere",
-      "summary": "Live Luma Los Angeles event at nya studios WEST (Hollywood).",
-      "curatedNote": "Hosted by Enrique Lopez, Ángela Sarria, Miriam Valle on Luma LA.",
-      "category": "film",
-      "venueName": "nya studios WEST",
-      "address": "nya studios WEST, 1520 Wilcox Ave, Los Angeles, CA 90028, USA",
-      "neighborhood": "hollywood",
-      "subNeighborhood": "Hollywood",
-      "lat": 34.09885,
-      "lng": -118.3304,
-      "startIso": "2026-12-11T00:30:00.000Z",
-      "endIso": "2026-12-11T05:00:00.000Z",
-      "priceLabel": "Free (Approval)",
-      "ageOrFormat": "RSVP Only",
-      "lineup": [
-        "Enrique Lopez",
-        "Ángela Sarria",
-        "Miriam Valle"
-      ],
-      "source": "Luma",
-      "parentUrl": "https://lu.ma/magnific-hollywood",
-      "flyerUrl": "https://images.lumacdn.com/uploads/1w/49d52fc5-46eb-4ec9-a3db-9e39b252b96b.jpg",
-      "tags": [
-        "Luma Live",
-        "Hollywood"
-      ],
-      "hype": {
-        "score": 75,
-        "tier": "high",
-        "rsvpCount": 85,
-        "velocityLabel": "+8/hr",
-        "sourceMentions": 2,
-        "capacityPct": 72,
-        "sparkline": [
-          31,
-          38,
-          46,
-          53,
-          60,
-          68,
-          75
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Luma",
-          "url": "https://lu.ma/magnific-hollywood",
-          "kind": "primary"
-        }
-      ]
-    },
-    {
-      "id": "luma-evt-YiAnhxQXTUpa9s7",
-      "slug": "luma-common-ground-venn-studio-x-hwa",
-      "title": "Common Ground | Venn Studio x HWA",
-      "summary": "Live Luma Los Angeles event at Santa Monica, CA (Santa Monica).",
-      "curatedNote": "Hosted by HWA Construction on Luma LA.",
-      "category": "party_social",
-      "venueName": "Santa Monica, CA",
-      "address": "Santa Monica, CA",
-      "neighborhood": "westside",
-      "subNeighborhood": "Santa Monica",
-      "lat": 34.01236576424032,
-      "lng": -118.46920188543052,
-      "startIso": "2026-12-11T01:30:00.000Z",
-      "endIso": "2026-12-11T04:00:00.000Z",
-      "priceLabel": "Free w/ RSVP (4 left)",
-      "ageOrFormat": "RSVP Only",
-      "lineup": [
-        "HWA Construction"
-      ],
-      "source": "Luma",
-      "parentUrl": "https://lu.ma/vennstudio",
-      "flyerUrl": "https://images.lumacdn.com/uploads/zf/397d2810-6515-4310-8bf5-0c8bf3378611.png",
-      "tags": [
-        "Luma Live",
-        "Santa Monica"
-      ],
-      "hype": {
-        "score": 75,
-        "tier": "high",
-        "rsvpCount": 85,
-        "velocityLabel": "+8/hr",
-        "sourceMentions": 2,
-        "capacityPct": 72,
-        "sparkline": [
-          31,
-          38,
-          46,
-          53,
-          60,
-          68,
-          75
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Luma",
-          "url": "https://lu.ma/vennstudio",
-          "kind": "primary"
-        }
-      ]
-    },
-    {
-      "id": "curate-34450",
-      "slug": "curate-damari-disko-butler-at-grandma-s-house-34450",
-      "title": "Damari \"Disko\" Butler: At Grandma’s House",
-      "summary": "A family photograph can bring back a whole room. In At Grandma’s House, Damari “Disko” Butler brings family photographs into Collectors Gallery to explore what these images hold across generations. A face, a familiar gesture, or a detail in the background can bring a me",
-      "curatedNote": "Opening reception 6:00 PM–10:00 PM · Free & open to the public.",
+      "id": "curate-34411",
+      "slug": "curate-show-la-2-photography-art-fair-34411",
+      "title": "SHOW LA 2: Photography Art Fair",
+      "summary": "SHOW LA returns to The Reef in Downtown Los Angeles for its second edition, a photography art fair that brings together 54 exhibitors, including galleries, independent book publishers, and arts organizations from around the world. Browse and collect photographs and phot",
+      "curatedNote": "Opening reception 5:00 PM–8:00 PM · Free & open to the public.",
       "category": "art_gallery",
-      "venueName": "Taylor Fine Art",
-      "address": "6039 Washington Boulevard",
-      "neighborhood": "midcity",
-      "subNeighborhood": "Mid-City",
-      "lat": 34.03167,
-      "lng": -118.37743,
-      "startIso": "2026-12-10T18:00:00-08:00",
+      "venueName": "The Reef",
+      "address": "1933 South Broadway Street, Los Angeles, CA 90007",
+      "neighborhood": "dtla",
+      "subNeighborhood": "DTLA",
+      "lat": 34.03093,
+      "lng": -118.26664,
+      "startIso": "2026-12-10T17:00:00-08:00",
       "priceLabel": "Free Opening",
       "ageOrFormat": "Gallery Reception",
       "lineup": [
-        "Taylor Fine Art"
+        "The Reef"
       ],
       "source": "Curate LA",
-      "parentUrl": "http://www.taylorfineart.art",
-      "flyerUrl": "https://storage.googleapis.com/curate-la-uploads-prod/34450.jpg",
+      "parentUrl": "http://the-reef.com/",
+      "flyerUrl": "https://storage.googleapis.com/curate-la-uploads-prod/34411.jpg",
       "tags": [
         "Curate LA",
         "Art Opening",
-        "Mid-City"
+        "DTLA"
       ],
       "hype": {
         "score": 75,
@@ -6510,7 +5738,7 @@
       "sources": [
         {
           "name": "Curate LA",
-          "url": "http://www.taylorfineart.art",
+          "url": "http://the-reef.com/",
           "kind": "primary"
         },
         {
@@ -6530,60 +5758,6 @@
         "url": "https://www.instagram.com/curate.la/",
         "label": "Curate LA (IG)"
       }
-    },
-    {
-      "id": "luma-evt-arBi98SmFeylsVf",
-      "slug": "luma-r-p-magazine-launch-party-los-angeles",
-      "title": "Rüpü Magazine Launch Party (Los Angeles)",
-      "summary": "Live Luma Los Angeles event at California Dirt (Eastside).",
-      "curatedNote": "Hosted by Rüpü Magazine, California Dirt on Luma LA.",
-      "category": "party_social",
-      "venueName": "California Dirt",
-      "address": "California Dirt, 1832 Sunset Blvd, Los Angeles, CA 90026, USA",
-      "neighborhood": "eastside",
-      "subNeighborhood": "Eastside",
-      "lat": 34.07783,
-      "lng": -118.26038,
-      "startIso": "2026-12-11T02:00:00.000Z",
-      "endIso": "2026-12-11T05:00:00.000Z",
-      "priceLabel": "Free w/ RSVP",
-      "ageOrFormat": "RSVP Only",
-      "lineup": [
-        "Rüpü Magazine",
-        "California Dirt"
-      ],
-      "source": "Luma",
-      "parentUrl": "https://lu.ma/msqx0grm",
-      "flyerUrl": "https://images.lumacdn.com/uploads/0e/d0ba4e1b-dc6b-4b86-85a0-97a504900547.jpg",
-      "tags": [
-        "Luma Live",
-        "Eastside"
-      ],
-      "hype": {
-        "score": 75,
-        "tier": "high",
-        "rsvpCount": 100,
-        "velocityLabel": "+9/hr",
-        "sourceMentions": 2,
-        "capacityPct": 72,
-        "sparkline": [
-          31,
-          38,
-          46,
-          53,
-          60,
-          68,
-          75
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Luma",
-          "url": "https://lu.ma/msqx0grm",
-          "kind": "primary"
-        }
-      ]
     },
     {
       "id": "curate-34445",
@@ -6803,7 +5977,7 @@
       ],
       "source": "19hz.info",
       "parentUrl": "https://www.ticketweb.com/event/afterlife-afterparty-frost-children-dj-bardot-tickets/15052563",
-      "flyerUrl": "https://i.ticketweb.com/i/00/13/64/91/93_Edp.jpg?v=10",
+      "flyerUrl": "",
       "tags": [
         "19hz Live",
         "hyperpop",
@@ -7052,6 +6226,70 @@
       }
     },
     {
+      "id": "19hz-20261211-friday-morning-afters",
+      "slug": "19hz-friday-morning-afters-1211",
+      "title": "Friday Morning Afters",
+      "summary": "house, hip-hop, vogue, EDM night at TBA (DTLA) presented by Kariwood, Undergroundla. Tracked via 19hz.info SoCal.",
+      "curatedNote": "Presented by Kariwood, Undergroundla · house, hip-hop, vogue, EDM.",
+      "category": "warehouse",
+      "venueName": "TBA",
+      "address": "Los Angeles",
+      "neighborhood": "dtla",
+      "subNeighborhood": "DTLA",
+      "lat": 34.03,
+      "lng": -118.2724,
+      "startIso": "2026-12-11T05:00:00-08:00",
+      "priceLabel": "$5-10",
+      "ageOrFormat": "21+",
+      "lineup": [
+        "Friday Morning Afters"
+      ],
+      "source": "19hz.info",
+      "parentUrl": "https://posh.vip/e/friday-morning-afters-4",
+      "flyerUrl": "",
+      "tags": [
+        "19hz Live",
+        "house",
+        "21+"
+      ],
+      "hype": {
+        "score": 75,
+        "tier": "high",
+        "rsvpCount": 120,
+        "velocityLabel": "+10/hr",
+        "sourceMentions": 2,
+        "capacityPct": 72,
+        "sparkline": [
+          31,
+          38,
+          46,
+          53,
+          60,
+          68,
+          75
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "19hz.info",
+          "url": "https://posh.vip/e/friday-morning-afters-4",
+          "kind": "primary"
+        },
+        {
+          "name": "Restless Nites LA (IG)",
+          "handle": "@restlessnites",
+          "url": "https://www.instagram.com/restlessnites/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@restlessnites",
+        "url": "https://www.instagram.com/restlessnites/",
+        "label": "Restless Nites LA (IG)"
+      }
+    },
+    {
       "id": "curate-34437",
       "slug": "curate-the-light-in-between-california-asia-a-34437",
       "title": "The Light In Between: California, Asia, and the Transmigration of Light",
@@ -7062,8 +6300,8 @@
       "address": "721 Hampton Drive Venice CA 90291",
       "neighborhood": "westside",
       "subNeighborhood": "Westside",
-      "lat": 33.9935,
-      "lng": -118.4744,
+      "lat": 33.99351,
+      "lng": -118.47442,
       "startIso": "2026-12-11T17:00:00-08:00",
       "priceLabel": "Free Opening",
       "ageOrFormat": "Gallery Reception",
@@ -7424,8 +6662,8 @@
       "hype": {
         "score": 75,
         "tier": "high",
-        "rsvpCount": 97,
-        "velocityLabel": "+8/hr",
+        "rsvpCount": 101,
+        "velocityLabel": "+9/hr",
         "sourceMentions": 2,
         "capacityPct": 72,
         "sparkline": [
@@ -7910,73 +7148,6 @@
       }
     },
     {
-      "id": "19hz-20261211-christopher-lawrence-vanga",
-      "slug": "19hz-christopher-lawrence-vangar-dj-a-1211",
-      "title": "Christopher Lawrence, Vangar, DJ Ai, Technician",
-      "summary": "trance, techno night at Matriarch (DTLA) presented by Bear Cave Events X Tranceformity. Tracked via 19hz.info SoCal.",
-      "curatedNote": "Presented by Bear Cave Events X Tranceformity · trance, techno.",
-      "category": "warehouse",
-      "venueName": "Matriarch",
-      "address": "Los Angeles",
-      "neighborhood": "dtla",
-      "subNeighborhood": "DTLA",
-      "lat": 34.0234,
-      "lng": -118.262,
-      "startIso": "2026-12-11T21:00:00-08:00",
-      "priceLabel": "free w/rsvp b4 10pm / $15+",
-      "ageOrFormat": "21+",
-      "lineup": [
-        "Christopher Lawrence",
-        "Vangar",
-        "DJ Ai",
-        "Technician"
-      ],
-      "source": "19hz.info",
-      "parentUrl": "https://posh.vip/e/bear-cave-events-x-tranceformity-present-christopher-lawrence",
-      "flyerUrl": "",
-      "tags": [
-        "19hz Live",
-        "trance",
-        "LA"
-      ],
-      "hype": {
-        "score": 75,
-        "tier": "high",
-        "rsvpCount": 120,
-        "velocityLabel": "+10/hr",
-        "sourceMentions": 2,
-        "capacityPct": 72,
-        "sparkline": [
-          31,
-          38,
-          46,
-          53,
-          60,
-          68,
-          75
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "19hz.info",
-          "url": "https://posh.vip/e/bear-cave-events-x-tranceformity-present-christopher-lawrence",
-          "kind": "primary"
-        },
-        {
-          "name": "Restless Nites LA (IG)",
-          "handle": "@restlessnites",
-          "url": "https://www.instagram.com/restlessnites/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@restlessnites",
-        "url": "https://www.instagram.com/restlessnites/",
-        "label": "Restless Nites LA (IG)"
-      }
-    },
-    {
       "id": "founder-evt-znjJSOLf8PBh9sG",
       "slug": "founder-founders-running-club-la",
       "title": "Founders Running Club :: LA",
@@ -8112,8 +7283,8 @@
       "address": "721 Hampton Drive Venice CA 90291",
       "neighborhood": "westside",
       "subNeighborhood": "Westside",
-      "lat": 33.9935,
-      "lng": -118.4744,
+      "lat": 33.99351,
+      "lng": -118.47442,
       "startIso": "2026-12-12T11:00:00-08:00",
       "priceLabel": "Free Opening",
       "ageOrFormat": "Gallery Reception",
@@ -8829,39 +8000,38 @@
       }
     },
     {
-      "id": "ra-2562773",
-      "slug": "ra-t4t-wrestling-x-trans-cendent-present-t4t-combat-rave-2562773",
-      "title": "T4T WRESTLING X Trans*cendent Present: T4T Combat Rave",
-      "summary": "Resident Advisor LA listing featuring BHAOUNCEOUT, VILENA at TBA - DTLA (DTLA). 137 people tracking this event on RA.",
-      "category": "warehouse",
-      "venueName": "TBA - DTLA",
-      "address": "DTLA, Los Angeles",
-      "neighborhood": "dtla",
-      "subNeighborhood": "DTLA",
-      "lat": 34.019,
-      "lng": -118.2516,
+      "id": "curate-34454",
+      "slug": "curate-momen-ahmed-charcoal-under-fire-diarie-34454",
+      "title": "Momen Ahmed: Charcoal Under Fire, Diaries of an Artist From Gaza Benefit Art Show",
+      "summary": "Performances start 8pm: Artist Talk via video 9pm Performances after Talk until 11pm with music by Nora Keyes, Karim Shuquem, Liz Walsh and readings by Neelam Sharma , Earl Park, and more TBA Artist Rachid Bouhamidi will be drawing portraits for donations to Momen's fun",
+      "curatedNote": "Opening reception 7:00 PM–11:00 PM · Free & open to the public.",
+      "category": "art_gallery",
+      "venueName": "LAST Projects",
+      "address": "206 S Ave 20 Los Angeles CA 90031",
+      "neighborhood": "eastside",
+      "subNeighborhood": "Eastside",
+      "lat": 34.07235,
+      "lng": -118.21985,
       "startIso": "2026-12-12T19:00:00-08:00",
-      "endIso": "2026-12-13T03:00:00-08:00",
-      "priceLabel": "$35",
-      "ageOrFormat": "21+",
+      "priceLabel": "Free Opening",
+      "ageOrFormat": "Gallery Reception",
       "lineup": [
-        "BHAOUNCEOUT",
-        "VILENA"
+        "LAST Projects"
       ],
-      "source": "Resident Advisor",
-      "parentUrl": "https://ra.co/events/2562773",
-      "flyerUrl": "https://images.ra.co/0eb4b6c9b452fdf82fff5ad114e5410d6efcfbba.jpg",
+      "source": "Curate LA",
+      "parentUrl": "http://www.lastprojects.org",
+      "flyerUrl": "https://storage.googleapis.com/curate-la-uploads-prod/34454.jpg",
       "tags": [
-        "RA Live",
-        "DTLA",
-        "BHAOUNCEOUT"
+        "Curate LA",
+        "Art Opening",
+        "Eastside"
       ],
       "hype": {
         "score": 75,
         "tier": "high",
-        "rsvpCount": 137,
+        "rsvpCount": 145,
         "velocityLabel": "+12/hr",
-        "sourceMentions": 2,
+        "sourceMentions": 3,
         "capacityPct": 72,
         "sparkline": [
           31,
@@ -8876,21 +8046,26 @@
       "realEvent": true,
       "sources": [
         {
-          "name": "Resident Advisor",
-          "url": "https://ra.co/events/2562773",
+          "name": "Curate LA",
+          "url": "http://www.lastprojects.org",
           "kind": "primary"
         },
         {
-          "name": "Resident Advisor (IG)",
-          "handle": "@resident_advisor",
-          "url": "https://www.instagram.com/resident_advisor/",
+          "name": "Curate LA",
+          "url": "https://curate.la/",
+          "kind": "aggregator"
+        },
+        {
+          "name": "Curate LA (IG)",
+          "handle": "@curate.la",
+          "url": "https://www.instagram.com/curate.la/",
           "kind": "instagram"
         }
       ],
       "instagramPost": {
-        "handle": "@resident_advisor",
-        "url": "https://www.instagram.com/resident_advisor/",
-        "label": "Resident Advisor (IG)"
+        "handle": "@curate.la",
+        "url": "https://www.instagram.com/curate.la/",
+        "label": "Curate LA (IG)"
       }
     },
     {
