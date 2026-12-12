@@ -118,21 +118,21 @@
     .la-pin.is-tonight .pin-title { color: #08090C; max-width: 98px; font-weight: 700; }
     .la-pin.is-future .pin-title { color: #ECEAE4; }
 
-    /* REGULAR TONIGHT marker: crisp solid accent pill without pulsing ring */
+    /* REGULAR TODAY / TONIGHT marker: FILLED IN with category color (no pulsing ring) */
     .la-pin.is-tonight-calm {
-      background: rgba(18, 22, 30, 0.94);
-      color: #FFFFFF;
-      border: 1.5px solid var(--cat-color);
-      box-shadow: 0 1px 8px rgba(0, 0, 0, 0.78);
-      padding: 2px 5px 2px 4px;
+      background: var(--cat-color);
+      color: #08090C;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow: 0 1px 7px rgba(0, 0, 0, 0.78);
+      padding: 2px 5.5px 2px 4.5px;
       z-index: 420;
     }
-    .la-pin.is-tonight-calm .pin-title { color: #FFFFFF; font-weight: 700; }
+    .la-pin.is-tonight-calm .pin-title { color: #08090C; font-weight: 700; max-width: 94px; }
     .la-pin.is-tonight-calm .pin-tonight-static {
-      width: 5px; height: 5px; border-radius: 99px; background: var(--cat-color); flex-shrink: 0;
+      width: 4.5px; height: 4.5px; border-radius: 99px; background: rgba(8, 9, 12, 0.65); flex-shrink: 0;
     }
 
-    /* BIG BIG TONIGHT EVENT marker: glowing beacon with sonar pulse */
+    /* BIG BIG TONIGHT EVENT marker: FILLED + bright white rim + glowing sonar pulse */
     .la-pin.is-tonight {
       background: var(--cat-color);
       color: #08090C;
@@ -169,8 +169,9 @@
       font-size: 8.5px; font-weight: 700;
       color: var(--hype-color); flex-shrink: 0;
     }
-    .la-pin.is-tonight .pin-score {
-      background: #08090C; color: #FFF; padding: 0.5px 3px; border-radius: 1.5px;
+    .la-pin.is-tonight .pin-score,
+    .la-pin.is-tonight-calm .pin-score {
+      background: rgba(8, 9, 12, 0.84); color: #FFF; padding: 0.5px 3px; border-radius: 1.5px;
     }
     .la-pin.is-highlighted, .la-pin:hover {
       transform: translate(-50%, -50%) scale(1.14);
@@ -260,57 +261,151 @@
       font-family: var(--font-mono); font-size: 12px; font-weight: 800;
     }
     /* =========================================================================
-       CENTERED SPLASH PAGE (HOLDS ~0.5s + FADES ONCE LOADED)
+       CENTERED SPLASH PAGE (HOLDS >= 1s + SLOW CINEMATIC FADE)
        ========================================================================= */
     .splash-screen {
       position: fixed; inset: 0; z-index: 3000;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
-      background: radial-gradient(circle at 50% 45%, #151923 0%, #090A0D 72%);
-      transition: opacity 0.45s ease, visibility 0.45s ease;
+      background: radial-gradient(circle at 50% 45%, #161B26 0%, #07080B 76%);
+      transition: opacity 1.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 1.35s ease,
+                  transform 1.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 1.35s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform, filter;
     }
     .splash-screen.fade-out {
       opacity: 0; visibility: hidden; pointer-events: none;
+      transform: scale(1.035);
+      filter: blur(4px);
     }
     .splash-lockup {
-      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      display: flex; flex-direction: column; align-items: center; gap: 11px;
       text-align: center; padding: 0 20px;
+      animation: splashRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes splashRise {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
     }
     .splash-badge {
       display: inline-flex; align-items: center; justify-content: center;
-      width: 44px; height: 44px;
+      width: 46px; height: 46px;
       background: var(--accent-red); color: #FFF;
       border: 2px solid #FFF; box-shadow: 3px 3px 0 #000;
       font-family: var(--font-mono); font-size: 16px; font-weight: 800;
     }
     .splash-title {
-      font-size: clamp(24px, 5vw, 34px); font-weight: 800; letter-spacing: -0.02em;
+      font-size: clamp(24px, 5vw, 35px); font-weight: 800; letter-spacing: -0.02em;
       text-transform: uppercase; color: #F2EFE9; line-height: 1.05;
-      display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center;
+      display: inline-flex; align-items: baseline; gap: 10px; flex-wrap: wrap; justify-content: center;
     }
     .splash-sub {
-      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.14em;
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.16em;
       color: var(--ink-muted); text-transform: uppercase;
     }
 
+    /* UNOBTRUSIVE HOLIDAY SNOWFALL OVERLAY OVER THE MAP */
+    .holiday-snow-canvas {
+      position: fixed; inset: 0; width: 100vw; height: 100vh;
+      z-index: 420; pointer-events: none;
+    }
+
     .brand-title-row {
-      display: inline-flex; align-items: center; gap: 6px;
+      display: inline-flex; align-items: baseline; gap: 6px;
     }
     .brand-title {
       font-size: 16.5px; font-weight: 700; letter-spacing: -0.02em; text-transform: uppercase; line-height: 1;
     }
     .preview-pill {
       display: inline-flex; align-items: center;
-      padding: 2px 5px;
-      background: rgba(244, 196, 48, 0.16);
-      color: var(--accent-sun);
-      border: 1px solid rgba(244, 196, 48, 0.72);
-      border-radius: 2px;
-      font-family: var(--font-mono); font-size: 9px; font-weight: 800; letter-spacing: 0.08em;
-      text-transform: uppercase; line-height: 1; flex-shrink: 0;
+      padding: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      border: 0;
+      font-family: var(--font-mono); font-size: 9.5px; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; line-height: 1; flex-shrink: 0; opacity: 0.82;
     }
     .brand-sub {
       display: block; margin-top: 2px;
       font-family: var(--font-mono); font-size: 9.5px; color: var(--ink-muted); letter-spacing: 0.05em;
+    }
+
+    /* LIVE CHAT NOW BUTTON & FLOATING CHATROOM WINDOW */
+    .r-btn-chat {
+      background: rgba(34, 197, 94, 0.14);
+      border-color: rgba(74, 222, 128, 0.65);
+      color: #86EFAC;
+    }
+    .r-btn-chat:hover, .r-btn-chat.r-btn-active {
+      background: rgba(34, 197, 94, 0.28);
+      border-color: #86EFAC;
+      color: #FFFFFF;
+    }
+    .chat-live-dot {
+      width: 6px; height: 6px; border-radius: 99px;
+      background: #4ADE80; box-shadow: 0 0 6px #4ADE80;
+      flex-shrink: 0; animation: blinkDot 1.6s infinite;
+    }
+    .chat-panel {
+      position: fixed; left: 14px; bottom: 48px;
+      width: 340px; height: 430px; max-height: calc(100vh - 170px);
+      z-index: 1050;
+      display: flex; flex-direction: column;
+      background: rgba(11, 13, 19, 0.97);
+      backdrop-filter: blur(14px);
+      border: 1.5px solid #4ADE80;
+      box-shadow: var(--shadow-float);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .chat-panel.hidden { display: none; }
+    .chat-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 10px;
+      background: #0D1411;
+      border-bottom: 1.5px solid rgba(74, 222, 128, 0.35);
+      flex-shrink: 0;
+    }
+    .chat-body {
+      flex: 1; min-height: 0; overflow-y: auto;
+      padding: 10px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .chat-msg {
+      display: flex; flex-direction: column; gap: 2px;
+      padding: 6px 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 2px;
+      font-size: 12px; line-height: 1.4;
+    }
+    .chat-msg.is-mine {
+      background: rgba(34, 197, 94, 0.10);
+      border-color: rgba(74, 222, 128, 0.32);
+    }
+    .chat-msg-head {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+      font-family: var(--font-mono); font-size: 10px;
+    }
+    .chat-msg-text { color: #ECEEF3; word-break: break-word; }
+    .chat-sys {
+      text-align: center; font-family: var(--font-mono); font-size: 10px;
+      color: var(--ink-muted); padding: 4px 6px;
+    }
+    .chat-composer {
+      display: flex; gap: 6px; padding: 8px 10px;
+      background: #090B0F; border-top: 1px solid var(--border-strong); flex-shrink: 0;
+    }
+    .chat-auth-wrap {
+      flex: 1; padding: 16px 14px; display: flex; flex-direction: column; justify-content: center; gap: 11px;
+    }
+    .drop-preview-card {
+      display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 11px;
+      padding: 10px; background: #131722;
+      border: 1.5px solid var(--border-bright); border-radius: 2px;
+    }
+    .drop-preview-img {
+      width: 82px; height: 104px; object-fit: cover;
+      border: 1px solid var(--border-bright); border-radius: 2px; background: #0B0D12;
     }
 
     /* Live LA Weather Pill */
@@ -718,6 +813,12 @@
       width: 8px; height: 8px; border-radius: 99px; background: #FF3B30;
       box-shadow: 0 0 8px #FF3B30; animation: blinkDot 1s infinite;
     }
+    .leg-today {
+      display: inline-flex; align-items: center; gap: 5px; color: #F2EFE9; font-weight: 700;
+    }
+    .leg-filled {
+      width: 8px; height: 8px; border-radius: 2px; background: #3B82F6; border: 1px solid rgba(255,255,255,0.45);
+    }
     .leg-future {
       display: inline-flex; align-items: center; gap: 5px; color: #CBD5E1;
     }
@@ -826,7 +927,7 @@
       .brand-badge { width: 22px; height: 22px; font-size: 10px; flex-shrink: 0; }
       .brand-title-row { gap: 4px; }
       .brand-title { font-size: 12.5px; white-space: nowrap; }
-      .preview-pill { font-size: 7px; padding: 1.5px 3.5px; letter-spacing: 0.05em; }
+      .preview-pill { font-size: 8px; padding: 0; letter-spacing: 0.05em; }
       .brand-sub { display: none !important; }
       .weather-pill { font-size: 9.5px; padding: 2.5px 4.5px; gap: 3px; }
       #wx-cond { display: none !important; }
@@ -842,6 +943,11 @@
         z-index: 1100;
       }
       .signals-panel.collapsed { transform: translateY(105%); }
+      .chat-panel {
+        left: 0; right: 0; bottom: 0; top: auto; width: 100%; height: 70dvh; max-height: 70dvh;
+        border-radius: 12px 12px 0 0; border-left: 0; border-right: 0; border-bottom: 0;
+        z-index: 1300;
+      }
       .detail-drawer {
         left: 0; right: 0; top: auto; bottom: 0; width: 100%; height: 74dvh;
         border-radius: 12px 12px 0 0; border-left: 0; border-right: 0; border-bottom: 0;
@@ -860,13 +966,13 @@
   </style>
 </head>
 <body>
-  <!-- CENTERED SPLASH PAGE (HOLDS ~0.5s & FADES SMOOTHLY ONCE LOADED) -->
+  <!-- CENTERED SPLASH PAGE (HOLDS >= 1s & FADES CINEMATICALLY ONCE LOADED) -->
   <div id="splash-screen" class="splash-screen" aria-label="Loading Sup Tonight LA">
     <div class="splash-lockup">
       <span class="splash-badge">LA</span>
       <div class="splash-title">
         <span>Sup Tonight LA</span>
-        <span class="preview-pill" style="font-size:10px;padding:3px 7px;">PREVIEW</span>
+        <span class="preview-pill" style="font-size:12px;">Preview</span>
       </div>
       <div class="splash-sub">LOS ANGELES LIVE EVENT RADAR</div>
     </div>
@@ -874,6 +980,9 @@
 
   <!-- FULL-SCREEN GRAYSCALE REAL GOOGLE MAP -->
   <div id="map-canvas" aria-label="Full-screen grayscale Google Map of Los Angeles events"></div>
+
+  <!-- UNOBTRUSIVE HOLIDAY SNOWFALL OVERLAY OVER THE MAP -->
+  <canvas id="holiday-snow" class="holiday-snow-canvas" aria-hidden="true"></canvas>
 
   <!-- FLOATING TOP HUD -->
   <header class="top-hud">
@@ -884,7 +993,7 @@
           <span>
             <span class="brand-title-row">
               <span class="brand-title">Sup Tonight LA</span>
-              <span class="preview-pill">PREVIEW</span>
+              <span class="preview-pill">Preview</span>
             </span>
             <span class="brand-sub hide-xs">LIVE LOS ANGELES EVENT RADAR · GRAYSCALE GOOGLE MAPS</span>
           </span>
@@ -913,11 +1022,12 @@
         </div>
         <button id="btn-toggle-spots" type="button" class="r-btn r-btn-sm hide-mobile" title="Show adjacent bars, late cafes & restaurants open in the evening">🍸 Evening Spots</button>
         <button id="btn-toggle-filters" type="button" class="r-btn r-btn-sm hide-mobile">Filters ▾</button>
+        <button id="btn-chat-now" type="button" class="r-btn r-btn-chat r-btn-sm hide-mobile" title="Open Sup Tonight LA live chatroom"><span class="chat-live-dot"></span>CHAT NOW</button>
         <button id="btn-about" type="button" class="r-btn r-btn-sm hide-mobile" title="About Sup Tonight LA & Eric Zaworski">About</button>
         <button id="btn-sample-plan" type="button" class="r-btn r-btn-sm hide-md">★ Plan</button>
         <button id="btn-drop-event" type="button" class="r-btn r-btn-red r-btn-sm hide-mobile">+ Drop</button>
-        <!-- THREE-LINE SIDEBAR TOGGLE BUTTON (HIDDEN BY DEFAULT, REVEALS/CLOSES SIGNALS SIDEBAR) -->
-        <button id="btn-toggle-list" type="button" class="r-btn r-btn-sm hamburger-btn" aria-label="Open events list sidebar" aria-expanded="false" title="Toggle LA Events Sidebar">
+        <!-- THREE-LINE SIDEBAR TOGGLE BUTTON (OPEN BY DEFAULT ON DESKTOP, REVEALS/CLOSES SIGNALS SIDEBAR) -->
+        <button id="btn-toggle-list" type="button" class="r-btn r-btn-sm hamburger-btn" aria-label="Toggle events list sidebar" aria-expanded="true" title="Toggle LA Events Sidebar">
           <span class="hamburger-lines" aria-hidden="true"><span></span><span></span><span></span></span>
           <span id="hdr-count">0</span>
         </button>
@@ -958,13 +1068,15 @@
 
   <!-- TONIGHT vs FUTURE + EVENING SPOTS MAP LEGEND -->
   <div class="map-legend">
-    <span class="leg-tonight"><span class="leg-pulse"></span>PULSING = BIG EVENTS TONIGHT</span>
+    <span class="leg-tonight"><span class="leg-pulse"></span>PULSING = BIG TONIGHT</span>
+    <span style="color:var(--border-bright);">|</span>
+    <span class="leg-today"><span class="leg-filled"></span>FILLED = TODAY</span>
     <span style="color:var(--border-bright);">|</span>
     <span class="leg-future"><span class="leg-ring"></span>OUTLINED = UPCOMING</span>
     <span style="color:var(--border-bright);">|</span>
-    <span style="color:#FDE68A;font-weight:700;">🍸/🍽️/☕ = EVENING BARS, CAFES &amp; DINNER</span>
+    <span style="color:#FDE68A;font-weight:700;">🍸/🍽️/☕ = EVENING SPOTS</span>
     <span class="hide-md" style="color:var(--border-bright);">|</span>
-    <span id="legend-stats" class="hide-md">TAP ☰ TO BROWSE ALL LISTINGS</span>
+    <span id="legend-stats" class="hide-md">HOVER ANY PIN FOR PREVIEW</span>
   </div>
 
   <!-- CURSOR-ANCHORED HOVER PREVIEW CARD -->
@@ -973,8 +1085,8 @@
   <!-- CLICK-LOCKED FULL DETAIL DOSSIER DRAWER -->
   <aside id="detail-drawer" class="detail-drawer hidden" aria-label="Event Full Dossier"></aside>
 
-  <!-- COLLAPSIBLE FLOATING RIGHT SIGNALS PANEL (HIDDEN BY DEFAULT — REVEALED BY ☰) -->
-  <aside id="signals-panel" class="signals-panel collapsed" aria-label="LA Event Signals">
+  <!-- COLLAPSIBLE FLOATING RIGHT SIGNALS PANEL (OPEN BY DEFAULT ON DESKTOP — TOGGLED BY ☰) -->
+  <aside id="signals-panel" class="signals-panel" aria-label="LA Event Signals">
     <div class="signals-header">
       <div style="display:flex;align-items:center;gap:6px;white-space:nowrap;min-width:0;">
         <span class="mono" id="panel-title" style="font-size:10.5px;font-weight:700;color:var(--accent-sun);white-space:nowrap;">LA SIGNALS</span>
@@ -1003,6 +1115,7 @@
   <footer class="bottom-bar" aria-label="Live Sources & Info">
     <div class="bottom-left-ctrl">
       <button id="btn-sources" type="button" class="r-btn r-btn-sm"><span class="hide-mobile">All </span>Sources (<span id="src-count">41</span>)</button>
+      <button id="btn-chat-mobile" type="button" class="r-btn r-btn-chat r-btn-sm only-mobile"><span class="chat-live-dot"></span>Chat</button>
       <button id="btn-about-mobile" type="button" class="r-btn r-btn-sm only-mobile">About</button>
       <button id="btn-clear-src" type="button" class="r-btn r-btn-sun r-btn-sm" style="display:none;">Clear ✕</button>
     </div>
@@ -1010,6 +1123,9 @@
       <div id="sources-ticker-track" class="sources-track"></div>
     </div>
   </footer>
+
+  <!-- FLOATING LIVE CHATROOM PANEL (SIGN IN WITH BASIC USERNAME / PASSWORD) -->
+  <aside id="chat-panel" class="chat-panel hidden" aria-label="Sup Tonight LA Live Chat"></aside>
 
   <!-- MOBILE FILTER BOTTOM SHEET -->
   <div id="mobile-filter-backdrop" class="mfilter-backdrop hidden" aria-hidden="true"></div>
@@ -1288,9 +1404,10 @@
         selectedSpotId: null,
         hoveredId: null,
         showSpots: false, // Auto-turns ON whenever you pick a neighborhood!
-        panelOpen: false, // Hidden by default — revealed by three-line ☰ button!
+        panelOpen: window.innerWidth > 768, // Open by default on desktop; toggleable via ☰
         filtersOpen: true,
         mobileFilterOpen: false,
+        chatOpen: false,
         plannedSlugs: [],
       };
 
@@ -2270,7 +2387,8 @@
                   ${[{ m: 0, l: 'All Hype' }, { m: 75, l: '75+ Hot' }, { m: 90, l: '90+ Crit' }].map(h =>
                     `<button type="button" data-mf-hype="${h.m}" class="mfilter-pill ${state.minHype === h.m ? 'active-red' : ''}">${h.l}</button>`
                   ).join('')}
-                  <button id="mf-drop" type="button" class="mfilter-pill" style="border-color:#FF8A80;color:#FCA5A5;">+ Drop Event</button>
+                  <button id="mf-chat" type="button" class="mfilter-pill" style="border-color:rgba(74,222,128,0.65);color:#86EFAC;">● Chat Now</button>
+                  <button id="mf-drop" type="button" class="mfilter-pill" style="border-color:#FF8A80;color:#FCA5A5;">+ Drop Link</button>
                   <button id="mf-plan" type="button" class="mfilter-pill">★ Weekend Plan</button>
                   <button id="mf-about" type="button" class="mfilter-pill">About</button>
                 </div>
@@ -2317,6 +2435,10 @@
         document.getElementById('mf-toggle-spots').onclick = () => {
           state.showSpots = !state.showSpots;
           renderAll();
+        };
+        document.getElementById('mf-chat').onclick = () => {
+          closeMobileFilterSheet();
+          toggleChatPanel(true);
         };
         document.getElementById('mf-drop').onclick = () => {
           closeMobileFilterSheet();
@@ -2507,73 +2629,475 @@
         draw();
       }
 
+      // =======================================================================
+      // SMART 1-FIELD LINK DROP (INSTAGRAM, LUMA, PARTIFUL, RA, DICE, SUBSTACK)
+      // =======================================================================
+      const DROPS_STORAGE_KEY = 'suptonight-user-drops-v1';
+      const DROPS_TOPIC = 'sup-tonight-la-drops-v1-a8f3c';
+
+      const LA_DROP_LOCATIONS = [
+        { name: 'Silver Lake', hood: 'eastside', lat: 34.089, lng: -118.270, keys: ['silver lake', 'silverlake', 'sunset junction', 'bar flores', 'el cid', 'zebulon', 'laurel hardware'] },
+        { name: 'Echo Park', hood: 'eastside', lat: 34.077, lng: -118.258, keys: ['echo park', 'echopark', 'the echo', 'echoplex', 'short stop', 'bar bandini', 'sunset blvd'] },
+        { name: 'Los Feliz', hood: 'eastside', lat: 34.106, lng: -118.287, keys: ['los feliz', 'hillhurst', 'vermont ave', 'greek theatre', 'vista theatre', 'barn', 'tiki-ti'] },
+        { name: 'Highland Park', hood: 'nela', lat: 34.111, lng: -118.193, keys: ['highland park', 'lodge room', 'figueroa', 'york blvd', 'gold line', 'blind barber hlp', 'bob baker'] },
+        { name: 'Eagle Rock', hood: 'nela', lat: 34.139, lng: -118.214, keys: ['eagle rock', 'vidiots', 'colorado blvd', 'cindy'] },
+        { name: 'Frogtown', hood: 'nela', lat: 34.095, lng: -118.243, keys: ['frogtown', 'elysian valley', 'la river', 'zebulon', 'spina', 'wax paper'] },
+        { name: 'Arts District', hood: 'dtla', lat: 34.042, lng: -118.234, keys: ['arts district', 'hauser', 'wirth', 'warehouses', 'angel city', 'mateo st', 'traction ave', 'resident dtla', 'death & co'] },
+        { name: 'Chinatown', hood: 'dtla', lat: 34.063, lng: -118.238, keys: ['chinatown', 'homage brewing', 'general lee', 'melody lounge', 'apotheke', 'central plaza'] },
+        { name: 'DTLA', hood: 'dtla', lat: 34.044, lng: -118.251, keys: ['dtla', 'downtown la', 'downtown los angeles', '1720', 'teragram', 'moca', 'broad', 'broadway', 'spring st', 'grand park', 'ace hotel', 'the bells', 'exchange la'] },
+        { name: 'Hollywood', hood: 'hollywood', lat: 34.101, lng: -118.328, keys: ['hollywood', 'sound nightclub', 'fonda', 'gold diggers', 'el rey', 'palladium', 'avalon', 'cahuenga', 'vine st', 'sunset'] },
+        { name: 'West Hollywood', hood: 'hollywood', lat: 34.090, lng: -118.362, keys: ['west hollywood', 'weho', 'roxy', 'troubadour', 'whisky', 'santa monica blvd', 'melrose', 'largo', 'dynasty typewriter', 'comedy store', 'laugh factory'] },
+        { name: 'Koreatown', hood: 'midcity', lat: 34.062, lng: -118.301, keys: ['koreatown', 'ktown', 'wiltern', 'normandie', 'line hotel', 'break room', 'kiss kiss bang', 'vermont'] },
+        { name: 'Mid-City', hood: 'midcity', lat: 34.049, lng: -118.348, keys: ['mid-city', 'mid city', 'catch one', 'lacma', 'academy museum', 'fairfax', 'la brea', 'culver', 'miracle mile'] },
+        { name: 'Culver City', hood: 'westside', lat: 34.021, lng: -118.396, keys: ['culver city', 'platform', 'arts district culver', 'washington blvd'] },
+        { name: 'Venice', hood: 'westside', lat: 33.990, lng: -118.470, keys: ['venice', 'abbot kinney', 'roosterfish', 'townhouse', 'lincoln blvd', 'boardwalk', 'kinn'] },
+        { name: 'Santa Monica', hood: 'westside', lat: 34.019, lng: -118.491, keys: ['santa monica', 'bergamot', 'main st', 'third street', 'aero theatre', 'mccabe'] },
+      ];
+
+      function detectPlatform(urlStr) {
+        try {
+          const u = new URL(urlStr);
+          const h = u.hostname.replace(/^www\./, '').toLowerCase();
+          if (h.includes('instagram.com') || h.includes('instagr.am')) return { name: 'Instagram', kind: 'instagram' };
+          if (h === 'lu.ma' || h.includes('luma.com')) return { name: 'Luma', kind: 'primary' };
+          if (h.includes('partiful.com')) return { name: 'Partiful', kind: 'primary' };
+          if (h === 'ra.co' || h.includes('residentadvisor')) return { name: 'Resident Advisor', kind: 'primary' };
+          if (h.includes('dice.fm')) return { name: 'DICE', kind: 'primary' };
+          if (h.includes('eventbrite.')) return { name: 'Eventbrite', kind: 'primary' };
+          if (h.includes('shotgun.live')) return { name: 'Shotgun', kind: 'primary' };
+          if (h.includes('substack.com')) return { name: 'Substack', kind: 'editorial' };
+          if (h.includes('posh.vip')) return { name: 'Posh', kind: 'primary' };
+          if (h.includes('ticketweb.') || h.includes('axs.com') || h.includes('seetickets')) return { name: 'Tickets', kind: 'primary' };
+          return { name: h.split('.')[0].replace(/^./, c => c.toUpperCase()) || 'Friend Drop', kind: 'primary' };
+        } catch {
+          return { name: 'Friend Drop', kind: 'primary' };
+        }
+      }
+
+      function inferDropCategory(text) {
+        const t = text.toLowerCase();
+        if (/\b(founder|startup|ai |llm|demo day|vc |venture|hackathon|pitch|networking|builders|tech meetup|co-working)\b/.test(t)) return 'networking';
+        if (/\b(warehouse|rave|techno|house music|dnb|drum & bass|boiler room|afterhours|afters|dj set|club night|underground|sound nightclub|1720|ra\.co)\b/.test(t)) return 'warehouse';
+        if (/\b(gallery|opening reception|exhibition|art show|sculpture|ceramics|print fair|museum|moca|hauser|zine)\b/.test(t)) return 'art';
+        if (/\b(35mm|70mm|screening|cinema|film|vidiots|vista theatre|aero theatre|new beverly|q&a)\b/.test(t)) return 'film';
+        if (/\b(comedy|stand-up|standup|improv|dynasty typewriter|largo|laugh factory|comedy store)\b/.test(t)) return 'comedy';
+        if (/\b(supper club|wine tasting|natural wine|pop-up dinner|tacos|matcha|coffee rave|smorgasburg|flea market|vintage market|bakery)\b/.test(t)) return 'food';
+        if (/\b(run club|hike|beach|yoga|cold plunge|surf|park hang|griffith|elysian)\b/.test(t)) return 'outdoors';
+        if (/\b(concert|live band|indie|punk|jazz|shoegaze|lodge room|zebulon|echoplex|teragram|fonda|wiltern|troubadour)\b/.test(t)) return 'live_music';
+        return 'party';
+      }
+
+      function inferDropLocation(text) {
+        const t = text.toLowerCase();
+        for (const loc of LA_DROP_LOCATIONS) {
+          if (loc.keys.some(k => t.includes(k))) return loc;
+        }
+        return LA_DROP_LOCATIONS[0]; // Default Silver Lake / Eastside
+      }
+
+      function inferDropPrice(text) {
+        const mRange = text.match(/\$\s*(\d{1,3})\s*[-–to]+\s*\$?\s*(\d{1,3})/i);
+        if (mRange) return `$${mRange[1]}–$${mRange[2]}`;
+        const mSingle = text.match(/\$\s*(\d{1,3})(?:\.\d{2})?/);
+        if (mSingle) return `$${mSingle[1]}`;
+        if (/\bfree\s*(with|w\/)?\s*rsvp\b/i.test(text)) return 'Free w/ RSVP';
+        if (/\b(free entry|free admission|no cover|free!)\b/i.test(text)) return 'Free';
+        if (/\brsvp\b/i.test(text)) return 'RSVP';
+        return 'Check Link';
+      }
+
+      function inferDropWhen(text) {
+        const t = text.toLowerCase();
+        if (/\b(tonight|today|this evening|right now)\b/.test(t)) return 'tonight';
+        if (/\b(tomorrow|tmrw|sunday|sun\b)\b/.test(t)) return 'tomorrow';
+        if (/\b(monday|tuesday|wednesday|mon\b|tue\b|wed\b)\b/.test(t)) return 'mon_wed';
+        if (/\b(next weekend|next fri|next sat|thursday|friday|thu\b|fri\b)\b/.test(t)) return 'next_wknd';
+        return 'tonight';
+      }
+
+      function whenKeyToStartIso(whenKey) {
+        const now = new Date();
+        const addDays = whenKey === 'tomorrow' ? 1 : whenKey === 'mon_wed' ? 2 : whenKey === 'next_wknd' ? 6 : 0;
+        const d = new Date(now.getTime() + addDays * 86400000);
+        if (addDays === 0) {
+          d.setHours(Math.max(now.getHours() + 1, 20), 0, 0, 0);
+        } else {
+          d.setHours(20, 0, 0, 0);
+        }
+        return d.toISOString();
+      }
+
+      function cleanEvaluatedTitle(rawTitle, urlStr, platformName, igHandle) {
+        let t = (rawTitle || '').replace(/\s+/g, ' ').trim();
+        // Clean Instagram "Name (@handle) on Instagram: "Caption...""
+        const igQuote = t.match(/on Instagram:\s*["“]([^"”]{4,120})/i);
+        if (igQuote) t = igQuote[1].trim();
+        t = t
+          .replace(/\s*[|·—-]\s*(Luma|Partiful|Resident Advisor|RA|DICE|Eventbrite|Instagram|Shotgun|Substack).*$/i, '')
+          .replace(/\s+on\s+Instagram.*$/i, '')
+          .replace(/^Instagram\s*[:·-]*\s*/i, '')
+          .trim();
+        if (!t || /^instagram$/i.test(t) || /^login/i.test(t) || t.length < 3) {
+          try {
+            const u = new URL(urlStr);
+            const segs = u.pathname.split('/').filter(Boolean);
+            if (platformName === 'Instagram' && igHandle) return `${igHandle} LA Event Drop`;
+            const slug = segs.reverse().find(s => !/^(p|reel|reels|events|e|event|tickets|us|losangeles)$/i.test(s) && s.length > 2);
+            if (slug) return decodeURIComponent(slug).replace(/[-_]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase()).slice(0, 64);
+          } catch {}
+          return `${platformName} LA Event`;
+        }
+        return t.slice(0, 82);
+      }
+
+      async function ingestDroppedLink(rawUrl, extraCaption = '') {
+        let urlStr = (rawUrl || '').trim();
+        if (urlStr && !/^https?:\/\//i.test(urlStr)) urlStr = 'https://' + urlStr;
+        const platform = detectPlatform(urlStr);
+
+        let igHandle = '';
+        if (platform.name === 'Instagram') {
+          try {
+            const u = new URL(urlStr);
+            const segs = u.pathname.split('/').filter(Boolean);
+            if (segs[0] && !['p', 'reel', 'reels', 'stories', 'tv', 'explore'].includes(segs[0].toLowerCase())) {
+              igHandle = '@' + segs[0].replace(/^@/, '');
+            }
+          } catch {}
+        }
+
+        let metaTitle = '';
+        let metaDesc = '';
+        let metaImage = '';
+        let metaAuthor = '';
+        let fetchNote = 'Evaluated from link';
+
+        const fetchWithTimeout = (u, ms = 4800) => {
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), ms);
+          return fetch(u, { signal: ctrl.signal }).finally(() => clearTimeout(timer));
+        };
+
+        if (urlStr) {
+          try {
+            const r = await fetchWithTimeout(`https://api.microlink.io/?url=${encodeURIComponent(urlStr)}`, 5200);
+            if (r.ok) {
+              const j = await r.json();
+              const d = j?.data || {};
+              metaTitle = d.title || '';
+              metaDesc = d.description || '';
+              metaImage = d.image?.url || d.logo?.url || '';
+              metaAuthor = d.author || '';
+              if (metaTitle || metaDesc) fetchNote = `Live metadata extracted from ${platform.name}`;
+            }
+          } catch {}
+
+          if (!metaTitle && !metaDesc) {
+            try {
+              const r2 = await fetchWithTimeout(`https://noembed.com/embed?url=${encodeURIComponent(urlStr)}`, 3500);
+              if (r2.ok) {
+                const j2 = await r2.json();
+                if (!j2.error) {
+                  metaTitle = j2.title || '';
+                  metaAuthor = j2.author_name || '';
+                  metaImage = j2.thumbnail_url || '';
+                  fetchNote = `Live embed extracted from ${platform.name}`;
+                }
+              }
+            } catch {}
+          }
+        }
+
+        if (!igHandle && platform.name === 'Instagram') {
+          const handleMatch = `${metaTitle} ${metaDesc} ${metaAuthor}`.match(/@([a-z0-9._]{2,30})/i);
+          if (handleMatch) igHandle = '@' + handleMatch[1];
+        }
+
+        const combinedText = `${metaTitle} ${metaDesc} ${extraCaption} ${urlStr}`;
+        const title = cleanEvaluatedTitle(metaTitle || extraCaption.split('\n')[0], urlStr, platform.name, igHandle);
+        const loc = inferDropLocation(combinedText);
+        const category = inferDropCategory(combinedText);
+        const priceLabel = inferDropPrice(combinedText);
+        const whenKey = inferDropWhen(combinedText);
+        const summary = (extraCaption || metaDesc || `Dropped from ${platform.name} — tap the source link for full flyer & RSVP details.`).replace(/\s+/g, ' ').trim().slice(0, 220);
+
+        const venueGuess = (() => {
+          const atMatch = `${metaTitle} ${extraCaption}`.match(/(?:@|at\s+)([A-Z][A-Za-z0-9 '&.-]{2,34})/);
+          if (atMatch && !atMatch[1].toLowerCase().includes('instagram')) return atMatch[1].trim();
+          return `${loc.name} Spot`;
+        })();
+
+        return {
+          url: urlStr || 'https://partiful.com/',
+          platform,
+          igHandle,
+          title,
+          venueName: venueGuess,
+          locIndex: Math.max(0, LA_DROP_LOCATIONS.indexOf(loc)),
+          category,
+          whenKey,
+          priceLabel,
+          summary,
+          flyerUrl: metaImage && metaImage.startsWith('http') ? metaImage : '',
+          fetchNote,
+        };
+      }
+
+      function saveUserDropLocal(rawEv) {
+        try {
+          const list = JSON.parse(localStorage.getItem(DROPS_STORAGE_KEY) || '[]');
+          const next = [rawEv, ...(Array.isArray(list) ? list : []).filter(x => x.id !== rawEv.id)].slice(0, 40);
+          localStorage.setItem(DROPS_STORAGE_KEY, JSON.stringify(next));
+        } catch {}
+      }
+
+      function publishUserDropShared(rawEv) {
+        try {
+          fetch(`https://ntfy.sh/${DROPS_TOPIC}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain' },
+            body: JSON.stringify(rawEv),
+          }).catch(() => {});
+        } catch {}
+      }
+
+      async function loadPersistedDrops() {
+        const merged = [];
+        const seen = new Set();
+        try {
+          const local = JSON.parse(localStorage.getItem(DROPS_STORAGE_KEY) || '[]');
+          if (Array.isArray(local)) {
+            local.forEach(item => {
+              if (item && item.id && !seen.has(item.id)) { seen.add(item.id); merged.push(item); }
+            });
+          }
+        } catch {}
+        try {
+          const res = await fetch(`https://ntfy.sh/${DROPS_TOPIC}/json?poll=1&since=48h`);
+          if (res.ok) {
+            const text = await res.text();
+            text.trim().split('\n').forEach(line => {
+              if (!line) return;
+              try {
+                const msg = JSON.parse(line);
+                if (msg.event === 'message' && msg.message) {
+                  const ev = JSON.parse(msg.message);
+                  if (ev && ev.id && ev.title && !seen.has(ev.id)) { seen.add(ev.id); merged.push(ev); }
+                }
+              } catch {}
+            });
+          }
+        } catch {}
+        return merged.map(normalizeEvent);
+      }
+
       function openDropModal() {
-        const subAreas = [
-          { name: 'Silver Lake', hood: 'eastside', lat: 34.089, lng: -118.270 },
-          { name: 'Echo Park', hood: 'eastside', lat: 34.077, lng: -118.258 },
-          { name: 'Highland Park', hood: 'nela', lat: 34.111, lng: -118.193 },
-          { name: 'Arts District', hood: 'dtla', lat: 34.042, lng: -118.234 },
-          { name: 'Hollywood', hood: 'hollywood', lat: 34.101, lng: -118.328 },
-          { name: 'Koreatown', hood: 'midcity', lat: 34.062, lng: -118.301 },
-          { name: 'Venice', hood: 'westside', lat: 33.990, lng: -118.470 },
-        ];
         const modal = document.getElementById('modal-root');
         modal.classList.remove('hidden');
-        modal.innerHTML = `
-          <div id="drop-box" class="modal-window" style="width:min(520px,100%);">
-            <div class="window-titlebar"><span>DROP A NEW LA EVENT ON THE RADAR</span><button id="d-close" type="button" class="window-close">✕</button></div>
-            <form id="drop-form" class="modal-body">
-              <div><label class="meta-label mono">EVENT TITLE *</label><input id="d-title" required class="form-input" placeholder="e.g. Echo Park Roof Vinyl Set" /></div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-                <div><label class="meta-label mono">VENUE *</label><input id="d-venue" required class="form-input" placeholder="e.g. Bar Flores" /></div>
-                <div><label class="meta-label mono">NEIGHBORHOOD</label><select id="d-area" class="form-select">${subAreas.map((a,i)=>`<option value="${i}">${a.name}</option>`).join('')}</select></div>
+        let draft = null;
+        let showEditFields = false;
+        let showCaptionBox = false;
+        let isScanning = false;
+
+        function renderDropModal() {
+          const cat = draft ? (CATEGORIES[draft.category] || CATEGORIES.party) : CATEGORIES.party;
+          const loc = draft ? (LA_DROP_LOCATIONS[draft.locIndex] || LA_DROP_LOCATIONS[0]) : LA_DROP_LOCATIONS[0];
+          const previewImg = draft ? (draft.flyerUrl || makeBespokePoster({ title: draft.title, category: draft.category, subNeighborhood: loc.name, venueName: draft.venueName, source: draft.platform.name, hype: { score: 91 }, priceLabel: draft.priceLabel })) : '';
+
+          modal.innerHTML = `
+            <div id="drop-box" class="modal-window" style="width:min(540px,100%);">
+              <div class="window-titlebar">
+                <span>+ DROP A LINK // AUTO-INGEST TO LA RADAR</span>
+                <button id="d-close" type="button" class="window-close">✕</button>
               </div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-                <div><label class="meta-label mono">SPECIFIC TYPE</label><select id="d-cat" class="form-select">${Object.entries(CATEGORIES).map(([id,m])=>`<option value="${id}">${m.icon} ${m.label}</option>`).join('')}</select></div>
-                <div><label class="meta-label mono">WHEN</label><select id="d-when" class="form-select"><option value="tonight">● Happening Tonight</option><option value="fri">Friday Night</option><option value="sat">Saturday Night</option></select></div>
+              <div class="modal-body" style="gap:12px;">
+                <div>
+                  <label class="meta-label mono" style="margin-bottom:4px;">PASTE ANY LINK (INSTAGRAM POST/REEL, PARTIFUL, LUMA, RA, DICE, SUBSTACK)</label>
+                  <div style="display:flex;gap:6px;">
+                    <input id="d-link-input" class="form-input" placeholder="https://instagram.com/p/... or lu.ma/... or partiful.com/..." value="${esc(draft?.url || '')}" autocomplete="off" />
+                    <button id="d-scan-btn" type="button" class="r-btn r-btn-sun" style="flex-shrink:0;padding:7px 12px;" ${isScanning ? 'disabled' : ''}>${isScanning ? 'Scanning…' : 'Scan Link →'}</button>
+                  </div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;">
+                    <span class="mono" style="font-size:10px;color:var(--ink-muted);">Just paste a URL — we auto-pull the title, flyer, neighborhood, cover &amp; vibe.</span>
+                    <button id="d-toggle-caption" type="button" style="background:none;border:0;color:var(--accent-sun);font-family:var(--font-mono);font-size:10px;cursor:pointer;text-decoration:underline;flex-shrink:0;">${showCaptionBox ? 'Hide caption' : '+ Paste IG caption'}</button>
+                  </div>
+                </div>
+
+                ${showCaptionBox ? `
+                  <div>
+                    <label class="meta-label mono">OPTIONAL FLYER / IG CAPTION TEXT (HELPFUL FOR PRIVATE IG POSTS OR STORIES)</label>
+                    <textarea id="d-caption-input" class="form-input" rows="2" placeholder="Paste any flyer text, date, venue or neighborhood..."></textarea>
+                  </div>
+                ` : ''}
+
+                ${isScanning ? `
+                  <div style="padding:18px 12px;text-align:center;background:#131722;border:1px dashed var(--accent-sun);border-radius:2px;">
+                    <div class="mono" style="font-size:11.5px;color:var(--accent-sun);font-weight:700;">INGESTING &amp; EVALUATING LINK…</div>
+                    <div class="mono" style="font-size:10px;color:var(--ink-muted);margin-top:4px;">Checking page metadata, flyer artwork, LA neighborhood &amp; cover price</div>
+                  </div>
+                ` : ''}
+
+                ${draft && !isScanning ? `
+                  <div style="display:flex;flex-direction:column;gap:10px;">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                      <span class="mono" style="font-size:10px;color:#4ADE80;font-weight:700;">✓ ${esc(draft.fetchNote.toUpperCase())}</span>
+                      <button id="d-toggle-edit" type="button" class="r-btn r-btn-sm">${showEditFields ? 'Hide Quick Edit' : '✎ Quick Edit'}</button>
+                    </div>
+
+                    <div class="drop-preview-card">
+                      <img src="${esc(previewImg)}" onerror="this.onerror=null;this.src='${fallbackFlyer(draft.category)}'" alt="${esc(draft.title)}" class="drop-preview-img" />
+                      <div style="min-width:0;display:flex;flex-direction:column;gap:4px;">
+                        <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                          <span class="tag-pill" style="background:${cat.color};color:#08090C;">${cat.icon} ${cat.short}</span>
+                          <span class="tag-pill" style="background:#232836;color:#E2E8F0;border:1px solid #475060;">${esc(draft.platform.name)}</span>
+                          <span class="tag-pill" style="background:rgba(244,196,48,0.18);color:#FDE68A;border:1px solid rgba(244,196,48,0.5);">${esc(draft.priceLabel)}</span>
+                        </div>
+                        <div style="font-size:15px;font-weight:800;color:#FFF;line-height:1.2;">${esc(draft.title)}</div>
+                        <div class="mono" style="font-size:10.5px;color:var(--ink-secondary);">${esc(draft.venueName)} · ${esc(loc.name)} · ${draft.whenKey === 'tonight' ? '● Tonight' : draft.whenKey === 'tomorrow' ? 'Tomorrow' : draft.whenKey === 'mon_wed' ? 'Mon–Wed' : 'Next Weekend'}</div>
+                        <div style="font-size:11.5px;color:var(--ink-muted);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${esc(draft.summary)}</div>
+                      </div>
+                    </div>
+
+                    ${showEditFields ? `
+                      <div style="display:flex;flex-direction:column;gap:8px;padding:10px;background:#0E1118;border:1px solid var(--border-strong);border-radius:2px;">
+                        <div><label class="meta-label mono">TITLE</label><input id="d-edit-title" class="form-input" value="${esc(draft.title)}" /></div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                          <div><label class="meta-label mono">VENUE / SPOT</label><input id="d-edit-venue" class="form-input" value="${esc(draft.venueName)}" /></div>
+                          <div><label class="meta-label mono">NEIGHBORHOOD</label><select id="d-edit-loc" class="form-select">${LA_DROP_LOCATIONS.map((a,i)=>`<option value="${i}" ${i===draft.locIndex?'selected':''}>${a.name}</option>`).join('')}</select></div>
+                        </div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+                          <div><label class="meta-label mono">TYPE</label><select id="d-edit-cat" class="form-select">${Object.entries(CATEGORIES).map(([id,m])=>`<option value="${id}" ${id===draft.category?'selected':''}>${m.icon} ${m.short}</option>`).join('')}</select></div>
+                          <div><label class="meta-label mono">WHEN</label><select id="d-edit-when" class="form-select"><option value="tonight" ${draft.whenKey==='tonight'?'selected':''}>Tonight</option><option value="tomorrow" ${draft.whenKey==='tomorrow'?'selected':''}>Tomorrow</option><option value="mon_wed" ${draft.whenKey==='mon_wed'?'selected':''}>Mon–Wed</option><option value="next_wknd" ${draft.whenKey==='next_wknd'?'selected':''}>Next Wknd</option></select></div>
+                          <div><label class="meta-label mono">COVER</label><input id="d-edit-price" class="form-input" value="${esc(draft.priceLabel)}" /></div>
+                        </div>
+                      </div>
+                    ` : ''}
+
+                    <div style="display:flex;justify-content:flex-end;gap:8px;">
+                      <button id="d-pin-btn" type="button" class="r-btn r-btn-red" style="padding:8px 14px;">✓ Pin to LA Map →</button>
+                    </div>
+                  </div>
+                ` : ''}
               </div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-                <div><label class="meta-label mono">PARENT LINK</label><input id="d-url" class="form-input" value="https://partiful.com/" /></div>
-                <div><label class="meta-label mono">INSTAGRAM HANDLE (OPTIONAL)</label><input id="d-ig" class="form-input" placeholder="@promoter" /></div>
-              </div>
-              <div style="display:flex;justify-content:flex-end;"><button type="submit" class="r-btn r-btn-red">Pin Event to Grayscale Google Map →</button></div>
-            </form>
-          </div>`;
-        modal.onclick = closeModal;
-        document.getElementById('drop-box').onclick = e => e.stopPropagation();
-        document.getElementById('d-close').onclick = closeModal;
-        document.getElementById('drop-form').onsubmit = e => {
-          e.preventDefault();
-          const area = subAreas[Number(document.getElementById('d-area').value)];
-          const cat = document.getElementById('d-cat').value;
-          const when = document.getElementById('d-when').value;
-          const startDate = when === 'tonight' ? new Date(Date.now() + 3600000) : dateOffset(when === 'sat' ? 5 : 4, 21, 0);
-          const url = document.getElementById('d-url').value.trim() || 'https://partiful.com/';
-          const igHandle = document.getElementById('d-ig').value.trim();
-          const sources = [{ name: url.includes('ra.co') ? 'Resident Advisor' : url.includes('lu.ma') ? 'Luma' : 'Partiful', url, kind: 'primary' }];
-          let instagramPost = null;
-          if (igHandle) {
-            const clean = igHandle.startsWith('@') ? igHandle : '@' + igHandle;
-            instagramPost = { handle: clean, url: `https://www.instagram.com/${clean.slice(1)}/`, label: `${clean} (IG)` };
-            sources.push({ name: instagramPost.label, handle: clean, url: instagramPost.url, kind: 'instagram' });
+            </div>`;
+
+          modal.onclick = closeModal;
+          document.getElementById('drop-box').onclick = e => e.stopPropagation();
+          document.getElementById('d-close').onclick = closeModal;
+
+          const linkInput = document.getElementById('d-link-input');
+          const runScan = async () => {
+            const raw = linkInput.value.trim();
+            const cap = document.getElementById('d-caption-input')?.value.trim() || '';
+            if (!raw && !cap) {
+              showToast('Paste an Instagram, Partiful, Luma, or event link first!');
+              linkInput.focus();
+              return;
+            }
+            isScanning = true;
+            renderDropModal();
+            draft = await ingestDroppedLink(raw, cap);
+            isScanning = false;
+            renderDropModal();
+          };
+
+          document.getElementById('d-scan-btn').onclick = runScan;
+          linkInput.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); runScan(); } };
+          linkInput.onpaste = () => {
+            setTimeout(() => {
+              const v = linkInput.value.trim();
+              if (/^https?:\/\/\S+\.\S+/i.test(v)) runScan();
+            }, 60);
+          };
+          document.getElementById('d-toggle-caption').onclick = () => {
+            showCaptionBox = !showCaptionBox;
+            renderDropModal();
+          };
+
+          const editBtn = document.getElementById('d-toggle-edit');
+          if (editBtn) {
+            editBtn.onclick = () => {
+              showEditFields = !showEditFields;
+              renderDropModal();
+            };
           }
-          const ev = normalizeEvent({
-            id: `ev-u-${Date.now()}`, slug: `drop-${Date.now()}`,
-            title: document.getElementById('d-title').value.trim(),
-            summary: `Friend-dropped ${area.name} listing at ${document.getElementById('d-venue').value.trim()}.`,
-            curatedNote: 'Dropped live onto Sup Tonight LA.',
-            category: cat, venueName: document.getElementById('d-venue').value.trim(),
-            address: `${area.name}, Los Angeles`, neighborhood: area.hood, subNeighborhood: area.name,
-            lat: area.lat, lng: area.lng, startIso: startDate.toISOString(), priceLabel: 'Free w/ RSVP',
-            ageOrFormat: 'Friend Drop', source: sources[0].name, parentUrl: url, sources, instagramPost,
-            flyerUrl: fallbackFlyer(cat), tags: ['Friend Drop', area.name],
-            hype: { score: 92, tier: 'critical', rsvpCount: 165, velocityLabel: '+34/hr', sourceMentions: sources.length, capacityPct: 86, sparkline: [32,45,58,70,80,87,92] },
-          });
-          events.unshift(ev);
-          state.dayFilter = 'live_weekend'; state.neighborhood = 'all'; state.category = 'all'; state.sourceFilter = 'all'; state.minHype = 0;
-          closeModal(); renderEditorialTicker(); renderAll(); selectEvent(ev.id, true);
-          showToast(`Pinned "${ev.title}" onto Google Maps!`);
-        };
+
+          if (showEditFields && draft) {
+            const syncEdits = () => {
+              draft.title = document.getElementById('d-edit-title').value.trim() || draft.title;
+              draft.venueName = document.getElementById('d-edit-venue').value.trim() || draft.venueName;
+              draft.locIndex = Number(document.getElementById('d-edit-loc').value) || 0;
+              draft.category = document.getElementById('d-edit-cat').value;
+              draft.whenKey = document.getElementById('d-edit-when').value;
+              draft.priceLabel = document.getElementById('d-edit-price').value.trim() || 'Check Link';
+            };
+            ['d-edit-title', 'd-edit-venue', 'd-edit-loc', 'd-edit-cat', 'd-edit-when', 'd-edit-price'].forEach(id => {
+              const el = document.getElementById(id);
+              if (el) el.onchange = () => { syncEdits(); renderDropModal(); };
+            });
+          }
+
+          const pinBtn = document.getElementById('d-pin-btn');
+          if (pinBtn && draft) {
+            pinBtn.onclick = () => {
+              if (showEditFields) {
+                draft.title = document.getElementById('d-edit-title')?.value.trim() || draft.title;
+                draft.venueName = document.getElementById('d-edit-venue')?.value.trim() || draft.venueName;
+                draft.locIndex = Number(document.getElementById('d-edit-loc')?.value ?? draft.locIndex);
+                draft.category = document.getElementById('d-edit-cat')?.value || draft.category;
+                draft.whenKey = document.getElementById('d-edit-when')?.value || draft.whenKey;
+                draft.priceLabel = document.getElementById('d-edit-price')?.value.trim() || draft.priceLabel;
+              }
+              const area = LA_DROP_LOCATIONS[draft.locIndex] || LA_DROP_LOCATIONS[0];
+              const sources = [{ name: draft.platform.name, url: draft.url, kind: draft.platform.kind }];
+              let instagramPost = null;
+              if (draft.platform.name === 'Instagram') {
+                instagramPost = { handle: draft.igHandle || '@instagram', url: draft.url, label: draft.igHandle ? `${draft.igHandle} (IG Post)` : 'Instagram Post' };
+              }
+              const jitterLat = (Math.random() - 0.5) * 0.008;
+              const jitterLng = (Math.random() - 0.5) * 0.008;
+              const rawEv = {
+                id: `ev-drop-${Date.now()}`,
+                slug: `drop-${Date.now()}`,
+                title: draft.title,
+                summary: draft.summary,
+                curatedNote: `Auto-ingested from ${draft.platform.name} via Sup Tonight LA Drop.`,
+                category: draft.category,
+                venueName: draft.venueName,
+                address: `${area.name}, Los Angeles`,
+                neighborhood: area.hood,
+                subNeighborhood: area.name,
+                lat: Number((area.lat + jitterLat).toFixed(5)),
+                lng: Number((area.lng + jitterLng).toFixed(5)),
+                startIso: whenKeyToStartIso(draft.whenKey),
+                priceLabel: draft.priceLabel,
+                ageOrFormat: 'Friend Drop',
+                source: draft.platform.name,
+                parentUrl: draft.url,
+                sources,
+                instagramPost,
+                flyerUrl: draft.flyerUrl || '',
+                tags: ['Friend Drop', draft.platform.name, area.name],
+                hype: { score: 91, tier: 'critical', rsvpCount: 140, velocityLabel: 'NEW DROP', sourceMentions: sources.length, capacityPct: 82, sparkline: [36, 48, 60, 72, 81, 87, 91] },
+              };
+              const ev = normalizeEvent(rawEv);
+              events.unshift(ev);
+              saveUserDropLocal(rawEv);
+              publishUserDropShared(rawEv);
+              state.dayFilter = draft.whenKey === 'mon_wed' ? 'mon_wed' : draft.whenKey === 'next_wknd' ? 'next_wknd' : 'live_weekend';
+              state.neighborhood = 'all'; state.category = 'all'; state.sourceFilter = 'all'; state.minHype = 0;
+              closeModal();
+              renderEditorialTicker();
+              renderAll();
+              selectEvent(ev.id, true);
+              showToast(`Ingested & pinned "${ev.title}" to the LA map!`);
+            };
+          }
+
+          if (!draft && !isScanning) linkInput.focus();
+        }
+
+        renderDropModal();
       }
 
       // =======================================================================
@@ -2706,9 +3230,9 @@
               <div style="display:flex;align-items:center;gap:12px;">
                 <span class="brand-badge" style="width:40px;height:40px;font-size:15px;flex-shrink:0;">LA</span>
                 <div>
-                  <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+                  <div style="display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;">
                     <h2 style="font-size:19px;font-weight:800;color:#FFF;line-height:1.1;">Sup Tonight LA</h2>
-                    <span class="preview-pill">PREVIEW</span>
+                    <span class="preview-pill">Preview</span>
                   </div>
                   <div class="mono" style="font-size:10.5px;color:var(--ink-secondary);margin-top:3px;">Built by Eric Zaworski · Los Angeles, CA</div>
                 </div>
@@ -2717,7 +3241,7 @@
               <div style="display:flex;flex-direction:column;gap:10px;font-size:13.5px;line-height:1.58;color:#DDE2EC;">
                 <p>Hey — I’m <strong style="color:#FFF;">Eric</strong>. I built <strong style="color:#FFF;">Sup Tonight LA</strong> as a personal radar for myself and my Los Angeles friends because figuring out what’s actually good in LA is way harder than it should be.</p>
                 <p>The best parties, warehouse shows, 35mm screenings, art gallery openings, pop-up markets, and founder hangs are scattered across dozens of Resident Advisor pages, Partiful invites, Luma calendars, Substacks, and Instagram flyers. I wanted one fast, live map you can check on a Monday afternoon or a Saturday night—see what’s happening in each neighborhood, find a great bar or dinner spot nearby, and text a plan to the group chat.</p>
-                <p style="font-size:12.5px;color:var(--ink-secondary);">This is an early <strong style="color:var(--accent-sun);">Preview</strong> that auto-refreshes twice daily from 10 live LA feeds. Have a venue, Substack, or party that should be on the map? Hit me up on Twitter/X!</p>
+                <p style="font-size:12.5px;color:var(--ink-secondary);">This is an early Preview that auto-refreshes twice daily from 10 live LA feeds. Have a venue, Substack, or party that should be on the map? Hit me up on Twitter/X!</p>
               </div>
 
               <div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:4px;border-top:1px solid var(--border-strong);">
@@ -2729,6 +3253,324 @@
         modal.onclick = closeModal;
         document.getElementById('about-box').onclick = e => e.stopPropagation();
         document.getElementById('about-close').onclick = closeModal;
+      }
+
+      // =======================================================================
+      // BASIC LIVE LA CHATROOM (USERNAME / PASSWORD + REAL-TIME RELAY)
+      // =======================================================================
+      const CHAT_TOPIC = 'sup-tonight-la-room-v1-a8f3c';
+      const CHAT_ACCOUNTS_KEY = 'suptonight-chat-accounts-v1';
+      const CHAT_SESSION_KEY = 'suptonight-chat-session-v1';
+      const CHAT_MSGS_KEY = 'suptonight-chat-msgs-v1';
+      const CHAT_COLORS = ['#86EFAC', '#93C5FD', '#FDE68A', '#F9A8D4', '#C4B5FD', '#FDBA74', '#67E8F9'];
+
+      let chatSession = null;
+      let chatMessages = [];
+      let chatEventSource = null;
+      let chatAuthError = '';
+
+      try {
+        const s = JSON.parse(localStorage.getItem(CHAT_SESSION_KEY) || 'null');
+        if (s && s.username) chatSession = s;
+        const m = JSON.parse(localStorage.getItem(CHAT_MSGS_KEY) || '[]');
+        if (Array.isArray(m)) chatMessages = m.slice(-80);
+      } catch {}
+
+      function pickUserColor(name) {
+        let h = 0;
+        for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
+        return CHAT_COLORS[h % CHAT_COLORS.length];
+      }
+
+      async function hashCreds(username, password) {
+        const raw = `${username.trim().toLowerCase()}::${password}`;
+        try {
+          if (window.crypto?.subtle) {
+            const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw));
+            return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+          }
+        } catch {}
+        let h = 5381;
+        for (let i = 0; i < raw.length; i++) h = ((h << 5) + h + raw.charCodeAt(i)) >>> 0;
+        return 'fb-' + h.toString(16);
+      }
+
+      function saveChatMessagesLocal() {
+        try { localStorage.setItem(CHAT_MSGS_KEY, JSON.stringify(chatMessages.slice(-80))); } catch {}
+      }
+
+      function appendChatMessage(msg) {
+        if (!msg || !msg.id || !msg.text) return false;
+        if (chatMessages.some(m => m.id === msg.id)) return false;
+        chatMessages.push(msg);
+        chatMessages.sort((a, b) => (a.ts || 0) - (b.ts || 0));
+        if (chatMessages.length > 80) chatMessages = chatMessages.slice(-80);
+        saveChatMessagesLocal();
+        return true;
+      }
+
+      async function fetchChatHistory() {
+        try {
+          const res = await fetch(`https://ntfy.sh/${CHAT_TOPIC}/json?poll=1&since=24h`);
+          if (!res.ok) return;
+          const txt = await res.text();
+          let changed = false;
+          txt.trim().split('\n').forEach(line => {
+            if (!line) return;
+            try {
+              const wrap = JSON.parse(line);
+              if (wrap.event === 'message' && wrap.message) {
+                const payload = JSON.parse(wrap.message);
+                if (appendChatMessage(payload)) changed = true;
+              }
+            } catch {}
+          });
+          if (changed && state.chatOpen) renderChatMessagesList();
+        } catch {}
+      }
+
+      function connectChatStream() {
+        if (chatEventSource) return;
+        try {
+          chatEventSource = new EventSource(`https://ntfy.sh/${CHAT_TOPIC}/sse`);
+          chatEventSource.onmessage = (evt) => {
+            try {
+              const wrap = JSON.parse(evt.data);
+              if (wrap.event === 'message' && wrap.message) {
+                const payload = JSON.parse(wrap.message);
+                if (appendChatMessage(payload) && state.chatOpen) renderChatMessagesList();
+              }
+            } catch {}
+          };
+          chatEventSource.onerror = () => {
+            try { chatEventSource?.close(); } catch {}
+            chatEventSource = null;
+          };
+        } catch {}
+      }
+
+      function disconnectChatStream() {
+        if (chatEventSource) {
+          try { chatEventSource.close(); } catch {}
+          chatEventSource = null;
+        }
+      }
+
+      function fmtChatTime(ts) {
+        try {
+          return new Date(ts).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+        } catch { return ''; }
+      }
+
+      function renderChatMessagesList() {
+        const listEl = document.getElementById('chat-messages-list');
+        if (!listEl) return;
+        if (!chatMessages.length) {
+          listEl.innerHTML = `<div class="chat-sys">Welcome to Sup Tonight LA Chat.<br/>Say hey, ask who's going out tonight, or share a spot.</div>`;
+          return;
+        }
+        listEl.innerHTML = chatMessages.map(m => {
+          const mine = chatSession && m.user.toLowerCase() === chatSession.username.toLowerCase();
+          return `<div class="chat-msg ${mine ? 'is-mine' : ''}">
+            <div class="chat-msg-head">
+              <strong style="color:${esc(m.color || '#86EFAC')};">@${esc(m.user)}</strong>
+              <span style="color:var(--ink-muted);">${esc(fmtChatTime(m.ts))}</span>
+            </div>
+            <div class="chat-msg-text">${esc(m.text)}</div>
+          </div>`;
+        }).join('');
+        listEl.scrollTop = listEl.scrollHeight;
+      }
+
+      function renderChatPanel() {
+        const panel = document.getElementById('chat-panel');
+        if (!panel) return;
+        panel.classList.toggle('hidden', !state.chatOpen);
+        document.getElementById('btn-chat-now')?.classList.toggle('r-btn-active', state.chatOpen);
+        document.getElementById('btn-chat-mobile')?.classList.toggle('r-btn-active', state.chatOpen);
+        if (!state.chatOpen) return;
+
+        if (!chatSession) {
+          panel.innerHTML = `
+            <div class="chat-header">
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span class="chat-live-dot"></span>
+                <span class="mono" style="font-size:11px;font-weight:700;color:#86EFAC;">LA CHAT NOW</span>
+              </div>
+              <button id="chat-close-btn" type="button" class="window-close" aria-label="Close chat">✕</button>
+            </div>
+            <form id="chat-auth-form" class="chat-auth-wrap">
+              <div>
+                <div style="font-size:15px;font-weight:800;color:#FFF;">Join Sup Tonight LA Chat</div>
+                <div class="mono" style="font-size:10px;color:var(--ink-secondary);margin-top:3px;">Pick a quick username + password to sign in or create your handle.</div>
+              </div>
+              <div>
+                <label class="meta-label mono">USERNAME</label>
+                <input id="chat-user-input" class="form-input" placeholder="e.g. eric" maxlength="20" autocomplete="username" required />
+              </div>
+              <div>
+                <label class="meta-label mono">PASSWORD</label>
+                <input id="chat-pass-input" type="password" class="form-input" placeholder="4+ characters" maxlength="40" autocomplete="current-password" required />
+              </div>
+              ${chatAuthError ? `<div class="mono" style="font-size:10.5px;color:#FF6B6B;">${esc(chatAuthError)}</div>` : ''}
+              <button type="submit" class="r-btn r-btn-chat" style="padding:9px 12px;width:100%;">Sign In / Enter Chat →</button>
+            </form>`;
+
+          document.getElementById('chat-close-btn').onclick = () => toggleChatPanel(false);
+          const uInput = document.getElementById('chat-user-input');
+          uInput.focus();
+          document.getElementById('chat-auth-form').onsubmit = async (e) => {
+            e.preventDefault();
+            const rawUser = document.getElementById('chat-user-input').value.trim().replace(/^@+/, '').replace(/[^a-zA-Z0-9._-]/g, '');
+            const pass = document.getElementById('chat-pass-input').value;
+            if (rawUser.length < 2) { chatAuthError = 'Username must be at least 2 letters/numbers.'; renderChatPanel(); return; }
+            if (pass.length < 4) { chatAuthError = 'Password must be at least 4 characters.'; renderChatPanel(); return; }
+
+            let accounts = {};
+            try { accounts = JSON.parse(localStorage.getItem(CHAT_ACCOUNTS_KEY) || '{}') || {}; } catch {}
+            const key = rawUser.toLowerCase();
+            const hash = await hashCreds(rawUser, pass);
+
+            if (accounts[key] && accounts[key].hash !== hash) {
+              chatAuthError = `Wrong password for @${accounts[key].username}. Try again or pick a new handle.`;
+              renderChatPanel();
+              return;
+            }
+            accounts[key] = { username: rawUser, hash };
+            try { localStorage.setItem(CHAT_ACCOUNTS_KEY, JSON.stringify(accounts)); } catch {}
+            chatSession = { username: rawUser, color: pickUserColor(rawUser) };
+            try { localStorage.setItem(CHAT_SESSION_KEY, JSON.stringify(chatSession)); } catch {}
+            chatAuthError = '';
+            showToast(`Signed into LA Chat as @${rawUser}`);
+            renderChatPanel();
+            fetchChatHistory();
+            connectChatStream();
+          };
+          return;
+        }
+
+        panel.innerHTML = `
+          <div class="chat-header">
+            <div style="display:flex;align-items:center;gap:6px;min-width:0;">
+              <span class="chat-live-dot"></span>
+              <span class="mono" style="font-size:11px;font-weight:700;color:#86EFAC;white-space:nowrap;">LA CHAT</span>
+              <span class="mono" style="font-size:10px;color:var(--ink-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">@${esc(chatSession.username)}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
+              <button id="chat-signout-btn" type="button" class="r-btn r-btn-sm" style="padding:2px 6px;font-size:9.5px;">Sign Out</button>
+              <button id="chat-close-btn" type="button" class="window-close" aria-label="Close chat">✕</button>
+            </div>
+          </div>
+          <div id="chat-messages-list" class="chat-body"></div>
+          <form id="chat-send-form" class="chat-composer">
+            <input id="chat-msg-input" class="form-input" placeholder="Message LA chat..." maxlength="320" autocomplete="off" />
+            <button type="submit" class="r-btn r-btn-chat" style="flex-shrink:0;padding:6px 11px;">Send</button>
+          </form>`;
+
+        renderChatMessagesList();
+        document.getElementById('chat-close-btn').onclick = () => toggleChatPanel(false);
+        document.getElementById('chat-signout-btn').onclick = () => {
+          chatSession = null;
+          chatAuthError = '';
+          try { localStorage.removeItem(CHAT_SESSION_KEY); } catch {}
+          disconnectChatStream();
+          renderChatPanel();
+          showToast('Signed out of LA Chat');
+        };
+        const msgInput = document.getElementById('chat-msg-input');
+        msgInput.focus();
+        document.getElementById('chat-send-form').onsubmit = (e) => {
+          e.preventDefault();
+          const text = msgInput.value.trim();
+          if (!text || !chatSession) return;
+          const payload = {
+            id: `m-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+            user: chatSession.username,
+            color: chatSession.color || pickUserColor(chatSession.username),
+            text: text.slice(0, 320),
+            ts: Date.now(),
+          };
+          msgInput.value = '';
+          appendChatMessage(payload);
+          renderChatMessagesList();
+          fetch(`https://ntfy.sh/${CHAT_TOPIC}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain' },
+            body: JSON.stringify(payload),
+          }).catch(() => {});
+        };
+      }
+
+      function toggleChatPanel(forceState) {
+        state.chatOpen = typeof forceState === 'boolean' ? forceState : !state.chatOpen;
+        if (state.chatOpen && window.innerWidth <= 768 && state.panelOpen) {
+          state.panelOpen = false;
+          syncPanel();
+        }
+        renderChatPanel();
+        if (state.chatOpen && chatSession) {
+          fetchChatHistory();
+          connectChatStream();
+        } else if (!state.chatOpen) {
+          disconnectChatStream();
+        }
+      }
+
+      // =======================================================================
+      // UNOBTRUSIVE HOLIDAY SNOWFALL OVERLAY ON THE GOOGLE MAP
+      // =======================================================================
+      function initHolidaySnow() {
+        const canvas = document.getElementById('holiday-snow');
+        if (!canvas) return;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        let w = 0, h = 0, flakes = [];
+        function resize() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          w = window.innerWidth;
+          h = window.innerHeight;
+          canvas.width = Math.floor(w * dpr);
+          canvas.height = Math.floor(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          const targetCount = w <= 768 ? 22 : 38;
+          while (flakes.length < targetCount) {
+            flakes.push({
+              x: Math.random() * w,
+              y: Math.random() * h,
+              r: 0.9 + Math.random() * 1.6,
+              vy: 0.28 + Math.random() * 0.52,
+              drift: (Math.random() - 0.5) * 0.25,
+              phase: Math.random() * Math.PI * 2,
+              alpha: 0.14 + Math.random() * 0.24,
+            });
+          }
+          if (flakes.length > targetCount) flakes.length = targetCount;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        function tick() {
+          if (!document.hidden) {
+            ctx.clearRect(0, 0, w, h);
+            for (let i = 0; i < flakes.length; i++) {
+              const f = flakes[i];
+              f.phase += 0.012;
+              f.y += f.vy;
+              f.x += f.drift + Math.sin(f.phase) * 0.22;
+              if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
+              if (f.x > w + 6) f.x = -6;
+              if (f.x < -6) f.x = w + 6;
+              ctx.beginPath();
+              ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+              ctx.fillStyle = `rgba(236, 244, 255, ${f.alpha.toFixed(2)})`;
+              ctx.fill();
+            }
+          }
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
       }
 
       // Panel & Filter toggles for 100% unobstructed full-screen map
@@ -2756,6 +3598,8 @@
         map.flyTo([34.062, -118.305], 12, { duration: 0.55 });
         renderAll();
       };
+      document.getElementById('btn-chat-now').onclick = () => toggleChatPanel();
+      document.getElementById('btn-chat-mobile').onclick = () => toggleChatPanel();
       document.getElementById('btn-about').onclick = openAboutModal;
       document.getElementById('btn-about-mobile').onclick = openAboutModal;
       document.getElementById('btn-sources').onclick = openSourcesModal;
@@ -2764,9 +3608,9 @@
       document.getElementById('btn-open-plan').onclick = () => openPlanModal({ title: 'My LA Moves', creatorName: 'You', note: 'Curated from Sup Tonight LA', eventSlugs: [...state.plannedSlugs], rsvps: [] });
 
       // =======================================================================
-      // BOOTSTRAP: LOAD LIVE 10-SOURCE LA FEED + FADE SPLASH AFTER 0.5s & LOAD
+      // BOOTSTRAP: LOAD LIVE 10-SOURCE LA FEED + CINEMATIC >= 1s SPLASH FADE
       // =======================================================================
-      const splashMinDelay = new Promise(resolve => setTimeout(resolve, 550));
+      const splashMinDelay = new Promise(resolve => setTimeout(resolve, 1150));
       const pageLoaded = document.readyState === 'complete'
         ? Promise.resolve()
         : new Promise(resolve => window.addEventListener('load', resolve, { once: true }));
@@ -2775,20 +3619,26 @@
         const el = document.getElementById('splash-screen');
         if (!el || el.classList.contains('fade-out')) return;
         el.classList.add('fade-out');
-        setTimeout(() => { el.style.display = 'none'; }, 500);
+        setTimeout(() => { el.style.display = 'none'; }, 1450);
       }
       // Safety fallback so splash always dismisses even on slow networks
-      setTimeout(dismissSplash, 2600);
+      setTimeout(dismissSplash, 3800);
 
       async function boot() {
+        initHolidaySnow();
         fetchLiveWeather();
         try {
-          const res = await fetch(`./data/live-events.json?v=${Math.floor(Date.now() / 60000)}`);
+          const [res, dropped] = await Promise.all([
+            fetch(`./data/live-events.json?v=${Math.floor(Date.now() / 60000)}`),
+            loadPersistedDrops(),
+          ]);
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const data = await res.json();
           feedMeta = data;
           if (data.weather) renderWeather(data.weather);
-          events = (Array.isArray(data.events) ? data.events : []).map(normalizeEvent);
+          const live = (Array.isArray(data.events) ? data.events : []).map(normalizeEvent);
+          const seenIds = new Set(live.map(e => e.id));
+          events = [...dropped.filter(d => !seenIds.has(d.id)), ...live];
         } catch (err) {
           console.error('[Sup Tonight LA] Load error:', err);
           showToast('Error loading live LA events feed');
