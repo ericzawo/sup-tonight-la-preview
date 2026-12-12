@@ -118,14 +118,28 @@
     .la-pin.is-tonight .pin-title { color: #08090C; max-width: 98px; font-weight: 700; }
     .la-pin.is-future .pin-title { color: #ECEAE4; }
 
-    /* TONIGHT marker: compact glowing beacon with tight sonar pulse */
+    /* REGULAR TONIGHT marker: crisp solid accent pill without pulsing ring */
+    .la-pin.is-tonight-calm {
+      background: rgba(18, 22, 30, 0.94);
+      color: #FFFFFF;
+      border: 1.5px solid var(--cat-color);
+      box-shadow: 0 1px 8px rgba(0, 0, 0, 0.78);
+      padding: 2px 5px 2px 4px;
+      z-index: 420;
+    }
+    .la-pin.is-tonight-calm .pin-title { color: #FFFFFF; font-weight: 700; }
+    .la-pin.is-tonight-calm .pin-tonight-static {
+      width: 5px; height: 5px; border-radius: 99px; background: var(--cat-color); flex-shrink: 0;
+    }
+
+    /* BIG BIG TONIGHT EVENT marker: glowing beacon with sonar pulse */
     .la-pin.is-tonight {
       background: var(--cat-color);
       color: #08090C;
       border: 1.5px solid #FFFFFF;
-      box-shadow: 0 0 12px var(--cat-color), 0 2px 8px rgba(0, 0, 0, 0.85);
-      padding: 2px 6px 2px 4px;
-      z-index: 600;
+      box-shadow: 0 0 14px var(--cat-color), 0 2px 8px rgba(0, 0, 0, 0.85);
+      padding: 2.5px 6.5px 2.5px 4.5px;
+      z-index: 650;
     }
     .la-pin.is-tonight .pin-tonight-dot {
       width: 5px; height: 5px; border-radius: 99px; background: #08090C;
@@ -133,9 +147,9 @@
     }
     .pin-pulse-ring, .pin-pulse-ring-2 {
       position: absolute; left: 50%; top: 50%;
-      width: 22px; height: 22px; border-radius: 999px;
+      width: 24px; height: 24px; border-radius: 999px;
       border: 1.5px solid var(--cat-color);
-      background: color-mix(in srgb, var(--cat-color) 24%, transparent);
+      background: color-mix(in srgb, var(--cat-color) 26%, transparent);
       transform: translate(-50%, -50%);
       pointer-events: none; z-index: -1;
       animation: tonightSonar 1.8s cubic-bezier(0.18, 0.72, 0.35, 1) infinite;
@@ -143,7 +157,7 @@
     .pin-pulse-ring-2 { animation-delay: 0.9s; }
     @keyframes tonightSonar {
       0% { transform: translate(-50%, -50%) scale(0.75); opacity: 0.9; }
-      100% { transform: translate(-50%, -50%) scale(2.2); opacity: 0; }
+      100% { transform: translate(-50%, -50%) scale(2.3); opacity: 0; }
     }
     @keyframes blinkDot {
       0%, 100% { opacity: 1; }
@@ -245,8 +259,54 @@
       border: 1.5px solid #FFF; box-shadow: 2px 2px 0 #000;
       font-family: var(--font-mono); font-size: 12px; font-weight: 800;
     }
+    /* =========================================================================
+       CENTERED SPLASH PAGE (HOLDS ~0.5s + FADES ONCE LOADED)
+       ========================================================================= */
+    .splash-screen {
+      position: fixed; inset: 0; z-index: 3000;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+      background: radial-gradient(circle at 50% 45%, #151923 0%, #090A0D 72%);
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    .splash-screen.fade-out {
+      opacity: 0; visibility: hidden; pointer-events: none;
+    }
+    .splash-lockup {
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      text-align: center; padding: 0 20px;
+    }
+    .splash-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 44px; height: 44px;
+      background: var(--accent-red); color: #FFF;
+      border: 2px solid #FFF; box-shadow: 3px 3px 0 #000;
+      font-family: var(--font-mono); font-size: 16px; font-weight: 800;
+    }
+    .splash-title {
+      font-size: clamp(24px, 5vw, 34px); font-weight: 800; letter-spacing: -0.02em;
+      text-transform: uppercase; color: #F2EFE9; line-height: 1.05;
+      display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center;
+    }
+    .splash-sub {
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.14em;
+      color: var(--ink-muted); text-transform: uppercase;
+    }
+
+    .brand-title-row {
+      display: inline-flex; align-items: center; gap: 6px;
+    }
     .brand-title {
       font-size: 16.5px; font-weight: 700; letter-spacing: -0.02em; text-transform: uppercase; line-height: 1;
+    }
+    .preview-pill {
+      display: inline-flex; align-items: center;
+      padding: 2px 5px;
+      background: rgba(244, 196, 48, 0.16);
+      color: var(--accent-sun);
+      border: 1px solid rgba(244, 196, 48, 0.72);
+      border-radius: 2px;
+      font-family: var(--font-mono); font-size: 9px; font-weight: 800; letter-spacing: 0.08em;
+      text-transform: uppercase; line-height: 1; flex-shrink: 0;
     }
     .brand-sub {
       display: block; margin-top: 2px;
@@ -291,6 +351,16 @@
     .r-btn-cat { border-left-width: 3px; }
     .r-btn-cat.active {
       background: var(--cat-bg); color: #08090C; border-color: #FFFFFF; font-weight: 700;
+    }
+    .hamburger-btn {
+      padding: 4px 8px; gap: 5px;
+    }
+    .hamburger-lines {
+      display: inline-flex; flex-direction: column; justify-content: space-between;
+      width: 13px; height: 10px; flex-shrink: 0;
+    }
+    .hamburger-lines span {
+      display: block; width: 100%; height: 1.8px; border-radius: 1px; background: currentColor;
     }
 
     /* =========================================================================
@@ -337,7 +407,7 @@
     .t-hood { color: var(--ink-muted); font-size: 10px; }
 
     /* =========================================================================
-       COMPACT FLOATING FILTER DECK (EVENT TYPES, WHEN, AREA)
+       COMPACT FLOATING FILTER DECK (EVENT TYPES, WHEN, AREA) — VERDANA BOXES
        ========================================================================= */
     .filter-bar {
       display: flex; flex-direction: column; gap: 5px;
@@ -345,6 +415,7 @@
       background: rgba(12, 14, 19, 0.84);
       backdrop-filter: blur(10px);
       border-bottom: 1.5px solid var(--border-strong);
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
     }
     .filter-bar.collapsed { display: none; }
     .filter-row {
@@ -353,8 +424,19 @@
     }
     .filter-row::-webkit-scrollbar { display: none; }
     .filter-label {
-      font-family: var(--font-mono); font-size: 9.5px; font-weight: 700;
-      color: var(--ink-muted); letter-spacing: 0.06em; flex-shrink: 0;
+      font-family: Verdana, Geneva, Tahoma, sans-serif; font-size: 9.5px; font-weight: 700;
+      color: var(--ink-muted); letter-spacing: 0.04em; flex-shrink: 0;
+    }
+    #cat-strip .r-btn,
+    #day-strip .r-btn,
+    .mfilter-grid-dates .mfilter-pill,
+    .mfilter-grid-types .mfilter-pill,
+    .mfilter-sec-title {
+      font-family: Verdana, Geneva, Tahoma, sans-serif !important;
+    }
+    #cat-strip .r-btn,
+    #day-strip .r-btn {
+      font-size: 10.5px; letter-spacing: -0.01em;
     }
     .filter-sep { width: 1px; height: 16px; background: var(--border-strong); flex-shrink: 0; margin: 0 2px; }
 
@@ -739,12 +821,14 @@
       .filter-bar { display: none !important; }
       .map-legend { display: none !important; }
       .masthead { padding: 6px 8px; gap: 5px; }
-      .brand-group { gap: 6px; }
-      .brand-btn { gap: 6px; }
-      .brand-badge { width: 24px; height: 24px; font-size: 10.5px; flex-shrink: 0; }
-      .brand-title { font-size: 13px; white-space: nowrap; }
+      .brand-group { gap: 5px; }
+      .brand-btn { gap: 5px; }
+      .brand-badge { width: 22px; height: 22px; font-size: 10px; flex-shrink: 0; }
+      .brand-title-row { gap: 4px; }
+      .brand-title { font-size: 12.5px; white-space: nowrap; }
+      .preview-pill { font-size: 7px; padding: 1.5px 3.5px; letter-spacing: 0.05em; }
       .brand-sub { display: none !important; }
-      .weather-pill { font-size: 10px; padding: 3px 5px; gap: 3px; }
+      .weather-pill { font-size: 9.5px; padding: 2.5px 4.5px; gap: 3px; }
       #wx-cond { display: none !important; }
       .editorial-ticker { height: 24px; font-size: 10px; }
       .ticker-badge { padding: 0 7px; font-size: 9px; }
@@ -776,6 +860,18 @@
   </style>
 </head>
 <body>
+  <!-- CENTERED SPLASH PAGE (HOLDS ~0.5s & FADES SMOOTHLY ONCE LOADED) -->
+  <div id="splash-screen" class="splash-screen" aria-label="Loading Sup Tonight LA">
+    <div class="splash-lockup">
+      <span class="splash-badge">LA</span>
+      <div class="splash-title">
+        <span>Sup Tonight LA</span>
+        <span class="preview-pill" style="font-size:10px;padding:3px 7px;">PREVIEW</span>
+      </div>
+      <div class="splash-sub">LOS ANGELES LIVE EVENT RADAR</div>
+    </div>
+  </div>
+
   <!-- FULL-SCREEN GRAYSCALE REAL GOOGLE MAP -->
   <div id="map-canvas" aria-label="Full-screen grayscale Google Map of Los Angeles events"></div>
 
@@ -786,8 +882,11 @@
         <button id="brand-reset" type="button" class="brand-btn" title="Reset LA Radar view">
           <span class="brand-badge">LA</span>
           <span>
-            <span class="brand-title">Sup Tonight LA</span>
-            <span class="brand-sub hide-xs">LIVE LOS ANGELES OSINT EVENT RADAR · GRAYSCALE GOOGLE MAPS</span>
+            <span class="brand-title-row">
+              <span class="brand-title">Sup Tonight LA</span>
+              <span class="preview-pill">PREVIEW</span>
+            </span>
+            <span class="brand-sub hide-xs">LIVE LOS ANGELES EVENT RADAR · GRAYSCALE GOOGLE MAPS</span>
           </span>
         </button>
 
@@ -814,9 +913,14 @@
         </div>
         <button id="btn-toggle-spots" type="button" class="r-btn r-btn-sm hide-mobile" title="Show adjacent bars, late cafes & restaurants open in the evening">🍸 Evening Spots</button>
         <button id="btn-toggle-filters" type="button" class="r-btn r-btn-sm hide-mobile">Filters ▾</button>
-        <button id="btn-toggle-list" type="button" class="r-btn r-btn-sm r-btn-active"><span class="hide-mobile">Signals</span><span class="only-mobile">List</span> (<span id="hdr-count">0</span>)</button>
+        <button id="btn-about" type="button" class="r-btn r-btn-sm hide-mobile" title="About Sup Tonight LA & Eric Zaworski">About</button>
         <button id="btn-sample-plan" type="button" class="r-btn r-btn-sm hide-md">★ Plan</button>
         <button id="btn-drop-event" type="button" class="r-btn r-btn-red r-btn-sm hide-mobile">+ Drop</button>
+        <!-- THREE-LINE SIDEBAR TOGGLE BUTTON (HIDDEN BY DEFAULT, REVEALS/CLOSES SIGNALS SIDEBAR) -->
+        <button id="btn-toggle-list" type="button" class="r-btn r-btn-sm hamburger-btn" aria-label="Open events list sidebar" aria-expanded="false" title="Toggle LA Events Sidebar">
+          <span class="hamburger-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span id="hdr-count">0</span>
+        </button>
       </div>
     </div>
 
@@ -828,12 +932,12 @@
       </div>
       <div class="ticker-viewport">
         <div id="editorial-ticker-track" class="ticker-track">
-          <span class="ticker-item">SYNCING LIVE LOS ANGELES FEEDS (RA · 19HZ · LUMA · TIME OUT · VIDIOTS · CURATE LA)…</span>
+          <span class="ticker-item">SYNCING LIVE LOS ANGELES FEEDS (RA · 19HZ · LUMA · CAMBER · SUBSTACKS · VIDIOTS · CURATE LA)…</span>
         </div>
       </div>
     </div>
 
-    <!-- SPECIFIC EVENT TYPE + WHEN + AREA FILTER DECK -->
+    <!-- SPECIFIC EVENT TYPE + WHEN + AREA FILTER DECK (VERDANA FONT) -->
     <div id="filter-bar" class="filter-bar">
       <div class="filter-row">
         <span class="filter-label">TYPE:</span>
@@ -854,13 +958,13 @@
 
   <!-- TONIGHT vs FUTURE + EVENING SPOTS MAP LEGEND -->
   <div class="map-legend">
-    <span class="leg-tonight"><span class="leg-pulse"></span>PULSING = TONIGHT</span>
+    <span class="leg-tonight"><span class="leg-pulse"></span>PULSING = BIG EVENTS TONIGHT</span>
     <span style="color:var(--border-bright);">|</span>
     <span class="leg-future"><span class="leg-ring"></span>OUTLINED = UPCOMING</span>
     <span style="color:var(--border-bright);">|</span>
     <span style="color:#FDE68A;font-weight:700;">🍸/🍽️/☕ = EVENING BARS, CAFES &amp; DINNER</span>
     <span class="hide-md" style="color:var(--border-bright);">|</span>
-    <span id="legend-stats" class="hide-md">PICK A NEIGHBORHOOD TO ZOOM &amp; PLAN YOUR NIGHT</span>
+    <span id="legend-stats" class="hide-md">TAP ☰ TO BROWSE ALL LISTINGS</span>
   </div>
 
   <!-- CURSOR-ANCHORED HOVER PREVIEW CARD -->
@@ -869,8 +973,8 @@
   <!-- CLICK-LOCKED FULL DETAIL DOSSIER DRAWER -->
   <aside id="detail-drawer" class="detail-drawer hidden" aria-label="Event Full Dossier"></aside>
 
-  <!-- COLLAPSIBLE FLOATING RIGHT SIGNALS PANEL -->
-  <aside id="signals-panel" class="signals-panel" aria-label="LA Event Signals">
+  <!-- COLLAPSIBLE FLOATING RIGHT SIGNALS PANEL (HIDDEN BY DEFAULT — REVEALED BY ☰) -->
+  <aside id="signals-panel" class="signals-panel collapsed" aria-label="LA Event Signals">
     <div class="signals-header">
       <div style="display:flex;align-items:center;gap:6px;white-space:nowrap;min-width:0;">
         <span class="mono" id="panel-title" style="font-size:10.5px;font-weight:700;color:var(--accent-sun);white-space:nowrap;">LA SIGNALS</span>
@@ -880,7 +984,7 @@
         <button id="sort-tonight" type="button" class="r-btn r-btn-sm r-btn-active" title="Tonight first, then highest hype">Live</button>
         <button id="sort-hype" type="button" class="r-btn r-btn-sm">Hype ↓</button>
         <button id="sort-date" type="button" class="r-btn r-btn-sm">Date</button>
-        <button id="btn-close-panel" type="button" class="r-btn r-btn-sm" title="Collapse drawer for full-screen map">✕</button>
+        <button id="btn-close-panel" type="button" class="r-btn r-btn-sm" title="Close sidebar">✕</button>
       </div>
     </div>
     <div class="signals-search">
@@ -895,12 +999,11 @@
     <button id="btn-open-plan" type="button" class="r-btn r-btn-sun r-btn-sm">Share Weekend Plan →</button>
   </div>
 
-  <!-- BOTTOM SOURCES TICKER + MAP LAYER CONTROLS -->
-  <footer class="bottom-bar" aria-label="Live Sources & Map Controls">
+  <!-- BOTTOM SOURCES TICKER (GRAYSCALE MAP ONLY — NO LAYER SWITCHER BUTTONS) -->
+  <footer class="bottom-bar" aria-label="Live Sources & Info">
     <div class="bottom-left-ctrl">
-      <button id="layer-streets" type="button" class="r-btn r-btn-sm r-btn-active"><span class="hide-mobile">Grayscale </span>Map</button>
-      <button id="layer-sat" type="button" class="r-btn r-btn-sm"><span class="hide-mobile">Grayscale </span>Sat</button>
       <button id="btn-sources" type="button" class="r-btn r-btn-sm"><span class="hide-mobile">All </span>Sources (<span id="src-count">41</span>)</button>
+      <button id="btn-about-mobile" type="button" class="r-btn r-btn-sm only-mobile">About</button>
       <button id="btn-clear-src" type="button" class="r-btn r-btn-sun r-btn-sm" style="display:none;">Clear ✕</button>
     </div>
     <div class="sources-marquee-wrap" title="Click any source to filter the map — hover to pause">
@@ -1185,10 +1288,9 @@
         selectedSpotId: null,
         hoveredId: null,
         showSpots: false, // Auto-turns ON whenever you pick a neighborhood!
-        panelOpen: window.innerWidth > 900,
+        panelOpen: false, // Hidden by default — revealed by three-line ☰ button!
         filtersOpen: true,
         mobileFilterOpen: false,
-        mapLayer: 'streets',
         plannedSlugs: [],
       };
 
@@ -1198,7 +1300,7 @@
       } catch {}
 
       // =======================================================================
-      // FULL-SCREEN GRAYSCALE GOOGLE MAPS ENGINE (LEAFLET + OFFICIAL GOOGLE TILES)
+      // FULL-SCREEN GRAYSCALE GOOGLE MAPS ENGINE (GRAYSCALE ONLY)
       // =======================================================================
       const mapEl = document.getElementById('map-canvas');
       const map = L.map('map-canvas', {
@@ -1209,17 +1311,11 @@
       });
       L.control.zoom({ position: 'bottomleft' }).addTo(map);
 
-      const googleStreets = L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+      L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
         subdomains: ['0', '1', '2', '3'],
         maxZoom: 19,
         attribution: 'Map data &copy; Google · Sup Tonight LA',
       }).addTo(map);
-
-      const googleSat = L.tileLayer('https://mt{s}.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
-        subdomains: ['0', '1', '2', '3'],
-        maxZoom: 19,
-        attribution: 'Imagery &copy; Google · Sup Tonight LA',
-      });
 
       const markerLayer = L.layerGroup().addTo(map);
       const spotLayer = L.layerGroup().addTo(map);
@@ -1282,21 +1378,71 @@
       }
 
       // =======================================================================
-      // FILTERING & SORTING
+      // SMART LA DATE-AWARE FILTERING (NEVER SHOWS PAST DAYS + INCLUDES MON–WED)
       // =======================================================================
-      function matchesDay(ev) {
-        if (state.dayFilter === 'all') return true;
+      const MON_WED_START = daysSinceMon <= 2 ? TODAY_KEY : dayKey(dateOffset(7, 12));
+      const MON_WED_END = daysSinceMon <= 2 ? dayKey(dateOffset(2, 12)) : dayKey(dateOffset(9, 12));
+      const WKND_START = daysSinceMon <= 3 ? dayKey(dateOffset(3, 12)) : TODAY_KEY;
+      const WKND_END = dayKey(dateOffset(6, 12));
+      const NEXT_WKND_START = dayKey(dateOffset(10, 12));
+      const NEXT_WKND_END = dayKey(dateOffset(13, 12));
+
+      function matchesDayFilterKey(ev, filterId) {
+        if (filterId === 'all') return true;
         const k = dayKey(ev.start);
-        if (state.dayFilter === 'tonight') return k === TODAY_KEY;
-        if (state.dayFilter === 'live_weekend') {
-          return k === TODAY_KEY || (k >= dayKey(dateOffset(3, 12)) && k <= dayKey(dateOffset(6, 12)));
+        if (filterId === 'tonight') return k === TODAY_KEY;
+        if (filterId === 'live_weekend') {
+          return k === TODAY_KEY || (k >= WKND_START && k <= WKND_END);
         }
-        if (state.dayFilter === 'next_week') {
-          return k >= dayKey(dateOffset(7, 12)) && k <= dayKey(dateOffset(13, 12));
+        if (filterId === 'mon_wed') {
+          return k >= MON_WED_START && k <= MON_WED_END;
         }
-        const mapDay = { thu: 3, fri: 4, sat: 5, sun: 6 };
-        if (state.dayFilter in mapDay) return k === dayKey(dateOffset(mapDay[state.dayFilter], 12));
+        if (filterId === 'next_weekend') {
+          return k >= NEXT_WKND_START && k <= NEXT_WKND_END;
+        }
+        if (filterId.startsWith('day:')) {
+          return k === filterId.slice(4);
+        }
         return true;
+      }
+
+      function matchesDay(ev) {
+        return matchesDayFilterKey(ev, state.dayFilter);
+      }
+
+      function buildSmartDayPills() {
+        const tonightN = events.filter(isTonight).length;
+        const monWedN = events.filter(ev => matchesDayFilterKey(ev, 'mon_wed')).length;
+        const nextWkndN = events.filter(ev => matchesDayFilterKey(ev, 'next_weekend')).length;
+        const dowNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+        const pills = [
+          { id: 'live_weekend', label: daysSinceMon >= 4 ? 'This Weekend' : 'Tonight + Wknd' },
+          { id: 'tonight', label: `● Tonight (${tonightN})` },
+        ];
+
+        // Dynamically show only UPCOMING individual days from tomorrow through Sunday (no stale past days!)
+        const firstFutureIdx = Math.max(daysSinceMon + 1, 3);
+        for (let idx = firstFutureIdx; idx <= 6; idx++) {
+          const dt = dateOffset(idx, 12);
+          const dk = dayKey(dt);
+          const cnt = events.filter(ev => dayKey(ev.start) === dk).length;
+          pills.push({ id: `day:${dk}`, label: `${dowNames[idx]} ${dt.getDate()} (${cnt})` });
+        }
+
+        // Always include Mon–Wed section (this Mon–Wed if early week, upcoming Mon–Wed if Thu–Sun!)
+        const mwLabel = daysSinceMon <= 2
+          ? `Mon–Wed (${monWedN})`
+          : `Mon–Wed (${monWedN})`;
+        pills.push({ id: 'mon_wed', label: mwLabel });
+
+        // On Fri/Sat/Sun (or if next weekend has events), let users peek at Next Weekend too
+        if (daysSinceMon >= 4 || nextWkndN > 0) {
+          pills.push({ id: 'next_weekend', label: `Next Wknd (${nextWkndN})` });
+        }
+
+        pills.push({ id: 'all', label: `All (${events.length})` });
+        return pills;
       }
 
       function getFiltered() {
@@ -1467,17 +1613,33 @@
         markerLayer.clearLayers();
         markersById.clear();
 
+        // Only pulse the biggest, highest-hype events happening tonight (top 6 with score >= 90)
+        const bigPulseIds = new Set(
+          filtered
+            .filter(ev => isTonight(ev) && ev.hype.score >= 90)
+            .sort((a, b) => b.hype.score - a.hype.score || b.hype.rsvpCount - a.hype.rsvpCount)
+            .slice(0, 6)
+            .map(ev => ev.id)
+        );
+
         filtered.forEach(ev => {
           const cat = CATEGORIES[ev.category] || CATEGORIES.warehouse;
           const hype = HYPE_META[ev.hype.tier] || HYPE_META.elevated;
           const tonight = isTonight(ev);
+          const isBigPulse = bigPulseIds.has(ev.id);
           const shortTitle = briefTitle(ev.title, 15);
 
-          const html = tonight
+          const html = isBigPulse
             ? `<div class="la-pin is-tonight ${ev.id === state.selectedId ? 'is-selected' : ''}" style="--cat-color:${cat.color};--hype-color:${hype.color};">
                  <span class="pin-pulse-ring"></span>
                  <span class="pin-pulse-ring-2"></span>
                  <span class="pin-tonight-dot"></span>
+                 <span class="pin-title">${esc(shortTitle)}</span>
+                 <span class="pin-score">${ev.hype.score}</span>
+               </div>`
+            : tonight
+            ? `<div class="la-pin is-tonight-calm ${ev.id === state.selectedId ? 'is-selected' : ''}" style="--cat-color:${cat.color};--hype-color:${hype.color};">
+                 <span class="pin-tonight-static"></span>
                  <span class="pin-title">${esc(shortTitle)}</span>
                  <span class="pin-score">${ev.hype.score}</span>
                </div>`
@@ -1496,7 +1658,7 @@
 
           const marker = L.marker([ev.lat, ev.lng], {
             icon,
-            zIndexOffset: tonight ? 900 + ev.hype.score : ev.hype.score,
+            zIndexOffset: isBigPulse ? 1100 + ev.hype.score : tonight ? 400 + ev.hype.score : ev.hype.score,
           });
 
           marker.on('mouseover', (e) => {
@@ -1714,16 +1876,7 @@
             return `<button type="button" data-cat="${id}" class="r-btn r-btn-sm r-btn-cat ${active ? 'active' : ''}" style="border-left-color:${m.color};--cat-bg:${m.color};">${m.icon} ${m.short} <span style="opacity:0.75;">(${c})</span></button>`;
           }).join('');
 
-        const tonightN = events.filter(isTonight).length;
-        const dayPills = [
-          { id: 'live_weekend', label: 'Tonight + Weekend' },
-          { id: 'tonight', label: `● Tonight (${tonightN})` },
-          { id: 'thu', label: `Thu ${dateOffset(3,12).getDate()}` },
-          { id: 'fri', label: `Fri ${dateOffset(4,12).getDate()}` },
-          { id: 'sat', label: `Sat ${dateOffset(5,12).getDate()}` },
-          { id: 'sun', label: `Sun ${dateOffset(6,12).getDate()}` },
-          { id: 'all', label: `All (${events.length})` },
-        ];
+        const dayPills = buildSmartDayPills();
         document.getElementById('day-strip').innerHTML = dayPills.map(p =>
           `<button type="button" data-day="${p.id}" class="r-btn r-btn-sm ${state.dayFilter === p.id ? (p.id === 'tonight' ? 'r-btn-red' : 'r-btn-active') : ''}">${p.label}</button>`
         ).join('');
@@ -2049,22 +2202,12 @@
         el.classList.remove('hidden');
         el.setAttribute('aria-hidden', 'false');
 
-        const tonightN = events.filter(isTonight).length;
         const catCounts = {};
         const allCatCounts = {};
         events.forEach(ev => { allCatCounts[ev.category] = (allCatCounts[ev.category] || 0) + 1; });
         events.filter(matchesDay).forEach(ev => { catCounts[ev.category] = (catCounts[ev.category] || 0) + 1; });
 
-        const dayPills = [
-          { id: 'live_weekend', label: 'Tonight + Wknd' },
-          { id: 'tonight', label: `● Tonight (${tonightN})` },
-          { id: 'thu', label: `Thu ${dateOffset(3,12).getDate()}` },
-          { id: 'fri', label: `Fri ${dateOffset(4,12).getDate()}` },
-          { id: 'sat', label: `Sat ${dateOffset(5,12).getDate()}` },
-          { id: 'sun', label: `Sun ${dateOffset(6,12).getDate()}` },
-          { id: 'all', label: `All Upcoming (${events.length})` },
-        ];
-
+        const dayPills = buildSmartDayPills();
         const activeN = countActiveFilters();
 
         el.innerHTML = `
@@ -2129,6 +2272,7 @@
                   ).join('')}
                   <button id="mf-drop" type="button" class="mfilter-pill" style="border-color:#FF8A80;color:#FCA5A5;">+ Drop Event</button>
                   <button id="mf-plan" type="button" class="mfilter-pill">★ Weekend Plan</button>
+                  <button id="mf-about" type="button" class="mfilter-pill">About</button>
                 </div>
               </div>
             </div>
@@ -2181,6 +2325,10 @@
         document.getElementById('mf-plan').onclick = () => {
           closeMobileFilterSheet();
           openPlanModal(buildSamplePlan());
+        };
+        document.getElementById('mf-about').onclick = () => {
+          closeMobileFilterSheet();
+          openAboutModal();
         };
       }
 
@@ -2545,12 +2693,54 @@
         selectEvent(r.dataset.rowId, true);
       });
 
+      function openAboutModal() {
+        const modal = document.getElementById('modal-root');
+        modal.classList.remove('hidden');
+        modal.innerHTML = `
+          <div id="about-box" class="modal-window" style="width:min(520px,100%);">
+            <div class="window-titlebar">
+              <span>ABOUT SUP TONIGHT LA // PREVIEW</span>
+              <button id="about-close" type="button" class="window-close">✕</button>
+            </div>
+            <div class="modal-body" style="gap:14px;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <span class="brand-badge" style="width:40px;height:40px;font-size:15px;flex-shrink:0;">LA</span>
+                <div>
+                  <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+                    <h2 style="font-size:19px;font-weight:800;color:#FFF;line-height:1.1;">Sup Tonight LA</h2>
+                    <span class="preview-pill">PREVIEW</span>
+                  </div>
+                  <div class="mono" style="font-size:10.5px;color:var(--ink-secondary);margin-top:3px;">Built by Eric Zaworski · Los Angeles, CA</div>
+                </div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:10px;font-size:13.5px;line-height:1.58;color:#DDE2EC;">
+                <p>Hey — I’m <strong style="color:#FFF;">Eric</strong>. I built <strong style="color:#FFF;">Sup Tonight LA</strong> as a personal radar for myself and my Los Angeles friends because figuring out what’s actually good in LA is way harder than it should be.</p>
+                <p>The best parties, warehouse shows, 35mm screenings, art gallery openings, pop-up markets, and founder hangs are scattered across dozens of Resident Advisor pages, Partiful invites, Luma calendars, Substacks, and Instagram flyers. I wanted one fast, live map you can check on a Monday afternoon or a Saturday night—see what’s happening in each neighborhood, find a great bar or dinner spot nearby, and text a plan to the group chat.</p>
+                <p style="font-size:12.5px;color:var(--ink-secondary);">This is an early <strong style="color:var(--accent-sun);">Preview</strong> that auto-refreshes twice daily from 10 live LA feeds. Have a venue, Substack, or party that should be on the map? Hit me up on Twitter/X!</p>
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:4px;border-top:1px solid var(--border-strong);">
+                <a href="https://x.com/ericzawo" target="_blank" rel="noopener noreferrer" class="r-btn r-btn-sun" style="flex:1;padding:9px 12px;">𝕏 Follow @ericzawo on Twitter ↗</a>
+                <a href="https://www.ericzaworski.com" target="_blank" rel="noopener noreferrer" class="r-btn" style="padding:9px 12px;">ericzaworski.com ↗</a>
+              </div>
+            </div>
+          </div>`;
+        modal.onclick = closeModal;
+        document.getElementById('about-box').onclick = e => e.stopPropagation();
+        document.getElementById('about-close').onclick = closeModal;
+      }
+
       // Panel & Filter toggles for 100% unobstructed full-screen map
       const signalsPanel = document.getElementById('signals-panel');
       const filterBar = document.getElementById('filter-bar');
       function syncPanel() {
         signalsPanel.classList.toggle('collapsed', !state.panelOpen);
-        document.getElementById('btn-toggle-list').classList.toggle('r-btn-active', state.panelOpen);
+        const toggleBtn = document.getElementById('btn-toggle-list');
+        if (toggleBtn) {
+          toggleBtn.classList.toggle('r-btn-active', state.panelOpen);
+          toggleBtn.setAttribute('aria-expanded', state.panelOpen ? 'true' : 'false');
+        }
       }
       syncPanel();
       document.getElementById('btn-toggle-list').onclick = () => { state.panelOpen = !state.panelOpen; syncPanel(); };
@@ -2561,37 +2751,35 @@
         document.getElementById('btn-toggle-filters').textContent = state.filtersOpen ? 'Filters ▾' : 'Filters ▸';
       };
 
-      // Grayscale Google Streets vs Grayscale Google Satellite
-      document.getElementById('layer-streets').onclick = () => {
-        state.mapLayer = 'streets';
-        mapEl.classList.remove('sat-mode');
-        if (map.hasLayer(googleSat)) map.removeLayer(googleSat);
-        if (!map.hasLayer(googleStreets)) googleStreets.addTo(map);
-        document.getElementById('layer-streets').classList.add('r-btn-active');
-        document.getElementById('layer-sat').classList.remove('r-btn-active');
-      };
-      document.getElementById('layer-sat').onclick = () => {
-        state.mapLayer = 'satellite';
-        mapEl.classList.add('sat-mode');
-        if (map.hasLayer(googleStreets)) map.removeLayer(googleStreets);
-        if (!map.hasLayer(googleSat)) googleSat.addTo(map);
-        document.getElementById('layer-sat').classList.add('r-btn-active');
-        document.getElementById('layer-streets').classList.remove('r-btn-active');
-      };
-
       document.getElementById('brand-reset').onclick = () => {
         state.dayFilter = 'live_weekend'; state.neighborhood = 'all'; state.category = 'all'; state.sourceFilter = 'all'; state.minHype = 0; state.selectedId = null; state.selectedSpotId = null; state.showSpots = false;
         map.flyTo([34.062, -118.305], 12, { duration: 0.55 });
         renderAll();
       };
+      document.getElementById('btn-about').onclick = openAboutModal;
+      document.getElementById('btn-about-mobile').onclick = openAboutModal;
       document.getElementById('btn-sources').onclick = openSourcesModal;
       document.getElementById('btn-sample-plan').onclick = () => openPlanModal(buildSamplePlan());
       document.getElementById('btn-drop-event').onclick = openDropModal;
       document.getElementById('btn-open-plan').onclick = () => openPlanModal({ title: 'My LA Moves', creatorName: 'You', note: 'Curated from Sup Tonight LA', eventSlugs: [...state.plannedSlugs], rsvps: [] });
 
       // =======================================================================
-      // BOOTSTRAP: LOAD LIVE 7-SOURCE LA FEED + LIVE WEATHER
+      // BOOTSTRAP: LOAD LIVE 10-SOURCE LA FEED + FADE SPLASH AFTER 0.5s & LOAD
       // =======================================================================
+      const splashMinDelay = new Promise(resolve => setTimeout(resolve, 550));
+      const pageLoaded = document.readyState === 'complete'
+        ? Promise.resolve()
+        : new Promise(resolve => window.addEventListener('load', resolve, { once: true }));
+
+      function dismissSplash() {
+        const el = document.getElementById('splash-screen');
+        if (!el || el.classList.contains('fade-out')) return;
+        el.classList.add('fade-out');
+        setTimeout(() => { el.style.display = 'none'; }, 500);
+      }
+      // Safety fallback so splash always dismisses even on slow networks
+      setTimeout(dismissSplash, 2600);
+
       async function boot() {
         fetchLiveWeather();
         try {
@@ -2612,6 +2800,8 @@
             const slugs = decodeURIComponent(window.location.hash.slice(6)).split(',').filter(Boolean);
             if (slugs.length) openPlanModal({ title: 'Shared LA Weekend Plan', creatorName: 'Your Friend', note: 'Drop your vote below!', eventSlugs: slugs, rsvps: [] });
           }
+          await Promise.all([splashMinDelay, pageLoaded]);
+          dismissSplash();
         }
       }
 
