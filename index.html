@@ -237,7 +237,7 @@
     .hood-picker-wrap { position: relative; }
     .hood-picker-menu {
       position: absolute; top: calc(100% + 6px); right: 0; width: 320px; z-index: 1100;
-      background: rgba(13, 15, 21, 0.98); backdrop-filter: blur(14px);
+      background: rgba(13, 15, 21, 0.98);
       border: 2px solid #F4C430; box-shadow: var(--shadow-float); border-radius: 3px;
       padding: 8px; display: flex; flex-direction: column; gap: 5px;
     }
@@ -265,8 +265,7 @@
     .masthead {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       padding: 7px 14px;
-      background: rgba(10, 12, 16, 0.94);
-      backdrop-filter: blur(12px);
+      background: rgba(10, 12, 16, 0.96);
       border-bottom: 1.5px solid var(--border-strong);
     }
     .brand-group { display: flex; align-items: center; gap: 10px; min-width: 0; }
@@ -372,8 +371,7 @@
       width: 340px; height: 430px; max-height: calc(100vh - 170px);
       z-index: 1050;
       display: flex; flex-direction: column;
-      background: rgba(11, 13, 19, 0.97);
-      backdrop-filter: blur(14px);
+      background: rgba(11, 13, 19, 0.98);
       border: 1.5px solid #4ADE80;
       box-shadow: var(--shadow-float);
       border-radius: 3px;
@@ -528,8 +526,7 @@
     .filter-bar {
       display: flex; flex-direction: column; gap: 5px;
       padding: 6px 14px 7px;
-      background: rgba(12, 14, 19, 0.84);
-      backdrop-filter: blur(10px);
+      background: rgba(12, 14, 19, 0.94);
       border-bottom: 1.5px solid var(--border-strong);
       font-family: Verdana, Geneva, Tahoma, sans-serif;
     }
@@ -563,7 +560,6 @@
       position: fixed; z-index: 1200;
       width: 348px;
       background: rgba(13, 15, 21, 0.97);
-      backdrop-filter: blur(14px);
       border: 2px solid #F2EFE9;
       box-shadow: var(--shadow-float);
       border-radius: 3px;
@@ -617,7 +613,6 @@
       z-index: 750;
       display: flex; flex-direction: column;
       background: rgba(13, 15, 21, 0.96);
-      backdrop-filter: blur(14px);
       border: 2px solid #F2EFE9;
       box-shadow: var(--shadow-float);
       border-radius: 3px;
@@ -684,8 +679,7 @@
       position: fixed; top: 152px; right: 14px; bottom: 52px;
       width: 344px; z-index: 600;
       display: flex; flex-direction: column;
-      background: var(--bg-panel);
-      backdrop-filter: blur(12px);
+      background: rgba(13, 15, 20, 0.95);
       border: 1.5px solid var(--border-bright);
       box-shadow: var(--shadow-float);
       border-radius: 3px;
@@ -746,8 +740,7 @@
     .bottom-bar {
       position: fixed; left: 0; right: 0; bottom: 0; height: 36px; z-index: 700;
       display: flex; align-items: center;
-      background: rgba(9, 10, 14, 0.95);
-      backdrop-filter: blur(12px);
+      background: rgba(9, 10, 14, 0.97);
       border-top: 1.5px solid var(--border-strong);
       font-family: var(--font-mono); font-size: 10.5px;
     }
@@ -823,7 +816,7 @@
       position: fixed; left: 54px; bottom: 48px; z-index: 550;
       display: flex; align-items: center; gap: 10px;
       padding: 5px 10px;
-      background: rgba(11, 13, 18, 0.88); backdrop-filter: blur(8px);
+      background: rgba(11, 13, 18, 0.94);
       border: 1px solid var(--border-strong); border-radius: 2px;
       font-family: var(--font-mono); font-size: 10px; color: var(--ink-secondary);
     }
@@ -1455,16 +1448,27 @@
       ];
 
       // =======================================================================
-      // LA PACIFIC TIME HELPERS (ALWAYS AMERICA/LOS_ANGELES)
+      // LA PACIFIC TIME HELPERS (HOISTED FORMATTERS + PRECOMPUTED EVENT KEYS)
       // =======================================================================
       const LA_TZ = 'America/Los_Angeles';
       const now = new Date();
+      const laPartsFmt = new Intl.DateTimeFormat('en-US', {
+        timeZone: LA_TZ, weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit',
+      });
+      const laClockFmt = new Intl.DateTimeFormat('en-US', {
+        timeZone: LA_TZ, hour: 'numeric', minute: '2-digit', hour12: true,
+      });
       function laParts(dt) {
-        const parts = new Intl.DateTimeFormat('en-US', {
-          timeZone: LA_TZ, weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit', hour: 'numeric', minute: '2-digit', hour12: true,
-        }).formatToParts(dt);
-        const g = (t) => parts.find(p => p.type === t)?.value || '';
-        return { weekday: g('weekday'), year: Number(g('year')), month: Number(g('month')), day: Number(g('day')) };
+        const parts = laPartsFmt.formatToParts(dt);
+        let weekday = '', year = 0, month = 0, day = 0;
+        for (let i = 0; i < parts.length; i++) {
+          const t = parts[i].type;
+          if (t === 'weekday') weekday = parts[i].value;
+          else if (t === 'year') year = Number(parts[i].value);
+          else if (t === 'month') month = Number(parts[i].value);
+          else if (t === 'day') day = Number(parts[i].value);
+        }
+        return { weekday, year, month, day };
       }
       const LA_DOW = { Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, Sat: 5, Sun: 6 };
       const nowLa = laParts(now);
@@ -1485,7 +1489,10 @@
         return `${p.year}-${String(p.month).padStart(2, '0')}-${String(p.day).padStart(2, '0')}`;
       }
       const TODAY_KEY = dayKey(now);
-      function isTonight(ev) { return dayKey(ev.start) === TODAY_KEY; }
+      function isTonight(ev) {
+        if (!ev) return false;
+        return ev.isTonight !== undefined ? ev.isTonight : dayKey(ev.start) === TODAY_KEY;
+      }
 
       function esc(str = '') {
         return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -1509,7 +1516,7 @@
         return (cut.length >= 8 ? cut : s.slice(0, maxLen).trim()) + '…';
       }
 
-      // Bespoke event-specific dark risograph SVG poster (eliminates generic placeholder images!)
+      // Bespoke event-specific dark risograph SVG poster (generated lazily on demand!)
       function makeBespokePoster(ev) {
         const cat = CATEGORIES[ev.category] || CATEGORIES.warehouse;
         const svgEsc = (t = '') => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -1522,7 +1529,7 @@
           if (lines.length === 3) break;
         }
         if (cur && lines.length < 3) lines.push(cur);
-        const dayStr = ev.start && !Number.isNaN(ev.start.getTime()) ? `${fmtDay(ev.start).toUpperCase()} · ${fmtTime(ev.start)}` : 'LOS ANGELES';
+        const dayStr = ev.fmtDay ? `${ev.fmtDay.toUpperCase()} · ${ev.fmtTime}` : (ev.start && !Number.isNaN(ev.start.getTime()) ? `${fmtDay(ev.start).toUpperCase()} · ${fmtTime(ev.start)}` : 'LOS ANGELES');
         const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240">
           <defs>
             <pattern id="g" width="18" height="18" patternUnits="userSpaceOnUse">
@@ -1543,21 +1550,44 @@
         </svg>`;
         return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
       }
+      function getBespokeFlyer(ev) {
+        if (!ev) return fallbackFlyer('warehouse');
+        if (!ev.bespokeFlyer) ev.bespokeFlyer = makeBespokePoster(ev);
+        return ev.bespokeFlyer;
+      }
       function fallbackFlyer(evOrCat) {
-        if (evOrCat && typeof evOrCat === 'object') return makeBespokePoster(evOrCat);
+        if (evOrCat && typeof evOrCat === 'object') return getBespokeFlyer(evOrCat);
         return makeBespokePoster({ title: 'Sup Tonight LA', venueName: 'Los Angeles', subNeighborhood: 'LA', category: evOrCat || 'warehouse' });
       }
+      const eventsById = new Map();
+      window.__fbFlyer = (img, evId, catFallback) => {
+        if (!img) return;
+        img.onerror = null;
+        const ev = eventsById.get(evId);
+        img.src = ev ? getBespokeFlyer(ev) : fallbackFlyer(catFallback || 'warehouse');
+      };
 
       function normalizeEvent(raw) {
         const h = raw.hype || {};
         const cat = CATEGORIES[raw.category] ? raw.category : 'warehouse';
+        const start = new Date(raw.startIso || raw.start);
+        const end = raw.endIso ? new Date(raw.endIso) : null;
+        const dk = dayKey(start);
+        const tags = Array.isArray(raw.tags) ? raw.tags : [];
+        const lineup = Array.isArray(raw.lineup) ? raw.lineup : [];
         const ev = {
           ...raw,
           category: cat,
-          start: new Date(raw.startIso || raw.start),
-          end: raw.endIso ? new Date(raw.endIso) : null,
-          tags: Array.isArray(raw.tags) ? raw.tags : [],
-          lineup: Array.isArray(raw.lineup) ? raw.lineup : [],
+          start,
+          end,
+          dayKey: dk,
+          isTonight: dk === TODAY_KEY,
+          fmtDay: fmtDay(start),
+          fmtShortDow: fmtShortDow(start),
+          fmtTime: fmtTime(start),
+          fmtEndTime: end ? fmtTime(end) : '',
+          tags,
+          lineup,
           sources: Array.isArray(raw.sources) && raw.sources.length
             ? raw.sources
             : [{ name: raw.source || 'Listing', url: raw.parentUrl || '#', kind: 'primary' }],
@@ -1570,9 +1600,11 @@
             capacityPct: Number(h.capacityPct ?? h.cap) || 72,
             sparkline: Array.isArray(h.sparkline ?? h.spark) ? (h.sparkline ?? h.spark) : [30, 42, 54, 64, 72, 78, 84],
           },
+          bespokeFlyer: null,
+          searchHaystack: `${raw.title || ''} ${raw.venueName || ''} ${raw.subNeighborhood || ''} ${raw.summary || ''} ${raw.source || ''} ${tags.join(' ')} ${lineup.join(' ')} ${raw.instagramPost?.handle || ''}`.toLowerCase(),
         };
-        ev.bespokeFlyer = makeBespokePoster(ev);
-        ev.flyerUrl = raw.flyerUrl && raw.flyerUrl.startsWith('http') ? raw.flyerUrl : ev.bespokeFlyer;
+        ev.flyerUrl = raw.flyerUrl && raw.flyerUrl.startsWith('http') ? raw.flyerUrl : getBespokeFlyer(ev);
+        if (ev.id) eventsById.set(ev.id, ev);
         return ev;
       }
 
@@ -1655,7 +1687,7 @@
       function updateLaClock() {
         const clockEl = document.getElementById('la-clock');
         if (clockEl) {
-          clockEl.textContent = `${new Intl.DateTimeFormat('en-US', { timeZone: LA_TZ, hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date())} PT`;
+          clockEl.textContent = `${laClockFmt.format(new Date())} PT`;
         }
       }
       updateLaClock();
@@ -1700,7 +1732,7 @@
       }
 
       // =======================================================================
-      // SMART LA DATE-AWARE FILTERING (NEVER SHOWS PAST DAYS + INCLUDES MON–WED)
+      // SMART LA DATE-AWARE FILTERING (PRECOMPUTED KEYS — ZERO INTL IN LOOPS!)
       // =======================================================================
       const MON_WED_START = daysSinceMon <= 2 ? TODAY_KEY : dayKey(dateOffset(7, 12));
       const MON_WED_END = daysSinceMon <= 2 ? dayKey(dateOffset(2, 12)) : dayKey(dateOffset(9, 12));
@@ -1708,10 +1740,16 @@
       const WKND_END = dayKey(dateOffset(6, 12));
       const NEXT_WKND_START = dayKey(dateOffset(10, 12));
       const NEXT_WKND_END = dayKey(dateOffset(13, 12));
+      const DOW_NAMES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      const UPCOMING_DAYS = [];
+      for (let idx = Math.max(daysSinceMon + 1, 3); idx <= 6; idx++) {
+        const dt = dateOffset(idx, 12);
+        UPCOMING_DAYS.push({ dk: dayKey(dt), labelPrefix: `${DOW_NAMES[idx]} ${dt.getDate()}` });
+      }
 
       function matchesDayFilterKey(ev, filterId) {
         if (filterId === 'all') return true;
-        const k = dayKey(ev.start);
+        const k = ev.dayKey || dayKey(ev.start);
         if (filterId === 'tonight') return k === TODAY_KEY;
         if (filterId === 'live_weekend') {
           return k === TODAY_KEY || (k >= WKND_START && k <= WKND_END);
@@ -1733,57 +1771,49 @@
       }
 
       function buildSmartDayPills() {
-        const tonightN = events.filter(isTonight).length;
-        const monWedN = events.filter(ev => matchesDayFilterKey(ev, 'mon_wed')).length;
-        const nextWkndN = events.filter(ev => matchesDayFilterKey(ev, 'next_weekend')).length;
-        const dowNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+        let tonightN = 0, monWedN = 0, nextWkndN = 0;
+        const byDay = {};
+        for (let i = 0; i < events.length; i++) {
+          const ev = events[i];
+          const k = ev.dayKey || dayKey(ev.start);
+          if (k === TODAY_KEY) tonightN++;
+          if (k >= MON_WED_START && k <= MON_WED_END) monWedN++;
+          if (k >= NEXT_WKND_START && k <= NEXT_WKND_END) nextWkndN++;
+          byDay[k] = (byDay[k] || 0) + 1;
+        }
 
         const pills = [
           { id: 'live_weekend', label: daysSinceMon >= 4 ? 'This Weekend' : 'Tonight + Wknd' },
           { id: 'tonight', label: `● Tonight (${tonightN})` },
         ];
-
-        // Dynamically show only UPCOMING individual days from tomorrow through Sunday (no stale past days!)
-        const firstFutureIdx = Math.max(daysSinceMon + 1, 3);
-        for (let idx = firstFutureIdx; idx <= 6; idx++) {
-          const dt = dateOffset(idx, 12);
-          const dk = dayKey(dt);
-          const cnt = events.filter(ev => dayKey(ev.start) === dk).length;
-          pills.push({ id: `day:${dk}`, label: `${dowNames[idx]} ${dt.getDate()} (${cnt})` });
+        for (let i = 0; i < UPCOMING_DAYS.length; i++) {
+          const u = UPCOMING_DAYS[i];
+          pills.push({ id: `day:${u.dk}`, label: `${u.labelPrefix} (${byDay[u.dk] || 0})` });
         }
-
-        // Always include Mon–Wed section (this Mon–Wed if early week, upcoming Mon–Wed if Thu–Sun!)
-        const mwLabel = daysSinceMon <= 2
-          ? `Mon–Wed (${monWedN})`
-          : `Mon–Wed (${monWedN})`;
-        pills.push({ id: 'mon_wed', label: mwLabel });
-
-        // On Fri/Sat/Sun (or if next weekend has events), let users peek at Next Weekend too
+        pills.push({ id: 'mon_wed', label: `Mon–Wed (${monWedN})` });
         if (daysSinceMon >= 4 || nextWkndN > 0) {
           pills.push({ id: 'next_weekend', label: `Next Wknd (${nextWkndN})` });
         }
-
         pills.push({ id: 'all', label: `All (${events.length})` });
         return pills;
       }
 
       function getFiltered() {
         const q = state.search.trim().toLowerCase();
-        const list = events.filter(ev => {
-          if (!matchesDay(ev)) return false;
-          if (state.neighborhood !== 'all' && ev.neighborhood !== state.neighborhood) return false;
-          if (state.category !== 'all' && ev.category !== state.category) return false;
-          if (state.sourceFilter !== 'all' && ev.source !== state.sourceFilter) return false;
-          if (ev.hype.score < state.minHype) return false;
-          if (q) {
-            const hay = `${ev.title} ${ev.venueName} ${ev.subNeighborhood} ${ev.summary} ${ev.source} ${ev.tags.join(' ')} ${ev.lineup.join(' ')} ${ev.instagramPost?.handle || ''}`.toLowerCase();
-            if (!hay.includes(q)) return false;
-          }
-          return true;
-        });
+        const list = [];
+        for (let i = 0; i < events.length; i++) {
+          const ev = events[i];
+          if (!matchesDay(ev)) continue;
+          if (state.neighborhood !== 'all' && ev.neighborhood !== state.neighborhood) continue;
+          if (state.category !== 'all' && ev.category !== state.category) continue;
+          if (state.sourceFilter !== 'all' && ev.source !== state.sourceFilter) continue;
+          if (ev.hype.score < state.minHype) continue;
+          if (q && !ev.searchHaystack.includes(q)) continue;
+          list.push(ev);
+        }
 
         if (state.sortBy === 'tonight') {
-          return list.sort((a, b) => Number(isTonight(b)) - Number(isTonight(a)) || b.hype.score - a.hype.score);
+          return list.sort((a, b) => Number(b.isTonight) - Number(a.isTonight) || b.hype.score - a.hype.score);
         }
         if (state.sortBy === 'hype') {
           return list.sort((a, b) => b.hype.score - a.hype.score);
@@ -1931,14 +1961,23 @@
         }
       }
 
+      let lastMarkerSig = '';
       function renderMapMarkers(filtered) {
+        const mobileCompact = isMobileView() && map.getZoom() <= 12 && filtered.length > 18;
+        const markerSig = `${mobileCompact ? '1' : '0'}|${filtered.length}|${filtered.map(e => e.id).join(',')}`;
+        if (markerSig === lastMarkerSig) {
+          updateMarkerStates();
+          return;
+        }
+        lastMarkerSig = markerSig;
+
         markerLayer.clearLayers();
         markersById.clear();
 
         // Only pulse the biggest, highest-hype events happening tonight (top 6 with score >= 90)
         const bigPulseIds = new Set(
           filtered
-            .filter(ev => isTonight(ev) && ev.hype.score >= 90)
+            .filter(ev => ev.isTonight && ev.hype.score >= 90)
             .sort((a, b) => b.hype.score - a.hype.score || b.hype.rsvpCount - a.hype.rsvpCount)
             .slice(0, 6)
             .map(ev => ev.id)
@@ -1946,7 +1985,6 @@
 
         // On zoomed-out mobile with many events, show labels on big headliners + geographically spaced highlights
         // and sleek tappable filled/outlined color pips for the rest (expands all labels when zoomed in >= 13 or filtered <= 18)
-        const mobileCompact = isMobileView() && map.getZoom() <= 12 && filtered.length > 18;
         lastMobileCompactMode = mobileCompact;
         const mobileLabeledIds = new Set(bigPulseIds);
         if (state.selectedId) mobileLabeledIds.add(state.selectedId);
@@ -1954,7 +1992,7 @@
           const pickedCoords = filtered
             .filter(ev => mobileLabeledIds.has(ev.id))
             .map(ev => [ev.lat, ev.lng]);
-          const candidates = [...filtered].sort((a, b) => Number(isTonight(b)) - Number(isTonight(a)) || b.hype.score - a.hype.score);
+          const candidates = [...filtered].sort((a, b) => Number(b.isTonight) - Number(a.isTonight) || b.hype.score - a.hype.score);
           for (const ev of candidates) {
             if (mobileLabeledIds.size >= 11) break;
             if (mobileLabeledIds.has(ev.id)) continue;
@@ -1966,13 +2004,14 @@
           }
         }
 
+        const maxTitleLen = isMobileView() ? 13 : 15;
         filtered.forEach(ev => {
           const cat = CATEGORIES[ev.category] || CATEGORIES.warehouse;
           const hype = HYPE_META[ev.hype.tier] || HYPE_META.elevated;
-          const tonight = isTonight(ev);
+          const tonight = ev.isTonight;
           const isBigPulse = bigPulseIds.has(ev.id);
-          const shortTitle = briefTitle(ev.title, isMobileView() ? 13 : 15);
           const showAsPip = mobileCompact && !mobileLabeledIds.has(ev.id);
+          const shortTitle = showAsPip ? '' : briefTitle(ev.title, maxTitleLen);
 
           const html = showAsPip
             ? `<div class="la-pin is-mobile-pip ${tonight ? 'is-tonight-calm' : 'is-future'} ${ev.id === state.selectedId ? 'is-selected' : ''}" style="--cat-color:${cat.color};--hype-color:${hype.color};" aria-label="${esc(ev.title)}"></div>`
@@ -2044,13 +2083,18 @@
           : LA_EVENING_SPOTS.filter(s => s.hood === state.neighborhood);
       }
 
+      let lastSpotsSig = '';
       function renderEveningSpots() {
-        spotLayer.clearLayers();
         const spots = getActiveSpots();
         const btn = document.getElementById('btn-toggle-spots');
         btn.classList.toggle('r-btn-sun', state.showSpots);
         btn.textContent = state.showSpots ? `Spots On (${spots.length})` : 'Evening Spots';
 
+        const sig = `${state.showSpots ? '1' : '0'}|${state.neighborhood}|${state.selectedSpotId || ''}`;
+        if (sig === lastSpotsSig) return;
+        lastSpotsSig = sig;
+
+        spotLayer.clearLayers();
         spots.forEach(spot => {
           const kindCls = spot.kind === 'cafe' ? 'spot-cafe' : spot.kind === 'dinner' ? 'spot-dinner' : '';
           const html = `<div class="spot-pin ${kindCls} ${spot.id === state.selectedSpotId ? 'is-selected' : ''}">
@@ -2106,7 +2150,7 @@
       }
 
       function selectEvent(id, panMap = true) {
-        const ev = events.find(e => e.id === id);
+        const ev = eventsById.get(id) || events.find(e => e.id === id);
         if (!ev) return;
         state.selectedSpotId = null;
         state.selectedId = id;
@@ -2140,8 +2184,9 @@
         const track = document.getElementById('editorial-ticker-track');
         if (!events.length) return;
 
-        const ordered = [...events].sort((a, b) => Number(isTonight(b)) - Number(isTonight(a)) || b.hype.score - a.hype.score);
-        const tonightCount = ordered.filter(isTonight).length;
+        const ordered = [...events].sort((a, b) => Number(b.isTonight) - Number(a.isTonight) || b.hype.score - a.hype.score);
+        let tonightCount = 0;
+        for (let i = 0; i < ordered.length; i++) if (ordered[i].isTonight) tonightCount++;
         const tickerLbl = isMobileView()
           ? (tonightCount ? `${tonightCount} LIVE` : `${ordered.length} LA`)
           : (tonightCount ? `LA WIRE · ${tonightCount} TONIGHT` : `LA WIRE · ${ordered.length} LIVE`);
@@ -2149,11 +2194,11 @@
 
         const itemsHtml = ordered.map(ev => {
           const cat = CATEGORIES[ev.category] || CATEGORIES.warehouse;
-          const tonight = isTonight(ev);
+          const tonight = ev.isTonight;
           return `<button type="button" class="ticker-item" data-ticker-id="${esc(ev.id)}">
             ${tonight ? `<span class="t-pill t-tonight">TONIGHT</span>` : `<span class="t-pill t-cat" style="background:${cat.color};">${cat.icon} ${cat.short.toUpperCase()}</span>`}
             <strong>${esc(ev.title)}</strong>
-            <span class="t-hood">@ ${esc(ev.venueName)} (${esc(ev.subNeighborhood)}) · ${tonight ? fmtTime(ev.start) : fmtDay(ev.start)}</span>
+            <span class="t-hood">@ ${esc(ev.venueName)} (${esc(ev.subNeighborhood)}) · ${tonight ? ev.fmtTime : ev.fmtDay}</span>
           </button>`;
         }).join('');
 
@@ -2161,10 +2206,19 @@
         calibrateTickerSpeed(track, 32, 160); // Silky slow 32 px/sec so every event is easy to read
       }
 
+      let lastSourcesSig = '';
       function renderSourcesTicker() {
+        document.getElementById('btn-clear-src').style.display = state.sourceFilter !== 'all' ? 'inline-flex' : 'none';
+        const sig = `${events.length}|${state.sourceFilter}`;
+        if (sig === lastSourcesSig) return;
+        lastSourcesSig = sig;
+
         const track = document.getElementById('sources-ticker-track');
         const countsBySource = {};
-        events.forEach(ev => { countsBySource[ev.source] = (countsBySource[ev.source] || 0) + 1; });
+        for (let i = 0; i < events.length; i++) {
+          const s = events[i].source;
+          countsBySource[s] = (countsBySource[s] || 0) + 1;
+        }
         document.getElementById('src-count').textContent = TRACKED_SOURCES.length;
 
         const chips = TRACKED_SOURCES.map(s => {
@@ -2185,19 +2239,18 @@
 
         track.innerHTML = chips + chips;
         calibrateTickerSpeed(track, 28, 100); // Calm, readable 28 px/sec
-        document.getElementById('btn-clear-src').style.display = state.sourceFilter !== 'all' ? 'inline-flex' : 'none';
       }
 
       // =======================================================================
       // NEIGHBORHOOD PICKER MENU, FILTERS, RIGHT SIGNALS PANEL & DETAIL DOSSIER
       // =======================================================================
-      function renderHoodPicker() {
+      function renderHoodPicker(dayMatchedTotal, hoodCounts) {
         const cur = NEIGHBORHOODS.find(n => n.id === state.neighborhood) || NEIGHBORHOODS[0];
         document.getElementById('btn-hood-picker').textContent = cur.id === 'all' ? '📍 Neighborhoods ▾' : `📍 ${cur.short} ▾`;
         const menu = document.getElementById('hood-picker-menu');
         menu.innerHTML = `<div class="mono" style="font-size:9.5px;color:var(--accent-sun);font-weight:700;padding:2px 4px 4px;border-bottom:1px solid var(--border-strong);">PICK AN LA NEIGHBORHOOD — ZOOMS IN &amp; MAPS EVENING BARS, CAFES &amp; DINNER</div>` +
           NEIGHBORHOODS.map(h => {
-            const evCount = h.id === 'all' ? events.filter(matchesDay).length : events.filter(e => matchesDay(e) && e.neighborhood === h.id).length;
+            const evCount = h.id === 'all' ? dayMatchedTotal : (hoodCounts[h.id] || 0);
             const spotCount = h.id === 'all' ? LA_EVENING_SPOTS.length : LA_EVENING_SPOTS.filter(s => s.hood === h.id).length;
             return `<button type="button" class="hood-opt ${state.neighborhood === h.id ? 'active' : ''}" data-pick-hood="${h.id}">
               <div>
@@ -2215,11 +2268,20 @@
       function renderFilters() {
         const catCounts = {};
         const allCatCounts = {};
-        events.forEach(ev => { allCatCounts[ev.category] = (allCatCounts[ev.category] || 0) + 1; });
-        events.filter(matchesDay).forEach(ev => { catCounts[ev.category] = (catCounts[ev.category] || 0) + 1; });
+        const hoodCounts = {};
+        let dayMatchedTotal = 0;
+        for (let i = 0; i < events.length; i++) {
+          const ev = events[i];
+          allCatCounts[ev.category] = (allCatCounts[ev.category] || 0) + 1;
+          if (matchesDay(ev)) {
+            dayMatchedTotal++;
+            catCounts[ev.category] = (catCounts[ev.category] || 0) + 1;
+            hoodCounts[ev.neighborhood] = (hoodCounts[ev.neighborhood] || 0) + 1;
+          }
+        }
 
         document.getElementById('cat-strip').innerHTML =
-          `<button type="button" data-cat="all" class="r-btn r-btn-sm ${state.category === 'all' ? 'r-btn-active' : ''}">All Types (${events.filter(matchesDay).length})</button>` +
+          `<button type="button" data-cat="all" class="r-btn r-btn-sm ${state.category === 'all' ? 'r-btn-active' : ''}">All Types (${dayMatchedTotal})</button>` +
           Object.entries(CATEGORIES).map(([id, m]) => {
             const c = id === 'networking' && state.dayFilter !== 'all' ? (allCatCounts[id] || 0) : (catCounts[id] || 0);
             const active = state.category === id;
@@ -2239,13 +2301,14 @@
           { m: 0, l: 'All' }, { m: 75, l: '75+ Hot' }, { m: 90, l: '90+ Crit' },
         ].map(h => `<button type="button" data-hype="${h.m}" class="r-btn r-btn-sm ${state.minHype === h.m ? 'r-btn-red' : ''}">${h.l}</button>`).join('');
 
-        renderHoodPicker();
+        renderHoodPicker(dayMatchedTotal, hoodCounts);
       }
 
       function renderSignalsList(filtered) {
         const listEl = document.getElementById('signals-list');
         const hood = NEIGHBORHOODS.find(n => n.id === state.neighborhood) || NEIGHBORHOODS[0];
-        const tonightCount = filtered.filter(isTonight).length;
+        let tonightCount = 0;
+        for (let i = 0; i < filtered.length; i++) if (filtered[i].isTonight) tonightCount++;
         const spots = getActiveSpots();
 
         document.getElementById('hdr-count').textContent = filtered.length;
@@ -2271,44 +2334,47 @@
         }
 
         const groups = new Map();
-        filtered.forEach(ev => {
+        for (let i = 0; i < filtered.length; i++) {
+          const ev = filtered[i];
           const cat = CATEGORIES[ev.category] || CATEGORIES.warehouse;
           const key = state.sortBy === 'tonight'
-            ? (isTonight(ev) ? '● HAPPENING TONIGHT IN LA' : `${cat.icon} ${cat.label.toUpperCase()}`)
+            ? (ev.isTonight ? '● HAPPENING TONIGHT IN LA' : `${cat.icon} ${cat.label.toUpperCase()}`)
             : state.sortBy === 'hype'
             ? `${HYPE_META[ev.hype.tier]?.code || 'LVL'} · ${HYPE_META[ev.hype.tier]?.label || 'SIGNALS'}`
-            : fmtDay(ev.start).toUpperCase();
-          if (!groups.has(key)) groups.set(key, []);
-          groups.get(key).push(ev);
-        });
+            : ev.fmtDay.toUpperCase();
+          let arr = groups.get(key);
+          if (!arr) { arr = []; groups.set(key, arr); }
+          arr.push(ev);
+        }
 
-        let html = '';
+        const plannedSet = new Set(state.plannedSlugs);
+        const chunks = [];
 
         // If zoomed into a neighborhood, show a crisp Adjacent Bars, Cafes & Dinner section at the top of the panel!
         if (state.neighborhood !== 'all' && spots.length) {
-          html += `<div class="section-divider" style="background:#21190C;color:#FDE68A;border-color:#F59E0B;"><span>🍸 ADJACENT BARS, CAFES &amp; DINNER (${hood.short.toUpperCase()})</span><span>${spots.length}</span></div>`;
+          chunks.push(`<div class="section-divider" style="background:#21190C;color:#FDE68A;border-color:#F59E0B;"><span>🍸 ADJACENT BARS, CAFES &amp; DINNER (${hood.short.toUpperCase()})</span><span>${spots.length}</span></div>`);
           spots.forEach(sp => {
-            html += `<article data-spot-row="${esc(sp.id)}" class="event-row" style="grid-template-columns:1fr;padding:8px 10px;background:rgba(245,158,11,0.05);">
+            chunks.push(`<article data-spot-row="${esc(sp.id)}" class="event-row" style="grid-template-columns:1fr;padding:8px 10px;background:rgba(245,158,11,0.05);">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
                 <strong style="font-size:12.5px;color:#FDE68A;">${sp.icon} ${esc(sp.name)} <span style="opacity:0.75;font-weight:500;">(${esc(sp.price)})</span></strong>
                 <span class="mono" style="font-size:9.5px;color:#4ADE80;">${esc(sp.hours)}</span>
               </div>
               <div style="font-size:11px;color:var(--ink-secondary);line-height:1.35;margin-top:2px;">${esc(sp.vibe)}</div>
-            </article>`;
+            </article>`);
           });
         }
 
         for (const [heading, items] of groups.entries()) {
-          html += `<div class="section-divider"><span>${esc(heading)}</span><span>${items.length}</span></div>`;
-          items.forEach(ev => {
+          chunks.push(`<div class="section-divider"><span>${esc(heading)}</span><span>${items.length}</span></div>`);
+          for (let i = 0; i < items.length; i++) {
+            const ev = items[i];
             const cat = CATEGORIES[ev.category] || CATEGORIES.warehouse;
             const hype = HYPE_META[ev.hype.tier] || HYPE_META.elevated;
-            const tonight = isTonight(ev);
-            const planned = state.plannedSlugs.includes(ev.slug);
-            const fb = ev.bespokeFlyer || fallbackFlyer(ev);
+            const tonight = ev.isTonight;
+            const planned = plannedSet.has(ev.slug);
 
-            html += `<article data-row-id="${esc(ev.id)}" class="event-row ${ev.id === state.selectedId ? 'selected' : ''}">
-              <img src="${esc(ev.flyerUrl)}" onerror="this.onerror=null;this.src='${fb}'" alt="${esc(ev.title)}" class="event-thumb" loading="lazy" />
+            chunks.push(`<article data-row-id="${esc(ev.id)}" class="event-row ${ev.id === state.selectedId ? 'selected' : ''}">
+              <img src="${esc(ev.flyerUrl)}" onerror="window.__fbFlyer(this,'${esc(ev.id)}','${ev.category}')" alt="${esc(ev.title)}" class="event-thumb" loading="lazy" decoding="async" />
               <div style="min-width:0;display:flex;flex-direction:column;gap:3px;">
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;">
                   <div style="display:flex;gap:4px;flex-wrap:wrap;">
@@ -2316,7 +2382,7 @@
                     <span class="tag-pill" style="background:${cat.color};">${cat.icon} ${cat.short}</span>
                     <span class="tag-pill" style="background:${hype.color};color:#FFF;">${ev.hype.score}</span>
                   </div>
-                  <span class="mono" style="font-size:9.5px;color:var(--ink-muted);flex-shrink:0;">${tonight ? fmtTime(ev.start) : fmtShortDow(ev.start) + ' ' + fmtTime(ev.start)}</span>
+                  <span class="mono" style="font-size:9.5px;color:var(--ink-muted);flex-shrink:0;">${tonight ? ev.fmtTime : ev.fmtShortDow + ' ' + ev.fmtTime}</span>
                 </div>
                 <div style="font-size:13px;font-weight:700;line-height:1.2;color:#FFF;">${esc(ev.title)}</div>
                 <div class="mono" style="font-size:10px;color:var(--ink-secondary);display:flex;align-items:center;justify-content:space-between;gap:6px;">
@@ -2331,10 +2397,10 @@
                   <button type="button" data-plan-slug="${esc(ev.slug)}" class="r-btn r-btn-sm ${planned ? 'r-btn-sun' : ''}" style="padding:2px 6px;font-size:9.5px;">${planned ? '✓ Plan' : '+ Plan'}</button>
                 </div>
               </div>
-            </article>`;
-          });
+            </article>`);
+          }
         }
-        listEl.innerHTML = html;
+        listEl.innerHTML = chunks.join('');
       }
 
       function renderDetailDrawer() {
@@ -3381,6 +3447,7 @@
       document.getElementById('btn-toggle-spots').onclick = () => {
         if (state.neighborhood !== 'all' && state.showSpots) {
           state.showSpots = false;
+          lastSpotsSig = '';
           // Temporarily hide spots even inside neighborhood if user explicitly toggles off
           spotLayer.clearLayers();
           document.getElementById('btn-toggle-spots').classList.remove('r-btn-sun');
@@ -3781,27 +3848,33 @@
               drift: (Math.random() - 0.5) * 0.25,
               phase: Math.random() * Math.PI * 2,
               alpha: 0.14 + Math.random() * 0.24,
+              color: '',
             });
+            const f = flakes[flakes.length - 1];
+            f.color = `rgba(236, 244, 255, ${f.alpha.toFixed(2)})`;
           }
           if (flakes.length > targetCount) flakes.length = targetCount;
         }
         resize();
         window.addEventListener('resize', resize);
 
-        function tick() {
-          if (!document.hidden) {
+        let lastFrame = 0;
+        function tick(ts) {
+          if (!document.hidden && ts - lastFrame >= 32) {
+            const scale = lastFrame ? Math.min((ts - lastFrame) / 16.67, 2.5) : 1;
+            lastFrame = ts;
             ctx.clearRect(0, 0, w, h);
             for (let i = 0; i < flakes.length; i++) {
               const f = flakes[i];
-              f.phase += 0.012;
-              f.y += f.vy;
-              f.x += f.drift + Math.sin(f.phase) * 0.22;
+              f.phase += 0.012 * scale;
+              f.y += f.vy * scale;
+              f.x += (f.drift + Math.sin(f.phase) * 0.22) * scale;
               if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
               if (f.x > w + 6) f.x = -6;
               if (f.x < -6) f.x = w + 6;
               ctx.beginPath();
               ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-              ctx.fillStyle = `rgba(236, 244, 255, ${f.alpha.toFixed(2)})`;
+              ctx.fillStyle = f.color;
               ctx.fill();
             }
           }
