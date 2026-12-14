@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-14T03:00:32.468Z",
+  "updatedAt": "2026-12-14T05:27:27.240Z",
   "weather": {
-    "tempF": 57,
-    "feelsLikeF": 49,
-    "windMph": 4,
+    "tempF": 53,
+    "feelsLikeF": 45,
+    "windMph": 5,
     "condition": "Clear Night",
     "isDay": false,
-    "updatedAt": "2026-12-13T19:00"
+    "updatedAt": "2026-12-13T21:15"
   },
   "liveSourcesFetched": {
     "residentAdvisor": 28,
@@ -14,8 +14,8 @@
     "luma": 22,
     "foundersTech": 9,
     "camberPlaces": 12,
-    "largo": 10,
-    "substacks": 11,
+    "largo": 9,
+    "substacks": 0,
     "substackPubs": 9,
     "timeOutLA": 16,
     "vidiots": 10,
@@ -124,14 +124,14 @@
       "eventsParsed": 0
     }
   ],
-  "totalEvents": 117,
+  "totalEvents": 114,
   "events": [
     {
       "id": "ra-2556546",
       "slug": "ra-work-presents-999999999-invites-999999999-annika-wolfe-k-2556546",
       "title": "WORK presents 999999999 Invites: 999999999, Annika Wolfe, Kaiser & Sleepy Cat [LIVE]",
-      "summary": "Resident Advisor LA listing featuring 999999999, Annika Wolfe, Kaiser (K S R), Sleepy Cat at TBA - Los Angeles (DTLA). 1,454 people tracking this event on RA.",
-      "curatedNote": "1,454+ RSVPs & interested on Resident Advisor.",
+      "summary": "Resident Advisor LA listing featuring 999999999, Annika Wolfe, Kaiser (K S R), Sleepy Cat at TBA - Los Angeles (DTLA). 1,455 people tracking this event on RA.",
+      "curatedNote": "1,455+ RSVPs & interested on Resident Advisor.",
       "category": "warehouse",
       "venueName": "TBA - Los Angeles",
       "address": "DTLA, Los Angeles",
@@ -154,13 +154,13 @@
       "flyerUrl": "https://images.ra.co/e84190614e73728374283c8b10c6564e5c0a8aba.png",
       "tags": [
         "RA Live",
-        "1454+ on RA",
+        "1455+ on RA",
         "999999999"
       ],
       "hype": {
         "score": 99,
         "tier": "critical",
-        "rsvpCount": 1454,
+        "rsvpCount": 1455,
         "velocityLabel": "+124/hr",
         "sourceMentions": 4,
         "capacityPct": 94,
@@ -253,75 +253,6 @@
         "handle": "@lodgeroom",
         "url": "https://www.instagram.com/lodgeroom/",
         "label": "Lodge Room HLP (IG)"
-      }
-    },
-    {
-      "id": "sub-verci-usal-holiday-market-at-cafe-tond-1213",
-      "slug": "verci-usal-holiday-market-at-cafe-tondo",
-      "title": "Usal Holiday Market at Cafe Tondo",
-      "summary": "Usal, the LA run club and outdoor community, takes over Cafe Tondo for a holiday market of independent brands, artists and makers: vintage, clothing, ceramics, jewelry and homewares.",
-      "curatedNote": "Picked by Verci LA Substack · Sunday, Dec 13 • 1-5pm • Cafe Tondo, Chinatown",
-      "category": "outdoors",
-      "venueName": "Cafe Tondo",
-      "address": "934 N Broadway, Chinatown",
-      "neighborhood": "dtla",
-      "subNeighborhood": "Chinatown",
-      "lat": 34.0631,
-      "lng": -118.2389,
-      "startIso": "2026-12-13T13:00:00-08:00",
-      "priceLabel": "Free w/ RSVP",
-      "ageOrFormat": "Substack Pick",
-      "lineup": [
-        "Verci LA Substack"
-      ],
-      "source": "Verci LA",
-      "parentUrl": "https://partiful.com/e/mKvg2wUX4Obfwl4ETtXD?c=0v7B1RAW",
-      "flyerUrl": "https://substackcdn.com/image/fetch/$s_!Qd5D!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F883059c2-c4b9-4282-9f13-a4116af669df_1280x853.jpeg",
-      "tags": [
-        "Substack Pick",
-        "Verci LA",
-        "Chinatown"
-      ],
-      "hype": {
-        "score": 89,
-        "tier": "high",
-        "rsvpCount": 260,
-        "velocityLabel": "+22/hr",
-        "sourceMentions": 3,
-        "capacityPct": 85,
-        "sparkline": [
-          45,
-          52,
-          60,
-          67,
-          74,
-          82,
-          89
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Verci LA",
-          "url": "https://partiful.com/e/mKvg2wUX4Obfwl4ETtXD?c=0v7B1RAW",
-          "kind": "primary"
-        },
-        {
-          "name": "Substack Issue",
-          "url": "https://vercilosangeles.substack.com/p/la-events-for-the-creative-and-curious-10a",
-          "kind": "aggregator"
-        },
-        {
-          "name": "Verci LA (IG)",
-          "handle": "@verci.la",
-          "url": "https://www.instagram.com/verci.la/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@verci.la",
-        "url": "https://www.instagram.com/verci.la/",
-        "label": "Verci LA (IG)"
       }
     },
     {
@@ -508,71 +439,6 @@
         "handle": "@timeoutla",
         "url": "https://www.instagram.com/timeoutla/",
         "label": "Time Out LA (IG)"
-      }
-    },
-    {
-      "id": "largo-patton-oswalt-and-friends-1213",
-      "slug": "largo-patton-oswalt-and-friends",
-      "title": "Patton Oswalt and Friends @ Largo",
-      "summary": "Live comedy & variety show at Largo at the Coronet — LA's legendary no-phones room known for unannounced drop-ins. Doors 7 PM, show 8 PM.",
-      "curatedNote": "No-phones room; arrive by 7:15 PM for seat assignment at the box office.",
-      "category": "comedy",
-      "venueName": "Largo at the Coronet",
-      "address": "366 N La Cienega Blvd, Los Angeles, CA 90048",
-      "neighborhood": "hollywood",
-      "subNeighborhood": "West Hollywood",
-      "lat": 34.0764,
-      "lng": -118.3766,
-      "startIso": "2026-12-13T20:00:00-08:00",
-      "priceLabel": "$35–$45",
-      "ageOrFormat": "18+ · No Phones",
-      "lineup": [
-        "Patton Oswalt and Friends",
-        "Largo at the Coronet"
-      ],
-      "source": "Largo at the Coronet",
-      "parentUrl": "https://wl.seetickets.us/event/patton-oswalt-and-friends/705199?afflky=LargoAtTheCoronet",
-      "flyerUrl": "https://prod-images.seetickets.us/eyJidWNrZXQiOiJwcm9kLXNpaC5zZWV0aWNrZXRzdXNhLnVzIiwia2V5IjoiMmY3YTdjMDEtMmViYi00NTMyLWI2MDQtNzI3OTk1NjRjMDg2IiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjozNjUsImhlaWdodCI6MzY1fX19",
-      "tags": [
-        "Largo",
-        "Comedy & Variety",
-        "West Hollywood"
-      ],
-      "hype": {
-        "score": 86,
-        "tier": "high",
-        "rsvpCount": 310,
-        "velocityLabel": "+26/hr",
-        "sourceMentions": 2,
-        "capacityPct": 83,
-        "sparkline": [
-          42,
-          49,
-          57,
-          64,
-          71,
-          79,
-          86
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Largo at the Coronet",
-          "url": "https://wl.seetickets.us/event/patton-oswalt-and-friends/705199?afflky=LargoAtTheCoronet",
-          "kind": "primary"
-        },
-        {
-          "name": "Largo at the Coronet (IG)",
-          "handle": "@largolosangeles",
-          "url": "https://www.instagram.com/largolosangeles/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@largolosangeles",
-        "url": "https://www.instagram.com/largolosangeles/",
-        "label": "Largo at the Coronet (IG)"
       }
     },
     {
@@ -908,7 +774,7 @@
       "id": "ra-2581115",
       "slug": "ra-swxch-year-one-w-boris-asphod-le-james-axon-kitty-logic--2581115",
       "title": "SWXCH Year One w/ Boris, Asphodèle, James Axon, Kitty Logic b2b masato",
-      "summary": "Resident Advisor LA listing featuring Boris, Asphodèle, James Axon, Kitty Logic at TBA - Los Angeles (Warehouse) (DTLA). 289 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring Boris, Asphodèle, James Axon, Kitty Logic at TBA - Los Angeles (Warehouse) (DTLA). 291 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "TBA - Los Angeles (Warehouse)",
       "address": "DTLA, Los Angeles",
@@ -938,7 +804,7 @@
       "hype": {
         "score": 86,
         "tier": "high",
-        "rsvpCount": 289,
+        "rsvpCount": 291,
         "velocityLabel": "+25/hr",
         "sourceMentions": 2,
         "capacityPct": 83,
@@ -1234,75 +1100,6 @@
         "handle": "@camberplaces",
         "url": "https://www.instagram.com/camberplaces/",
         "label": "Camber Places (IG)"
-      }
-    },
-    {
-      "id": "sub-verci-good-listener-2-1213",
-      "slug": "verci-good-listener-2",
-      "title": "Good Listener #2",
-      "summary": "Will Portman’s Good Listener series is back for a second round of deep listening, this time, we’re listening wintry ambient and dub techno . It’s built for sinking into music in a meditative state, and you’re welcome to bring a project or hobby and get cozy.",
-      "curatedNote": "Picked by Verci LA Substack · Sunday, Dec 13 • 2pm • Secret location, LA",
-      "category": "warehouse",
-      "venueName": "Secret location",
-      "address": "Secret location, LA",
-      "neighborhood": "dtla",
-      "subNeighborhood": "DTLA",
-      "lat": 34.0256,
-      "lng": -118.2516,
-      "startIso": "2026-12-13T14:00:00-08:00",
-      "priceLabel": "Free w/ RSVP",
-      "ageOrFormat": "Substack Pick",
-      "lineup": [
-        "Verci LA Substack"
-      ],
-      "source": "Verci LA",
-      "parentUrl": "https://partiful.com/e/26hm3dC6CcBzbtXBGvLn?c=5wP6J-G5",
-      "flyerUrl": "https://substackcdn.com/image/fetch/$s_!gpbE!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F73c5325a-1859-41c5-89f9-802096a91786_750x500.jpeg",
-      "tags": [
-        "Substack Pick",
-        "Verci LA",
-        "DTLA"
-      ],
-      "hype": {
-        "score": 84,
-        "tier": "high",
-        "rsvpCount": 165,
-        "velocityLabel": "+14/hr",
-        "sourceMentions": 3,
-        "capacityPct": 81,
-        "sparkline": [
-          40,
-          47,
-          55,
-          62,
-          69,
-          77,
-          84
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Verci LA",
-          "url": "https://partiful.com/e/26hm3dC6CcBzbtXBGvLn?c=5wP6J-G5",
-          "kind": "primary"
-        },
-        {
-          "name": "Substack Issue",
-          "url": "https://vercilosangeles.substack.com/p/la-events-for-the-creative-and-curious-10a",
-          "kind": "aggregator"
-        },
-        {
-          "name": "Verci LA (IG)",
-          "handle": "@verci.la",
-          "url": "https://www.instagram.com/verci.la/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@verci.la",
-        "url": "https://www.instagram.com/verci.la/",
-        "label": "Verci LA (IG)"
       }
     },
     {
@@ -2833,7 +2630,7 @@
       "id": "ra-2596027",
       "slug": "ra-axis-geminid-with-tedd-patterson-and-jack-faulkner-2596027",
       "title": "AXIS: Geminid, with Tedd Patterson and JACK FAULKNER",
-      "summary": "Resident Advisor LA listing featuring JACK FAULKNER, Tedd Patterson at TBA (DTLA). 183 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring JACK FAULKNER, Tedd Patterson at TBA (DTLA). 189 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "TBA",
       "address": "DTLA, Los Angeles",
@@ -2860,7 +2657,7 @@
       "hype": {
         "score": 81,
         "tier": "high",
-        "rsvpCount": 183,
+        "rsvpCount": 189,
         "velocityLabel": "+16/hr",
         "sourceMentions": 2,
         "capacityPct": 78,
@@ -3569,7 +3366,7 @@
       "id": "ra-2576635",
       "slug": "ra-melt-winter-solstice-with-raphael-carrau-clovis-capes-2576635",
       "title": "MELT: Winter Solstice with Raphael Carrau, Clovis, Capes",
-      "summary": "Resident Advisor LA listing featuring Raphael Carrau, Clovis, Capes at TBA (DTLA). 84 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring Raphael Carrau, Clovis, Capes at TBA (DTLA). 85 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "TBA",
       "address": "DTLA, Los Angeles",
@@ -3597,7 +3394,7 @@
       "hype": {
         "score": 77,
         "tier": "high",
-        "rsvpCount": 84,
+        "rsvpCount": 85,
         "velocityLabel": "+8/hr",
         "sourceMentions": 3,
         "capacityPct": 72,
@@ -3708,70 +3505,6 @@
       }
     },
     {
-      "id": "19hz-20261213-sunday-morning-afters",
-      "slug": "19hz-sunday-morning-afters-1213",
-      "title": "Sunday Morning Afters",
-      "summary": "house, hip-hop, vogue, EDM night at TBA (DTLA) presented by Kariwood, Undergroundla. Tracked via 19hz.info SoCal.",
-      "curatedNote": "Presented by Kariwood, Undergroundla · house, hip-hop, vogue, EDM.",
-      "category": "warehouse",
-      "venueName": "TBA",
-      "address": "Los Angeles",
-      "neighborhood": "dtla",
-      "subNeighborhood": "DTLA",
-      "lat": 34.03,
-      "lng": -118.2724,
-      "startIso": "2026-12-13T06:00:00-08:00",
-      "priceLabel": "$5-10",
-      "ageOrFormat": "21+",
-      "lineup": [
-        "Sunday Morning Afters"
-      ],
-      "source": "19hz.info",
-      "parentUrl": "https://posh.vip/e/sunday-morning-afters-11",
-      "flyerUrl": "",
-      "tags": [
-        "19hz Live",
-        "house",
-        "21+"
-      ],
-      "hype": {
-        "score": 75,
-        "tier": "high",
-        "rsvpCount": 120,
-        "velocityLabel": "+10/hr",
-        "sourceMentions": 2,
-        "capacityPct": 72,
-        "sparkline": [
-          31,
-          38,
-          46,
-          53,
-          60,
-          68,
-          75
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "19hz.info",
-          "url": "https://posh.vip/e/sunday-morning-afters-11",
-          "kind": "primary"
-        },
-        {
-          "name": "Restless Nites LA (IG)",
-          "handle": "@restlessnites",
-          "url": "https://www.instagram.com/restlessnites/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@restlessnites",
-        "url": "https://www.instagram.com/restlessnites/",
-        "label": "Restless Nites LA (IG)"
-      }
-    },
-    {
       "id": "19hz-20261213-synthesizer-soundbath-feat",
       "slug": "19hz-synthesizer-soundbath-feat-chrom-1213",
       "title": "Synthesizer Soundbath Feat. Chrome Sparks",
@@ -3790,7 +3523,7 @@
       "lineup": [],
       "source": "19hz.info",
       "parentUrl": "https://www.eventbrite.com/e/synthesizer-soundbath-12pm-130pm-feat-chrome-sparks-tickets-2004686317741",
-      "flyerUrl": "https://www.eventbrite.com/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F516024179%252F272165572599%252F1%252Foriginal.20220707-211119%3Fw%3D940%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26rect%3D0%252C225%252C900%252C450%26s%3D6c3f4796f0230cf17e0ce4ad66de5f04&amp;w=940&amp;q=75",
+      "flyerUrl": "",
       "tags": [
         "19hz Live",
         "house",
@@ -4511,6 +4244,75 @@
       }
     },
     {
+      "id": "19hz-20261216-joey-cash",
+      "slug": "19hz-joey-cash-1216",
+      "title": "Joey Cash",
+      "summary": "house night at The Roxy (DTLA) presented by Goldenvoice. Tracked via 19hz.info SoCal.",
+      "curatedNote": "Presented by Goldenvoice · house.",
+      "category": "warehouse",
+      "venueName": "The Roxy",
+      "address": "Los Angeles",
+      "neighborhood": "dtla",
+      "subNeighborhood": "DTLA",
+      "lat": 34.0256,
+      "lng": -118.2672,
+      "startIso": "2026-12-16T20:00:00-08:00",
+      "priceLabel": "$124+",
+      "ageOrFormat": "All ages",
+      "lineup": [
+        "Joey Cash"
+      ],
+      "source": "19hz.info",
+      "parentUrl": "https://www.axs.com/events/1593471/joey-cash-tickets",
+      "flyerUrl": "",
+      "tags": [
+        "19hz Live",
+        "house",
+        "All ages"
+      ],
+      "hype": {
+        "score": 75,
+        "tier": "high",
+        "rsvpCount": 120,
+        "velocityLabel": "+10/hr",
+        "sourceMentions": 3,
+        "capacityPct": 72,
+        "sparkline": [
+          31,
+          38,
+          46,
+          53,
+          60,
+          68,
+          75
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "19hz.info",
+          "url": "https://www.axs.com/events/1593471/joey-cash-tickets",
+          "kind": "primary"
+        },
+        {
+          "name": "Facebook Event",
+          "url": "https://www.facebook.com/events/978782101287686/",
+          "kind": "aggregator"
+        },
+        {
+          "name": "Restless Nites LA (IG)",
+          "handle": "@restlessnites",
+          "url": "https://www.instagram.com/restlessnites/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@restlessnites",
+        "url": "https://www.instagram.com/restlessnites/",
+        "label": "Restless Nites LA (IG)"
+      }
+    },
+    {
       "id": "19hz-20261216-helipad-society-clinic-tak",
       "slug": "19hz-helipad-society-clinic-takeover--1216",
       "title": "Helipad Society Clinic Takeover: J Nikole, Cameron Cloud, Daysea Bliss, DJ Mondae, Justin Furey, Sylknet, Otomoto, Vilena, Master Flynn",
@@ -4999,7 +4801,7 @@
       "hype": {
         "score": 75,
         "tier": "high",
-        "rsvpCount": 129,
+        "rsvpCount": 131,
         "velocityLabel": "+11/hr",
         "sourceMentions": 2,
         "capacityPct": 72,
@@ -6331,6 +6133,60 @@
       }
     },
     {
+      "id": "luma-evt-Jgb71eZae9IKUfO",
+      "slug": "luma-la-podcast-happy-hour",
+      "title": "LA! Podcast Happy Hour",
+      "summary": "Live Luma Los Angeles event at All Season Brewing Company (Mid-City).",
+      "curatedNote": "Hosted by Well It Depends Labs, Arielle Nissenblatt on Luma LA.",
+      "category": "party_social",
+      "venueName": "All Season Brewing Company",
+      "address": "All Season Brewing Company, 800 S La Brea Ave, Los Angeles, CA 90036, USA",
+      "neighborhood": "midcity",
+      "subNeighborhood": "Mid-City",
+      "lat": 34.06029,
+      "lng": -118.34458,
+      "startIso": "2026-12-16T01:30:00.000Z",
+      "endIso": "2026-12-16T03:30:00.000Z",
+      "priceLabel": "Free w/ RSVP",
+      "ageOrFormat": "RSVP Only",
+      "lineup": [
+        "Well It Depends Labs",
+        "Arielle Nissenblatt"
+      ],
+      "source": "Luma",
+      "parentUrl": "https://lu.ma/n82kv8w4",
+      "flyerUrl": "https://images.lumacdn.com/uploads/l1/e4c0a9e0-2b54-42ae-a279-f7d505567d7b.png",
+      "tags": [
+        "Luma Live",
+        "Mid-City"
+      ],
+      "hype": {
+        "score": 69,
+        "tier": "elevated",
+        "rsvpCount": 40,
+        "velocityLabel": "+8/hr",
+        "sourceMentions": 2,
+        "capacityPct": 66,
+        "sparkline": [
+          25,
+          32,
+          40,
+          47,
+          54,
+          62,
+          69
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Luma",
+          "url": "https://lu.ma/n82kv8w4",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
       "id": "luma-evt-OSnI1TcaLzef8c8",
       "slug": "luma-claude-users-group-meetup-unofficial",
       "title": "Claude Users Group Meetup (Unofficial)",
@@ -6387,7 +6243,7 @@
       "id": "ra-2606599",
       "slug": "ra-pump-club-2606599",
       "title": "PUMP CLUB",
-      "summary": "Resident Advisor LA listing featuring River Moon at The Airliner (Lincoln Heights). 47 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring River Moon at The Airliner (Lincoln Heights). 48 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "The Airliner",
       "address": "2419 N Broadway, Lincoln Heights",
@@ -6413,7 +6269,7 @@
       "hype": {
         "score": 69,
         "tier": "elevated",
-        "rsvpCount": 47,
+        "rsvpCount": 48,
         "velocityLabel": "+8/hr",
         "sourceMentions": 2,
         "capacityPct": 66,
@@ -6821,137 +6677,6 @@
       }
     },
     {
-      "id": "ra-2598880",
-      "slug": "ra-joey-cash-2598880",
-      "title": "Joey Cash",
-      "summary": "Upcoming Los Angeles club & nightlife event at The Roxy via Resident Advisor (6 interested).",
-      "category": "warehouse",
-      "venueName": "The Roxy",
-      "address": "9009 W Sunset Blvd; West Hollywood, CA 90069",
-      "neighborhood": "hollywood",
-      "subNeighborhood": "Hollywood",
-      "lat": 34.109,
-      "lng": -118.3264,
-      "startIso": "2026-12-16T20:00:00-08:00",
-      "endIso": "2026-12-16T23:59:00-08:00",
-      "priceLabel": "$32.59",
-      "ageOrFormat": "21+",
-      "lineup": [],
-      "source": "Resident Advisor",
-      "parentUrl": "https://ra.co/events/2598880",
-      "flyerUrl": "https://images.ra.co/ec90af4d1e9b080f52fa6bb05c168abd72783d6a.jpg",
-      "tags": [
-        "RA Live",
-        "Hollywood"
-      ],
-      "hype": {
-        "score": 65,
-        "tier": "elevated",
-        "rsvpCount": 40,
-        "velocityLabel": "+8/hr",
-        "sourceMentions": 5,
-        "capacityPct": 60,
-        "sparkline": [
-          20,
-          27,
-          34,
-          42,
-          49,
-          56,
-          63
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Resident Advisor",
-          "url": "https://ra.co/events/2598880",
-          "kind": "primary"
-        },
-        {
-          "name": "Resident Advisor (IG)",
-          "handle": "@resident_advisor",
-          "url": "https://www.instagram.com/resident_advisor/",
-          "kind": "instagram"
-        },
-        {
-          "name": "19hz.info",
-          "url": "https://www.axs.com/events/1593471/joey-cash-tickets",
-          "kind": "primary"
-        },
-        {
-          "name": "Facebook Event",
-          "url": "https://www.facebook.com/events/978782101287686/",
-          "kind": "aggregator"
-        },
-        {
-          "name": "Restless Nites LA (IG)",
-          "handle": "@restlessnites",
-          "url": "https://www.instagram.com/restlessnites/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@resident_advisor",
-        "url": "https://www.instagram.com/resident_advisor/",
-        "label": "Resident Advisor (IG)"
-      }
-    },
-    {
-      "id": "luma-evt-Jgb71eZae9IKUfO",
-      "slug": "luma-la-podcast-happy-hour",
-      "title": "LA! Podcast Happy Hour",
-      "summary": "Live Luma Los Angeles event at All Season Brewing Company (Mid-City).",
-      "curatedNote": "Hosted by Well It Depends Labs, Arielle Nissenblatt on Luma LA.",
-      "category": "party_social",
-      "venueName": "All Season Brewing Company",
-      "address": "All Season Brewing Company, 800 S La Brea Ave, Los Angeles, CA 90036, USA",
-      "neighborhood": "midcity",
-      "subNeighborhood": "Mid-City",
-      "lat": 34.06029,
-      "lng": -118.34458,
-      "startIso": "2026-12-16T01:30:00.000Z",
-      "endIso": "2026-12-16T03:30:00.000Z",
-      "priceLabel": "Free w/ RSVP (2 left)",
-      "ageOrFormat": "RSVP Only",
-      "lineup": [
-        "Well It Depends Labs",
-        "Arielle Nissenblatt"
-      ],
-      "source": "Luma",
-      "parentUrl": "https://lu.ma/n82kv8w4",
-      "flyerUrl": "https://images.lumacdn.com/uploads/l1/e4c0a9e0-2b54-42ae-a279-f7d505567d7b.png",
-      "tags": [
-        "Luma Live",
-        "Mid-City"
-      ],
-      "hype": {
-        "score": 63,
-        "tier": "elevated",
-        "rsvpCount": 40,
-        "velocityLabel": "+8/hr",
-        "sourceMentions": 2,
-        "capacityPct": 60,
-        "sparkline": [
-          20,
-          27,
-          34,
-          42,
-          49,
-          56,
-          63
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Luma",
-          "url": "https://lu.ma/n82kv8w4",
-          "kind": "primary"
-        }
-      ]
-    },
-    {
       "id": "luma-evt-8H9KdAMNDTxAAfu",
       "slug": "luma-community-quire",
       "title": "Community Quire",
@@ -7314,7 +7039,7 @@
       "id": "ra-2597325",
       "slug": "ra-la-holiday-party-new-lounge-grand-opening-2597325",
       "title": "LA Holiday Party & New Lounge Grand Opening",
-      "summary": "Upcoming Los Angeles club & nightlife event at IO Music Academy LA via Resident Advisor (34 interested).",
+      "summary": "Upcoming Los Angeles club & nightlife event at IO Music Academy LA via Resident Advisor (35 interested).",
       "category": "party_social",
       "venueName": "IO Music Academy LA",
       "address": "6021 Hollywood Blvd, Hollywood",
@@ -7440,7 +7165,7 @@
       "id": "ra-2561773",
       "slug": "ra-eelke-kleijn-live-2561773",
       "title": "Eelke Kleijn (LIVE)",
-      "summary": "Resident Advisor LA listing featuring Eelke Kleijn, MANTi at ORIGIN (DTLA). 20 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring Eelke Kleijn, MANTi at ORIGIN (DTLA). 19 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "ORIGIN",
       "address": "DTLA, Los Angeles",
@@ -7552,6 +7277,67 @@
         {
           "name": "Resident Advisor",
           "url": "https://ra.co/events/2598625",
+          "kind": "primary"
+        },
+        {
+          "name": "Resident Advisor (IG)",
+          "handle": "@resident_advisor",
+          "url": "https://www.instagram.com/resident_advisor/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@resident_advisor",
+        "url": "https://www.instagram.com/resident_advisor/",
+        "label": "Resident Advisor (IG)"
+      }
+    },
+    {
+      "id": "ra-2605430",
+      "slug": "ra-sonic-liberation-party-2605430",
+      "title": "Sonic Liberation Party",
+      "summary": "Upcoming Los Angeles club & nightlife event at TBA - KTOWN LA via Resident Advisor (7 interested).",
+      "category": "warehouse",
+      "venueName": "TBA - KTOWN LA",
+      "address": "DTLA, Los Angeles",
+      "neighborhood": "dtla",
+      "subNeighborhood": "DTLA",
+      "lat": 34.0476,
+      "lng": -118.249,
+      "startIso": "2026-12-18T21:00:00-08:00",
+      "endIso": "2026-12-19T02:00:00-08:00",
+      "priceLabel": "Free",
+      "ageOrFormat": "21+",
+      "lineup": [],
+      "source": "Resident Advisor",
+      "parentUrl": "https://ra.co/events/2605430",
+      "flyerUrl": "https://images.ra.co/2329265a14043721fee6dee0bd7d34d89d0e8d61.jpg",
+      "tags": [
+        "RA Live",
+        "DTLA"
+      ],
+      "hype": {
+        "score": 63,
+        "tier": "elevated",
+        "rsvpCount": 40,
+        "velocityLabel": "+8/hr",
+        "sourceMentions": 2,
+        "capacityPct": 60,
+        "sparkline": [
+          20,
+          27,
+          34,
+          42,
+          49,
+          56,
+          63
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Resident Advisor",
+          "url": "https://ra.co/events/2605430",
           "kind": "primary"
         },
         {
