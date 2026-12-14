@@ -1299,31 +1299,65 @@ function parseCamberPostEvents(html, postLink) {
 async function fetchLaSubstacks() {
   const parsedEvents = [];
   const dispatches = [];
+  const BROWSER_UA =
+    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
   await Promise.all(
     LA_SUBSTACK_FEEDS.map(async (pub) => {
       try {
-        const res = await fetch(pub.feedUrl, {
-          headers: { 'User-Agent': 'Mozilla/5.0 (compatible; SupTonightLA/1.0)' },
-        });
-        if (!res.ok) return;
-        const xml = await res.text();
-        const item = xml.match(/<item>([\s\S]*?)<\/item>/i)?.[1];
-        if (!item) return;
+        let title = '';
+        let link = pub.siteUrl;
+        let pubDate = '';
+        let desc = pub.focus;
+        let content = '';
 
-        const title = decodeHtml(
-          item.match(/<title><!\[CDATA\[([\s\S]*?)\]\]><\/title>/i)?.[1] ||
-            item.match(/<title>([\s\S]*?)<\/title>/i)?.[1] ||
-            pub.name
-        );
-        const link = (item.match(/<link>([\s\S]*?)<\/link>/i)?.[1] || pub.siteUrl).trim();
-        const pubDate = (item.match(/<pubDate>([\s\S]*?)<\/pubDate>/i)?.[1] || '').trim();
-        const desc = decodeHtml(
-          item.match(/<description><!\[CDATA\[([\s\S]*?)\]\]><\/description>/i)?.[1] ||
-            item.match(/<description>([\s\S]*?)<\/description>/i)?.[1] ||
-            pub.focus
-        ).slice(0, 180);
-        const content = item.match(/<content:encoded><!\[CDATA\[([\s\S]*?)\]\]><\/content:encoded>/i)?.[1] || '';
+        const res = await fetch(pub.feedUrl, {
+          headers: {
+            'User-Agent': BROWSER_UA,
+            Accept: 'application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8',
+            'Accept-Language': 'en-US,en;q=0.9',
+          },
+        });
+        if (res.ok) {
+          const xml = await res.text();
+          const item = xml.match(/<item>([\s\S]*?)<\/item>/i)?.[1];
+          if (item) {
+            title = decodeHtml(
+              item.match(/<title><!\[CDATA\[([\s\S]*?)\]\]><\/title>/i)?.[1] ||
+                item.match(/<title>([\s\S]*?)<\/title>/i)?.[1] ||
+                pub.name
+            );
+            link = (item.match(/<link>([\s\S]*?)<\/link>/i)?.[1] || pub.siteUrl).trim();
+            pubDate = (item.match(/<pubDate>([\s\S]*?)<\/pubDate>/i)?.[1] || '').trim();
+            desc = decodeHtml(
+              item.match(/<description><!\[CDATA\[([\s\S]*?)\]\]><\/description>/i)?.[1] ||
+                item.match(/<description>([\s\S]*?)<\/description>/i)?.[1] ||
+                pub.focus
+            ).slice(0, 180);
+            content = item.match(/<content:encoded><!\[CDATA\[([\s\S]*?)\]\]><\/content:encoded>/i)?.[1] || '';
+          }
+        }
+
+        // Fallback to Substack JSON archive API when RSS /feed is blocked (e.g. datacenter 403)
+        if (!title) {
+          const apiBase = pub.siteUrl.replace(/\/$/, '');
+          const apiRes = await fetch(`${apiBase}/api/v1/archive?sort=new&limit=1`, {
+            headers: { 'User-Agent': BROWSER_UA, Accept: 'application/json' },
+          });
+          if (apiRes.ok) {
+            const json = await apiRes.json();
+            const post = Array.isArray(json) ? json[0] : json?.posts?.[0];
+            if (post && post.title) {
+              title = decodeHtml(post.title);
+              link = post.canonical_url || `${apiBase}/p/${post.slug || ''}`;
+              pubDate = post.post_date || '';
+              desc = decodeHtml(post.subtitle || post.truncated_body_text || pub.focus).slice(0, 180);
+              content = post.body_html || '';
+            }
+          }
+        }
+
+        if (!title) return;
 
         let evCount = 0;
         if (pub.parseMode === 'verci' && content) {
@@ -1358,6 +1392,79 @@ async function fetchLaSubstacks() {
   dispatches.sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name));
 
   return { events: parsedEvents, dispatches };
+}
+
+// -----------------------------------------------------------------------------
+// SOURCE 11: Largo at the Coronet (wl.seetickets.us/LargoAtTheCoronet)
+// Iconic LA comedy, variety, and secret-guest show calendar with real artwork!
+// -----------------------------------------------------------------------------
+async function fetchLargoLA() {
+  const URL_LIST = 'https://wl.seetickets.us/LargoAtTheCoronet';
+  const MONTHS = {
+    january: 1, february: 2, march: 3, april: 4, may: 5, june: 6,
+    july: 7, august: 8, september: 9, october: 10, november: 11, december: 12,
+  };
+  try {
+    const res = await fetch(URL_LIST, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+      },
+    });
+    if (!res.ok) return [];
+    const html = await res.text();
+    const cards = html.split(/<div id="li\d+" class="search-event">/i).slice(1);
+    const out = [];
+    const nowMs = Date.now();
+    const maxWindowMs = nowMs + 16 * 86400000;
+
+    for (const card of cards) {
+      const linkM = card.match(/<a href="(\/event\/[^"]+)"[^>]*aria-label="Buy tickets for ([^"]+?) on ([A-Za-z]+) (\d{1,2}) (\d{4})"/i);
+      if (!linkM) continue;
+      const [, relPath, rawTitle, monthName, dayStr, yearStr] = linkM;
+      const monthNum = MONTHS[monthName.toLowerCase()];
+      const dayNum = Number(dayStr);
+      const yearNum = Number(yearStr);
+      if (!monthNum || !dayNum || !yearNum) continue;
+
+      const title = decodeHtml(rawTitle).trim();
+      const imgM = card.match(/<img\s+src="(https:\/\/[^"]+)"/i);
+      const flyerUrl = imgM ? imgM[1] : '';
+      const startIso = resolveUpcomingPtIso(monthNum, dayNum, 20, 0);
+      const startMs = Date.parse(startIso);
+      if (Number.isNaN(startMs) || startMs > maxWindowMs) continue;
+
+      const isMusic = /watkins family hour|lucius|jazz ensemble|songs and stories|jon brion/i.test(title);
+      out.push({
+        id: `largo-${slugify(title).slice(0, 32)}-${monthNum}${dayNum}`,
+        slug: `largo-${slugify(title).slice(0, 38)}`,
+        title: `${title} @ Largo`,
+        summary: `Live comedy & variety show at Largo at the Coronet — LA's legendary no-phones room known for unannounced drop-ins. Doors 7 PM, show 8 PM.`,
+        curatedNote: 'No-phones room; arrive by 7:15 PM for seat assignment at the box office.',
+        category: isMusic ? 'live_music' : 'comedy',
+        venueName: 'Largo at the Coronet',
+        address: '366 N La Cienega Blvd, Los Angeles, CA 90048',
+        neighborhood: 'hollywood',
+        subNeighborhood: 'West Hollywood',
+        lat: 34.0764,
+        lng: -118.3766,
+        startIso,
+        priceLabel: '$35–$45',
+        ageOrFormat: '18+ · No Phones',
+        lineup: [title, 'Largo at the Coronet'],
+        source: 'Largo at the Coronet',
+        parentUrl: `https://wl.seetickets.us${relPath}`,
+        flyerUrl,
+        tags: ['Largo', 'Comedy & Variety', 'West Hollywood'],
+        hype: scoreHype(/patton|mulaney|oswalt|fleming|shakespeare|birbiglia|watkins|brion|friends/i.test(title) ? 310 : 195, 2, false),
+        realEvent: true,
+      });
+      if (out.length >= 12) break;
+    }
+    return out;
+  } catch (err) {
+    console.warn('[ingest] Largo LA skipped:', err.message);
+    return [];
+  }
 }
 
 // -----------------------------------------------------------------------------
@@ -1555,14 +1662,15 @@ function attachMultiSources(ev) {
 }
 
 async function main() {
-  console.log('[ingest] Pulling 10 live LA feeds (incl. Camber Places Weekly & 9 LA Substacks) + live Open-Meteo weather...');
-  const [weather, raEvents, hzEvents, lumaEvents, founderEvents, camberWeeklyEvents, timeoutEvents, vidiotsEvents, curateEvents, substackResult] = await Promise.all([
+  console.log('[ingest] Pulling 11 live LA feeds (incl. Largo Comedy, Camber Weekly & 9 LA Substacks) + live Open-Meteo weather...');
+  const [weather, raEvents, hzEvents, lumaEvents, founderEvents, camberWeeklyEvents, largoEvents, timeoutEvents, vidiotsEvents, curateEvents, substackResult] = await Promise.all([
     fetchLaWeather(),
     fetchResidentAdvisorLA(),
     fetch19hzLA(),
     fetchLumaLA(),
     fetchLumaFounderCalendars(),
     fetchCamberPlacesWeekly(),
+    fetchLargoLA(),
     fetchTimeOutLA(),
     fetchVidiotsLA(),
     fetchCurateLA(),
@@ -1570,7 +1678,18 @@ async function main() {
   ]);
 
   const substackEvents = substackResult.events || [];
-  const substackDispatches = substackResult.dispatches || [];
+  let substackDispatches = substackResult.dispatches || [];
+
+  // If a datacenter runner hits transient Substack 403s, keep last-known valid dispatches instead of wiping to []
+  if (!substackDispatches.length && fs.existsSync(OUT_PATH)) {
+    try {
+      const prev = JSON.parse(fs.readFileSync(OUT_PATH, 'utf-8'));
+      if (Array.isArray(prev.substackDispatches) && prev.substackDispatches.length) {
+        substackDispatches = prev.substackDispatches;
+        console.log(`[ingest] Preserved ${substackDispatches.length} cached Substack dispatches after transient empty fetch.`);
+      }
+    } catch {}
+  }
 
   // Enrich 19hz, Substack & Camber Places Weekly events with real og:image posters from Partiful/Luma/DICE/ticket links
   await Promise.all(
@@ -1602,12 +1721,13 @@ async function main() {
   }
 
   console.log(
-    `[ingest] Pulled LIVE: RA=${raEvents.length}, 19hz=${hzEvents.length}, Luma=${lumaEvents.length}, Founders/Tech=${founderEvents.length}, CamberWeekly=${camberWeeklyEvents.length}, Substacks=${substackEvents.length} (${substackDispatches.length} pubs), TimeOut=${timeoutEvents.length}, Vidiots=${vidiotsEvents.length}, CurateLA=${curateEvents.length}, Baseline=${baseline.length}`
+    `[ingest] Pulled LIVE: RA=${raEvents.length}, 19hz=${hzEvents.length}, Luma=${lumaEvents.length}, Founders/Tech=${founderEvents.length}, CamberWeekly=${camberWeeklyEvents.length}, Largo=${largoEvents.length}, Substacks=${substackEvents.length} (${substackDispatches.length} pubs), TimeOut=${timeoutEvents.length}, Vidiots=${vidiotsEvents.length}, CurateLA=${curateEvents.length}, Baseline=${baseline.length}`
   );
 
-  // Interleave sources with rich CDN flyers first, then Camber Weekly, 19hz & verified baseline
+  // Interleave sources with rich CDN flyers first, then Largo, Camber Weekly, 19hz & verified baseline
   const combined = [
     ...raEvents,
+    ...largoEvents,
     ...substackEvents,
     ...camberWeeklyEvents,
     ...founderEvents,
@@ -1652,7 +1772,7 @@ async function main() {
 
   const allDeduped = Array.from(dedup.values());
   const protectedKeep = allDeduped.filter(
-    (e) => e.category === 'networking' || e.source === 'Verci LA' || e.source === 'Camber Places'
+    (e) => e.category === 'networking' || e.category === 'comedy' || e.source === 'Verci LA' || e.source === 'Camber Places'
   );
   const protectedIds = new Set(protectedKeep.map((e) => e.id));
   const otherKeep = allDeduped
@@ -1679,6 +1799,7 @@ async function main() {
       luma: lumaEvents.length,
       foundersTech: founderEvents.length,
       camberPlaces: camberWeeklyEvents.length,
+      largo: largoEvents.length,
       substacks: substackEvents.length,
       substackPubs: substackDispatches.length,
       timeOutLA: timeoutEvents.length,

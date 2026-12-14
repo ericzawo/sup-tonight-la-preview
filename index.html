@@ -2,9 +2,35 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sup Tonight LA — Full-Screen Dark LA Event Radar</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Sup Tonight LA — Live Los Angeles Event Radar</title>
+  <meta name="description" content="Full-screen dark grayscale Google Map of Los Angeles parties, warehouse shows, 35mm screenings, galleries, comedy, concerts, founders hangs, and nearby evening bars — updated twice daily." />
+  <meta name="theme-color" content="#090A0D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Sup Tonight LA" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23FF3B30' stroke='%230B0C0E' stroke-width='2'/%3E%3Ctext x='16' y='22' font-family='monospace' font-weight='900' font-size='15' text-anchor='middle' fill='%23FFFFFF'%3ELA%3C/text%3E%3C/svg%3E" />
+
+  <!-- OpenGraph / iMessage / WhatsApp Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Sup Tonight LA" />
+  <meta property="og:url" content="https://ericzawo.github.io/sup-tonight-la-preview/" />
+  <meta property="og:title" content="Sup Tonight LA — Live Los Angeles Event Radar" />
+  <meta property="og:description" content="Real-time grayscale Google Map of LA's best parties, warehouse shows, 35mm screenings, galleries, comedy, concerts &amp; nearby evening bars." />
+  <meta property="og:image" content="https://ericzawo.github.io/sup-tonight-la-preview/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Sup Tonight LA — Dark grayscale Google Map showing live Los Angeles events" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@ericzawo" />
+  <meta name="twitter:title" content="Sup Tonight LA — Live Los Angeles Event Radar" />
+  <meta name="twitter:description" content="Real-time grayscale Google Map of LA's best parties, warehouse shows, 35mm screenings, galleries, comedy, concerts &amp; nearby evening bars." />
+  <meta name="twitter:image" content="https://ericzawo.github.io/sup-tonight-la-preview/assets/og-card.png" />
+
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <style>
@@ -936,9 +962,9 @@
       .filter-bar { display: none !important; }
       .map-legend { display: none !important; }
 
-      /* BREATHABLE NATIVE-FEEL MOBILE MASTHEAD (50px, 34px+ TAP TARGETS) */
+      /* BREATHABLE NATIVE-FEEL MOBILE MASTHEAD (50px + iOS SAFE AREA TOP, 34px+ TAP TARGETS) */
       .masthead {
-        padding: 8px 10px;
+        padding: calc(8px + env(safe-area-inset-top, 0px)) 10px 8px;
         gap: 8px;
         min-height: 50px;
       }
@@ -1090,7 +1116,7 @@
       .detail-drawer .r-btn-sm {
         min-height: 34px; padding: 0 11px; border-radius: 6px; font-size: 11.5px;
       }
-      #drawer-plan, #drawer-blurb {
+      #drawer-plan, #drawer-blurb, #drawer-share-link {
         min-height: 44px; border-radius: 8px; font-size: 12px;
       }
 
@@ -1412,6 +1438,7 @@
         { kind: 'Live Auto-Feeds', name: 'LA Tech Events', filterKey: 'LA Tech Events', handle: '@latechevents', url: 'https://lu.ma/latechevents', focus: 'Live LA startup happy hours, founder cafes, pitch nights & VC networking.' },
         { kind: 'Live Auto-Feeds', name: 'AI LA', filterKey: 'AI LA', handle: '@ai_losangeles', url: 'https://lu.ma/aila-events', focus: 'Los Angeles AI builders, physical AI workshops, policy meetups & founder mixers.' },
         { kind: 'Live Auto-Feeds', name: 'Time Out LA', filterKey: 'Time Out LA', handle: '@timeoutla', url: 'https://www.timeout.com/los-angeles/things-to-do/things-to-do-in-la-this-weekend', focus: 'Weekend roundups, holiday markets, parades & citywide happenings.' },
+        { kind: 'Live Auto-Feeds', name: 'Largo at the Coronet', filterKey: 'Largo at the Coronet', handle: '@largolosangeles', url: 'https://wl.seetickets.us/LargoAtTheCoronet', focus: 'Iconic LA no-phones comedy & variety calendar with secret drop-in headliners.' },
         { kind: 'Live Auto-Feeds', name: 'Vidiots Foundation', filterKey: 'Vidiots', handle: '@vidiots', url: 'https://vidiotsfoundation.org/coming-soon/', focus: 'Archival 35mm prints & 4K repertory cinema at Eagle Theatre.' },
         { kind: 'Live Auto-Feeds', name: 'Curate LA', filterKey: 'Curate LA', handle: '@curate.la', url: 'https://curate.la/', focus: 'Nightly gallery opening receptions & independent LA art spaces.' },
         { kind: 'Live Auto-Feeds', name: 'Oh My Rockness LA', filterKey: 'Oh My Rockness', handle: '@ohmyrockness', url: 'https://losangeles.ohmyrockness.com/', focus: 'Definitive LA indie rock, shoegaze & psych live music calendar.' },
@@ -2149,11 +2176,21 @@
         }
       }
 
+      function getEventShareUrl(ev) {
+        return `${window.location.origin}${window.location.pathname}#event=${encodeURIComponent(ev.slug || ev.id)}`;
+      }
+      function clearEventHash() {
+        if (window.location.hash.startsWith('#event=')) {
+          try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch {}
+        }
+      }
+
       function selectEvent(id, panMap = true) {
         const ev = eventsById.get(id) || events.find(e => e.id === id);
         if (!ev) return;
         state.selectedSpotId = null;
         state.selectedId = id;
+        try { history.replaceState(null, '', `#event=${encodeURIComponent(ev.slug || ev.id)}`); } catch {}
         if (window.innerWidth <= 768 && state.panelOpen) {
           state.panelOpen = false;
           document.getElementById('signals-panel')?.classList.add('collapsed');
@@ -2538,18 +2575,27 @@
               </div>
             </div>
 
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;padding-top:4px;">
-              <button id="drawer-plan" type="button" class="r-btn ${planned ? 'r-btn-sun' : ''}">${planned ? '✓ In Weekend Plan' : '+ Add to Plan'}</button>
-              <button id="drawer-blurb" type="button" class="r-btn">Copy iMessage Blurb</button>
+            <div style="display:flex;flex-direction:column;gap:7px;padding-top:4px;">
+              <button id="drawer-share-link" type="button" class="r-btn r-btn-sun" style="width:100%;">🔗 Copy Direct Event Link</button>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+                <button id="drawer-plan" type="button" class="r-btn ${planned ? 'r-btn-sun' : ''}">${planned ? '✓ In Weekend Plan' : '+ Add to Plan'}</button>
+                <button id="drawer-blurb" type="button" class="r-btn">Copy iMessage Blurb</button>
+              </div>
             </div>
           </div>`;
 
-        document.getElementById('drawer-close').onclick = () => { state.selectedId = null; renderDetailDrawer(); updateMarkerStates(); };
+        document.getElementById('drawer-close').onclick = () => { state.selectedId = null; clearEventHash(); renderDetailDrawer(); updateMarkerStates(); };
+        document.getElementById('drawer-share-link').onclick = () => {
+          const shareUrl = getEventShareUrl(ev);
+          navigator.clipboard?.writeText(shareUrl).catch(() => {});
+          showToast(`Copied direct link to "${briefTitle(ev.title, 26)}"!`);
+        };
         document.getElementById('drawer-plan').onclick = () => togglePlan(ev.slug);
         document.getElementById('drawer-blurb').onclick = () => {
-          const txt = `[${tonight ? 'TONIGHT' : fmtDay(ev.start)} · ${fmtTime(ev.start)} · HYPE ${ev.hype.score}] ${ev.title} @ ${ev.venueName} (${ev.subNeighborhood}) — ${ev.priceLabel}\n${ev.parentUrl}${ev.instagramPost ? `\nIG: ${ev.instagramPost.url}` : ''}`;
+          const shareUrl = getEventShareUrl(ev);
+          const txt = `[${tonight ? 'TONIGHT' : ev.fmtDay} · ${ev.fmtTime} · HYPE ${ev.hype.score}] ${ev.title} @ ${ev.venueName} (${ev.subNeighborhood}) — ${ev.priceLabel}\nMap: ${shareUrl}\nTickets/Info: ${ev.parentUrl}${ev.instagramPost ? `\nIG: ${ev.instagramPost.url}` : ''}`;
           navigator.clipboard?.writeText(txt).catch(() => {});
-          showToast('Copied iMessage / WhatsApp blurb!');
+          showToast('Copied iMessage / WhatsApp blurb with direct map link!');
         };
         document.getElementById('drawer-zoom').onclick = () => {
           const modal = document.getElementById('modal-root');
@@ -2793,7 +2839,7 @@
               <button id="src-close" type="button" class="window-close">✕</button>
             </div>
             <div class="modal-body">
-              ${counts ? `<div class="insider-tip mono" style="font-size:10.5px;"><strong>10 LIVE AUTO-FEEDS ACTIVE:</strong> RA (${counts.residentAdvisor || 0}) · 19hz (${counts.hz19 || 0}) · Luma (${counts.luma || 0}) · Camber Places (${counts.camberPlaces || 0}) · Substacks (${counts.substacks || 0} events / ${counts.substackPubs || 0} pubs) · Founders/Tech (${counts.foundersTech || 0}) · Time Out (${counts.timeOutLA || 0}) · Curate LA (${counts.curateLA || 0}) · Vidiots (${counts.vidiots || 0}) · Auto-refreshed twice daily via GitHub Actions.</div>` : ''}
+              ${counts ? `<div class="insider-tip mono" style="font-size:10.5px;"><strong>11 LIVE AUTO-FEEDS ACTIVE:</strong> RA (${counts.residentAdvisor || 0}) · 19hz (${counts.hz19 || 0}) · Luma (${counts.luma || 0}) · Largo (${counts.largo || 0}) · Camber Places (${counts.camberPlaces || 0}) · Substacks (${counts.substacks || 0} events / ${counts.substackPubs || 0} pubs) · Founders/Tech (${counts.foundersTech || 0}) · Time Out (${counts.timeOutLA || 0}) · Curate LA (${counts.curateLA || 0}) · Vidiots (${counts.vidiots || 0}) · Auto-refreshed twice daily via GitHub Actions.</div>` : ''}
               ${dispatches.length ? `<div>
                 <h3 class="mono" style="font-size:12px;color:#FB923C;border-bottom:1px solid var(--border-strong);padding-bottom:4px;margin-bottom:8px;">📰 LATEST LA SUBSTACK DISPATCHES (LIVE RSS)</h3>
                 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;">
@@ -3826,6 +3872,8 @@
       function initHolidaySnow() {
         const canvas = document.getElementById('holiday-snow');
         if (!canvas) return;
+        const isHolidaySeason = nowLa.month === 12 || (nowLa.month === 1 && nowLa.day <= 3);
+        if (!isHolidaySeason) { canvas.style.display = 'none'; return; }
         if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         const ctx = canvas.getContext('2d');
         if (!ctx) return;
@@ -3972,6 +4020,30 @@
       // Safety fallback so splash always dismisses even on slow networks
       setTimeout(dismissSplash, 3800);
 
+      function handleHashRoute() {
+        const hash = window.location.hash || '';
+        if (hash.startsWith('#event=')) {
+          const target = decodeURIComponent(hash.slice(7)).trim();
+          if (!target) return;
+          const ev = events.find(e => e.slug === target || e.id === target);
+          if (ev) {
+            if (!matchesDay(ev)) state.dayFilter = 'all';
+            state.neighborhood = 'all';
+            state.category = 'all';
+            state.sourceFilter = 'all';
+            state.minHype = 0;
+            renderAll();
+            selectEvent(ev.id, true);
+          }
+          return;
+        }
+        if (hash.startsWith('#plan=')) {
+          const slugs = decodeURIComponent(hash.slice(6)).split(',').filter(Boolean);
+          if (slugs.length) openPlanModal({ title: 'Shared LA Weekend Plan', creatorName: 'Your Friend', note: 'Drop your vote below!', eventSlugs: slugs, rsvps: [] });
+        }
+      }
+      window.addEventListener('hashchange', handleHashRoute);
+
       async function boot() {
         initHolidaySnow();
         fetchLiveWeather();
@@ -3994,10 +4066,7 @@
           isLoading = false;
           renderEditorialTicker();
           renderAll();
-          if (window.location.hash.startsWith('#plan=')) {
-            const slugs = decodeURIComponent(window.location.hash.slice(6)).split(',').filter(Boolean);
-            if (slugs.length) openPlanModal({ title: 'Shared LA Weekend Plan', creatorName: 'Your Friend', note: 'Drop your vote below!', eventSlugs: slugs, rsvps: [] });
-          }
+          handleHashRoute();
           await Promise.all([splashMinDelay, pageLoaded]);
           dismissSplash();
         }

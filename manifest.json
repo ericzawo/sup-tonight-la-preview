@@ -1,0 +1,25 @@
+{
+  "name": "Sup Tonight LA",
+  "short_name": "Sup Tonight",
+  "description": "Live full-screen dark grayscale Google Map of Los Angeles parties, warehouse shows, 35mm screenings, galleries, comedy, concerts, founders hangs, and nearby evening bars.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#090A0D",
+  "theme_color": "#090A0D",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
