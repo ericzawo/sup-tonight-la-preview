@@ -32,7 +32,10 @@
   <meta name="twitter:image" content="https://ericzawo.github.io/sup-tonight-la-preview/assets/og-card.png" />
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="./styles/v2-upgrades.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="./js/map-engine.js"></script>
+  <script src="./js/planner-features.js"></script>
   <style>
     :root {
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -1227,6 +1230,8 @@
           <button id="btn-hood-picker" type="button" class="r-btn r-btn-sun r-btn-sm">📍 Neighborhoods ▾</button>
           <div id="hood-picker-menu" class="hood-picker-menu hidden"></div>
         </div>
+        <button id="btn-top5" type="button" class="r-btn r-btn-top5 r-btn-sm hide-mobile" title="Curated Top 5 LA picks right now">✦ Top 5</button>
+        <button id="btn-near-me" type="button" class="r-btn r-btn-near r-btn-sm hide-md" title="Center map on your LA location &amp; show distances">◎ Near Me</button>
         <button id="btn-toggle-spots" type="button" class="r-btn r-btn-sm hide-mobile" title="Show adjacent bars, late cafes & restaurants open in the evening">🍸 Evening Spots</button>
         <button id="btn-toggle-filters" type="button" class="r-btn r-btn-sm hide-mobile">Filters ▾</button>
         <button id="btn-chat-now" type="button" class="r-btn r-btn-chat r-btn-sm hide-mobile" title="Open Sup Tonight LA live chatroom"><span class="chat-live-dot"></span>CHAT NOW</button>
@@ -1249,7 +1254,7 @@
       </div>
       <div class="ticker-viewport">
         <div id="editorial-ticker-track" class="ticker-track">
-          <span class="ticker-item">SYNCING LIVE LOS ANGELES FEEDS (RA · 19HZ · LUMA · CAMBER · SUBSTACKS · VIDIOTS · CURATE LA)…</span>
+          <span class="ticker-item">SYNCING LIVE LOS ANGELES FEEDS (RA · 19HZ · LUMA · LODGE ROOM · LARGO · DYNASTY · CAMBER · VIDIOTS)…</span>
         </div>
       </div>
     </div>
@@ -1304,6 +1309,7 @@
         <button id="sort-tonight" type="button" class="r-btn r-btn-sm r-btn-active" title="Tonight first, then highest hype">Live</button>
         <button id="sort-hype" type="button" class="r-btn r-btn-sm">Hype ↓</button>
         <button id="sort-date" type="button" class="r-btn r-btn-sm">Date</button>
+        <button id="sort-nearest" type="button" class="r-btn r-btn-sm" title="Sort by distance from you">Near</button>
         <button id="btn-close-panel" type="button" class="r-btn r-btn-sm" title="Close sidebar">✕</button>
       </div>
     </div>
@@ -1438,7 +1444,13 @@
         { kind: 'Live Auto-Feeds', name: 'LA Tech Events', filterKey: 'LA Tech Events', handle: '@latechevents', url: 'https://lu.ma/latechevents', focus: 'Live LA startup happy hours, founder cafes, pitch nights & VC networking.' },
         { kind: 'Live Auto-Feeds', name: 'AI LA', filterKey: 'AI LA', handle: '@ai_losangeles', url: 'https://lu.ma/aila-events', focus: 'Los Angeles AI builders, physical AI workshops, policy meetups & founder mixers.' },
         { kind: 'Live Auto-Feeds', name: 'Time Out LA', filterKey: 'Time Out LA', handle: '@timeoutla', url: 'https://www.timeout.com/los-angeles/things-to-do/things-to-do-in-la-this-weekend', focus: 'Weekend roundups, holiday markets, parades & citywide happenings.' },
+        { kind: 'Live Auto-Feeds', name: 'Lodge Room', filterKey: 'Lodge Room', handle: '@lodgeroom', url: 'https://www.lodgeroomhlp.com/', focus: 'Highland Park indie rock, psych, folk & comedy variety hall.' },
+        { kind: 'Live Auto-Feeds', name: 'Teragram Ballroom', filterKey: 'Teragram Ballroom', handle: '@teragramballroom', url: 'https://www.teragramballroom.com/', focus: 'Westlake / DTLA 600-cap indie, rock & touring concert theater.' },
+        { kind: 'Live Auto-Feeds', name: 'The Bellwether', filterKey: 'The Bellwether', handle: '@thebellwetherla', url: 'https://thebellwetherla.com/', focus: 'DTLA concert hall for touring indie, jazz, soul & headline sets.' },
+        { kind: 'Live Auto-Feeds', name: 'The Venice West', filterKey: 'The Venice West', handle: '@thevenicewest', url: 'https://www.thevenicewest.com/', focus: 'Westside live music club in Venice for indie, funk, jazz & DJ sets.' },
         { kind: 'Live Auto-Feeds', name: 'Largo at the Coronet', filterKey: 'Largo at the Coronet', handle: '@largolosangeles', url: 'https://wl.seetickets.us/LargoAtTheCoronet', focus: 'Iconic LA no-phones comedy & variety calendar with secret drop-in headliners.' },
+        { kind: 'Live Auto-Feeds', name: 'Dynasty Typewriter', filterKey: 'Dynasty Typewriter', handle: '@dynastytypewriter', url: 'https://calendar.dynastytypewriter.com/', focus: 'Westlake alt-comedy, variety & secret drop-in headliners at the Hayworth Theatre.' },
+        { kind: 'Live Auto-Feeds', name: 'The Elysian Theater', filterKey: 'The Elysian Theater', handle: '@elysiantheater', url: 'https://calendar.elysiantheater.com/', focus: 'Frogtown Eastside theater for alt-comedy, clowning, improv & late-night variety.' },
         { kind: 'Live Auto-Feeds', name: 'Vidiots Foundation', filterKey: 'Vidiots', handle: '@vidiots', url: 'https://vidiotsfoundation.org/coming-soon/', focus: 'Archival 35mm prints & 4K repertory cinema at Eagle Theatre.' },
         { kind: 'Live Auto-Feeds', name: 'Curate LA', filterKey: 'Curate LA', handle: '@curate.la', url: 'https://curate.la/', focus: 'Nightly gallery opening receptions & independent LA art spaces.' },
         { kind: 'Live Auto-Feeds', name: 'Oh My Rockness LA', filterKey: 'Oh My Rockness', handle: '@ohmyrockness', url: 'https://losangeles.ohmyrockness.com/', focus: 'Definitive LA indie rock, shoegaze & psych live music calendar.' },
@@ -1467,8 +1479,6 @@
         { kind: 'Venues & Calendars', name: 'Emerging LA', url: 'https://lu.ma/Emerging_LA', focus: 'IRL Los Angeles VC, startup & tech community calendar.' },
         { kind: 'Venues & Calendars', name: 'Partiful LA', url: 'https://partiful.com/', focus: 'Friend-hosted rooftops, wine patios & secret parties.' },
         { kind: 'Venues & Calendars', name: 'DICE LA', filterKey: 'Dice', url: 'https://dice.fm/', focus: 'Indie concerts, alt-comedy & curated club ticketing.' },
-        { kind: 'Venues & Calendars', name: 'Lodge Room', handle: '@lodgeroom', url: 'https://www.lodgeroomhlp.com/', focus: 'Highland Park indie rock & psych live hall.' },
-        { kind: 'Venues & Calendars', name: 'Dynasty Typewriter', handle: '@dynastytypewriter', url: 'https://www.dynastytypewriter.com/', focus: 'Westlake alt-comedy & secret drop-in headliners.' },
         { kind: 'Venues & Calendars', name: 'Zebulon', handle: '@zebulonla', url: 'https://zebulonla.com/', focus: 'Frogtown live bands, experimental nights & patio hangs.' },
         { kind: 'Venues & Calendars', name: 'Blue Note LA', handle: '@bluenotela', url: 'https://www.bluenotejazz.com/la/', focus: 'Hollywood flagship jazz residencies & late shows.' },
         { kind: 'Venues & Calendars', name: 'Restless Nites', handle: '@restlessnites', url: 'https://restlessnites.com/', focus: 'Curated LA indie nightlife & underground calendar.' },
@@ -1679,11 +1689,23 @@
       });
       L.control.zoom({ position: 'bottomleft' }).addTo(map);
 
-      L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
-        subdomains: ['0', '1', '2', '3'],
-        maxZoom: 19,
-        attribution: 'Map data &copy; Google · Sup Tonight LA',
-      }).addTo(map);
+      if (window.SupMapV2?.initTileLayerWithFallback) {
+        window.SupMapV2.initTileLayerWithFallback(map, {
+          onFallback: () => showToast('Switched to Carto Dark fallback map tiles'),
+        });
+      } else {
+        L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+          subdomains: ['0', '1', '2', '3'],
+          maxZoom: 19,
+          attribution: 'Map data &copy; Google · Sup Tonight LA',
+        }).addTo(map);
+      }
+
+      function distLabelFor(evOrSpot) {
+        if (!window.SupPlannerV2?.distanceFromUser) return '';
+        const mi = window.SupPlannerV2.distanceFromUser(evOrSpot);
+        return mi == null ? '' : window.SupPlannerV2.formatDistance(mi);
+      }
 
       const markerLayer = L.layerGroup().addTo(map);
       const spotLayer = L.layerGroup().addTo(map);
@@ -1699,9 +1721,11 @@
       });
 
       map.on('click', () => {
+        window.SupMapV2?.clearSpiderfy?.();
         if (state.selectedId || state.selectedSpotId) {
           state.selectedId = null;
           state.selectedSpotId = null;
+          clearEventHash();
           renderDetailDrawer();
           updateMarkerStates();
         }
@@ -1839,6 +1863,13 @@
           list.push(ev);
         }
 
+        if (state.sortBy === 'nearest' && window.SupPlannerV2?.distanceFromUser) {
+          return list.sort((a, b) => {
+            const da = window.SupPlannerV2.distanceFromUser(a) ?? 9999;
+            const db = window.SupPlannerV2.distanceFromUser(b) ?? 9999;
+            return da - db || b.hype.score - a.hype.score;
+          });
+        }
         if (state.sortBy === 'tonight') {
           return list.sort((a, b) => Number(b.isTonight) - Number(a.isTonight) || b.hype.score - a.hype.score);
         }
@@ -1990,6 +2021,44 @@
 
       let lastMarkerSig = '';
       function renderMapMarkers(filtered) {
+        if (window.SupMapV2?.renderGroupedMapMarkers) {
+          lastMobileCompactMode = isMobileView() && map.getZoom() <= 12 && filtered.length > 18;
+          window.SupMapV2.renderGroupedMapMarkers({
+            map,
+            markerLayer,
+            markersById,
+            filtered,
+            state,
+            CATEGORIES,
+            HYPE_META,
+            isMobileView,
+            briefTitle,
+            esc,
+            showCursorPreview,
+            positionCursorPreview,
+            hideCursorPreview,
+            selectEvent,
+            updateMarkerStates,
+            formatDistance: distLabelFor,
+            openVenueStackModal: (group) => {
+              if (window.SupPlannerV2?.openVenueStackModal) {
+                window.SupPlannerV2.openVenueStackModal({
+                  modal: document.getElementById('modal-root'),
+                  group,
+                  CATEGORIES,
+                  HYPE_META,
+                  esc,
+                  selectEvent,
+                  closeModal,
+                  formatDistance: distLabelFor,
+                  togglePlan,
+                  state,
+                });
+              }
+            },
+          });
+          return;
+        }
         const mobileCompact = isMobileView() && map.getZoom() <= 12 && filtered.length > 18;
         const markerSig = `${mobileCompact ? '1' : '0'}|${filtered.length}|${filtered.map(e => e.id).join(',')}`;
         if (markerSig === lastMarkerSig) {
@@ -2360,9 +2429,10 @@
         document.getElementById('sort-tonight').classList.toggle('r-btn-active', state.sortBy === 'tonight');
         document.getElementById('sort-hype').classList.toggle('r-btn-active', state.sortBy === 'hype');
         document.getElementById('sort-date').classList.toggle('r-btn-active', state.sortBy === 'date');
+        document.getElementById('sort-nearest')?.classList.toggle('r-btn-active', state.sortBy === 'nearest');
 
         if (isLoading) {
-          listEl.innerHTML = `<div style="padding:32px 16px;text-align:center;" class="mono"><strong style="color:var(--accent-sun);">PULLING 7 LIVE LA FEEDS…</strong><p style="font-size:11px;color:var(--ink-secondary);margin-top:6px;">RA · 19hz · Luma · Time Out · Vidiots · Curate LA</p></div>`;
+          listEl.innerHTML = `<div style="padding:32px 16px;text-align:center;" class="mono"><strong style="color:var(--accent-sun);">PULLING 17 LIVE LA FEEDS…</strong><p style="font-size:11px;color:var(--ink-secondary);margin-top:6px;">RA · 19hz · Luma · Lodge Room · Largo · Dynasty · Camber · Vidiots</p></div>`;
           return;
         }
         if (!filtered.length && !spots.length) {
@@ -2374,7 +2444,9 @@
         for (let i = 0; i < filtered.length; i++) {
           const ev = filtered[i];
           const cat = CATEGORIES[ev.category] || CATEGORIES.warehouse;
-          const key = state.sortBy === 'tonight'
+          const key = state.sortBy === 'nearest'
+            ? '◎ NEAREST TO YOU'
+            : state.sortBy === 'tonight'
             ? (ev.isTonight ? '● HAPPENING TONIGHT IN LA' : `${cat.icon} ${cat.label.toUpperCase()}`)
             : state.sortBy === 'hype'
             ? `${HYPE_META[ev.hype.tier]?.code || 'LVL'} · ${HYPE_META[ev.hype.tier]?.label || 'SIGNALS'}`
@@ -2391,9 +2463,10 @@
         if (state.neighborhood !== 'all' && spots.length) {
           chunks.push(`<div class="section-divider" style="background:#21190C;color:#FDE68A;border-color:#F59E0B;"><span>🍸 ADJACENT BARS, CAFES &amp; DINNER (${hood.short.toUpperCase()})</span><span>${spots.length}</span></div>`);
           spots.forEach(sp => {
+            const spDist = distLabelFor(sp);
             chunks.push(`<article data-spot-row="${esc(sp.id)}" class="event-row" style="grid-template-columns:1fr;padding:8px 10px;background:rgba(245,158,11,0.05);">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
-                <strong style="font-size:12.5px;color:#FDE68A;">${sp.icon} ${esc(sp.name)} <span style="opacity:0.75;font-weight:500;">(${esc(sp.price)})</span></strong>
+                <strong style="font-size:12.5px;color:#FDE68A;">${sp.icon} ${esc(sp.name)} <span style="opacity:0.75;font-weight:500;">(${esc(sp.price)})</span>${spDist ? ` <span class="dist-badge">${esc(spDist)}</span>` : ''}</strong>
                 <span class="mono" style="font-size:9.5px;color:#4ADE80;">${esc(sp.hours)}</span>
               </div>
               <div style="font-size:11px;color:var(--ink-secondary);line-height:1.35;margin-top:2px;">${esc(sp.vibe)}</div>
@@ -2409,15 +2482,19 @@
             const hype = HYPE_META[ev.hype.tier] || HYPE_META.elevated;
             const tonight = ev.isTonight;
             const planned = plannedSet.has(ev.slug);
+            const distTxt = distLabelFor(ev);
+            const goingN = window.SupPlannerV2?.getGoingCount ? window.SupPlannerV2.getGoingCount(ev) : 0;
 
             chunks.push(`<article data-row-id="${esc(ev.id)}" class="event-row ${ev.id === state.selectedId ? 'selected' : ''}">
               <img src="${esc(ev.flyerUrl)}" onerror="window.__fbFlyer(this,'${esc(ev.id)}','${ev.category}')" alt="${esc(ev.title)}" class="event-thumb" loading="lazy" decoding="async" />
               <div style="min-width:0;display:flex;flex-direction:column;gap:3px;">
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;">
-                  <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;">
                     ${tonight ? `<span class="tag-pill" style="background:#FF3B30;color:#FFF;">● TONIGHT</span>` : ''}
                     <span class="tag-pill" style="background:${cat.color};">${cat.icon} ${cat.short}</span>
                     <span class="tag-pill" style="background:${hype.color};color:#FFF;">${ev.hype.score}</span>
+                    ${distTxt ? `<span class="dist-badge">${esc(distTxt)}</span>` : ''}
+                    ${goingN > 0 ? `<span class="tag-pill" style="background:rgba(255,59,48,0.18);color:#FCA5A5;border:1px solid rgba(255,59,48,0.5);">🔥 ${goingN}</span>` : ''}
                   </div>
                   <span class="mono" style="font-size:9.5px;color:var(--ink-muted);flex-shrink:0;">${tonight ? ev.fmtTime : ev.fmtShortDow + ' ' + ev.fmtTime}</span>
                 </div>
@@ -2568,15 +2645,20 @@
               </a>` : ''}
 
             <div>
-              <span class="meta-label mono" style="margin-bottom:5px;">MULTI-SOURCE LINKS (${ev.sources.length})</span>
+              <span class="meta-label mono" style="margin-bottom:5px;">MULTI-SOURCE LINKS (${ev.sources.length})${distLabelFor(ev) ? ` · <span class="dist-badge">${esc(distLabelFor(ev))}</span>` : ''}</span>
               <div style="display:flex;flex-wrap:wrap;gap:6px;">
                 ${ev.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" class="r-btn r-btn-sm ${s.kind === 'primary' ? 'r-btn-red' : ''}">${s.kind === 'instagram' ? 'IG ' + esc(s.handle || s.name) : esc(s.name)} ↗</a>`).join('')}
                 <a href="${gmapsDir}" target="_blank" rel="noopener noreferrer" class="r-btn r-btn-sm">Google Maps Directions ↗</a>
+                ${window.SupPlannerV2?.buildGoogleCalUrl ? `<a id="drawer-gcal" href="${esc(window.SupPlannerV2.buildGoogleCalUrl(ev))}" target="_blank" rel="noopener noreferrer" class="r-btn r-btn-sm">📅 Google Cal ↗</a>` : ''}
+                ${window.SupPlannerV2?.downloadIcs ? `<button id="drawer-ics" type="button" class="r-btn r-btn-sm">📅 Apple / .ics</button>` : ''}
               </div>
             </div>
 
             <div style="display:flex;flex-direction:column;gap:7px;padding-top:4px;">
-              <button id="drawer-share-link" type="button" class="r-btn r-btn-sun" style="width:100%;">🔗 Copy Direct Event Link</button>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+                <button id="drawer-going" type="button" class="r-btn going-btn ${window.SupPlannerV2?.isUserGoing?.(ev.slug) ? 'is-going' : ''}">${window.SupPlannerV2?.isUserGoing?.(ev.slug) ? '🔥 Going' : '🔥 I\'m Going'}${window.SupPlannerV2?.getGoingCount?.(ev) ? ` (${window.SupPlannerV2.getGoingCount(ev)})` : ''}</button>
+                <button id="drawer-share-link" type="button" class="r-btn r-btn-sun">🔗 Copy Event Link</button>
+              </div>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
                 <button id="drawer-plan" type="button" class="r-btn ${planned ? 'r-btn-sun' : ''}">${planned ? '✓ In Weekend Plan' : '+ Add to Plan'}</button>
                 <button id="drawer-blurb" type="button" class="r-btn">Copy iMessage Blurb</button>
@@ -2585,6 +2667,23 @@
           </div>`;
 
         document.getElementById('drawer-close').onclick = () => { state.selectedId = null; clearEventHash(); renderDetailDrawer(); updateMarkerStates(); };
+        const icsBtn = document.getElementById('drawer-ics');
+        if (icsBtn) {
+          icsBtn.onclick = () => {
+            window.SupPlannerV2?.downloadIcs?.(ev);
+            showToast(`Downloaded calendar invite (.ics) for "${briefTitle(ev.title, 22)}"`);
+          };
+        }
+        const goingBtn = document.getElementById('drawer-going');
+        if (goingBtn) {
+          goingBtn.onclick = () => {
+            const res = window.SupPlannerV2?.toggleGoing?.(ev, () => renderAll());
+            if (res) {
+              showToast(res.going ? `Marked 🔥 Going (${res.count})!` : 'Removed Going status');
+              renderAll();
+            }
+          };
+        }
         document.getElementById('drawer-share-link').onclick = () => {
           const shareUrl = getEventShareUrl(ev);
           navigator.clipboard?.writeText(shareUrl).catch(() => {});
@@ -2734,6 +2833,8 @@
                   ${[{ m: 0, l: 'All Hype' }, { m: 75, l: '75+ Hot' }, { m: 90, l: '90+ Crit' }].map(h =>
                     `<button type="button" data-mf-hype="${h.m}" class="mfilter-pill ${state.minHype === h.m ? 'active-red' : ''}">${h.l}</button>`
                   ).join('')}
+                  <button id="mf-top5" type="button" class="mfilter-pill" style="border-color:rgba(244,196,48,0.65);color:#FDE68A;">✦ Top 5 Picks</button>
+                  <button id="mf-near-me" type="button" class="mfilter-pill" style="border-color:rgba(96,165,250,0.65);color:#93C5FD;">${window.SupPlannerV2?.getUserLocation?.() ? '◎ Near Me (On)' : '◎ Near Me'}</button>
                   <button id="mf-chat" type="button" class="mfilter-pill" style="border-color:rgba(74,222,128,0.65);color:#86EFAC;">● Chat Now</button>
                   <button id="mf-drop" type="button" class="mfilter-pill" style="border-color:#FF8A80;color:#FCA5A5;">+ Drop Link</button>
                   <button id="mf-plan" type="button" class="mfilter-pill">★ Weekend Plan</button>
@@ -2782,6 +2883,14 @@
         document.getElementById('mf-toggle-spots').onclick = () => {
           state.showSpots = !state.showSpots;
           renderAll();
+        };
+        document.getElementById('mf-top5').onclick = () => {
+          closeMobileFilterSheet();
+          openTop5Picks();
+        };
+        document.getElementById('mf-near-me').onclick = () => {
+          closeMobileFilterSheet();
+          triggerNearMe();
         };
         document.getElementById('mf-chat').onclick = () => {
           closeMobileFilterSheet();
@@ -2839,7 +2948,7 @@
               <button id="src-close" type="button" class="window-close">✕</button>
             </div>
             <div class="modal-body">
-              ${counts ? `<div class="insider-tip mono" style="font-size:10.5px;"><strong>11 LIVE AUTO-FEEDS ACTIVE:</strong> RA (${counts.residentAdvisor || 0}) · 19hz (${counts.hz19 || 0}) · Luma (${counts.luma || 0}) · Largo (${counts.largo || 0}) · Camber Places (${counts.camberPlaces || 0}) · Substacks (${counts.substacks || 0} events / ${counts.substackPubs || 0} pubs) · Founders/Tech (${counts.foundersTech || 0}) · Time Out (${counts.timeOutLA || 0}) · Curate LA (${counts.curateLA || 0}) · Vidiots (${counts.vidiots || 0}) · Auto-refreshed twice daily via GitHub Actions.</div>` : ''}
+              ${counts ? `<div class="insider-tip mono" style="font-size:10.5px;"><strong>17 LIVE AUTO-FEEDS ACTIVE:</strong> RA (${counts.residentAdvisor || 0}) · 19hz (${counts.hz19 || 0}) · Luma (${counts.luma || 0}) · Lodge Room (${counts.lodgeRoom || 0}) · Teragram (${counts.teragram || 0}) · Bellwether (${counts.bellwether || 0}) · Venice West (${counts.veniceWest || 0}) · Largo (${counts.largo || 0}) · Dynasty (${counts.dynastyTypewriter || 0}) · Elysian (${counts.elysianTheater || 0}) · Camber (${counts.camberPlaces || 0}) · Substacks (${counts.substackPubs || 0} pubs) · Founders (${counts.foundersTech || 0}) · Time Out (${counts.timeOutLA || 0}) · Curate LA (${counts.curateLA || 0}) · Vidiots (${counts.vidiots || 0}) · Auto-refreshed twice daily.</div>` : ''}
               ${dispatches.length ? `<div>
                 <h3 class="mono" style="font-size:12px;color:#FB923C;border-bottom:1px solid var(--border-strong);padding-bottom:4px;margin-bottom:8px;">📰 LATEST LA SUBSTACK DISPATCHES (LIVE RSS)</h3>
                 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;">
@@ -2897,13 +3006,32 @@
         return {
           title: 'This Week in LA — Live Moves',
           creatorName: 'Eric',
-          note: 'Tonight + Weekend picks pulled live from RA, 19hz, Vidiots, Curate LA & Time Out LA.',
+          note: 'Tonight + Weekend picks pulled live from RA, Lodge Room, Largo, Dynasty, 19hz, Vidiots, Curate LA & Camber.',
           eventSlugs: picks.map(e => e.slug),
           rsvps: picks.slice(0, 3).map((e, i) => ({ name: ['Maya', 'Devon', 'Sam'][i], eventSlug: e.slug, status: i < 2 ? 'in' : 'maybe' })),
         };
       }
 
       function openPlanModal(planObj) {
+        if (window.SupPlannerV2?.openNightOutPlanModal) {
+          window.SupPlannerV2.openNightOutPlanModal({
+            modal: document.getElementById('modal-root'),
+            planObj,
+            events,
+            LA_EVENING_SPOTS,
+            CATEGORIES,
+            HYPE_META,
+            esc,
+            selectEvent,
+            togglePlan,
+            closeModal,
+            showToast,
+            formatDistance: distLabelFor,
+            fmtDay,
+            fmtTime,
+          });
+          return;
+        }
         const modal = document.getElementById('modal-root');
         const picks = planObj.eventSlugs.map(slug => events.find(e => e.slug === slug)).filter(Boolean);
         modal.classList.remove('hidden');
@@ -3387,6 +3515,11 @@
           const pinBtn = document.getElementById('d-pin-btn');
           if (pinBtn && draft) {
             pinBtn.onclick = () => {
+              const rl = window.SupPlannerV2?.checkRateLimit?.('drop', 15000);
+              if (rl && !rl.ok) {
+                showToast(`Slow down — wait ${rl.waitSec}s before dropping another link`);
+                return;
+              }
               if (showEditFields) {
                 draft.title = document.getElementById('d-edit-title')?.value.trim() || draft.title;
                 draft.venueName = document.getElementById('d-edit-venue')?.value.trim() || draft.venueName;
@@ -3395,6 +3528,11 @@
                 draft.whenKey = document.getElementById('d-edit-when')?.value || draft.whenKey;
                 draft.priceLabel = document.getElementById('d-edit-price')?.value.trim() || draft.priceLabel;
               }
+              const cleanText = (v, max) => window.SupPlannerV2?.sanitizeUserText ? window.SupPlannerV2.sanitizeUserText(v, max) : String(v || '').trim().slice(0, max);
+              draft.title = cleanText(draft.title, 120) || 'LA Event Drop';
+              draft.venueName = cleanText(draft.venueName, 90) || 'Los Angeles';
+              draft.summary = cleanText(draft.summary, 320);
+              draft.priceLabel = cleanText(draft.priceLabel, 40) || 'Check Link';
               const area = LA_DROP_LOCATIONS[draft.locIndex] || LA_DROP_LOCATIONS[0];
               const sources = [{ name: draft.platform.name, url: draft.url, kind: draft.platform.kind }];
               let instagramPost = null;
@@ -3511,6 +3649,52 @@
       document.getElementById('sort-hype').onclick = () => { state.sortBy = 'hype'; renderAll(); };
       document.getElementById('sort-date').onclick = () => { state.sortBy = 'date'; renderAll(); };
 
+      function openTop5Picks() {
+        if (window.SupPlannerV2?.openTop5Modal) {
+          window.SupPlannerV2.openTop5Modal({
+            modal: document.getElementById('modal-root'),
+            events,
+            matchesDay,
+            CATEGORIES,
+            HYPE_META,
+            esc,
+            selectEvent,
+            togglePlan,
+            state,
+            closeModal,
+          });
+        }
+      }
+
+      async function triggerNearMe(forceSortNearest = false) {
+        if (!window.SupPlannerV2?.requestUserLocation) {
+          showToast('Near Me is loading…');
+          return null;
+        }
+        const loc = await window.SupPlannerV2.requestUserLocation({
+          map,
+          showToast,
+          onUpdate: (newLoc) => {
+            document.getElementById('btn-near-me')?.classList.toggle('r-btn-active', Boolean(newLoc));
+            if (newLoc && forceSortNearest) state.sortBy = 'nearest';
+            if (!newLoc && state.sortBy === 'nearest') state.sortBy = 'tonight';
+            renderAll();
+          },
+        });
+        return loc;
+      }
+
+      document.getElementById('sort-nearest')?.addEventListener('click', () => {
+        if (!window.SupPlannerV2?.getUserLocation?.()) {
+          triggerNearMe(true);
+        } else {
+          state.sortBy = 'nearest';
+          renderAll();
+        }
+      });
+      document.getElementById('btn-top5')?.addEventListener('click', openTop5Picks);
+      document.getElementById('btn-near-me')?.addEventListener('click', () => triggerNearMe(true));
+
       // Top Editorial Ticker click -> fly directly to event & open dossier
       document.getElementById('editorial-ticker-track').addEventListener('click', e => {
         const b = e.target.closest('[data-ticker-id]'); if (!b) return;
@@ -3589,7 +3773,7 @@
               <div style="display:flex;flex-direction:column;gap:10px;font-size:13.5px;line-height:1.58;color:#DDE2EC;">
                 <p>Hey — I’m <strong style="color:#FFF;">Eric</strong>. I built <strong style="color:#FFF;">Sup Tonight LA</strong> as a personal radar for myself and my Los Angeles friends because figuring out what’s actually good in LA is way harder than it should be.</p>
                 <p>The best parties, warehouse shows, 35mm screenings, art gallery openings, pop-up markets, and founder hangs are scattered across dozens of Resident Advisor pages, Partiful invites, Luma calendars, Substacks, and Instagram flyers. I wanted one fast, live map you can check on a Monday afternoon or a Saturday night—see what’s happening in each neighborhood, find a great bar or dinner spot nearby, and text a plan to the group chat.</p>
-                <p style="font-size:12.5px;color:var(--ink-secondary);">This is an early Preview that auto-refreshes twice daily from 10 live LA feeds. Have a venue, Substack, or party that should be on the map? Hit me up on Twitter/X!</p>
+                <p style="font-size:12.5px;color:var(--ink-secondary);">This is an early Preview that auto-refreshes twice daily from 17 live LA feeds. Have a venue, Substack, or party that should be on the map? Hit me up on Twitter/X!</p>
               </div>
 
               <div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:4px;border-top:1px solid var(--border-strong);">
@@ -3831,13 +4015,21 @@
         if (!isMobileView()) msgInput.focus();
         document.getElementById('chat-send-form').onsubmit = (e) => {
           e.preventDefault();
-          const text = msgInput.value.trim();
+          const rawVal = msgInput.value || '';
+          const text = window.SupPlannerV2?.sanitizeUserText
+            ? window.SupPlannerV2.sanitizeUserText(rawVal, 320)
+            : rawVal.trim().slice(0, 320);
           if (!text || !chatSession) return;
+          const rl = window.SupPlannerV2?.checkRateLimit?.('chat', 4000);
+          if (rl && !rl.ok) {
+            showToast(`Easy there — wait ${rl.waitSec}s before sending another message`);
+            return;
+          }
           const payload = {
             id: `m-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
             user: chatSession.username,
             color: chatSession.color || pickUserColor(chatSession.username),
-            text: text.slice(0, 320),
+            text,
             ts: Date.now(),
           };
           msgInput.value = '';
@@ -4067,6 +4259,7 @@
           renderEditorialTicker();
           renderAll();
           handleHashRoute();
+          window.SupPlannerV2?.syncGoingCounts?.(() => renderAll());
           await Promise.all([splashMinDelay, pageLoaded]);
           dismissSplash();
         }

@@ -1,0 +1,570 @@
+/* ============================================================================
+   Sup Tonight LA — V2 Upgrades Stylesheet
+   Fallback Tiles · Multi-Event Venue Stacks · Spiderfy · Near Me · Top 5 · Timeline · Going
+   Matches the existing dark retro-modern Los Angeles Event Radar design system
+   ============================================================================ */
+
+/* ============================================================================
+   1. CARTO DARK MATTER FALLBACK TILE FILTER (NO DOUBLE-INVERT)
+   ============================================================================ */
+#map-canvas.is-fallback-tiles .leaflet-tile-pane {
+  filter: grayscale(100%) contrast(1.08) brightness(0.95);
+}
+
+/* ============================================================================
+   2. MULTI-EVENT VENUE STACK BADGE & SPIDERFY CONNECTORS
+   ============================================================================ */
+.la-pin.is-venue-stack {
+  padding: 2px 3px 2px 5px;
+  gap: 5px;
+  border-radius: 3px;
+  font-weight: 700;
+}
+.la-pin.is-venue-stack.is-future {
+  background: rgba(11, 13, 19, 0.95);
+  color: #F2EFE9;
+  border: 1.5px solid var(--cat-color);
+  box-shadow: 0 2px 9px rgba(0, 0, 0, 0.86);
+}
+.la-pin.is-venue-stack.is-tonight-calm {
+  background: var(--cat-color);
+  color: #08090C;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+}
+.la-pin.is-venue-stack.is-tonight {
+  background: var(--cat-color);
+  color: #08090C;
+  border: 1.5px solid #FFFFFF;
+  box-shadow: 0 0 16px var(--cat-color), 0 2px 10px rgba(0, 0, 0, 0.9);
+}
+.la-pin.is-venue-stack .pin-title {
+  max-width: 102px;
+  font-weight: 700;
+}
+.la-pin.is-venue-stack.is-spider-open {
+  opacity: 0.56;
+  transform: translate(-50%, -50%) scale(0.9);
+  border-style: dashed;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
+}
+.la-pin.is-venue-stack.is-spider-open:hover {
+  opacity: 0.92;
+}
+
+.pin-stack-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 15px;
+  padding: 0 4.5px;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+  background: var(--cat-color);
+  color: #08090C;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+.la-pin.is-venue-stack.is-tonight .pin-stack-count,
+.la-pin.is-venue-stack.is-tonight-calm .pin-stack-count {
+  background: rgba(8, 9, 12, 0.9);
+  color: #FFFFFF;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+.la-pin.is-venue-stack.is-selected .pin-stack-count {
+  background: #08090C;
+  color: #F4C430;
+}
+
+/* Spiderfied radial spokes & fanned-out event pins */
+.spider-spoke {
+  stroke: rgba(244, 196, 48, 0.72);
+  stroke-dasharray: 4 4;
+  stroke-linecap: round;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.9));
+}
+.la-pin.is-spider-pin {
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.94), 0 0 0 1px rgba(255, 255, 255, 0.18);
+  animation: spiderPinPop 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes spiderPinPop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.72);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* Multi-show hover preview list inside #cursor-preview */
+.cp-stack-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.cp-stack-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 7px;
+  background: #161A24;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+}
+.cp-stack-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 1.5px;
+  flex-shrink: 0;
+}
+.cp-stack-info {
+  flex: 1;
+  min-width: 0;
+}
+.cp-stack-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #F2EFE9;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cp-stack-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--ink-secondary);
+}
+.cp-stack-tonight {
+  color: #FF6B6B;
+  font-weight: 700;
+}
+.cp-stack-price {
+  color: var(--accent-sun);
+  font-weight: 700;
+}
+.cp-stack-price.is-free {
+  color: #4ADE80;
+}
+.cp-stack-score {
+  padding: 1px 4.5px;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 800;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+.cp-stack-more {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--accent-sun);
+  text-align: center;
+  padding-top: 2px;
+}
+
+/* ============================================================================
+   3. USER LOCATION MARKER (◎ NEAR ME)
+   ============================================================================ */
+.user-loc-wrapper {
+  background: transparent !important;
+  border: none !important;
+}
+.user-loc-dot {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #3B82F6;
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 0 14px rgba(59, 130, 246, 0.95), 0 2px 6px rgba(0, 0, 0, 0.85);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.user-loc-pulse {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.28);
+  border: 1.5px solid rgba(96, 165, 250, 0.85);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: -1;
+  animation: userLocPulse 2.1s cubic-bezier(0.18, 0.72, 0.35, 1) infinite;
+}
+@keyframes userLocPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.55);
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.15);
+    opacity: 0;
+  }
+}
+
+/* ============================================================================
+   4. DISTANCE BADGE (1.4 mi)
+   ============================================================================ */
+.dist-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 5px;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  background: rgba(59, 130, 246, 0.16);
+  color: #93C5FD;
+  border: 1px solid rgba(96, 165, 250, 0.45);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ============================================================================
+   5. CURATED EDITORIAL TOP 5 PICKS GRID
+   ============================================================================ */
+.top5-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.top5-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 30px 64px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  padding: 10px;
+  background: var(--bg-panel-alt);
+  border: 1.5px solid var(--border-strong);
+  border-left: 4px solid var(--cat-color, var(--accent-sun));
+  border-radius: 3px;
+  box-shadow: var(--shadow-hard);
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease, transform 0.1s ease;
+}
+.top5-card:hover {
+  background: var(--bg-panel-hover);
+  border-color: var(--accent-sun);
+  transform: translateY(-1px);
+}
+.top5-card:active {
+  transform: translateY(0);
+}
+.top5-rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 2px;
+  background: rgba(244, 196, 48, 0.14);
+  border: 1px solid rgba(244, 196, 48, 0.55);
+  color: var(--accent-sun);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.top5-card:first-child .top5-rank {
+  background: var(--accent-sun);
+  color: #08090C;
+  border-color: #FFFFFF;
+}
+.top5-thumb {
+  width: 64px;
+  height: 84px;
+  object-fit: cover;
+  border: 1px solid var(--border-bright);
+  border-radius: 2px;
+  background: #0D1017;
+  display: block;
+}
+.top5-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #FFFFFF;
+}
+.top5-meta {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-secondary);
+  margin-top: 3px;
+  line-height: 1.4;
+}
+.top5-why {
+  font-size: 12px;
+  line-height: 1.4;
+  color: #D5DCE8;
+  margin-top: 5px;
+}
+
+/* ============================================================================
+   6. CHRONOLOGICAL NIGHT-OUT TIMELINE (INSIDE ★ PLAN MODAL)
+   ============================================================================ */
+.timeline-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 66px minmax(0, 1fr);
+  gap: 10px;
+  padding: 10px;
+  background: var(--bg-panel-alt);
+  border: 1.5px solid var(--border-strong);
+  border-left: 4px solid var(--cat-color, var(--accent-sun));
+  border-radius: 3px;
+}
+.timeline-step-time {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--accent-sun);
+  line-height: 1.25;
+}
+.timeline-step-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.timeline-connector {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px 6px 34px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-secondary);
+}
+.timeline-connector::before {
+  content: '';
+  position: absolute;
+  left: 16px;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 2px dashed rgba(244, 196, 48, 0.55);
+}
+.timeline-connector::after {
+  content: '↓';
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px;
+  height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-panel-solid);
+  color: var(--accent-sun);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* ============================================================================
+   7. LIVE 🔥 GOING (N) PILL BUTTON
+   ============================================================================ */
+.going-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 4px 9px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.1;
+  background: rgba(249, 115, 22, 0.13);
+  color: #FDBA74;
+  border: 1.5px solid rgba(249, 115, 22, 0.55);
+  border-radius: 999px;
+  box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.65);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease, transform 0.08s ease, box-shadow 0.12s ease;
+}
+.going-btn:hover {
+  background: rgba(249, 115, 22, 0.25);
+  border-color: #FB923C;
+  color: #FFFFFF;
+}
+.going-btn:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+.going-btn.is-going {
+  background: linear-gradient(135deg, #F97316 0%, #EF4444 100%);
+  color: #FFFFFF;
+  border-color: #FED7AA;
+  box-shadow: 0 0 12px rgba(249, 115, 22, 0.45), 1px 1px 0 rgba(0, 0, 0, 0.7);
+}
+.going-btn.is-going:hover {
+  filter: brightness(1.07);
+}
+
+/* ============================================================================
+   8. HEADER ACTION BUTTONS (◎ NEAR ME & ✦ TOP 5)
+   ============================================================================ */
+.r-btn-near {
+  background: rgba(59, 130, 246, 0.14);
+  border-color: rgba(96, 165, 250, 0.62);
+  color: #93C5FD;
+}
+.r-btn-near:hover {
+  background: rgba(59, 130, 246, 0.26);
+  border-color: #93C5FD;
+  color: #FFFFFF;
+}
+.r-btn-near.r-btn-active,
+.r-btn-near.active {
+  background: #2563EB;
+  border-color: #BFDBFE;
+  color: #FFFFFF;
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.55);
+}
+
+.r-btn-top5 {
+  background: rgba(244, 196, 48, 0.14);
+  border-color: rgba(244, 196, 48, 0.64);
+  color: #FDE68A;
+}
+.r-btn-top5:hover {
+  background: rgba(244, 196, 48, 0.26);
+  border-color: #F4C430;
+  color: #FFFFFF;
+}
+.r-btn-top5.r-btn-active,
+.r-btn-top5.active {
+  background: var(--accent-sun);
+  border-color: #FFFFFF;
+  color: #08090C;
+  font-weight: 800;
+}
+
+/* ============================================================================
+   9. MOBILE RESPONSIVE RULES (NATIVE DARK BOTTOM-SHEET SYSTEM)
+   ============================================================================ */
+@media (max-width: 768px) {
+  .la-pin.is-venue-stack {
+    padding: 3px 4px 3px 6px;
+    gap: 5px;
+    font-size: 10px;
+    border-radius: 5px;
+  }
+  .la-pin.is-venue-stack .pin-title {
+    max-width: 84px;
+    font-size: 10px;
+  }
+  .la-pin.is-venue-stack::after {
+    content: '';
+    position: absolute;
+    inset: -6px -4px;
+  }
+  .pin-stack-count {
+    min-width: 18px;
+    height: 16px;
+    font-size: 9.5px;
+    border-radius: 3px;
+  }
+
+  .dist-badge {
+    font-size: 9.5px;
+    padding: 1.5px 5.5px;
+    border-radius: 4px;
+  }
+
+  .top5-grid {
+    gap: 10px;
+    max-width: 100%;
+  }
+  .top5-card {
+    grid-template-columns: 28px 56px minmax(0, 1fr);
+    gap: 9px;
+    padding: 11px;
+    border-radius: 8px;
+    min-height: 44px;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  .top5-thumb {
+    width: 56px;
+    height: 74px;
+    border-radius: 4px;
+  }
+  .top5-title {
+    font-size: 14px;
+    word-break: break-word;
+  }
+
+  .timeline-step {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 11px;
+    border-radius: 8px;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  .timeline-step-time {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+  }
+  .timeline-connector {
+    padding: 7px 10px 7px 32px;
+    font-size: 10.5px;
+    max-width: 100%;
+  }
+
+  .going-btn {
+    min-height: 40px;
+    padding: 0 13px;
+    font-size: 12px;
+    border-radius: 999px;
+  }
+
+  .r-btn-near,
+  .r-btn-top5 {
+    min-height: 38px;
+    border-radius: 8px;
+    font-size: 11px;
+  }
+
+  /* Prevent iOS auto-zoom on any new v2 modal inputs & guard horizontal overflow */
+  .modal-body input,
+  .modal-body select,
+  .modal-body textarea {
+    font-size: 16px !important;
+  }
+  .top5-grid,
+  .timeline-step,
+  .timeline-connector {
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+}
