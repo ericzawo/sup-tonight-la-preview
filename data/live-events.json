@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026-12-18T19:30:12.481Z",
+  "updatedAt": "2026-12-19T01:54:30.467Z",
   "weather": {
-    "tempF": 75,
-    "feelsLikeF": 69,
-    "windMph": 3,
-    "condition": "Clear Skies",
-    "isDay": true,
-    "updatedAt": "2026-12-18T11:30"
+    "tempF": 63,
+    "feelsLikeF": 63,
+    "windMph": 5,
+    "condition": "Clear Night",
+    "isDay": false,
+    "updatedAt": "2026-12-18T17:45"
   },
   "liveSourcesFetched": {
     "residentAdvisor": 28,
     "hz19": 22,
     "luma": 24,
-    "foundersTech": 6,
+    "foundersTech": 7,
     "camberPlaces": 22,
     "largo": 5,
     "substacks": 0,
@@ -124,7 +124,7 @@
       "eventsParsed": 0
     }
   ],
-  "totalEvents": 118,
+  "totalEvents": 119,
   "events": [
     {
       "id": "ra-2556546",
@@ -154,15 +154,15 @@
       "flyerUrl": "https://images.ra.co/e84190614e73728374283c8b10c6564e5c0a8aba.png",
       "tags": [
         "RA Live",
-        "1651+ on RA",
+        "1671+ on RA",
         "999999999"
       ],
       "hype": {
-        "score": 99,
+        "score": 98,
         "tier": "critical",
-        "rsvpCount": 1651,
-        "velocityLabel": "+140/hr",
-        "sourceMentions": 4,
+        "rsvpCount": 1671,
+        "velocityLabel": "+142/hr",
+        "sourceMentions": 3,
         "capacityPct": 94,
         "sparkline": [
           54,
@@ -198,8 +198,8 @@
       "id": "ra-2578671",
       "slug": "ra-smd-nye-2578671",
       "title": "SMD - NYE",
-      "summary": "Resident Advisor LA listing featuring DJ Holographic, Juan Maclean at TBA - Downtown LA (DTLA). 1,358 people tracking this event on RA.",
-      "curatedNote": "1,358+ RSVPs & interested on Resident Advisor.",
+      "summary": "Resident Advisor LA listing featuring DJ Holographic, Juan Maclean at TBA - Downtown LA (DTLA). 1,371 people tracking this event on RA.",
+      "curatedNote": "1,371+ RSVPs & interested on Resident Advisor.",
       "category": "warehouse",
       "venueName": "TBA - Downtown LA",
       "address": "DTLA, Los Angeles",
@@ -220,14 +220,14 @@
       "flyerUrl": "https://images.ra.co/850287d572de6d456c875fe04ffb8c2b3125a529.jpg",
       "tags": [
         "RA Live",
-        "1358+ on RA",
+        "1371+ on RA",
         "DJ Holographic"
       ],
       "hype": {
         "score": 98,
         "tier": "critical",
-        "rsvpCount": 1358,
-        "velocityLabel": "+115/hr",
+        "rsvpCount": 1371,
+        "velocityLabel": "+117/hr",
         "sourceMentions": 3,
         "capacityPct": 94,
         "sparkline": [
@@ -261,11 +261,81 @@
       }
     },
     {
+      "id": "ra-2540078",
+      "slug": "ra-certified-groovers-nye-72-hours-nonstop-2540078",
+      "title": "CERTIFIED GROOVERS NYE [72 HOURS NONSTOP]",
+      "summary": "Major heads from the Los Angeles house and techno scene soundtrack this 72-hour nonstop marathon.",
+      "curatedNote": "Resident Advisor Editor Pick",
+      "category": "warehouse",
+      "venueName": "TBA - Downtown Los Angeles",
+      "address": "DTLA, Los Angeles",
+      "neighborhood": "dtla",
+      "subNeighborhood": "DTLA",
+      "lat": 34.0322,
+      "lng": -118.2438,
+      "startIso": "2026-12-31T23:30:00-08:00",
+      "endIso": "2027-01-03T23:30:00-08:00",
+      "priceLabel": "Ticketed (RA)",
+      "ageOrFormat": "21+",
+      "lineup": [
+        "Artur (US)",
+        "BAE BAE",
+        "Chemtrail Johnny",
+        "Dj Kerry",
+        "Federico Daiup",
+        "Force Placement"
+      ],
+      "source": "Resident Advisor",
+      "parentUrl": "https://ra.co/events/2540078",
+      "flyerUrl": "https://images.ra.co/4f39e64a0e5e7dab2ab8f51512ccf2cb252b18c5.jpg",
+      "tags": [
+        "RA Live",
+        "DTLA",
+        "Artur (US)"
+      ],
+      "hype": {
+        "score": 93,
+        "tier": "critical",
+        "rsvpCount": 261,
+        "velocityLabel": "+22/hr",
+        "sourceMentions": 4,
+        "capacityPct": 85,
+        "sparkline": [
+          45,
+          52,
+          60,
+          67,
+          74,
+          82,
+          89
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Resident Advisor",
+          "url": "https://ra.co/events/2540078",
+          "kind": "primary"
+        },
+        {
+          "name": "Resident Advisor (IG)",
+          "handle": "@resident_advisor",
+          "url": "https://www.instagram.com/resident_advisor/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@resident_advisor",
+        "url": "https://www.instagram.com/resident_advisor/",
+        "label": "Resident Advisor (IG)"
+      }
+    },
+    {
       "id": "ra-2581115",
       "slug": "ra-swxch-year-one-w-boris-asphod-le-james-axon-kitty-logic--2581115",
       "title": "SWXCH Year One w/ Boris, Asphodèle, James Axon, Kitty Logic b2b masato",
-      "summary": "Resident Advisor LA listing featuring Boris, Asphodèle, James Axon, Kitty Logic at TBA - Los Angeles (Warehouse) (DTLA). 415 people tracking this event on RA.",
-      "curatedNote": "415+ RSVPs & interested on Resident Advisor.",
+      "summary": "Resident Advisor LA listing featuring Boris, Asphodèle, James Axon, Kitty Logic at TBA - Los Angeles (Warehouse) (DTLA). 423 people tracking this event on RA.",
+      "curatedNote": "423+ RSVPs & interested on Resident Advisor.",
       "category": "warehouse",
       "venueName": "TBA - Los Angeles (Warehouse)",
       "address": "DTLA, Los Angeles",
@@ -295,8 +365,8 @@
       "hype": {
         "score": 90,
         "tier": "critical",
-        "rsvpCount": 415,
-        "velocityLabel": "+35/hr",
+        "rsvpCount": 423,
+        "velocityLabel": "+36/hr",
         "sourceMentions": 2,
         "capacityPct": 86,
         "sparkline": [
@@ -314,6 +384,74 @@
         {
           "name": "Resident Advisor",
           "url": "https://ra.co/events/2581115",
+          "kind": "primary"
+        },
+        {
+          "name": "Resident Advisor (IG)",
+          "handle": "@resident_advisor",
+          "url": "https://www.instagram.com/resident_advisor/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@resident_advisor",
+        "url": "https://www.instagram.com/resident_advisor/",
+        "label": "Resident Advisor (IG)"
+      }
+    },
+    {
+      "id": "ra-2593373",
+      "slug": "ra-second-wind-lee-burridge-ry-x-jamiie-2593373",
+      "title": "Second Wind: Lee Burridge, RY X, JAMIIE",
+      "summary": "Resident Advisor LA listing featuring Lee Burridge, RY X, JAMIIE, Lauren Nikohl at ORIGIN (DTLA). 438 people tracking this event on RA.",
+      "curatedNote": "438+ RSVPs & interested on Resident Advisor.",
+      "category": "warehouse",
+      "venueName": "ORIGIN",
+      "address": "DTLA, Los Angeles",
+      "neighborhood": "dtla",
+      "subNeighborhood": "DTLA",
+      "lat": 34.0146,
+      "lng": -118.275,
+      "startIso": "2027-01-02T18:00:00-08:00",
+      "endIso": "2027-01-03T03:00:00-08:00",
+      "priceLabel": "$50+",
+      "ageOrFormat": "21+",
+      "lineup": [
+        "Lee Burridge",
+        "RY X",
+        "JAMIIE",
+        "Lauren Nikohl"
+      ],
+      "source": "Resident Advisor",
+      "parentUrl": "https://ra.co/events/2593373",
+      "flyerUrl": "https://images.ra.co/9dd26b620ddacf72d989239dbfca589be342aca9.png",
+      "tags": [
+        "RA Live",
+        "DTLA",
+        "Lee Burridge"
+      ],
+      "hype": {
+        "score": 90,
+        "tier": "critical",
+        "rsvpCount": 438,
+        "velocityLabel": "+37/hr",
+        "sourceMentions": 2,
+        "capacityPct": 86,
+        "sparkline": [
+          46,
+          53,
+          61,
+          68,
+          75,
+          83,
+          90
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Resident Advisor",
+          "url": "https://ra.co/events/2593373",
           "kind": "primary"
         },
         {
@@ -551,8 +689,8 @@
       "hype": {
         "score": 89,
         "tier": "high",
-        "rsvpCount": 285,
-        "velocityLabel": "+24/hr",
+        "rsvpCount": 294,
+        "velocityLabel": "+25/hr",
         "sourceMentions": 2,
         "capacityPct": 85,
         "sparkline": [
@@ -786,75 +924,10 @@
       }
     },
     {
-      "id": "ra-2596027",
-      "slug": "ra-axis-geminid-with-tedd-patterson-and-jack-faulkner-2596027",
-      "title": "AXIS: Geminid, with Tedd Patterson and JACK FAULKNER",
-      "summary": "Resident Advisor LA listing featuring JACK FAULKNER, Tedd Patterson at TBA (DTLA). 276 people tracking this event on RA.",
-      "category": "warehouse",
-      "venueName": "TBA",
-      "address": "DTLA, Los Angeles",
-      "neighborhood": "dtla",
-      "subNeighborhood": "DTLA",
-      "lat": 34.0432,
-      "lng": -118.2412,
-      "startIso": "2026-12-18T23:59:00-08:00",
-      "endIso": "2026-12-19T06:00:00-08:00",
-      "priceLabel": "$50",
-      "ageOrFormat": "21+",
-      "lineup": [
-        "JACK FAULKNER",
-        "Tedd Patterson"
-      ],
-      "source": "Resident Advisor",
-      "parentUrl": "https://ra.co/events/2596027",
-      "flyerUrl": "https://images.ra.co/ea6789d0327ee00c08f65418631a03dd428834ef.png",
-      "tags": [
-        "RA Live",
-        "DTLA",
-        "JACK FAULKNER"
-      ],
-      "hype": {
-        "score": 86,
-        "tier": "high",
-        "rsvpCount": 276,
-        "velocityLabel": "+23/hr",
-        "sourceMentions": 2,
-        "capacityPct": 83,
-        "sparkline": [
-          42,
-          49,
-          57,
-          64,
-          71,
-          79,
-          86
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Resident Advisor",
-          "url": "https://ra.co/events/2596027",
-          "kind": "primary"
-        },
-        {
-          "name": "Resident Advisor (IG)",
-          "handle": "@resident_advisor",
-          "url": "https://www.instagram.com/resident_advisor/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@resident_advisor",
-        "url": "https://www.instagram.com/resident_advisor/",
-        "label": "Resident Advisor (IG)"
-      }
-    },
-    {
       "id": "ra-2610057",
       "slug": "ra-work-presents-afterhours-university-105-999999999-nekter-2610057",
       "title": "WORK presents Afterhours University 105: 999999999, NEKTER, & Scan D",
-      "summary": "Resident Advisor LA listing featuring 999999999, NEKTER, Dara Ashrafi at TBA - Los Angeles (DTLA). 262 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring 999999999, NEKTER, Dara Ashrafi at TBA - Los Angeles (DTLA). 273 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "TBA - Los Angeles",
       "address": "DTLA, Los Angeles",
@@ -882,8 +955,8 @@
       "hype": {
         "score": 86,
         "tier": "high",
-        "rsvpCount": 262,
-        "velocityLabel": "+22/hr",
+        "rsvpCount": 273,
+        "velocityLabel": "+23/hr",
         "sourceMentions": 2,
         "capacityPct": 83,
         "sparkline": [
@@ -1051,76 +1124,6 @@
       }
     },
     {
-      "id": "ra-2540078",
-      "slug": "ra-certified-groovers-nye-72-hours-nonstop-2540078",
-      "title": "CERTIFIED GROOVERS NYE [72 HOURS NONSTOP]",
-      "summary": "A mind-blowing local showcase with major residents of the Los Angeles house and techno scene soundtracking this 72-hour nonstop dance marathon.",
-      "curatedNote": "Resident Advisor Editor Pick",
-      "category": "warehouse",
-      "venueName": "TBA - Downtown Los Angeles",
-      "address": "DTLA, Los Angeles",
-      "neighborhood": "dtla",
-      "subNeighborhood": "DTLA",
-      "lat": 34.0322,
-      "lng": -118.2438,
-      "startIso": "2026-12-31T23:30:00-08:00",
-      "endIso": "2027-01-03T23:30:00-08:00",
-      "priceLabel": "Ticketed (RA)",
-      "ageOrFormat": "21+",
-      "lineup": [
-        "Artur (US)",
-        "BAE BAE",
-        "Chemtrail Johnny",
-        "Dj Kerry",
-        "Federico Daiup",
-        "Force Placement"
-      ],
-      "source": "Resident Advisor",
-      "parentUrl": "https://ra.co/events/2540078",
-      "flyerUrl": "https://images.ra.co/4f39e64a0e5e7dab2ab8f51512ccf2cb252b18c5.jpg",
-      "tags": [
-        "RA Live",
-        "DTLA",
-        "Artur (US)"
-      ],
-      "hype": {
-        "score": 86,
-        "tier": "high",
-        "rsvpCount": 243,
-        "velocityLabel": "+21/hr",
-        "sourceMentions": 3,
-        "capacityPct": 81,
-        "sparkline": [
-          40,
-          47,
-          55,
-          62,
-          69,
-          77,
-          84
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Resident Advisor",
-          "url": "https://ra.co/events/2540078",
-          "kind": "primary"
-        },
-        {
-          "name": "Resident Advisor (IG)",
-          "handle": "@resident_advisor",
-          "url": "https://www.instagram.com/resident_advisor/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@resident_advisor",
-        "url": "https://www.instagram.com/resident_advisor/",
-        "label": "Resident Advisor (IG)"
-      }
-    },
-    {
       "id": "founder-evt-PK1Xk0UArxlzQB6",
       "slug": "founder-la-tech-2027-kickoff",
       "title": "LA Tech 2027 Kickoff",
@@ -1151,7 +1154,7 @@
       "hype": {
         "score": 86,
         "tier": "high",
-        "rsvpCount": 178,
+        "rsvpCount": 182,
         "velocityLabel": "+15/hr",
         "sourceMentions": 4,
         "capacityPct": 81,
@@ -1633,7 +1636,7 @@
       "hype": {
         "score": 84,
         "tier": "high",
-        "rsvpCount": 166,
+        "rsvpCount": 170,
         "velocityLabel": "+14/hr",
         "sourceMentions": 2,
         "capacityPct": 81,
@@ -1701,7 +1704,7 @@
       "hype": {
         "score": 84,
         "tier": "high",
-        "rsvpCount": 188,
+        "rsvpCount": 189,
         "velocityLabel": "+16/hr",
         "sourceMentions": 2,
         "capacityPct": 81,
@@ -1831,8 +1834,8 @@
       "hype": {
         "score": 81,
         "tier": "high",
-        "rsvpCount": 204,
-        "velocityLabel": "+17/hr",
+        "rsvpCount": 235,
+        "velocityLabel": "+20/hr",
         "sourceMentions": 2,
         "capacityPct": 78,
         "sparkline": [
@@ -2931,14 +2934,14 @@
       "id": "ra-2604580",
       "slug": "ra-closer-x-tyf-x-family-reunions-present-moondance-winter--2604580",
       "title": "CLOSER x TYF x Family Reunions present MOONDANCE Winter Formal with slugg",
-      "summary": "Resident Advisor LA listing featuring slugg at Closer Private Warehouse (DTLA). 217 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring slugg at TBA - DTLA (DTLA). 240 people tracking this event on RA.",
       "category": "warehouse",
-      "venueName": "Closer Private Warehouse",
-      "address": "Olive Street, 90013",
+      "venueName": "TBA - DTLA",
+      "address": "DTLA, Los Angeles",
       "neighborhood": "dtla",
       "subNeighborhood": "DTLA",
-      "lat": 34.0256,
-      "lng": -118.275,
+      "lat": 34.019,
+      "lng": -118.2516,
       "startIso": "2026-12-19T23:00:00-08:00",
       "endIso": "2026-12-20T04:30:00-08:00",
       "priceLabel": "Ticketed (RA)",
@@ -2957,8 +2960,8 @@
       "hype": {
         "score": 81,
         "tier": "high",
-        "rsvpCount": 217,
-        "velocityLabel": "+18/hr",
+        "rsvpCount": 240,
+        "velocityLabel": "+20/hr",
         "sourceMentions": 2,
         "capacityPct": 78,
         "sparkline": [
@@ -3876,7 +3879,7 @@
       "id": "ra-2581239",
       "slug": "ra-polo-pan-new-year-s-eve-2581239",
       "title": "Polo & Pan New Year's Eve",
-      "summary": "Resident Advisor LA listing featuring Polo & Pan at East End Studios - Mission Campus (DTLA). 152 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring Polo & Pan at East End Studios - Mission Campus (DTLA). 156 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "East End Studios - Mission Campus",
       "address": "2233 Jesse St, Los Angeles, CA 90023",
@@ -3902,7 +3905,7 @@
       "hype": {
         "score": 81,
         "tier": "high",
-        "rsvpCount": 152,
+        "rsvpCount": 156,
         "velocityLabel": "+13/hr",
         "sourceMentions": 2,
         "capacityPct": 78,
@@ -3969,8 +3972,8 @@
       "hype": {
         "score": 80,
         "tier": "high",
-        "rsvpCount": 107,
-        "velocityLabel": "+9/hr",
+        "rsvpCount": 113,
+        "velocityLabel": "+10/hr",
         "sourceMentions": 3,
         "capacityPct": 75,
         "sparkline": [
@@ -4262,6 +4265,72 @@
         "handle": "@timeoutla",
         "url": "https://www.instagram.com/timeoutla/",
         "label": "Time Out LA (IG)"
+      }
+    },
+    {
+      "id": "ra-2592961",
+      "slug": "ra-work-harder-presents-aiden-4-hour-set-nova-2592961",
+      "title": "WORK Harder presents: Aiden [4 Hour Set] & Nova",
+      "summary": "Keep the New Year's celebrations going with this hard techno marathon. If relentless drums and speedcore are your happy place, look no further.",
+      "curatedNote": "Resident Advisor Editor Pick",
+      "category": "warehouse",
+      "venueName": "TBA - Los Angeles",
+      "address": "DTLA, Los Angeles",
+      "neighborhood": "dtla",
+      "subNeighborhood": "DTLA",
+      "lat": 34.0476,
+      "lng": -118.2282,
+      "startIso": "2027-01-02T23:00:00-08:00",
+      "endIso": "2027-01-03T05:00:00-08:00",
+      "priceLabel": "$25–$50",
+      "ageOrFormat": "21+",
+      "lineup": [
+        "Aiden (DE)",
+        "NOVA (5)"
+      ],
+      "source": "Resident Advisor",
+      "parentUrl": "https://ra.co/events/2592961",
+      "flyerUrl": "https://images.ra.co/16f3ad15958732a797b6af8f631d4a972f0ab2db.png",
+      "tags": [
+        "RA Live",
+        "DTLA",
+        "Aiden (DE)"
+      ],
+      "hype": {
+        "score": 78,
+        "tier": "high",
+        "rsvpCount": 135,
+        "velocityLabel": "+11/hr",
+        "sourceMentions": 2,
+        "capacityPct": 75,
+        "sparkline": [
+          34,
+          41,
+          49,
+          56,
+          63,
+          71,
+          78
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Resident Advisor",
+          "url": "https://ra.co/events/2592961",
+          "kind": "primary"
+        },
+        {
+          "name": "Resident Advisor (IG)",
+          "handle": "@resident_advisor",
+          "url": "https://www.instagram.com/resident_advisor/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@resident_advisor",
+        "url": "https://www.instagram.com/resident_advisor/",
+        "label": "Resident Advisor (IG)"
       }
     },
     {
@@ -5354,6 +5423,71 @@
       }
     },
     {
+      "id": "19hz-20261218-relics-a-los-angeles-retro",
+      "slug": "19hz-relics-a-los-angeles-retrospecti-1218",
+      "title": "Relics: A Los Angeles Retrospective - Sergio V, Christopher Mohn, JohnDur",
+      "summary": "house night at Agora Records (DTLA). Tracked via 19hz.info SoCal.",
+      "curatedNote": "Sound: house",
+      "category": "warehouse",
+      "venueName": "Agora Records",
+      "address": "Los Angeles",
+      "neighborhood": "dtla",
+      "subNeighborhood": "DTLA",
+      "lat": 34.041,
+      "lng": -118.2334,
+      "startIso": "2026-12-18T21:00:00-08:00",
+      "priceLabel": "$10",
+      "ageOrFormat": "21+",
+      "lineup": [
+        "Christopher Mohn",
+        "JohnDur"
+      ],
+      "source": "19hz.info",
+      "parentUrl": "https://ra.co/events/2603439",
+      "flyerUrl": "",
+      "tags": [
+        "19hz Live",
+        "house",
+        "21+"
+      ],
+      "hype": {
+        "score": 75,
+        "tier": "high",
+        "rsvpCount": 120,
+        "velocityLabel": "+10/hr",
+        "sourceMentions": 2,
+        "capacityPct": 72,
+        "sparkline": [
+          31,
+          38,
+          46,
+          53,
+          60,
+          68,
+          75
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "19hz.info",
+          "url": "https://ra.co/events/2603439",
+          "kind": "primary"
+        },
+        {
+          "name": "Restless Nites LA (IG)",
+          "handle": "@restlessnites",
+          "url": "https://www.instagram.com/restlessnites/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@restlessnites",
+        "url": "https://www.instagram.com/restlessnites/",
+        "label": "Restless Nites LA (IG)"
+      }
+    },
+    {
       "id": "19hz-20261218-marques-wyatt-jeremy-sole-",
       "slug": "19hz-marques-wyatt-jeremy-sole-big-ce-1218",
       "title": "Marques Wyatt, Jeremy Sole, Big Cee - Annual Toy Drive & Holiday Party",
@@ -5820,127 +5954,6 @@
         "url": "https://www.instagram.com/restlessnites/",
         "label": "Restless Nites LA (IG)"
       }
-    },
-    {
-      "id": "ra-2598934",
-      "slug": "ra-club-pivete-2598934",
-      "title": "CLUB PIVETE",
-      "summary": "Resident Advisor LA listing featuring Bianca Oblivion, mymy, Izella, VICTORIA MOURA at TBA - DTLA (DTLA). 144 people tracking this event on RA.",
-      "category": "warehouse",
-      "venueName": "TBA - DTLA",
-      "address": "DTLA, Los Angeles",
-      "neighborhood": "dtla",
-      "subNeighborhood": "DTLA",
-      "lat": 34.019,
-      "lng": -118.2516,
-      "startIso": "2026-12-18T23:59:00-08:00",
-      "endIso": "2026-12-19T05:00:00-08:00",
-      "priceLabel": "$15",
-      "ageOrFormat": "21+",
-      "lineup": [
-        "Bianca Oblivion",
-        "mymy",
-        "Izella",
-        "VICTORIA MOURA"
-      ],
-      "source": "Resident Advisor",
-      "parentUrl": "https://ra.co/events/2598934",
-      "flyerUrl": "https://images.ra.co/a45d13cba94f917209aa71ed87e2c9dd8b9402d4.jpg",
-      "tags": [
-        "RA Live",
-        "DTLA",
-        "Bianca Oblivion"
-      ],
-      "hype": {
-        "score": 75,
-        "tier": "high",
-        "rsvpCount": 144,
-        "velocityLabel": "+12/hr",
-        "sourceMentions": 2,
-        "capacityPct": 72,
-        "sparkline": [
-          31,
-          38,
-          46,
-          53,
-          60,
-          68,
-          75
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Resident Advisor",
-          "url": "https://ra.co/events/2598934",
-          "kind": "primary"
-        },
-        {
-          "name": "Resident Advisor (IG)",
-          "handle": "@resident_advisor",
-          "url": "https://www.instagram.com/resident_advisor/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@resident_advisor",
-        "url": "https://www.instagram.com/resident_advisor/",
-        "label": "Resident Advisor (IG)"
-      }
-    },
-    {
-      "id": "luma-evt-0LAD8mAIE1cTBJL",
-      "slug": "luma-home-for-the-pawlidays-pack-walk",
-      "title": "Home for the Pawlidays Pack walk",
-      "summary": "Live Luma Los Angeles event at Dre's Cafe (DTLA).",
-      "curatedNote": "Hosted by Dtla Dog Walking Club, Kimberly Mahler on Luma LA.",
-      "category": "party_social",
-      "venueName": "Dre's Cafe",
-      "address": "Dre's Cafe, 908 S Broadway, Los Angeles, CA 90015, USA",
-      "neighborhood": "dtla",
-      "subNeighborhood": "DTLA",
-      "lat": 34.04191,
-      "lng": -118.25609,
-      "startIso": "2026-12-19T17:00:00.000Z",
-      "endIso": "2026-12-19T19:00:00.000Z",
-      "priceLabel": "Free w/ RSVP",
-      "ageOrFormat": "RSVP Only",
-      "lineup": [
-        "Dtla Dog Walking Club",
-        "Kimberly Mahler"
-      ],
-      "source": "Luma",
-      "parentUrl": "https://lu.ma/u5mfwlby",
-      "flyerUrl": "https://images.lumacdn.com/uploads/kh/8f0d9f4a-25ef-47a9-a70f-23d8f73dd95b.jpg",
-      "tags": [
-        "Luma Live",
-        "DTLA"
-      ],
-      "hype": {
-        "score": 75,
-        "tier": "high",
-        "rsvpCount": 80,
-        "velocityLabel": "+8/hr",
-        "sourceMentions": 2,
-        "capacityPct": 72,
-        "sparkline": [
-          31,
-          38,
-          46,
-          53,
-          60,
-          68,
-          75
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Luma",
-          "url": "https://lu.ma/u5mfwlby",
-          "kind": "primary"
-        }
-      ]
     },
     {
       "id": "luma-evt-XtVg75jNc4MMwKZ",
@@ -6902,7 +6915,7 @@
       "id": "ra-2594364",
       "slug": "ra-dialogue-presents-alci-anthea-halo-varga-hazy-2594364",
       "title": "Dialogue presents: Alci, Anthea, Halo Varga & Hazy",
-      "summary": "Resident Advisor LA listing featuring Alci, Anthea, Halo Varga, Hazy at TBA - DTLA (DTLA). 97 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring Alci, Anthea, Halo Varga, Hazy at TBA - DTLA (DTLA). 109 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "TBA - DTLA",
       "address": "DTLA, Los Angeles",
@@ -6931,8 +6944,8 @@
       "hype": {
         "score": 75,
         "tier": "high",
-        "rsvpCount": 97,
-        "velocityLabel": "+8/hr",
+        "rsvpCount": 109,
+        "velocityLabel": "+9/hr",
         "sourceMentions": 2,
         "capacityPct": 72,
         "sparkline": [
@@ -7146,7 +7159,7 @@
       "id": "ra-2597316",
       "slug": "ra-sunday-sessions-la-vinyl-only-2597316",
       "title": "Sunday Sessions LA (Vinyl Only)",
-      "summary": "Resident Advisor LA listing featuring Franky A, Drey Lubin at Apotheke (Chinatown). 125 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring Franky A, Drey Lubin at Apotheke (Chinatown). 133 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "Apotheke",
       "address": "1746 N Spring St, Chinatown",
@@ -7173,7 +7186,7 @@
       "hype": {
         "score": 75,
         "tier": "high",
-        "rsvpCount": 125,
+        "rsvpCount": 133,
         "velocityLabel": "+11/hr",
         "sourceMentions": 2,
         "capacityPct": 72,
@@ -7208,10 +7221,63 @@
       }
     },
     {
+      "id": "luma-evt-Sm7sBZD4RxB5F5B",
+      "slug": "luma-adherence-studio-x-soho-house-post-holiday-run-club",
+      "title": "Adherence Studio x Soho House: Post-Holiday Run Club",
+      "summary": "Live Luma Los Angeles event at Soho Warehouse (DTLA).",
+      "curatedNote": "Hosted by Clinton Suh on Luma LA.",
+      "category": "outdoors",
+      "venueName": "Soho Warehouse",
+      "address": "Soho Warehouse, 1000 S Santa Fe Ave, Los Angeles, CA 90021, USA",
+      "neighborhood": "dtla",
+      "subNeighborhood": "DTLA",
+      "lat": 34.03142,
+      "lng": -118.22963,
+      "startIso": "2026-12-26T17:00:00.000Z",
+      "endIso": "2026-12-26T20:00:00.000Z",
+      "priceLabel": "Free (Approval) (12 left)",
+      "ageOrFormat": "RSVP Only",
+      "lineup": [
+        "Clinton Suh"
+      ],
+      "source": "Luma",
+      "parentUrl": "https://lu.ma/k1o3z1vt",
+      "flyerUrl": "https://images.lumacdn.com/uploads/iu/39145974-c890-450c-9bbd-8ebeb40793bc.jpg",
+      "tags": [
+        "Luma Live",
+        "DTLA"
+      ],
+      "hype": {
+        "score": 75,
+        "tier": "high",
+        "rsvpCount": 85,
+        "velocityLabel": "+8/hr",
+        "sourceMentions": 2,
+        "capacityPct": 72,
+        "sparkline": [
+          31,
+          38,
+          46,
+          53,
+          60,
+          68,
+          75
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Luma",
+          "url": "https://lu.ma/k1o3z1vt",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
       "id": "ra-2611233",
       "slug": "ra-closer-x-tyf-present-moondance-nye-with-facu-baez-2611233",
       "title": "CLOSER x TYF present MOONDANCE (NYE) with Facu Baez",
-      "summary": "Resident Advisor LA listing featuring DANNY G LUVS U at Closer Private Warehouse (DTLA). 140 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring DANNY G LUVS U at Closer Private Warehouse (DTLA). 142 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "Closer Private Warehouse",
       "address": "Olive Street, 90013",
@@ -7237,7 +7303,7 @@
       "hype": {
         "score": 75,
         "tier": "high",
-        "rsvpCount": 140,
+        "rsvpCount": 142,
         "velocityLabel": "+12/hr",
         "sourceMentions": 2,
         "capacityPct": 72,
@@ -7371,8 +7437,8 @@
       "hype": {
         "score": 75,
         "tier": "high",
-        "rsvpCount": 123,
-        "velocityLabel": "+10/hr",
+        "rsvpCount": 128,
+        "velocityLabel": "+11/hr",
         "sourceMentions": 2,
         "capacityPct": 72,
         "sparkline": [
@@ -7708,6 +7774,77 @@
       }
     },
     {
+      "id": "founder-evt-Ebk8FPmlqqSWb5o",
+      "slug": "founder-responsible-ai-policy-forum",
+      "title": "Responsible AI Policy Forum",
+      "summary": "Los Angeles founder, startup & tech networking gathering at BLANKSPACES Santa Monica Downtown (Downtown). Hosted by AI LA, Lauren Bradley. Tracked live from AI LA on Luma.",
+      "curatedNote": "AI LA calendar pick · Host approval required — RSVP early.",
+      "category": "networking",
+      "venueName": "BLANKSPACES Santa Monica Downtown",
+      "address": "929 Colorado Ave, Santa Monica",
+      "neighborhood": "westside",
+      "subNeighborhood": "Downtown",
+      "lat": 34.0183269,
+      "lng": -118.48686339999999,
+      "startIso": "2027-02-11T02:30:00.000Z",
+      "endIso": "2027-02-11T04:30:00.000Z",
+      "priceLabel": "$20–$40",
+      "ageOrFormat": "Founders · Approval",
+      "lineup": [
+        "AI LA",
+        "Lauren Bradley"
+      ],
+      "source": "AI LA",
+      "parentUrl": "https://lu.ma/responsible-ai-policy-forum",
+      "flyerUrl": "https://images.lumacdn.com/uploads/ie/ef13c715-3735-4f58-913f-0157353c4eb5.png",
+      "tags": [
+        "Founders & Net",
+        "AI LA",
+        "Downtown"
+      ],
+      "hype": {
+        "score": 75,
+        "tier": "high",
+        "rsvpCount": 135,
+        "velocityLabel": "+11/hr",
+        "sourceMentions": 3,
+        "capacityPct": 72,
+        "sparkline": [
+          31,
+          38,
+          46,
+          53,
+          60,
+          68,
+          75
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "AI LA",
+          "url": "https://lu.ma/responsible-ai-policy-forum",
+          "kind": "primary"
+        },
+        {
+          "name": "Luma Calendar",
+          "url": "https://lu.ma/aila-events",
+          "kind": "aggregator"
+        },
+        {
+          "name": "AI LA (IG)",
+          "handle": "@ai_losangeles",
+          "url": "https://www.instagram.com/ai_losangeles/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@ai_losangeles",
+        "url": "https://www.instagram.com/ai_losangeles/",
+        "label": "AI LA (IG)"
+      }
+    },
+    {
       "id": "timeout-the-chocolate-dispensary-holiday-market",
       "slug": "timeout-the-chocolate-dispensary-holiday-market",
       "title": "The Chocolate Dispensary Holiday Market",
@@ -7816,68 +7953,6 @@
         {
           "name": "Time Out LA",
           "url": "https://www.timeout.com/los-angeles/movies/yuletide-cinemaland",
-          "kind": "primary"
-        },
-        {
-          "name": "Time Out LA (IG)",
-          "handle": "@timeoutla",
-          "url": "https://www.instagram.com/timeoutla/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@timeoutla",
-        "url": "https://www.instagram.com/timeoutla/",
-        "label": "Time Out LA (IG)"
-      }
-    },
-    {
-      "id": "timeout-the-nutcracker-suite",
-      "slug": "timeout-the-nutcracker-suite",
-      "title": "‘The Nutcracker Suite’",
-      "summary": "The American Contemporary Ballet returns this holiday season with its fantastical take on the tale from author E.T.A. Hoffmann. Experience the seasonal classic on a snow-shrouded stage set within an immersive space in DTLA's Bank of America Plaza. The 75-minut",
-      "curatedNote": "Editorial highlight in Time Out Los Angeles Weekend Picks.",
-      "category": "outdoors",
-      "venueName": "Downtown",
-      "address": "Downtown",
-      "neighborhood": "dtla",
-      "subNeighborhood": "DTLA",
-      "lat": 34.0234,
-      "lng": -118.262,
-      "startIso": "2026-12-24T23:59:59-08:00",
-      "priceLabel": "Ticketed (See Link)",
-      "ageOrFormat": "All Ages",
-      "lineup": [],
-      "source": "Time Out LA",
-      "parentUrl": "https://www.timeout.com/los-angeles/dance/the-nutcracker-suite",
-      "flyerUrl": "https://media.timeout.com/images/106340163/750/422/image.jpg",
-      "tags": [
-        "Time Out LA",
-        "Dance",
-        "Ballet"
-      ],
-      "hype": {
-        "score": 73,
-        "tier": "elevated",
-        "rsvpCount": 85,
-        "velocityLabel": "+8/hr",
-        "sourceMentions": 2,
-        "capacityPct": 70,
-        "sparkline": [
-          29,
-          36,
-          44,
-          51,
-          58,
-          66,
-          73
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Time Out LA",
-          "url": "https://www.timeout.com/los-angeles/dance/the-nutcracker-suite",
           "kind": "primary"
         },
         {
