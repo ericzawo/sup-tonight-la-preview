@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026-12-20T19:04:17.845Z",
+  "updatedAt": "2026-12-21T01:49:43.009Z",
   "weather": {
-    "tempF": 66,
-    "feelsLikeF": 65,
+    "tempF": 62,
+    "feelsLikeF": 62,
     "windMph": 5,
-    "condition": "Clear Skies",
-    "isDay": true,
-    "updatedAt": "2026-12-20T11:00"
+    "condition": "Mostly Clear",
+    "isDay": false,
+    "updatedAt": "2026-12-20T17:45"
   },
   "liveSourcesFetched": {
     "residentAdvisor": 28,
     "hz19": 22,
-    "luma": 19,
+    "luma": 21,
     "foundersTech": 10,
     "camberPlaces": 11,
     "largo": 3,
@@ -124,75 +124,14 @@
       "eventsParsed": 0
     }
   ],
-  "totalEvents": 111,
+  "totalEvents": 112,
   "events": [
-    {
-      "id": "ra-melt-winter-solstice",
-      "slug": "melt-winter-solstice-raphael-carrau-dtla",
-      "title": "MELT: Winter Solstice w/ Raphael Carrau, Clovis, Capes",
-      "summary": "Next Saturday's massive underground DTLA solstice gathering hosted by LA vinyl/warehouse collective MELT — already 1,300+ interested on Resident Advisor.",
-      "curatedNote": "Next-week radar alert: 1.3K+ on RA already, grab early tier tickets before price jump.",
-      "category": "warehouse",
-      "venueName": "TBA — Los Angeles",
-      "address": "Los Angeles (TBA via RA)",
-      "neighborhood": "dtla",
-      "subNeighborhood": "DTLA",
-      "lat": 34.0415,
-      "lng": -118.234,
-      "startIso": "2026-12-19T22:00:00-08:00",
-      "priceLabel": "Tickets on RA",
-      "source": "Resident Advisor",
-      "parentUrl": "https://ra.co/events/us/losangeles?startDate=2026-12-19",
-      "flyerUrl": "",
-      "tags": [
-        "1.3K+ on RA",
-        "Next Week",
-        "Underground"
-      ],
-      "hype": {
-        "score": 98,
-        "tier": "critical",
-        "rsvpCount": 1320,
-        "velocityLabel": "+92/hr",
-        "sourceMentions": 5,
-        "capacityPct": 96,
-        "sparkline": [
-          52,
-          64,
-          75,
-          83,
-          90,
-          95,
-          98
-        ]
-      },
-      "ageOrFormat": "21+",
-      "lineup": [],
-      "sources": [
-        {
-          "name": "Resident Advisor",
-          "url": "https://ra.co/events/us/losangeles?startDate=2026-12-19",
-          "kind": "primary"
-        },
-        {
-          "name": "Resident Advisor (IG)",
-          "handle": "@resident_advisor",
-          "url": "https://www.instagram.com/resident_advisor/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@resident_advisor",
-        "url": "https://www.instagram.com/resident_advisor/",
-        "label": "Resident Advisor (IG)"
-      }
-    },
     {
       "id": "ra-2578671",
       "slug": "ra-smd-nye-2578671",
       "title": "SMD - NYE",
-      "summary": "Resident Advisor LA listing featuring DJ Holographic, Juan Maclean at TBA - Downtown LA (DTLA). 1,412 people tracking this event on RA.",
-      "curatedNote": "1,412+ RSVPs & interested on Resident Advisor.",
+      "summary": "Resident Advisor LA listing featuring DJ Holographic, Juan Maclean at TBA - Downtown LA (DTLA). 1,414 people tracking this event on RA.",
+      "curatedNote": "1,414+ RSVPs & interested on Resident Advisor.",
       "category": "warehouse",
       "venueName": "TBA - Downtown LA",
       "address": "DTLA, Los Angeles",
@@ -213,13 +152,13 @@
       "flyerUrl": "https://images.ra.co/850287d572de6d456c875fe04ffb8c2b3125a529.jpg",
       "tags": [
         "RA Live",
-        "1412+ on RA",
+        "1414+ on RA",
         "DJ Holographic"
       ],
       "hype": {
         "score": 98,
         "tier": "critical",
-        "rsvpCount": 1412,
+        "rsvpCount": 1414,
         "velocityLabel": "+120/hr",
         "sourceMentions": 3,
         "capacityPct": 94,
@@ -289,7 +228,7 @@
       "hype": {
         "score": 95,
         "tier": "critical",
-        "rsvpCount": 289,
+        "rsvpCount": 290,
         "velocityLabel": "+25/hr",
         "sourceMentions": 5,
         "capacityPct": 85,
@@ -321,78 +260,6 @@
         "handle": "@resident_advisor",
         "url": "https://www.instagram.com/resident_advisor/",
         "label": "Resident Advisor (IG)"
-      }
-    },
-    {
-      "id": "ra-2610057",
-      "slug": "ra-work-presents-afterhours-university-105-999999999-nekter-2610057",
-      "title": "WORK presents Afterhours University 105: 999999999, NEKTER, & Scan D",
-      "summary": "Resident Advisor LA listing featuring 999999999, NEKTER, Dara Ashrafi at TBA - Los Angeles (DTLA). 570 people tracking this event on RA.",
-      "curatedNote": "570+ RSVPs & interested on Resident Advisor.",
-      "category": "warehouse",
-      "venueName": "TBA - Los Angeles",
-      "address": "DTLA, Los Angeles",
-      "neighborhood": "dtla",
-      "subNeighborhood": "DTLA",
-      "lat": 34.0476,
-      "lng": -118.2282,
-      "startIso": "2026-12-20T06:00:00-08:00",
-      "endIso": "2026-12-20T12:00:00-08:00",
-      "priceLabel": "$30–$50",
-      "ageOrFormat": "21+",
-      "lineup": [
-        "999999999",
-        "NEKTER",
-        "Dara Ashrafi"
-      ],
-      "source": "Resident Advisor",
-      "parentUrl": "https://ra.co/events/2610057",
-      "flyerUrl": "https://images.ra.co/02ab4c566c1775a78b5a03e2d247a5a31ea89749.png",
-      "tags": [
-        "RA Live",
-        "570+ on RA",
-        "999999999"
-      ],
-      "hype": {
-        "score": 94,
-        "tier": "critical",
-        "rsvpCount": 570,
-        "velocityLabel": "+48/hr",
-        "sourceMentions": 4,
-        "capacityPct": 88,
-        "sparkline": [
-          48,
-          55,
-          63,
-          70,
-          77,
-          85,
-          92
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Resident Advisor",
-          "url": "https://ra.co/events/2610057",
-          "kind": "primary"
-        },
-        {
-          "name": "6AM / WORK (IG)",
-          "handle": "@6amgroup",
-          "url": "https://www.instagram.com/6amgroup/",
-          "kind": "instagram"
-        },
-        {
-          "name": "19hz.info",
-          "url": "https://ra.co/events/2604580",
-          "kind": "primary"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@6amgroup",
-        "url": "https://www.instagram.com/6amgroup/",
-        "label": "6AM / WORK (IG)"
       }
     },
     {
@@ -430,7 +297,7 @@
       "hype": {
         "score": 93,
         "tier": "critical",
-        "rsvpCount": 435,
+        "rsvpCount": 439,
         "velocityLabel": "+37/hr",
         "sourceMentions": 2,
         "capacityPct": 89,
@@ -533,68 +400,6 @@
       }
     },
     {
-      "id": "timeout-l-a-county-holiday-celebration",
-      "slug": "timeout-l-a-county-holiday-celebration",
-      "title": "L.A. County Holiday Celebration",
-      "summary": "Typically a Christmas Eve tradition, this Dorothy Chandler Pavilion fixture has moved up a week this year to December 20. And rather than hosting a multi-hour marathon, the 67th edition of this holiday variety show has pivoted to two free ticketed 90-minute pe",
-      "curatedNote": "Editorial highlight in Time Out Los Angeles Weekend Picks.",
-      "category": "live_music",
-      "venueName": "Downtown",
-      "address": "Downtown",
-      "neighborhood": "dtla",
-      "subNeighborhood": "DTLA",
-      "lat": 34.03,
-      "lng": -118.2386,
-      "startIso": "2026-12-20T11:00:00-08:00",
-      "priceLabel": "Free Entry",
-      "ageOrFormat": "All Ages",
-      "lineup": [],
-      "source": "Time Out LA",
-      "parentUrl": "https://www.timeout.com/los-angeles/things-to-do/l-a-county-holiday-celebration",
-      "flyerUrl": "https://media.timeout.com/images/105542542/750/422/image.jpg",
-      "tags": [
-        "Time Out LA",
-        "Things to do",
-        "Concerts"
-      ],
-      "hype": {
-        "score": 89,
-        "tier": "high",
-        "rsvpCount": 340,
-        "velocityLabel": "+29/hr",
-        "sourceMentions": 2,
-        "capacityPct": 85,
-        "sparkline": [
-          45,
-          52,
-          60,
-          67,
-          74,
-          82,
-          89
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Time Out LA",
-          "url": "https://www.timeout.com/los-angeles/things-to-do/l-a-county-holiday-celebration",
-          "kind": "primary"
-        },
-        {
-          "name": "Time Out LA (IG)",
-          "handle": "@timeoutla",
-          "url": "https://www.instagram.com/timeoutla/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@timeoutla",
-        "url": "https://www.instagram.com/timeoutla/",
-        "label": "Time Out LA (IG)"
-      }
-    },
-    {
       "id": "timeout-los-angeles-master-chorale-messiah-sing-along",
       "slug": "timeout-los-angeles-master-chorale-messiah-sing-along",
       "title": "Los Angeles Master Chorale ‘Messiah’ Sing-Along",
@@ -657,18 +462,80 @@
       }
     },
     {
+      "id": "timeout-l-a-county-holiday-celebration",
+      "slug": "timeout-l-a-county-holiday-celebration",
+      "title": "L.A. County Holiday Celebration",
+      "summary": "Typically a Christmas Eve tradition, this Dorothy Chandler Pavilion fixture has moved up a week this year to December 20. And rather than hosting a multi-hour marathon, the 67th edition of this holiday variety show has pivoted to two free ticketed 90-minute pe",
+      "curatedNote": "Editorial highlight in Time Out Los Angeles Weekend Picks.",
+      "category": "live_music",
+      "venueName": "Concerts",
+      "address": "Concerts",
+      "neighborhood": "dtla",
+      "subNeighborhood": "DTLA",
+      "lat": 34.03,
+      "lng": -118.2672,
+      "startIso": "2026-12-20T23:59:59-08:00",
+      "priceLabel": "Free Entry",
+      "ageOrFormat": "All Ages",
+      "lineup": [],
+      "source": "Time Out LA",
+      "parentUrl": "https://www.timeout.com/los-angeles/things-to-do/l-a-county-holiday-celebration",
+      "flyerUrl": "https://media.timeout.com/images/105542542/750/422/image.jpg",
+      "tags": [
+        "Time Out LA",
+        "Things to do",
+        "Concerts"
+      ],
+      "hype": {
+        "score": 89,
+        "tier": "high",
+        "rsvpCount": 340,
+        "velocityLabel": "+29/hr",
+        "sourceMentions": 2,
+        "capacityPct": 85,
+        "sparkline": [
+          45,
+          52,
+          60,
+          67,
+          74,
+          82,
+          89
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Time Out LA",
+          "url": "https://www.timeout.com/los-angeles/things-to-do/l-a-county-holiday-celebration",
+          "kind": "primary"
+        },
+        {
+          "name": "Time Out LA (IG)",
+          "handle": "@timeoutla",
+          "url": "https://www.instagram.com/timeoutla/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@timeoutla",
+        "url": "https://www.instagram.com/timeoutla/",
+        "label": "Time Out LA (IG)"
+      }
+    },
+    {
       "id": "timeout-nochebuena-a-christmas-spectacular",
       "slug": "timeout-nochebuena-a-christmas-spectacular",
       "title": "Nochebuena: A Christmas Spectacular",
       "summary": "Mexican folk dance company Ballet Folkl&oacute;rico de Los &Aacute;ngeles is taking the Soraya stage in Northridge once again for the 11th anniversary of this mariachi-infused holiday show, which celebrates the different regions of Mexico. The four music- and ",
       "curatedNote": "Editorial highlight in Time Out Los Angeles Weekend Picks.",
       "category": "outdoors",
-      "venueName": "Northridge",
-      "address": "Northridge",
+      "venueName": "Latin and world",
+      "address": "Latin and world",
       "neighborhood": "dtla",
       "subNeighborhood": "DTLA",
-      "lat": 34.0432,
-      "lng": -118.2282,
+      "lat": 34.03,
+      "lng": -118.2568,
       "startIso": "2026-12-20T23:59:59-08:00",
       "priceLabel": "Ticketed (See Link)",
       "ageOrFormat": "All Ages",
@@ -754,7 +621,7 @@
       "hype": {
         "score": 89,
         "tier": "high",
-        "rsvpCount": 326,
+        "rsvpCount": 332,
         "velocityLabel": "+28/hr",
         "sourceMentions": 2,
         "capacityPct": 85,
@@ -919,74 +786,10 @@
       }
     },
     {
-      "id": "19hz-20261225-dj-isaac",
-      "slug": "19hz-dj-isaac-1225",
-      "title": "DJ Isaac",
-      "summary": "hardstyle night at Exchange (DTLA). Tracked via 19hz.info SoCal.",
-      "curatedNote": "Sound: hardstyle",
-      "category": "party_social",
-      "venueName": "Exchange",
-      "address": "Los Angeles",
-      "neighborhood": "dtla",
-      "subNeighborhood": "DTLA",
-      "lat": 34.03,
-      "lng": -118.2438,
-      "startIso": "2026-12-25T22:00:00-08:00",
-      "priceLabel": "$15+",
-      "ageOrFormat": "21+",
-      "lineup": [
-        "DJ Isaac"
-      ],
-      "source": "19hz.info",
-      "parentUrl": "https://www.tixr.com/groups/exchangela/events/dj-isaac-211902",
-      "flyerUrl": "",
-      "tags": [
-        "19hz Live",
-        "hardstyle",
-        "21+"
-      ],
-      "hype": {
-        "score": 86,
-        "tier": "high",
-        "rsvpCount": 260,
-        "velocityLabel": "+22/hr",
-        "sourceMentions": 2,
-        "capacityPct": 83,
-        "sparkline": [
-          42,
-          49,
-          57,
-          64,
-          71,
-          79,
-          86
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "19hz.info",
-          "url": "https://www.tixr.com/groups/exchangela/events/dj-isaac-211902",
-          "kind": "primary"
-        },
-        {
-          "name": "Restless Nites LA (IG)",
-          "handle": "@restlessnites",
-          "url": "https://www.instagram.com/restlessnites/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@restlessnites",
-        "url": "https://www.instagram.com/restlessnites/",
-        "label": "Restless Nites LA (IG)"
-      }
-    },
-    {
       "id": "ra-2564905",
       "slug": "ra-work-x-dirty-epic-x-hayes-cravo-n-rbak-temudo-vil-insica-2564905",
       "title": "WORK x Dirty Epic x HAYES: Cravo, Nørbak, Temudo, VIL, Insical & Ønyx",
-      "summary": "Resident Advisor LA listing featuring CRAVO, Nørbak, Temudo, VIL (PT) at TBA - Los Angeles (DTLA). 268 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring CRAVO, Nørbak, Temudo, VIL (PT) at TBA - Los Angeles (DTLA). 277 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "TBA - Los Angeles",
       "address": "DTLA, Los Angeles",
@@ -1017,8 +820,8 @@
       "hype": {
         "score": 86,
         "tier": "high",
-        "rsvpCount": 268,
-        "velocityLabel": "+23/hr",
+        "rsvpCount": 277,
+        "velocityLabel": "+24/hr",
         "sourceMentions": 2,
         "capacityPct": 83,
         "sparkline": [
@@ -1082,7 +885,7 @@
       "hype": {
         "score": 86,
         "tier": "high",
-        "rsvpCount": 196,
+        "rsvpCount": 201,
         "velocityLabel": "+17/hr",
         "sourceMentions": 4,
         "capacityPct": 81,
@@ -1364,7 +1167,7 @@
       "hype": {
         "score": 84,
         "tier": "high",
-        "rsvpCount": 185,
+        "rsvpCount": 190,
         "velocityLabel": "+16/hr",
         "sourceMentions": 2,
         "capacityPct": 81,
@@ -2868,7 +2671,7 @@
       "id": "ra-2581239",
       "slug": "ra-polo-pan-new-year-s-eve-2581239",
       "title": "Polo & Pan New Year's Eve",
-      "summary": "Resident Advisor LA listing featuring Polo & Pan at East End Studios - Mission Campus (DTLA). 177 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring Polo & Pan at East End Studios - Mission Campus (DTLA). 181 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "East End Studios - Mission Campus",
       "address": "2233 Jesse St, Los Angeles, CA 90023",
@@ -2894,7 +2697,7 @@
       "hype": {
         "score": 81,
         "tier": "high",
-        "rsvpCount": 177,
+        "rsvpCount": 181,
         "velocityLabel": "+15/hr",
         "sourceMentions": 2,
         "capacityPct": 78,
@@ -2932,7 +2735,7 @@
       "id": "ra-2611233",
       "slug": "ra-closer-x-tyf-present-moondance-nye-with-facu-baez-2611233",
       "title": "CLOSER x TYF present MOONDANCE (NYE) with Facu Baez",
-      "summary": "Resident Advisor LA listing featuring DANNY G LUVS U at Closer Private Warehouse (DTLA). 156 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring DANNY G LUVS U at Closer Private Warehouse (DTLA). 158 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "Closer Private Warehouse",
       "address": "Olive Street, 90013",
@@ -2958,7 +2761,7 @@
       "hype": {
         "score": 81,
         "tier": "high",
-        "rsvpCount": 156,
+        "rsvpCount": 158,
         "velocityLabel": "+13/hr",
         "sourceMentions": 2,
         "capacityPct": 78,
@@ -3065,6 +2868,75 @@
         "handle": "@latechevents",
         "url": "https://www.instagram.com/latechevents/",
         "label": "LA Tech Events (IG)"
+      }
+    },
+    {
+      "id": "19hz-20261220-nightshift-after-hours",
+      "slug": "19hz-nightshift-after-hours-1220",
+      "title": "Nightshift After Hours",
+      "summary": "tech house, minimal night at The Lexington (Historic Core) presented by Blind Tiger. Tracked via 19hz.info SoCal.",
+      "curatedNote": "Presented by Blind Tiger · tech house, minimal.",
+      "category": "warehouse",
+      "venueName": "The Lexington",
+      "address": "129 E 3rd St, DTLA",
+      "neighborhood": "dtla",
+      "subNeighborhood": "Historic Core",
+      "lat": 34.048,
+      "lng": -118.2449,
+      "startIso": "2026-12-20T23:00:00-08:00",
+      "priceLabel": "rvp b4 1 / $23",
+      "ageOrFormat": "21+",
+      "lineup": [
+        "Nightshift After Hours"
+      ],
+      "source": "19hz.info",
+      "parentUrl": "https://ra.co/events/2602586",
+      "flyerUrl": "",
+      "tags": [
+        "19hz Live",
+        "tech house",
+        "21+"
+      ],
+      "hype": {
+        "score": 79,
+        "tier": "high",
+        "rsvpCount": 120,
+        "velocityLabel": "+10/hr",
+        "sourceMentions": 5,
+        "capacityPct": 72,
+        "sparkline": [
+          31,
+          38,
+          46,
+          53,
+          60,
+          68,
+          75
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "19hz.info",
+          "url": "https://ra.co/events/2602586",
+          "kind": "primary"
+        },
+        {
+          "name": "Event Link",
+          "url": "https://blindtiger.la/",
+          "kind": "aggregator"
+        },
+        {
+          "name": "Restless Nites LA (IG)",
+          "handle": "@restlessnites",
+          "url": "https://www.instagram.com/restlessnites/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@restlessnites",
+        "url": "https://www.instagram.com/restlessnites/",
+        "label": "Restless Nites LA (IG)"
       }
     },
     {
@@ -3219,8 +3091,8 @@
       "hype": {
         "score": 78,
         "tier": "high",
-        "rsvpCount": 96,
-        "velocityLabel": "+8/hr",
+        "rsvpCount": 100,
+        "velocityLabel": "+9/hr",
         "sourceMentions": 2,
         "capacityPct": 75,
         "sparkline": [
@@ -3285,7 +3157,7 @@
       "hype": {
         "score": 78,
         "tier": "high",
-        "rsvpCount": 140,
+        "rsvpCount": 141,
         "velocityLabel": "+12/hr",
         "sourceMentions": 2,
         "capacityPct": 75,
@@ -3387,87 +3259,6 @@
         "handle": "@latechevents",
         "url": "https://www.instagram.com/latechevents/",
         "label": "LA Tech Events (IG)"
-      }
-    },
-    {
-      "id": "ra-2597316",
-      "slug": "ra-sunday-sessions-la-vinyl-only-2597316",
-      "title": "Sunday Sessions LA (Vinyl Only)",
-      "summary": "Resident Advisor LA listing featuring Franky A, Drey Lubin at Apotheke (Chinatown). 147 people tracking this event on RA.",
-      "category": "warehouse",
-      "venueName": "Apotheke",
-      "address": "1746 N Spring St, Chinatown",
-      "neighborhood": "dtla",
-      "subNeighborhood": "Chinatown",
-      "lat": 34.0684,
-      "lng": -118.2328,
-      "startIso": "2026-12-20T18:00:00-08:00",
-      "endIso": "2026-12-21T00:00:00-08:00",
-      "priceLabel": "$0–$35",
-      "ageOrFormat": "21+",
-      "lineup": [
-        "Franky A",
-        "Drey Lubin"
-      ],
-      "source": "Resident Advisor",
-      "parentUrl": "https://ra.co/events/2597316",
-      "flyerUrl": "https://images.ra.co/fdbe749dc2788d427ed12361c7d095d855cf0f5a.jpg",
-      "tags": [
-        "RA Live",
-        "Chinatown",
-        "Franky A"
-      ],
-      "hype": {
-        "score": 77,
-        "tier": "high",
-        "rsvpCount": 147,
-        "velocityLabel": "+12/hr",
-        "sourceMentions": 5,
-        "capacityPct": 72,
-        "sparkline": [
-          31,
-          38,
-          46,
-          53,
-          60,
-          68,
-          75
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Resident Advisor",
-          "url": "https://ra.co/events/2597316",
-          "kind": "primary"
-        },
-        {
-          "name": "Resident Advisor (IG)",
-          "handle": "@resident_advisor",
-          "url": "https://www.instagram.com/resident_advisor/",
-          "kind": "instagram"
-        },
-        {
-          "name": "19hz.info",
-          "url": "https://shotgun.live/en/events/sunday-sessions-la-08-24-104",
-          "kind": "primary"
-        },
-        {
-          "name": "Event Link",
-          "url": "https://ra.co/events/2597316",
-          "kind": "aggregator"
-        },
-        {
-          "name": "Restless Nites LA (IG)",
-          "handle": "@restlessnites",
-          "url": "https://www.instagram.com/restlessnites/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@resident_advisor",
-        "url": "https://www.instagram.com/resident_advisor/",
-        "label": "Resident Advisor (IG)"
       }
     },
     {
@@ -3613,37 +3404,38 @@
       }
     },
     {
-      "id": "luma-evt-CYYqvf92YHKokBp",
-      "slug": "luma-holiday-loving-2026-a-free-winter-wonderland-resource-fa",
-      "title": "Holiday Loving 2026: A Free Winter Wonderland Resource Fair",
-      "summary": "Live Luma Los Angeles event at Alondra Park North Parking Lot (Mid-City).",
-      "curatedNote": "Hosted by Community Loving on Luma LA.",
-      "category": "party_social",
-      "venueName": "Alondra Park North Parking Lot",
-      "address": "Alondra Park North Parking Lot, Lawndale, CA 90260, USA",
-      "neighborhood": "midcity",
-      "subNeighborhood": "Mid-City",
-      "lat": 33.88686,
-      "lng": -118.33551,
-      "startIso": "2026-12-20T21:00:00.000Z",
-      "endIso": "2026-12-21T00:00:00.000Z",
-      "priceLabel": "Free w/ RSVP",
-      "ageOrFormat": "RSVP Only",
+      "id": "19hz-20261220-work-presents-afterhours-u",
+      "slug": "19hz-work-presents-afterhours-univers-1220",
+      "title": "Work Presents Afterhours University 105: 999999999, Nekter, & Scan D",
+      "summary": "techno night at TBA (DTLA) presented by 6AM Group, Synthetik Minds, Work. Tracked via 19hz.info SoCal.",
+      "curatedNote": "Presented by 6AM Group, Synthetik Minds, Work · techno.",
+      "category": "warehouse",
+      "venueName": "TBA",
+      "address": "Los Angeles",
+      "neighborhood": "dtla",
+      "subNeighborhood": "DTLA",
+      "lat": 34.03,
+      "lng": -118.2724,
+      "startIso": "2026-12-20T06:00:00-08:00",
+      "priceLabel": "$30-45",
+      "ageOrFormat": "21+",
       "lineup": [
-        "Community Loving"
+        "Nekter",
+        "Scan D"
       ],
-      "source": "Luma",
-      "parentUrl": "https://lu.ma/cpmc1r4u",
-      "flyerUrl": "https://images.lumacdn.com/uploads/h8/29d51dbf-4a31-4aef-b5e7-942f8a67e49b.png",
+      "source": "19hz.info",
+      "parentUrl": "https://ra.co/events/2604580",
+      "flyerUrl": "",
       "tags": [
-        "Luma Live",
-        "Mid-City"
+        "19hz Live",
+        "techno",
+        "21+"
       ],
       "hype": {
         "score": 75,
         "tier": "high",
-        "rsvpCount": 85,
-        "velocityLabel": "+8/hr",
+        "rsvpCount": 120,
+        "velocityLabel": "+10/hr",
         "sourceMentions": 2,
         "capacityPct": 72,
         "sparkline": [
@@ -3659,11 +3451,22 @@
       "realEvent": true,
       "sources": [
         {
-          "name": "Luma",
-          "url": "https://lu.ma/cpmc1r4u",
+          "name": "19hz.info",
+          "url": "https://ra.co/events/2604580",
           "kind": "primary"
+        },
+        {
+          "name": "6AM / WORK (IG)",
+          "handle": "@6amgroup",
+          "url": "https://www.instagram.com/6amgroup/",
+          "kind": "instagram"
         }
-      ]
+      ],
+      "instagramPost": {
+        "handle": "@6amgroup",
+        "url": "https://www.instagram.com/6amgroup/",
+        "label": "6AM / WORK (IG)"
+      }
     },
     {
       "id": "curate-34484",
@@ -3997,6 +3800,73 @@
       }
     },
     {
+      "id": "19hz-20261220-sunday-sessions-la-vinyl-o",
+      "slug": "19hz-sunday-sessions-la-vinyl-only-op-1220",
+      "title": "Sunday Sessions La (Vinyl Only) Open Air",
+      "summary": "tech house, deep house, minimal night at TBA (DTLA). Tracked via 19hz.info SoCal.",
+      "curatedNote": "Sound: tech house, deep house, minimal",
+      "category": "warehouse",
+      "venueName": "TBA",
+      "address": "Los Angeles",
+      "neighborhood": "dtla",
+      "subNeighborhood": "DTLA",
+      "lat": 34.03,
+      "lng": -118.2724,
+      "startIso": "2026-12-20T18:00:00-08:00",
+      "priceLabel": "free b4 7pm / $23-34",
+      "ageOrFormat": "21+",
+      "lineup": [],
+      "source": "19hz.info",
+      "parentUrl": "https://shotgun.live/en/events/sunday-sessions-la-08-24-104",
+      "flyerUrl": "",
+      "tags": [
+        "19hz Live",
+        "tech house",
+        "21+"
+      ],
+      "hype": {
+        "score": 75,
+        "tier": "high",
+        "rsvpCount": 120,
+        "velocityLabel": "+10/hr",
+        "sourceMentions": 3,
+        "capacityPct": 72,
+        "sparkline": [
+          31,
+          38,
+          46,
+          53,
+          60,
+          68,
+          75
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "19hz.info",
+          "url": "https://shotgun.live/en/events/sunday-sessions-la-08-24-104",
+          "kind": "primary"
+        },
+        {
+          "name": "Event Link",
+          "url": "https://ra.co/events/2597316",
+          "kind": "aggregator"
+        },
+        {
+          "name": "Restless Nites LA (IG)",
+          "handle": "@restlessnites",
+          "url": "https://www.instagram.com/restlessnites/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@restlessnites",
+        "url": "https://www.instagram.com/restlessnites/",
+        "label": "Restless Nites LA (IG)"
+      }
+    },
+    {
       "id": "19hz-20261220-electronic-music-3am-marc-",
       "slug": "19hz-electronic-music-3am-marc-laidla-1220",
       "title": "Electronic Music: 3AM, Marc Laidlaw, Queen of the Tadpoles, Humongous Frog, Zendeer, Mood of Space, CG Prod",
@@ -4134,6 +4004,77 @@
       }
     },
     {
+      "id": "19hz-20261220-planet-janet-dillon-howl-g",
+      "slug": "19hz-planet-janet-dillon-howl-guapard-1220",
+      "title": "Planet Janet: Dillon Howl, Guaparda, Comput3r.Grl",
+      "summary": "tech house, deep house, club night at The Semi-Tropic (Eastside). Tracked via 19hz.info SoCal.",
+      "curatedNote": "Sound: tech house, deep house, club",
+      "category": "warehouse",
+      "venueName": "The Semi-Tropic",
+      "address": "Echo Park",
+      "neighborhood": "eastside",
+      "subNeighborhood": "Eastside",
+      "lat": 34.073,
+      "lng": -118.291,
+      "startIso": "2026-12-20T20:00:00-08:00",
+      "priceLabel": "free w/rsvp",
+      "ageOrFormat": "21+",
+      "lineup": [
+        "Planet Janet: Dillon Howl",
+        "Guaparda",
+        "Comput3r.Grl"
+      ],
+      "source": "19hz.info",
+      "parentUrl": "https://luma.com/7fjydxb4",
+      "flyerUrl": "https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,dpr=1,anim=false,background=white,quality=75,width=800,height=420/event-social/an/b55915ee-0706-4f12-9a95-5baead39e7f7.png",
+      "tags": [
+        "19hz Live",
+        "tech house",
+        "LA"
+      ],
+      "hype": {
+        "score": 75,
+        "tier": "high",
+        "rsvpCount": 120,
+        "velocityLabel": "+10/hr",
+        "sourceMentions": 3,
+        "capacityPct": 72,
+        "sparkline": [
+          31,
+          38,
+          46,
+          53,
+          60,
+          68,
+          75
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "19hz.info",
+          "url": "https://luma.com/7fjydxb4",
+          "kind": "primary"
+        },
+        {
+          "name": "Event Link",
+          "url": "https://www.instagram.com/planetjanet.la/p/DhCDqt2R8Ey/",
+          "kind": "aggregator"
+        },
+        {
+          "name": "Restless Nites LA (IG)",
+          "handle": "@restlessnites",
+          "url": "https://www.instagram.com/restlessnites/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@restlessnites",
+        "url": "https://www.instagram.com/restlessnites/",
+        "label": "Restless Nites LA (IG)"
+      }
+    },
+    {
       "id": "19hz-20261220-dystra-events-the-undergro",
       "slug": "19hz-dystra-events-the-underground-co-1220",
       "title": "Dystra Events - The Underground Code",
@@ -4196,31 +4137,33 @@
       }
     },
     {
-      "id": "19hz-20261220-nightshift-after-hours",
-      "slug": "19hz-nightshift-after-hours-1220",
-      "title": "Nightshift After Hours",
-      "summary": "tech house, minimal night at The Lexington (Historic Core) presented by Blind Tiger. Tracked via 19hz.info SoCal.",
-      "curatedNote": "Presented by Blind Tiger · tech house, minimal.",
+      "id": "19hz-20261221-winter-solstice-sound-jour",
+      "slug": "19hz-winter-solstice-sound-journey-oh-1221",
+      "title": "Winter Solstice Sound Journey: Ohboi, Michelle, Anja, Alfredo",
+      "summary": "ambient, sound bath, downtempo night at TBA (DTLA) presented by Terrakroma. Tracked via 19hz.info SoCal.",
+      "curatedNote": "Presented by Terrakroma · ambient, sound bath, downtempo.",
       "category": "warehouse",
-      "venueName": "The Lexington",
-      "address": "129 E 3rd St, DTLA",
+      "venueName": "TBA",
+      "address": "DTLA/Los Angeles",
       "neighborhood": "dtla",
-      "subNeighborhood": "Historic Core",
-      "lat": 34.048,
-      "lng": -118.2449,
-      "startIso": "2026-12-20T23:00:00-08:00",
-      "priceLabel": "rvp b4 1 / $23",
+      "subNeighborhood": "DTLA",
+      "lat": 34.0344,
+      "lng": -118.2438,
+      "startIso": "2026-12-21T18:30:00-08:00",
+      "priceLabel": "$21",
       "ageOrFormat": "21+",
       "lineup": [
-        "Nightshift After Hours"
+        "Michelle",
+        "Anja",
+        "Alfredo"
       ],
       "source": "19hz.info",
-      "parentUrl": "https://ra.co/events/2602586",
-      "flyerUrl": "",
+      "parentUrl": "https://partiful.com/e/a7w75gdJ2CTCzzmBZsTn",
+      "flyerUrl": "https://partiful.imgix.net/external/user/Wdw9zoaFpHbrhzbRxaZKFYYMbLI2/-gLUBt9UTLZ2WmWiHoC7t?w=1000&amp;h=773&amp;fit=clip",
       "tags": [
         "19hz Live",
-        "tech house",
-        "21+"
+        "ambient",
+        "LA"
       ],
       "hype": {
         "score": 75,
@@ -4243,25 +4186,25 @@
       "sources": [
         {
           "name": "19hz.info",
-          "url": "https://ra.co/events/2602586",
+          "url": "https://partiful.com/e/a7w75gdJ2CTCzzmBZsTn",
           "kind": "primary"
         },
         {
-          "name": "Event Link",
-          "url": "https://blindtiger.la/",
+          "name": "Facebook Event",
+          "url": "https://www.facebook.com/events/3006237113091426/",
           "kind": "aggregator"
         },
         {
-          "name": "Restless Nites LA (IG)",
-          "handle": "@restlessnites",
-          "url": "https://www.instagram.com/restlessnites/",
+          "name": "Sound Nightclub (IG)",
+          "handle": "@soundnightclub",
+          "url": "https://www.instagram.com/soundnightclub/",
           "kind": "instagram"
         }
       ],
       "instagramPost": {
-        "handle": "@restlessnites",
-        "url": "https://www.instagram.com/restlessnites/",
-        "label": "Restless Nites LA (IG)"
+        "handle": "@soundnightclub",
+        "url": "https://www.instagram.com/soundnightclub/",
+        "label": "Sound Nightclub (IG)"
       }
     },
     {
@@ -4386,6 +4329,75 @@
         {
           "name": "Event Link",
           "url": "https://www.instagram.com/clinicwednesdays/p/DgJQTOCAceJ/",
+          "kind": "aggregator"
+        },
+        {
+          "name": "Restless Nites LA (IG)",
+          "handle": "@restlessnites",
+          "url": "https://www.instagram.com/restlessnites/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@restlessnites",
+        "url": "https://www.instagram.com/restlessnites/",
+        "label": "Restless Nites LA (IG)"
+      }
+    },
+    {
+      "id": "19hz-20261223-nightshift-after-hours",
+      "slug": "19hz-nightshift-after-hours-1223",
+      "title": "Nightshift After Hours",
+      "summary": "tech house, minimal night at The Lexington (Historic Core) presented by Blind Tiger. Tracked via 19hz.info SoCal.",
+      "curatedNote": "Presented by Blind Tiger · tech house, minimal.",
+      "category": "warehouse",
+      "venueName": "The Lexington",
+      "address": "129 E 3rd St, DTLA",
+      "neighborhood": "dtla",
+      "subNeighborhood": "Historic Core",
+      "lat": 34.048,
+      "lng": -118.2449,
+      "startIso": "2026-12-23T23:00:00-08:00",
+      "priceLabel": "free w/rsvp b4 1 / $23",
+      "ageOrFormat": "21+",
+      "lineup": [
+        "Nightshift After Hours"
+      ],
+      "source": "19hz.info",
+      "parentUrl": "https://ra.co/events/2609232",
+      "flyerUrl": "",
+      "tags": [
+        "19hz Live",
+        "tech house",
+        "21+"
+      ],
+      "hype": {
+        "score": 75,
+        "tier": "high",
+        "rsvpCount": 120,
+        "velocityLabel": "+10/hr",
+        "sourceMentions": 3,
+        "capacityPct": 72,
+        "sparkline": [
+          31,
+          38,
+          46,
+          53,
+          60,
+          68,
+          75
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "19hz.info",
+          "url": "https://ra.co/events/2609232",
+          "kind": "primary"
+        },
+        {
+          "name": "Event Link",
+          "url": "https://blindtiger.la/",
           "kind": "aggregator"
         },
         {
@@ -4603,100 +4615,30 @@
       }
     },
     {
-      "id": "19hz-20261225-tkristmas-2026-how-ai-stol",
-      "slug": "19hz-tkristmas-2026-how-ai-stole-chri-1225",
-      "title": "Tkristmas 2026 // How Ai Stole Christmas",
-      "summary": "breaks, techno night at TBA (DTLA) presented by Terrakroma. Tracked via 19hz.info SoCal.",
-      "curatedNote": "Presented by Terrakroma · breaks, techno.",
+      "id": "19hz-20261224-recollect-underground",
+      "slug": "19hz-recollect-underground-1224",
+      "title": "Recollect Underground",
+      "summary": "tech house, minimal, deep house night at TBA (DTLA) presented by Love & Revenge Entertainement. Tracked via 19hz.info SoCal.",
+      "curatedNote": "Presented by Love & Revenge Entertainement · tech house, minimal, deep house.",
       "category": "warehouse",
       "venueName": "TBA",
-      "address": "DTLA/Los Angeles",
+      "address": "Los Angeles",
       "neighborhood": "dtla",
       "subNeighborhood": "DTLA",
-      "lat": 34.0344,
-      "lng": -118.2438,
-      "startIso": "2026-12-25T21:00:00-08:00",
-      "priceLabel": "free w/rsvp b4 10pm / $20",
-      "ageOrFormat": "21+",
-      "lineup": [],
-      "source": "19hz.info",
-      "parentUrl": "https://partiful.com/e/8DGdgj6iCmxcO5v8xh2q?c=dBiPfIkd&fbclid=IwY2xjawVuKntleHRuA2FlbQIxMABwZG9mAWJyaWQRMTQ0Q2xtVWlIMUptOHIwclFzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEflKHuymLN5zEFybVg_qbmOz8U1KzSeb67qX_pzQd62-w35y4EtdxS2EREATI_aem_pOcdWA1pZx0QkM7CYswdGw",
-      "flyerUrl": "https://partiful.imgix.net/external/user/Wdw9zoaFpHbrhzbRxaZKFYYMbLI2/E-_LqK2ovfHlf7UVUPsox?w=1000&amp;h=1250&amp;fit=clip",
-      "tags": [
-        "19hz Live",
-        "breaks",
-        "21+"
-      ],
-      "hype": {
-        "score": 75,
-        "tier": "high",
-        "rsvpCount": 120,
-        "velocityLabel": "+10/hr",
-        "sourceMentions": 3,
-        "capacityPct": 72,
-        "sparkline": [
-          31,
-          38,
-          46,
-          53,
-          60,
-          68,
-          75
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "19hz.info",
-          "url": "https://partiful.com/e/8DGdgj6iCmxcO5v8xh2q?c=dBiPfIkd&fbclid=IwY2xjawVuKntleHRuA2FlbQIxMABwZG9mAWJyaWQRMTQ0Q2xtVWlIMUptOHIwclFzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEflKHuymLN5zEFybVg_qbmOz8U1KzSeb67qX_pzQd62-w35y4EtdxS2EREATI_aem_pOcdWA1pZx0QkM7CYswdGw",
-          "kind": "primary"
-        },
-        {
-          "name": "Facebook Event",
-          "url": "https://www.facebook.com/events/1658638896276198/",
-          "kind": "aggregator"
-        },
-        {
-          "name": "Restless Nites LA (IG)",
-          "handle": "@restlessnites",
-          "url": "https://www.instagram.com/restlessnites/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@restlessnites",
-        "url": "https://www.instagram.com/restlessnites/",
-        "label": "Restless Nites LA (IG)"
-      }
-    },
-    {
-      "id": "19hz-20261225-mistletopia-nap-gay-felony",
-      "slug": "19hz-mistletopia-nap-gay-felony-sched-1225",
-      "title": "Mistletopia :NAP, Gay Felony, Schedule I, r.downstairs",
-      "summary": "house, techno night at TBA (DTLA) presented by atk.me. Tracked via 19hz.info SoCal.",
-      "curatedNote": "Presented by atk.me · house, techno.",
-      "category": "warehouse",
-      "venueName": "TBA",
-      "address": "DTLA/Los Angeles",
-      "neighborhood": "dtla",
-      "subNeighborhood": "DTLA",
-      "lat": 34.0344,
-      "lng": -118.2438,
-      "startIso": "2026-12-25T21:00:00-08:00",
-      "priceLabel": "$11-35",
+      "lat": 34.03,
+      "lng": -118.2724,
+      "startIso": "2026-12-24T23:00:00-08:00",
+      "priceLabel": "$12.51-23.18",
       "ageOrFormat": "21+",
       "lineup": [
-        "Mistletopia :NAP",
-        "Gay Felony",
-        "Schedule I",
-        "r.downstairs"
+        "Recollect Underground"
       ],
       "source": "19hz.info",
-      "parentUrl": "https://ra.co/events/2596364",
-      "flyerUrl": "",
+      "parentUrl": "https://www.eventbrite.com/e/recollect-underground-tickets-2006901199512",
+      "flyerUrl": "https://www.eventbrite.com/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1199877787%252F533151786669%252F1%252Foriginal.20261216-020700%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D940%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.512%26fp-y%3D0.331%26s%3D38ff7d897b32db6d8391649009fe176a&amp;w=940&amp;q=75",
       "tags": [
         "19hz Live",
-        "house",
+        "tech house",
         "21+"
       ],
       "hype": {
@@ -4720,7 +4662,7 @@
       "sources": [
         {
           "name": "19hz.info",
-          "url": "https://ra.co/events/2596364",
+          "url": "https://www.eventbrite.com/e/recollect-underground-tickets-2006901199512",
           "kind": "primary"
         },
         {
@@ -4751,7 +4693,7 @@
       "lng": -118.22963,
       "startIso": "2026-12-26T17:00:00.000Z",
       "endIso": "2026-12-26T20:00:00.000Z",
-      "priceLabel": "Free (Approval) (8 left)",
+      "priceLabel": "Free (Approval) (7 left)",
       "ageOrFormat": "RSVP Only",
       "lineup": [
         "Clinton Suh"
@@ -4788,143 +4730,6 @@
           "kind": "primary"
         }
       ]
-    },
-    {
-      "id": "19hz-20261226-ambiente-central-henrry-rz",
-      "slug": "19hz-ambiente-central-henrry-rza-konc-1226",
-      "title": "Ambiente Central: Henrry Rza, Koncierto, Giselle Peppers, DJ Rico 100, Roy Da Drumma, Downa",
-      "summary": "hip-hop, beats, latin club, house night at 4216 Melrose Ave (Hollywood). Tracked via 19hz.info SoCal.",
-      "curatedNote": "Sound: hip-hop, beats, latin club, house",
-      "category": "warehouse",
-      "venueName": "4216 Melrose Ave",
-      "address": "Los Angeles",
-      "neighborhood": "hollywood",
-      "subNeighborhood": "Hollywood",
-      "lat": 34.0958,
-      "lng": -118.342,
-      "startIso": "2026-12-26T21:00:00-08:00",
-      "priceLabel": "$10-30",
-      "ageOrFormat": "21+",
-      "lineup": [
-        "Ambiente Central: Henrry Rza",
-        "Koncierto",
-        "Giselle Peppers",
-        "DJ Rico 100",
-        "Roy Da Drumma"
-      ],
-      "source": "19hz.info",
-      "parentUrl": "https://pear.us/ambientecentral/post/event",
-      "flyerUrl": "https://res.cloudinary.com/dr9io1zjv/c_fit,w_512/q_auto:good/f_auto/v1796318056/uploaded_images/hatypbxm66dea0gp7sfj",
-      "tags": [
-        "19hz Live",
-        "hip-hop",
-        "LA"
-      ],
-      "hype": {
-        "score": 75,
-        "tier": "high",
-        "rsvpCount": 120,
-        "velocityLabel": "+10/hr",
-        "sourceMentions": 3,
-        "capacityPct": 72,
-        "sparkline": [
-          31,
-          38,
-          46,
-          53,
-          60,
-          68,
-          75
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "19hz.info",
-          "url": "https://pear.us/ambientecentral/post/event",
-          "kind": "primary"
-        },
-        {
-          "name": "Event Link",
-          "url": "https://www.instagram.com/ambientecentral/p/Dgfm44LxpmZ/",
-          "kind": "aggregator"
-        },
-        {
-          "name": "Restless Nites LA (IG)",
-          "handle": "@restlessnites",
-          "url": "https://www.instagram.com/restlessnites/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@restlessnites",
-        "url": "https://www.instagram.com/restlessnites/",
-        "label": "Restless Nites LA (IG)"
-      }
-    },
-    {
-      "id": "19hz-20261226-anime",
-      "slug": "19hz-anime-1226",
-      "title": "Anime",
-      "summary": "hardcore night at The Vermont (Hollywood) presented by Wasted, Trinity. Tracked via 19hz.info SoCal.",
-      "curatedNote": "Presented by Wasted, Trinity · hardcore.",
-      "category": "warehouse",
-      "venueName": "The Vermont",
-      "address": "Hollywood/Los Angeles",
-      "neighborhood": "hollywood",
-      "subNeighborhood": "Hollywood",
-      "lat": 34.0914,
-      "lng": -118.329,
-      "startIso": "2026-12-26T21:00:00-08:00",
-      "priceLabel": "$23.41 b4 1030 / $28-39.42",
-      "ageOrFormat": "18+",
-      "lineup": [
-        "Anime"
-      ],
-      "source": "19hz.info",
-      "parentUrl": "https://wl.eventim.us/event/ANIME-Los-Angeles-CA/710695?afflky=SteveVerdugo",
-      "flyerUrl": "https://cdn.vor.us/event/710695/og/6e8f079e8eda4376b3c870910547f1c0.image!jpeg.747945.jpg.SQUARE.jpg",
-      "tags": [
-        "19hz Live",
-        "hardcore",
-        "18+"
-      ],
-      "hype": {
-        "score": 75,
-        "tier": "high",
-        "rsvpCount": 120,
-        "velocityLabel": "+10/hr",
-        "sourceMentions": 2,
-        "capacityPct": 72,
-        "sparkline": [
-          31,
-          38,
-          46,
-          53,
-          60,
-          68,
-          75
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "19hz.info",
-          "url": "https://wl.eventim.us/event/ANIME-Los-Angeles-CA/710695?afflky=SteveVerdugo",
-          "kind": "primary"
-        },
-        {
-          "name": "Restless Nites LA (IG)",
-          "handle": "@restlessnites",
-          "url": "https://www.instagram.com/restlessnites/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@restlessnites",
-        "url": "https://www.instagram.com/restlessnites/",
-        "label": "Restless Nites LA (IG)"
-      }
     },
     {
       "id": "luma-evt-tBnuSsbGjWA8FBm",
@@ -4975,6 +4780,59 @@
         {
           "name": "Luma",
           "url": "https://lu.ma/kqnaj95c",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "luma-evt-HqB0iAvJNH09RC4",
+      "slug": "luma-new-years-eve-third-eye-lover-ft-shaded",
+      "title": "New Years Eve - Third Eye Lover ft. SHADED",
+      "summary": "Live Luma Los Angeles event at 12407 Matteson Ave (Westside).",
+      "curatedNote": "Hosted by ThirdEye Lover on Luma LA.",
+      "category": "party_social",
+      "venueName": "12407 Matteson Ave",
+      "address": "12407 Matteson Ave, Los Angeles, CA 90066, USA",
+      "neighborhood": "westside",
+      "subNeighborhood": "Westside",
+      "lat": 34.00204,
+      "lng": -118.43294,
+      "startIso": "2027-01-01T04:00:00.000Z",
+      "endIso": "2027-01-01T10:30:00.000Z",
+      "priceLabel": "$35",
+      "ageOrFormat": "Ticketed",
+      "lineup": [
+        "ThirdEye Lover"
+      ],
+      "source": "Luma",
+      "parentUrl": "https://lu.ma/c963t9e5",
+      "flyerUrl": "https://images.lumacdn.com/uploads/sg/7cfa1c30-ce3b-446d-8cd1-5d08bcd1160e.png",
+      "tags": [
+        "Luma Live",
+        "Westside"
+      ],
+      "hype": {
+        "score": 75,
+        "tier": "high",
+        "rsvpCount": 85,
+        "velocityLabel": "+8/hr",
+        "sourceMentions": 2,
+        "capacityPct": 72,
+        "sparkline": [
+          31,
+          38,
+          46,
+          53,
+          60,
+          68,
+          75
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Luma",
+          "url": "https://lu.ma/c963t9e5",
           "kind": "primary"
         }
       ]
@@ -5037,7 +4895,7 @@
       "id": "ra-2589101",
       "slug": "ra-dixon-maceo-plex-mano-le-tough-2589101",
       "title": "Dixon / Maceo Plex / Mano Le Tough",
-      "summary": "Resident Advisor LA listing featuring Dixon, Maceo Plex, Mano Le Tough at East End Studios - Mission Campus (DTLA). 82 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring Dixon, Maceo Plex, Mano Le Tough at East End Studios - Mission Campus (DTLA). 88 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "East End Studios - Mission Campus",
       "address": "2233 Jesse St, Los Angeles, CA 90023",
@@ -5065,7 +4923,7 @@
       "hype": {
         "score": 75,
         "tier": "high",
-        "rsvpCount": 82,
+        "rsvpCount": 88,
         "velocityLabel": "+8/hr",
         "sourceMentions": 2,
         "capacityPct": 72,
@@ -5414,6 +5272,59 @@
         {
           "name": "Luma",
           "url": "https://lu.ma/fu384hpl",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "luma-evt-1xoY4Q269pXtMoi",
+      "slug": "luma-in-your-dreams-vision-boards-pizza-pajama-party",
+      "title": "In Your Dreams: Vision Boards, Pizza + Pajama Party",
+      "summary": "Live Luma Los Angeles event at Pasadena, CA (Pasadena).",
+      "curatedNote": "Hosted by Playdate Pasadena on Luma LA.",
+      "category": "food_drink",
+      "venueName": "Pasadena, CA",
+      "address": "Old Pasadena, CA",
+      "neighborhood": "nela",
+      "subNeighborhood": "Pasadena",
+      "lat": 34.14443974085771,
+      "lng": -118.14793484900007,
+      "startIso": "2027-01-16T03:00:00.000Z",
+      "endIso": "2027-01-16T05:00:00.000Z",
+      "priceLabel": "$45 (16 left)",
+      "ageOrFormat": "Ticketed",
+      "lineup": [
+        "Playdate Pasadena"
+      ],
+      "source": "Luma",
+      "parentUrl": "https://lu.ma/visionboards",
+      "flyerUrl": "https://images.lumacdn.com/uploads/2m/5d7a4bec-8be7-4d41-914b-5b773eb8010d.png",
+      "tags": [
+        "Luma Live",
+        "Pasadena"
+      ],
+      "hype": {
+        "score": 75,
+        "tier": "high",
+        "rsvpCount": 85,
+        "velocityLabel": "+8/hr",
+        "sourceMentions": 2,
+        "capacityPct": 72,
+        "sparkline": [
+          31,
+          38,
+          46,
+          53,
+          60,
+          68,
+          75
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Luma",
+          "url": "https://lu.ma/visionboards",
           "kind": "primary"
         }
       ]
@@ -6361,10 +6272,80 @@
       }
     },
     {
+      "id": "ra-2606372",
+      "slug": "ra-reflections-holiday-bounce-2606372",
+      "title": "Reflections: Holiday Bounce",
+      "summary": "House heads look no further—Glo Phase spins a jazzy, cerebral sound, Force Placement brings the electro, and Adult Hits puts down the dancefloor classics.",
+      "curatedNote": "Resident Advisor Editor Pick",
+      "category": "live_music",
+      "venueName": "The Airliner",
+      "address": "2419 N Broadway, Lincoln Heights",
+      "neighborhood": "nela",
+      "subNeighborhood": "Lincoln Heights",
+      "lat": 34.0736,
+      "lng": -118.2165,
+      "startIso": "2026-12-26T20:00:00-08:00",
+      "endIso": "2026-12-27T02:00:00-08:00",
+      "priceLabel": "Free",
+      "ageOrFormat": "21+",
+      "lineup": [
+        "Force Placement",
+        "Glo Phase",
+        "Adult Hits",
+        "LUPE (3)",
+        "Sir. Roscoe",
+        "DJ Shroomie"
+      ],
+      "source": "Resident Advisor",
+      "parentUrl": "https://ra.co/events/2606372",
+      "flyerUrl": "https://images.ra.co/ac6ca181723ec911ee2a85930808adff8da081c2.jpg",
+      "tags": [
+        "RA Live",
+        "Lincoln Heights",
+        "Force Placement"
+      ],
+      "hype": {
+        "score": 72,
+        "tier": "elevated",
+        "rsvpCount": 41,
+        "velocityLabel": "+8/hr",
+        "sourceMentions": 2,
+        "capacityPct": 69,
+        "sparkline": [
+          28,
+          35,
+          43,
+          50,
+          57,
+          65,
+          72
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Resident Advisor",
+          "url": "https://ra.co/events/2606372",
+          "kind": "primary"
+        },
+        {
+          "name": "Sound Nightclub (IG)",
+          "handle": "@soundnightclub",
+          "url": "https://www.instagram.com/soundnightclub/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@soundnightclub",
+        "url": "https://www.instagram.com/soundnightclub/",
+        "label": "Sound Nightclub (IG)"
+      }
+    },
+    {
       "id": "ra-2596364",
       "slug": "ra-mistletopia-2596364",
       "title": "MISTLETOPIA",
-      "summary": "Resident Advisor LA listing featuring NAP (MX), Gay Felony, Erik Vehmeyer at TBA - DTLA (DTLA). 74 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring NAP (MX), Gay Felony, Erik Vehmeyer at TBA - DTLA (DTLA). 76 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "TBA - DTLA",
       "address": "DTLA, Los Angeles",
@@ -6392,7 +6373,7 @@
       "hype": {
         "score": 69,
         "tier": "elevated",
-        "rsvpCount": 74,
+        "rsvpCount": 76,
         "velocityLabel": "+8/hr",
         "sourceMentions": 2,
         "capacityPct": 66,
@@ -6495,7 +6476,7 @@
       "id": "ra-2572945",
       "slug": "ra-setxsafra-new-years-open-2-close-ali-farahani-b2b-shan-n-2572945",
       "title": "SETxSafra New Years Open 2 Close: Ali Farahani b2b Shan Nash, Goldcap +B3",
-      "summary": "Resident Advisor LA listing featuring Ali Farahani, Shan Nash, Goldcap at TBA - DTLA (DTLA). 53 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring Ali Farahani, Shan Nash, Goldcap at TBA - DTLA (DTLA). 55 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "TBA - DTLA",
       "address": "DTLA, Los Angeles",
@@ -6523,7 +6504,7 @@
       "hype": {
         "score": 69,
         "tier": "elevated",
-        "rsvpCount": 53,
+        "rsvpCount": 55,
         "velocityLabel": "+8/hr",
         "sourceMentions": 2,
         "capacityPct": 66,
@@ -6561,7 +6542,7 @@
       "id": "ra-2610259",
       "slug": "ra-voltique-new-year-2610259",
       "title": "VOLTIQUE: NEW YEAR",
-      "summary": "Resident Advisor LA listing featuring Sam Wolfe, BUCK/OFF, Nic Jericho at TBA - DTLA (DTLA). 46 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring Sam Wolfe, BUCK/OFF, Nic Jericho at TBA - DTLA (DTLA). 48 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "TBA - DTLA",
       "address": "DTLA, Los Angeles",
@@ -6589,7 +6570,7 @@
       "hype": {
         "score": 69,
         "tier": "elevated",
-        "rsvpCount": 46,
+        "rsvpCount": 48,
         "velocityLabel": "+8/hr",
         "sourceMentions": 2,
         "capacityPct": 66,
@@ -6638,7 +6619,7 @@
       "lng": -118.26442,
       "startIso": "2027-01-04T00:00:00.000Z",
       "endIso": "2027-01-04T02:00:00.000Z",
-      "priceLabel": "Free (Approval)",
+      "priceLabel": "Free (Approval) (10 left)",
       "ageOrFormat": "RSVP Only",
       "lineup": [
         "KYLE FITZPATRICK"
@@ -6653,7 +6634,7 @@
       "hype": {
         "score": 69,
         "tier": "elevated",
-        "rsvpCount": 44,
+        "rsvpCount": 45,
         "velocityLabel": "+8/hr",
         "sourceMentions": 2,
         "capacityPct": 66,
@@ -6707,87 +6688,6 @@
         "Kana Hishiya"
       ],
       "hype": {
-        "score": 68,
-        "tier": "elevated",
-        "rsvpCount": 40,
-        "velocityLabel": "+8/hr",
-        "sourceMentions": 4,
-        "capacityPct": 63,
-        "sparkline": [
-          22,
-          29,
-          37,
-          44,
-          51,
-          59,
-          66
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Resident Advisor",
-          "url": "https://ra.co/events/2589876",
-          "kind": "primary"
-        },
-        {
-          "name": "Sound Nightclub (IG)",
-          "handle": "@soundnightclub",
-          "url": "https://www.instagram.com/soundnightclub/",
-          "kind": "instagram"
-        },
-        {
-          "name": "19hz.info",
-          "url": "https://ra.co/events/2589876",
-          "kind": "primary"
-        },
-        {
-          "name": "Restless Nites LA (IG)",
-          "handle": "@restlessnites",
-          "url": "https://www.instagram.com/restlessnites/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@soundnightclub",
-        "url": "https://www.instagram.com/soundnightclub/",
-        "label": "Sound Nightclub (IG)"
-      }
-    },
-    {
-      "id": "ra-2606372",
-      "slug": "ra-reflections-holiday-bounce-2606372",
-      "title": "Reflections: Holiday Bounce",
-      "summary": "House heads look no further—Glo Phase spins a jazzy, cerebral sound, Force Placement brings the electro, and Adult Hits puts down the dancefloor classics.",
-      "curatedNote": "Resident Advisor Editor Pick",
-      "category": "live_music",
-      "venueName": "The Airliner",
-      "address": "2419 N Broadway, Lincoln Heights",
-      "neighborhood": "nela",
-      "subNeighborhood": "Lincoln Heights",
-      "lat": 34.0736,
-      "lng": -118.2165,
-      "startIso": "2026-12-26T20:00:00-08:00",
-      "endIso": "2026-12-27T02:00:00-08:00",
-      "priceLabel": "Free",
-      "ageOrFormat": "21+",
-      "lineup": [
-        "Force Placement",
-        "Glo Phase",
-        "Adult Hits",
-        "LUPE (3)",
-        "Sir. Roscoe",
-        "DJ Shroomie"
-      ],
-      "source": "Resident Advisor",
-      "parentUrl": "https://ra.co/events/2606372",
-      "flyerUrl": "https://images.ra.co/ac6ca181723ec911ee2a85930808adff8da081c2.jpg",
-      "tags": [
-        "RA Live",
-        "Lincoln Heights",
-        "Force Placement"
-      ],
-      "hype": {
         "score": 66,
         "tier": "elevated",
         "rsvpCount": 40,
@@ -6808,7 +6708,7 @@
       "sources": [
         {
           "name": "Resident Advisor",
-          "url": "https://ra.co/events/2606372",
+          "url": "https://ra.co/events/2589876",
           "kind": "primary"
         },
         {
@@ -6965,59 +6865,6 @@
       }
     },
     {
-      "id": "luma-evt-fdfjanwb7j20Z0P",
-      "slug": "luma-toni-s-nook-irl-the-bluest-eye-discussion-book-drive",
-      "title": "Toni’s Nook IRL: The Bluest Eye | Discussion & Book Drive",
-      "summary": "Live Luma Los Angeles event at Los Angeles, CA (Mid-City).",
-      "curatedNote": "Hosted by Iantha Richardson on Luma LA.",
-      "category": "party_social",
-      "venueName": "Los Angeles, CA",
-      "address": "Los Angeles, CA",
-      "neighborhood": "midcity",
-      "subNeighborhood": "Mid-City",
-      "lat": 34.00548,
-      "lng": -118.32916,
-      "startIso": "2026-12-20T20:00:00.000Z",
-      "endIso": "2026-12-20T21:30:00.000Z",
-      "priceLabel": "$5 (11 left)",
-      "ageOrFormat": "Ticketed",
-      "lineup": [
-        "Iantha Richardson"
-      ],
-      "source": "Luma",
-      "parentUrl": "https://lu.ma/l2p1dolf",
-      "flyerUrl": "https://images.lumacdn.com/uploads/nc/61a90635-fa6c-4e94-aa76-b163fc15d853.jpg",
-      "tags": [
-        "Luma Live",
-        "Mid-City"
-      ],
-      "hype": {
-        "score": 63,
-        "tier": "elevated",
-        "rsvpCount": 40,
-        "velocityLabel": "+8/hr",
-        "sourceMentions": 2,
-        "capacityPct": 60,
-        "sparkline": [
-          20,
-          27,
-          34,
-          42,
-          49,
-          56,
-          63
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Luma",
-          "url": "https://lu.ma/l2p1dolf",
-          "kind": "primary"
-        }
-      ]
-    },
-    {
       "id": "luma-evt-QGIsB5bQZjteQte",
       "slug": "luma-gaming-tech-and-education-an-edtech-social-happy-hour",
       "title": "Gaming, Tech, and Education: An Edtech Social Happy Hour",
@@ -7032,7 +6879,7 @@
       "lng": -118.26263,
       "startIso": "2026-12-22T02:00:00.000Z",
       "endIso": "2026-12-22T04:00:00.000Z",
-      "priceLabel": "Free w/ RSVP (23 left)",
+      "priceLabel": "Free w/ RSVP (22 left)",
       "ageOrFormat": "RSVP Only",
       "lineup": [
         "Renna Carver"
@@ -7071,6 +6918,70 @@
       ]
     },
     {
+      "id": "ra-2607260",
+      "slug": "ra-off-record-and-14th-door-present-ray-kash-nelin-white-xm-2607260",
+      "title": "Off Record and 14th Door present Ray Kash & Nelinæ (White Xmas Party)",
+      "summary": "Resident Advisor LA listing featuring Ray Kash at TBA - DTLA (DTLA). 26 people tracking this event on RA.",
+      "category": "warehouse",
+      "venueName": "TBA - DTLA",
+      "address": "DTLA, Los Angeles",
+      "neighborhood": "dtla",
+      "subNeighborhood": "DTLA",
+      "lat": 34.019,
+      "lng": -118.2516,
+      "startIso": "2026-12-23T20:00:00-08:00",
+      "endIso": "2026-12-24T03:00:00-08:00",
+      "priceLabel": "$20",
+      "ageOrFormat": "21+",
+      "lineup": [
+        "Ray Kash"
+      ],
+      "source": "Resident Advisor",
+      "parentUrl": "https://ra.co/events/2607260",
+      "flyerUrl": "https://images.ra.co/d4280e97722d25495d3ec19a77b63aab8f462583.jpg",
+      "tags": [
+        "RA Live",
+        "DTLA",
+        "Ray Kash"
+      ],
+      "hype": {
+        "score": 63,
+        "tier": "elevated",
+        "rsvpCount": 40,
+        "velocityLabel": "+8/hr",
+        "sourceMentions": 2,
+        "capacityPct": 60,
+        "sparkline": [
+          20,
+          27,
+          34,
+          42,
+          49,
+          56,
+          63
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Resident Advisor",
+          "url": "https://ra.co/events/2607260",
+          "kind": "primary"
+        },
+        {
+          "name": "Resident Advisor (IG)",
+          "handle": "@resident_advisor",
+          "url": "https://www.instagram.com/resident_advisor/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@resident_advisor",
+        "url": "https://www.instagram.com/resident_advisor/",
+        "label": "Resident Advisor (IG)"
+      }
+    },
+    {
       "id": "luma-evt-RGJBHiU2DiiBJLS",
       "slug": "luma-paper-lamp-workshop-x-20g-coffee",
       "title": "Paper Lamp Workshop x 20g Coffee",
@@ -7085,7 +6996,7 @@
       "lng": -118.30379,
       "startIso": "2026-12-26T19:00:00.000Z",
       "endIso": "2026-12-27T00:00:00.000Z",
-      "priceLabel": "$125 (6 left)",
+      "priceLabel": "$125 (4 left)",
       "ageOrFormat": "Ticketed",
       "lineup": [
         "Areum Days"
@@ -7127,7 +7038,7 @@
       "id": "ra-2601778",
       "slug": "ra-animal-nye-2601778",
       "title": "ANIMAL NYE",
-      "summary": "Resident Advisor LA listing featuring Gay Felony, Pretty Gay Friendly at ANIMAL LA (DTLA). 28 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring Gay Felony, Pretty Gay Friendly at ANIMAL LA (DTLA). 39 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "ANIMAL LA",
       "address": "428 S. Hewitt StLos Angeles, CA 90013",
@@ -7254,6 +7165,173 @@
       }
     },
     {
+      "id": "ra-2551479",
+      "slug": "ra-yamashiro-nye-27-la-2551479",
+      "title": "Yamashiro NYE 27 LA",
+      "summary": "Upcoming Los Angeles club & nightlife event at Yamashiro Hollywood via Resident Advisor (16 interested).",
+      "category": "warehouse",
+      "venueName": "Yamashiro Hollywood",
+      "address": "1999 N Sycamore Ave, Los Angeles, CA 90068, USA",
+      "neighborhood": "hollywood",
+      "subNeighborhood": "Hollywood",
+      "lat": 34.0782,
+      "lng": -118.3628,
+      "startIso": "2026-12-31T21:00:00-08:00",
+      "endIso": "2027-01-01T02:00:00-08:00",
+      "priceLabel": "$99",
+      "ageOrFormat": "21+",
+      "lineup": [],
+      "source": "Resident Advisor",
+      "parentUrl": "https://ra.co/events/2551479",
+      "flyerUrl": "https://images.ra.co/e5a705f3b075d3e2a697393bc972e4067251ab29.png",
+      "tags": [
+        "RA Live",
+        "Hollywood"
+      ],
+      "hype": {
+        "score": 63,
+        "tier": "elevated",
+        "rsvpCount": 40,
+        "velocityLabel": "+8/hr",
+        "sourceMentions": 2,
+        "capacityPct": 60,
+        "sparkline": [
+          20,
+          27,
+          34,
+          42,
+          49,
+          56,
+          63
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Resident Advisor",
+          "url": "https://ra.co/events/2551479",
+          "kind": "primary"
+        },
+        {
+          "name": "Resident Advisor (IG)",
+          "handle": "@resident_advisor",
+          "url": "https://www.instagram.com/resident_advisor/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@resident_advisor",
+        "url": "https://www.instagram.com/resident_advisor/",
+        "label": "Resident Advisor (IG)"
+      }
+    },
+    {
+      "id": "luma-evt-2s4UMOqH2ADERt1",
+      "slug": "luma-ktown-plant-swap-mahjong",
+      "title": "Ktown Plant Swap + Mahjong",
+      "summary": "Live Luma Los Angeles event at Immanuel Presbyterian Church (Mid-City).",
+      "curatedNote": "Hosted by Persimmon Season Social Club on Luma LA.",
+      "category": "party_social",
+      "venueName": "Immanuel Presbyterian Church",
+      "address": "Immanuel Presbyterian Church, 3300 Wilshire Blvd, Los Angeles, CA 90010, USA",
+      "neighborhood": "midcity",
+      "subNeighborhood": "Mid-City",
+      "lat": 34.06117,
+      "lng": -118.29432,
+      "startIso": "2027-01-02T21:00:00.000Z",
+      "endIso": "2027-01-02T23:00:00.000Z",
+      "priceLabel": "Free w/ RSVP",
+      "ageOrFormat": "RSVP Only",
+      "lineup": [
+        "Persimmon Season Social Club"
+      ],
+      "source": "Luma",
+      "parentUrl": "https://lu.ma/c0ozab8c",
+      "flyerUrl": "https://images.lumacdn.com/uploads/sv/0d4a51d6-34b8-4621-8604-167ef2d7197f.jpg",
+      "tags": [
+        "Luma Live",
+        "Mid-City"
+      ],
+      "hype": {
+        "score": 63,
+        "tier": "elevated",
+        "rsvpCount": 40,
+        "velocityLabel": "+8/hr",
+        "sourceMentions": 2,
+        "capacityPct": 60,
+        "sparkline": [
+          20,
+          27,
+          34,
+          42,
+          49,
+          56,
+          63
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Luma",
+          "url": "https://lu.ma/c0ozab8c",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "luma-evt-0p0ghIetid0lsFN",
+      "slug": "luma-oil-painting-class-still-life",
+      "title": "Oil Painting Class - Still Life",
+      "summary": "Live Luma Los Angeles event at Burbank, California (Burbank).",
+      "curatedNote": "Hosted by Artskool Team on Luma LA.",
+      "category": "party_social",
+      "venueName": "Burbank, California",
+      "address": "Burbank, CA",
+      "neighborhood": "hollywood",
+      "subNeighborhood": "Burbank",
+      "lat": 34.16022245825342,
+      "lng": -118.31409303086362,
+      "startIso": "2027-01-03T18:00:00.000Z",
+      "endIso": "2027-01-03T21:00:00.000Z",
+      "priceLabel": "$75 (9 left)",
+      "ageOrFormat": "Ticketed",
+      "lineup": [
+        "Artskool Team"
+      ],
+      "source": "Luma",
+      "parentUrl": "https://lu.ma/fcu0oai3",
+      "flyerUrl": "https://images.lumacdn.com/uploads/4c/59752de4-06fe-4f9f-9c45-1a50ecf0eca5.jpg",
+      "tags": [
+        "Luma Live",
+        "Burbank"
+      ],
+      "hype": {
+        "score": 63,
+        "tier": "elevated",
+        "rsvpCount": 40,
+        "velocityLabel": "+8/hr",
+        "sourceMentions": 2,
+        "capacityPct": 60,
+        "sparkline": [
+          20,
+          27,
+          34,
+          42,
+          49,
+          56,
+          63
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Luma",
+          "url": "https://lu.ma/fcu0oai3",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
       "id": "luma-evt-tFq37nBl202oMyh",
       "slug": "luma-figure-drawing",
       "title": "Figure Drawing",
@@ -7268,7 +7346,7 @@
       "lng": -118.47461,
       "startIso": "2027-01-11T02:00:00.000Z",
       "endIso": "2027-01-11T04:30:00.000Z",
-      "priceLabel": "$48 (11 left)",
+      "priceLabel": "$48 (10 left)",
       "ageOrFormat": "Ticketed",
       "lineup": [
         "The Casual Creative"
@@ -7302,59 +7380,6 @@
         {
           "name": "Luma",
           "url": "https://lu.ma/Jan1figure",
-          "kind": "primary"
-        }
-      ]
-    },
-    {
-      "id": "luma-evt-YGZEloPxhNBFJ3e",
-      "slug": "luma-mocktail-class-learn-zero-proof-mixology",
-      "title": "Mocktail Class: Learn Zero Proof Mixology",
-      "summary": "Live Luma Los Angeles event at Burden of Proof (Pasadena).",
-      "curatedNote": "Hosted by Burden of Proof on Luma LA.",
-      "category": "party_social",
-      "venueName": "Burden of Proof",
-      "address": "Old Pasadena, CA",
-      "neighborhood": "nela",
-      "subNeighborhood": "Pasadena",
-      "lat": 34.1159457,
-      "lng": -118.1565455,
-      "startIso": "2027-01-21T02:30:00.000Z",
-      "endIso": "2027-01-21T04:30:00.000Z",
-      "priceLabel": "$55 (12 left)",
-      "ageOrFormat": "Ticketed",
-      "lineup": [
-        "Burden of Proof"
-      ],
-      "source": "Luma",
-      "parentUrl": "https://lu.ma/u3j2762n",
-      "flyerUrl": "https://images.lumacdn.com/event-covers/ua/667d6223-6a1a-48e6-bdb6-c55183ae218a.png",
-      "tags": [
-        "Luma Live",
-        "Pasadena"
-      ],
-      "hype": {
-        "score": 63,
-        "tier": "elevated",
-        "rsvpCount": 40,
-        "velocityLabel": "+8/hr",
-        "sourceMentions": 2,
-        "capacityPct": 60,
-        "sparkline": [
-          20,
-          27,
-          34,
-          42,
-          49,
-          56,
-          63
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Luma",
-          "url": "https://lu.ma/u3j2762n",
           "kind": "primary"
         }
       ]
