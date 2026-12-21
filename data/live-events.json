@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026-12-21T17:40:30.042Z",
+  "updatedAt": "2026-12-21T22:23:43.444Z",
   "weather": {
-    "tempF": 59,
-    "feelsLikeF": 54,
-    "windMph": 7,
-    "condition": "Clear Skies",
+    "tempF": 63,
+    "feelsLikeF": 55,
+    "windMph": 13,
+    "condition": "Marine Layer",
     "isDay": true,
-    "updatedAt": "2026-12-21T09:30"
+    "updatedAt": "2026-12-21T14:15"
   },
   "liveSourcesFetched": {
     "residentAdvisor": 28,
     "hz19": 22,
-    "luma": 22,
+    "luma": 21,
     "foundersTech": 10,
     "camberPlaces": 4,
     "lodgeRoom": 10,
@@ -136,8 +136,8 @@
       "id": "ra-2578671",
       "slug": "ra-smd-nye-2578671",
       "title": "SMD - NYE",
-      "summary": "Resident Advisor LA listing featuring DJ Holographic, Juan Maclean at TBA - Downtown LA (DTLA). 1,431 people tracking this event on RA.",
-      "curatedNote": "1,431+ RSVPs & interested on Resident Advisor.",
+      "summary": "Resident Advisor LA listing featuring DJ Holographic, Juan Maclean at TBA - Downtown LA (DTLA). 1,435 people tracking this event on RA.",
+      "curatedNote": "1,435+ RSVPs & interested on Resident Advisor.",
       "category": "warehouse",
       "venueName": "TBA - Downtown LA",
       "address": "DTLA, Los Angeles",
@@ -158,13 +158,13 @@
       "flyerUrl": "https://images.ra.co/850287d572de6d456c875fe04ffb8c2b3125a529.jpg",
       "tags": [
         "RA Live",
-        "1431+ on RA",
+        "1435+ on RA",
         "DJ Holographic"
       ],
       "hype": {
         "score": 98,
         "tier": "critical",
-        "rsvpCount": 1431,
+        "rsvpCount": 1435,
         "velocityLabel": "+122/hr",
         "sourceMentions": 3,
         "capacityPct": 94,
@@ -234,8 +234,8 @@
       "hype": {
         "score": 95,
         "tier": "critical",
-        "rsvpCount": 296,
-        "velocityLabel": "+25/hr",
+        "rsvpCount": 300,
+        "velocityLabel": "+26/hr",
         "sourceMentions": 5,
         "capacityPct": 85,
         "sparkline": [
@@ -303,8 +303,8 @@
       "hype": {
         "score": 93,
         "tier": "critical",
-        "rsvpCount": 448,
-        "velocityLabel": "+38/hr",
+        "rsvpCount": 454,
+        "velocityLabel": "+39/hr",
         "sourceMentions": 2,
         "capacityPct": 89,
         "sparkline": [
@@ -506,7 +506,7 @@
       "hype": {
         "score": 89,
         "tier": "high",
-        "rsvpCount": 349,
+        "rsvpCount": 356,
         "velocityLabel": "+30/hr",
         "sourceMentions": 2,
         "capacityPct": 85,
@@ -1390,7 +1390,7 @@
       "id": "ra-2564905",
       "slug": "ra-work-x-dirty-epic-x-hayes-cravo-n-rbak-temudo-vil-insica-2564905",
       "title": "WORK x Dirty Epic x HAYES: Cravo, Nørbak, Temudo, VIL, Insical & Ønyx",
-      "summary": "Resident Advisor LA listing featuring CRAVO, Nørbak, Temudo, VIL (PT) at TBA - Los Angeles (DTLA). 283 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring CRAVO, Nørbak, Temudo, VIL (PT) at TBA - Los Angeles (DTLA). 293 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "TBA - Los Angeles",
       "address": "DTLA, Los Angeles",
@@ -1421,8 +1421,8 @@
       "hype": {
         "score": 86,
         "tier": "high",
-        "rsvpCount": 283,
-        "velocityLabel": "+24/hr",
+        "rsvpCount": 293,
+        "velocityLabel": "+25/hr",
         "sourceMentions": 2,
         "capacityPct": 83,
         "sparkline": [
@@ -1746,8 +1746,8 @@
       "hype": {
         "score": 86,
         "tier": "high",
-        "rsvpCount": 214,
-        "velocityLabel": "+18/hr",
+        "rsvpCount": 230,
+        "velocityLabel": "+20/hr",
         "sourceMentions": 4,
         "capacityPct": 81,
         "sparkline": [
@@ -2422,7 +2422,7 @@
       "hype": {
         "score": 84,
         "tier": "high",
-        "rsvpCount": 199,
+        "rsvpCount": 200,
         "velocityLabel": "+17/hr",
         "sourceMentions": 2,
         "capacityPct": 81,
@@ -2930,6 +2930,71 @@
         "handle": "@camberplaces",
         "url": "https://www.instagram.com/camberplaces/",
         "label": "Camber Places (IG)"
+      }
+    },
+    {
+      "id": "vidiots-club-kid",
+      "slug": "vidiots-club-kid",
+      "title": "Club Kid — Vidiots",
+      "summary": "The hottest club in the city is our microcinema as we bring you Jordan Firstman's joyously queer triumph to cure your holiday blues!",
+      "curatedNote": "Repertory cinema screening at Eagle Theatre; MUBI lobby bar open before showtime.",
+      "category": "film",
+      "venueName": "Vidiots Eagle Theatre",
+      "address": "4884 Eagle Rock Blvd, Eagle Rock",
+      "neighborhood": "nela",
+      "subNeighborhood": "Eagle Rock",
+      "lat": 34.1362,
+      "lng": -118.2145,
+      "startIso": "2026-12-21T19:00:00-08:00",
+      "endIso": "2026-12-21T21:09:00-08:00",
+      "priceLabel": "$10 · Vidiots",
+      "ageOrFormat": "4K / Repertory",
+      "lineup": [
+        "Dir. Jordan Firstman"
+      ],
+      "source": "Vidiots",
+      "parentUrl": "https://vidiotsfoundation.org/purchase/5043947/",
+      "flyerUrl": "https://s3.amazonaws.com/nightjarprod/content/uploads/sites/249/2026/12/03152012/GS_A24_CLU_KeyArt_QuoteAd_27x40_FIN02_Sm-scaled.jpg",
+      "tags": [
+        "Vidiots Live",
+        "Cinema",
+        "Eagle Rock"
+      ],
+      "hype": {
+        "score": 81,
+        "tier": "high",
+        "rsvpCount": 155,
+        "velocityLabel": "+13/hr",
+        "sourceMentions": 2,
+        "capacityPct": 78,
+        "sparkline": [
+          37,
+          44,
+          52,
+          59,
+          66,
+          74,
+          81
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Vidiots",
+          "url": "https://vidiotsfoundation.org/purchase/5043947/",
+          "kind": "primary"
+        },
+        {
+          "name": "Vidiots Eagle Rock (IG)",
+          "handle": "@vidiots",
+          "url": "https://www.instagram.com/vidiots/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@vidiots",
+        "url": "https://www.instagram.com/vidiots/",
+        "label": "Vidiots Eagle Rock (IG)"
       }
     },
     {
@@ -3713,71 +3778,6 @@
       }
     },
     {
-      "id": "vidiots-alice-in-wonderland",
-      "slug": "vidiots-alice-in-wonderland",
-      "title": "Alice in Wonderland — Vidiots",
-      "summary": "We're all mad here!",
-      "curatedNote": "Repertory cinema screening at Eagle Theatre; MUBI lobby bar open before showtime.",
-      "category": "film",
-      "venueName": "Vidiots Eagle Theatre",
-      "address": "4884 Eagle Rock Blvd, Eagle Rock",
-      "neighborhood": "nela",
-      "subNeighborhood": "Eagle Rock",
-      "lat": 34.1362,
-      "lng": -118.2145,
-      "startIso": "2026-12-26T12:00:00-08:00",
-      "endIso": "2026-12-26T13:22:00-08:00",
-      "priceLabel": "$12 · Vidiots",
-      "ageOrFormat": "4K / Repertory",
-      "lineup": [
-        "Dir. Clyde Geronimi, Hamilton Luske, Wilfred Jackson"
-      ],
-      "source": "Vidiots",
-      "parentUrl": "https://vidiotsfoundation.org/purchase/4914090/",
-      "flyerUrl": "https://s3.amazonaws.com/nightjarprod/content/uploads/sites/249/2023/12/14130450/20cvfwfaFqNbe9Fc3VEHJuPRxmn.jpg",
-      "tags": [
-        "Vidiots Live",
-        "Cinema",
-        "Eagle Rock"
-      ],
-      "hype": {
-        "score": 81,
-        "tier": "high",
-        "rsvpCount": 155,
-        "velocityLabel": "+13/hr",
-        "sourceMentions": 2,
-        "capacityPct": 78,
-        "sparkline": [
-          37,
-          44,
-          52,
-          59,
-          66,
-          74,
-          81
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Vidiots",
-          "url": "https://vidiotsfoundation.org/purchase/4914090/",
-          "kind": "primary"
-        },
-        {
-          "name": "Vidiots Eagle Rock (IG)",
-          "handle": "@vidiots",
-          "url": "https://www.instagram.com/vidiots/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@vidiots",
-        "url": "https://www.instagram.com/vidiots/",
-        "label": "Vidiots Eagle Rock (IG)"
-      }
-    },
-    {
       "id": "lodgeroom-36614",
       "slug": "lodgeroom-utopia-tribe-presents-the-day-after-xm",
       "title": "Utopia Tribe presents: The Day After Xmas Holiday Party",
@@ -4437,7 +4437,7 @@
       "id": "ra-2581239",
       "slug": "ra-polo-pan-new-year-s-eve-2581239",
       "title": "Polo & Pan New Year's Eve",
-      "summary": "Resident Advisor LA listing featuring Polo & Pan at East End Studios - Mission Campus (DTLA). 183 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring Polo & Pan at East End Studios - Mission Campus (DTLA). 184 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "East End Studios - Mission Campus",
       "address": "2233 Jesse St, Los Angeles, CA 90023",
@@ -4463,7 +4463,7 @@
       "hype": {
         "score": 81,
         "tier": "high",
-        "rsvpCount": 183,
+        "rsvpCount": 184,
         "velocityLabel": "+16/hr",
         "sourceMentions": 2,
         "capacityPct": 78,
@@ -4501,7 +4501,7 @@
       "id": "ra-2611233",
       "slug": "ra-closer-x-tyf-present-moondance-nye-with-facu-baez-2611233",
       "title": "CLOSER x TYF present MOONDANCE (NYE) with Facu Baez",
-      "summary": "Resident Advisor LA listing featuring DANNY G LUVS U at Closer Private Warehouse (DTLA). 162 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring DANNY G LUVS U at Closer Private Warehouse (DTLA). 175 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "Closer Private Warehouse",
       "address": "Olive Street, 90013",
@@ -4527,8 +4527,8 @@
       "hype": {
         "score": 81,
         "tier": "high",
-        "rsvpCount": 162,
-        "velocityLabel": "+14/hr",
+        "rsvpCount": 175,
+        "velocityLabel": "+15/hr",
         "sourceMentions": 2,
         "capacityPct": 78,
         "sparkline": [
@@ -5892,7 +5892,7 @@
       "hype": {
         "score": 78,
         "tier": "high",
-        "rsvpCount": 103,
+        "rsvpCount": 109,
         "velocityLabel": "+9/hr",
         "sourceMentions": 2,
         "capacityPct": 75,
@@ -5958,7 +5958,7 @@
       "hype": {
         "score": 78,
         "tier": "high",
-        "rsvpCount": 144,
+        "rsvpCount": 145,
         "velocityLabel": "+12/hr",
         "sourceMentions": 2,
         "capacityPct": 75,
@@ -6206,59 +6206,6 @@
         "url": "https://www.instagram.com/ai_losangeles/",
         "label": "AI LA (IG)"
       }
-    },
-    {
-      "id": "luma-evt-9oOZn6zbAOswp6p",
-      "slug": "luma-queer-grief-circle",
-      "title": "Queer Grief Circle",
-      "summary": "Live Luma Los Angeles event at Los Angeles, California (Eastside).",
-      "curatedNote": "Hosted by Kaitlyn Pietras on Luma LA.",
-      "category": "party_social",
-      "venueName": "Los Angeles, California",
-      "address": "Los Angeles, California",
-      "neighborhood": "eastside",
-      "subNeighborhood": "Eastside",
-      "lat": 34.08522,
-      "lng": -118.29626,
-      "startIso": "2026-12-21T18:00:00.000Z",
-      "endIso": "2026-12-21T19:30:00.000Z",
-      "priceLabel": "$8 (1 left)",
-      "ageOrFormat": "Ticketed",
-      "lineup": [
-        "Kaitlyn Pietras"
-      ],
-      "source": "Luma",
-      "parentUrl": "https://lu.ma/3jelk15x",
-      "flyerUrl": "https://images.lumacdn.com/uploads/la/4045ca76-0279-49ba-a420-8a7845e14a3e.png",
-      "tags": [
-        "Luma Live",
-        "Eastside"
-      ],
-      "hype": {
-        "score": 75,
-        "tier": "high",
-        "rsvpCount": 85,
-        "velocityLabel": "+8/hr",
-        "sourceMentions": 2,
-        "capacityPct": 72,
-        "sparkline": [
-          31,
-          38,
-          46,
-          53,
-          60,
-          68,
-          75
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Luma",
-          "url": "https://lu.ma/3jelk15x",
-          "kind": "primary"
-        }
-      ]
     },
     {
       "id": "19hz-20261221-winter-solstice-sound-jour",
@@ -7071,7 +7018,7 @@
       "lng": -118.22963,
       "startIso": "2026-12-26T17:00:00.000Z",
       "endIso": "2026-12-26T20:00:00.000Z",
-      "priceLabel": "Free (Approval) (4 left)",
+      "priceLabel": "Free (Approval) (3 left)",
       "ageOrFormat": "RSVP Only",
       "lineup": [
         "Clinton Suh"
@@ -7342,7 +7289,7 @@
       "id": "ra-2589101",
       "slug": "ra-dixon-maceo-plex-mano-le-tough-2589101",
       "title": "Dixon / Maceo Plex / Mano Le Tough",
-      "summary": "Resident Advisor LA listing featuring Dixon, Maceo Plex, Mano Le Tough at East End Studios - Mission Campus (DTLA). 91 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring Dixon, Maceo Plex, Mano Le Tough at East End Studios - Mission Campus (DTLA). 94 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "East End Studios - Mission Campus",
       "address": "2233 Jesse St, Los Angeles, CA 90023",
@@ -7370,7 +7317,7 @@
       "hype": {
         "score": 75,
         "tier": "high",
-        "rsvpCount": 91,
+        "rsvpCount": 94,
         "velocityLabel": "+8/hr",
         "sourceMentions": 2,
         "capacityPct": 72,
@@ -7428,7 +7375,7 @@
       ],
       "source": "LA Tech Events",
       "parentUrl": "https://lu.ma/StartupCafeJan6",
-      "flyerUrl": "https://images.lumacdn.com/uploads/t4/23ca31bd-0d97-45a5-845f-6f52a11059d7.png",
+      "flyerUrl": "https://images.lumacdn.com/uploads/1p/f84ae9bc-add1-48d7-b572-f2816d76f1ec.png",
       "tags": [
         "Founders & Net",
         "LA Tech Events",
@@ -7857,7 +7804,7 @@
       "lng": -118.28737,
       "startIso": "2027-01-17T03:00:00.000Z",
       "endIso": "2027-01-17T06:00:00.000Z",
-      "priceLabel": "$30",
+      "priceLabel": "$30 (22 left)",
       "ageOrFormat": "Ticketed",
       "lineup": [
         "Three Strands"
@@ -8187,7 +8134,7 @@
       ],
       "source": "Resident Advisor",
       "parentUrl": "https://ra.co/events/2606372",
-      "flyerUrl": "https://images.ra.co/ac6ca181723ec911ee2a85930808adff8da081c2.jpg",
+      "flyerUrl": "https://images.ra.co/5917b3ab92180126fb27e2e7fd60619bbdda22d1.jpg",
       "tags": [
         "RA Live",
         "Lincoln Heights",
@@ -8196,7 +8143,7 @@
       "hype": {
         "score": 74,
         "tier": "elevated",
-        "rsvpCount": 43,
+        "rsvpCount": 44,
         "velocityLabel": "+8/hr",
         "sourceMentions": 4,
         "capacityPct": 69,
@@ -8598,6 +8545,68 @@
         {
           "name": "Time Out LA",
           "url": "https://www.timeout.com/los-angeles/things-to-do/l-a-kings-holiday-ice",
+          "kind": "primary"
+        },
+        {
+          "name": "Time Out LA (IG)",
+          "handle": "@timeoutla",
+          "url": "https://www.instagram.com/timeoutla/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@timeoutla",
+        "url": "https://www.instagram.com/timeoutla/",
+        "label": "Time Out LA (IG)"
+      }
+    },
+    {
+      "id": "timeout-drunk-christmas-carol",
+      "slug": "timeout-drunk-christmas-carol",
+      "title": "Drunk Christmas Carol",
+      "summary": "In this seasonal variation on the long-running ( but new to L.A. ) Drunk Shakespeare, five actors share the classic Yuletide tale of a miser bullied by ghosts into changing his ways. The twist? One of the performers gets plastered before the performance and th",
+      "curatedNote": "Editorial highlight in Time Out Los Angeles Weekend Picks.",
+      "category": "comedy",
+      "venueName": "Hollywood",
+      "address": "Hollywood",
+      "neighborhood": "hollywood",
+      "subNeighborhood": "Hollywood",
+      "lat": 34.09474,
+      "lng": -118.3298,
+      "startIso": "2027-01-09T23:59:59-08:00",
+      "priceLabel": "Ticketed (See Link)",
+      "ageOrFormat": "All Ages",
+      "lineup": [],
+      "source": "Time Out LA",
+      "parentUrl": "https://www.timeout.com/los-angeles/theater/drunk-christmas-carol",
+      "flyerUrl": "https://media.timeout.com/images/106470445/750/422/image.jpg",
+      "tags": [
+        "Time Out LA",
+        "Comedy",
+        "Hollywood"
+      ],
+      "hype": {
+        "score": 73,
+        "tier": "elevated",
+        "rsvpCount": 140,
+        "velocityLabel": "+12/hr",
+        "sourceMentions": 2,
+        "capacityPct": 70,
+        "sparkline": [
+          29,
+          36,
+          44,
+          51,
+          58,
+          66,
+          73
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Time Out LA",
+          "url": "https://www.timeout.com/los-angeles/theater/drunk-christmas-carol",
           "kind": "primary"
         },
         {
