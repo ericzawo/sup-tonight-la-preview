@@ -109,6 +109,8 @@ const LA_VENUES = {
   'abbot kinney': { lat: 33.9912, lng: -118.4694, neighborhood: 'westside', sub: 'Venice', address: 'Abbot Kinney Blvd, Venice' },
   'boyle heights': { lat: 34.0439, lng: -118.2116, neighborhood: 'dtla', sub: 'Boyle Heights', address: 'Boyle Heights, Los Angeles' },
   'glassell park': { lat: 34.1172, lng: -118.2323, neighborhood: 'nela', sub: 'Glassell Park', address: 'Glassell Park, Los Angeles' },
+  'elysian theater': { lat: 34.1011, lng: -118.2485, neighborhood: 'eastside', sub: 'Frogtown', address: '1944 Riverside Dr, Frogtown' },
+  'the elysian': { lat: 34.1011, lng: -118.2485, neighborhood: 'eastside', sub: 'Frogtown', address: '1944 Riverside Dr, Frogtown' },
 };
 
 // Real LA Instagram handles mapped to venues, promoters, and aggregators for multi-source linking
@@ -125,8 +127,10 @@ const LA_INSTAGRAM_MAP = [
   { match: /lodge room/i, handle: '@lodgeroom', url: 'https://www.instagram.com/lodgeroom/', label: 'Lodge Room HLP (IG)' },
   { match: /zebulon/i, handle: '@zebulonla', url: 'https://www.instagram.com/zebulonla/', label: 'Zebulon LA (IG)' },
   { match: /teragram/i, handle: '@teragramballroom', url: 'https://www.instagram.com/teragramballroom/', label: 'Teragram Ballroom (IG)' },
+  { match: /bellwether/i, handle: '@thebellwetherla', url: 'https://www.instagram.com/thebellwetherla/', label: 'The Bellwether (IG)' },
   { match: /fonda/i, handle: '@fondatheatre', url: 'https://www.instagram.com/fondatheatre/', label: 'Fonda Theatre (IG)' },
   { match: /dynasty typewriter/i, handle: '@dynastytypewriter', url: 'https://www.instagram.com/dynastytypewriter/', label: 'Dynasty Typewriter (IG)' },
+  { match: /elysian theater|the elysian/i, handle: '@elysiantheater', url: 'https://www.instagram.com/elysiantheater/', label: 'The Elysian Theater (IG)' },
   { match: /largo/i, handle: '@largolosangeles', url: 'https://www.instagram.com/largolosangeles/', label: 'Largo at the Coronet (IG)' },
   { match: /smorgasburg/i, handle: '@smorgasburgla', url: 'https://www.instagram.com/smorgasburgla/', label: 'Smorgasburg LA (IG)' },
   { match: /blue note/i, handle: '@bluenotela', url: 'https://www.instagram.com/bluenotela/', label: 'Blue Note LA (IG)' },
@@ -152,6 +156,13 @@ const SOURCE_DEFAULT_IG = {
   'Vidiots': { handle: '@revivalhubla', url: 'https://www.instagram.com/revivalhubla/', label: 'Revival Hub LA (IG)' },
   '19hz.info': { handle: '@restlessnites', url: 'https://www.instagram.com/restlessnites/', label: 'Restless Nites LA (IG)' },
   'Oh My Rockness': { handle: '@ohmyrockness', url: 'https://www.instagram.com/ohmyrockness/', label: 'Oh My Rockness (IG)' },
+  'Lodge Room': { handle: '@lodgeroom', url: 'https://www.instagram.com/lodgeroom/', label: 'Lodge Room HLP (IG)' },
+  'Teragram Ballroom': { handle: '@teragramballroom', url: 'https://www.instagram.com/teragramballroom/', label: 'Teragram Ballroom (IG)' },
+  'The Bellwether': { handle: '@thebellwetherla', url: 'https://www.instagram.com/thebellwetherla/', label: 'The Bellwether (IG)' },
+  'The Venice West': { handle: '@thevenicewest', url: 'https://www.instagram.com/thevenicewest/', label: 'The Venice West (IG)' },
+  'Dynasty Typewriter': { handle: '@dynastytypewriter', url: 'https://www.instagram.com/dynastytypewriter/', label: 'Dynasty Typewriter (IG)' },
+  'The Elysian Theater': { handle: '@elysiantheater', url: 'https://www.instagram.com/elysiantheater/', label: 'The Elysian Theater (IG)' },
+  'Largo at the Coronet': { handle: '@largolosangeles', url: 'https://www.instagram.com/largolosangeles/', label: 'Largo at the Coronet (IG)' },
   'LA Tech Events': { handle: '@latechevents', url: 'https://www.instagram.com/latechevents/', label: 'LA Tech Events (IG)' },
   'AI LA': { handle: '@ai_losangeles', url: 'https://www.instagram.com/ai_losangeles/', label: 'AI LA (IG)' },
   'Verci LA': { handle: '@verci.la', url: 'https://www.instagram.com/verci.la/', label: 'Verci LA (IG)' },
@@ -200,15 +211,20 @@ function isInGreaterLA(lat, lng, text = '') {
   return true;
 }
 
-function matchVenue(venueName, address = '', lat = null, lng = null) {
+function matchVenue(venueName, address = '', lat = null, lng = null, jitterSeed = '') {
   const hay = `${venueName} ${address}`.toLowerCase();
-  for (const [key, info] of Object.entries(LA_VENUES)) {
-    if (hay.includes(key)) {
-      return {
-        ...info,
-        lat: typeof lat === 'number' && Number.isFinite(lat) ? lat : info.lat,
-        lng: typeof lng === 'number' && Number.isFinite(lng) ? lng : info.lng,
-      };
+  const isGenericAreaOnly = /^(tba\b|los angeles\b|downtown\b|dtla\b|all across la\b|secret location\b)/i.test(
+    String(venueName || '').trim()
+  );
+  if (!isGenericAreaOnly) {
+    for (const [key, info] of Object.entries(LA_VENUES)) {
+      if (hay.includes(key)) {
+        return {
+          ...info,
+          lat: typeof lat === 'number' && Number.isFinite(lat) ? lat : info.lat,
+          lng: typeof lng === 'number' && Number.isFinite(lng) ? lng : info.lng,
+        };
+      }
     }
   }
 
@@ -238,11 +254,20 @@ function matchVenue(venueName, address = '', lat = null, lng = null) {
     westside: [34.006, -118.465],
   };
   const [dLat, dLng] = defaults[neighborhood] || defaults.dtla;
-  // Add tiny deterministic jitter for generic TBA locations so markers don't stack identically on top of each other
-  let hash = 0;
-  for (let i = 0; i < hay.length; i++) hash = (hash * 31 + hay.charCodeAt(i)) | 0;
-  const jitterLat = typeof lat === 'number' && Number.isFinite(lat) ? lat : dLat + ((hash % 11) - 5) * 0.0022;
-  const jitterLng = typeof lng === 'number' && Number.isFinite(lng) ? lng : dLng + (((hash >> 4) % 11) - 5) * 0.0026;
+  // Deterministic subtle coordinate jitter (±0.004°) for generic "TBA" / "Los Angeles" fallback coords
+  // so distinct TBA events never stack on one exact DTLA pixel (named venues above stay exact).
+  const seed = `${hay}|${String(jitterSeed || '').toLowerCase()}`;
+  let h1 = 2166136261;
+  let h2 = 16777619;
+  for (let i = 0; i < seed.length; i++) {
+    const ch = seed.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 16777619) >>> 0;
+    h2 = Math.imul(h2 ^ (ch + i * 7), 2246822519) >>> 0;
+  }
+  const offsetLat = ((h1 % 801) - 400) / 100000; // [-0.00400, +0.00400]
+  const offsetLng = ((h2 % 801) - 400) / 100000; // [-0.00400, +0.00400]
+  const jitterLat = typeof lat === 'number' && Number.isFinite(lat) ? lat : dLat + offsetLat;
+  const jitterLng = typeof lng === 'number' && Number.isFinite(lng) ? lng : dLng + offsetLng;
 
   return {
     lat: Number(jitterLat.toFixed(5)),
@@ -261,18 +286,42 @@ function classifyCategory(text, fallback = 'party_social') {
   const s = text.toLowerCase();
   if (/\b(founder|founders|startup|startups|entrepreneur|entrepreneurs|venture capital|angel investor|pitch\b|demo day|product-market fit|networking|tech happy hour|ai cafe|ai la\b|physical ai|ai policy|startup arena|silicon beach|launch your.*brand|business mixer|vc\b|founders running club)\b/.test(s)) return 'networking';
   if (/35mm|16mm|screening|cinema|vidiots|new beverly|film strip|movie|premiere|documentary|restoration/.test(s)) return 'film';
-  if (/comedy|stand-?up|improv|dynasty typewriter|largo|drunk theatre|variety show|laugh/.test(s)) return 'comedy';
+  if (/comedy|stand-?up|improv|dynasty typewriter|elysian theater|largo|varietopia|drunk theatre|variety show|laugh/.test(s)) return 'comedy';
   if (/gallery|exhibition|sculpture|fine art|museum|art opening|serigraphy|curate|photography show|fine arts|2220 arts/.test(s)) return 'art_gallery';
   if (/warehouse|techno|drum & bass|dnb|acid|rave|afterhours|after-hours|all night|house music|deep house|nightclub|club night|club called|rhonda|b2b|dj set|resident advisor|sound nightclub|exchange la|1720|los globos|tba -/.test(s)) return 'warehouse';
   if (/run crew|run club|\d+-mile run|boat parade|\bhike\b|stroll|\bbeach\b|\bpier\b|outdoor|winter village|festival|faire|botanical|theatricum|la river/.test(s)) return 'outdoors';
   if (/smorgasburg|breakfast|brekky|pizza|feast|holiday market|night market|food|wine|oyster|taco|supper|dinner|pub crawl|brewery|tasting|coffee|matcha|pop-up market|artisan fair|umami mart/.test(s)) return 'food_drink';
-  if (/live at|concert|band|shoegaze|psych|indie rock|jazz|blue note|lodge room|teragram|fonda|troubadour|regent|zebulon|echoplex|chorus|symphony|acoustic/.test(s)) return 'live_music';
+  if (/live at|concert|band|shoegaze|psych|indie rock|jazz|blue note|lodge room|teragram|bellwether|venice west|fonda|troubadour|regent|zebulon|echoplex|chorus|symphony|acoustic/.test(s)) return 'live_music';
   if (/party|mixer|launch|social|poetry|hang|meetup|rooftop|fashion|chess|mahjong|trivia|meditation/.test(s)) return 'party_social';
   return fallback;
 }
 
 function fallbackFlyerForCategory(_cat) {
   return '';
+}
+
+/**
+ * Unwraps Next.js image proxy URLs (e.g. Eventbrite `/_next/image?url=...`) to the direct
+ * underlying CDN image URL, decodes `&amp;`, and rejects relative or broken proxy URLs.
+ */
+function sanitizeFlyerUrl(url) {
+  if (!url || typeof url !== 'string') return '';
+  let s = url.trim().replace(/&amp;/g, '&');
+  if (!/^https?:\/\//i.test(s)) return '';
+  try {
+    let parsed = new URL(s);
+    for (let depth = 0; depth < 3 && /\/_next\/image/i.test(parsed.pathname); depth++) {
+      const inner = parsed.searchParams.get('url');
+      if (!inner || !/^https?:\/\//i.test(inner)) return '';
+      parsed = new URL(inner);
+    }
+    if (/\/_next\/image/i.test(parsed.pathname)) return '';
+    s = parsed.toString();
+  } catch {
+    return '';
+  }
+  if (/favicon|default-og|placeholder|cropped-icon|\/_next\/image/i.test(s)) return '';
+  return s;
 }
 
 async function fetchOgImage(url) {
@@ -292,10 +341,10 @@ async function fetchOgImage(url) {
     const m =
       html.match(/<meta[^>]+(?:property|name)=["'](?:og:image|twitter:image)["'][^>]+content=["']([^"']+)["']/i) ||
       html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["'](?:og:image|twitter:image)["']/i);
-    const img = m ? m[1].trim() : '';
-    if (!img || !img.startsWith('http')) return '';
-    // Skip generic site favicons/logos
-    if (/favicon|logo|default-og|placeholder|cropped-icon/i.test(img)) return '';
+    const img = m ? sanitizeFlyerUrl(m[1]) : '';
+    if (!img) return '';
+    // Skip generic site logos
+    if (/logo/i.test(img)) return '';
     return img;
   } catch {
     return '';
@@ -455,7 +504,7 @@ async function fetchResidentAdvisorLA() {
       .map((r) => {
         const ev = r.event;
         const venueName = decodeHtml(ev.venue?.name || 'TBA — Los Angeles');
-        const geo = matchVenue(venueName, ev.venue?.address || '');
+        const geo = matchVenue(venueName, ev.venue?.address || '', null, null, `${ev.title || ''}-${ev.id || ''}`);
         const artists = (ev.artists || []).map((a) => a.name).filter(Boolean).slice(0, 6);
         const flyerImg =
           ev.images?.find((img) => img.type === 'FLYERFRONT')?.filename ||
@@ -557,7 +606,7 @@ async function fetch19hzLA() {
       const startMs = Date.parse(startIso);
       if (Number.isNaN(startMs) || startMs > maxMs) continue;
 
-      const geo = matchVenue(`${venueRaw} ${cityHint}`, cityHint);
+      const geo = matchVenue(`${venueRaw} ${cityHint}`, cityHint, null, null, `${title}-${sortDateM[2]}${sortDateM[3]}`);
       const [pricePart, agePart] = priceAge.split('|').map((s) => s.trim());
       const cat = classifyCategory(`${title} ${genre} ${venueRaw}`, /indie|rock|punk|jazz|pop/.test(genre.toLowerCase()) ? 'live_music' : 'warehouse');
       const parentUrl = linkM ? linkM[1] : extraLinkM ? extraLinkM[1] : 'https://19hz.info/eventlisting_LosAngeles.php';
@@ -656,7 +705,7 @@ async function fetchLumaLA() {
         const lat = Number(ev.coordinate?.latitude ?? g.latitude);
         const lng = Number(ev.coordinate?.longitude ?? g.longitude);
         const venueName = decodeHtml(g.address || g.city_state || 'Los Angeles');
-        const geo = matchVenue(venueName, g.full_address || g.city_state || '', Number.isFinite(lat) ? lat : null, Number.isFinite(lng) ? lng : null);
+        const geo = matchVenue(venueName, g.full_address || g.city_state || '', Number.isFinite(lat) ? lat : null, Number.isFinite(lng) ? lng : null, ev.name || ev.api_id);
         const cat = classifyCategory(`${ev.name} ${ev.description || ''}`, 'party_social');
         const guests = Number(entry.guest_count) || 85;
         const hosts = (entry.hosts || []).map((h) => h.name).filter(Boolean).slice(0, 3);
@@ -754,7 +803,8 @@ async function fetchLumaFounderCalendars() {
             `${venueName} ${g.sublocality || ''} ${g.city_state || ''}`,
             g.full_address || g.short_address || g.city_state || '',
             Number.isFinite(lat) ? lat : null,
-            Number.isFinite(lng) ? lng : null
+            Number.isFinite(lng) ? lng : null,
+            ev.name || ev.api_id
           );
           const hosts = (entry.hosts || []).map((h) => h.name).filter(Boolean).slice(0, 3);
           const ti = entry.ticket_info || {};
@@ -829,7 +879,7 @@ async function fetchTimeOutLA() {
       const areaHint = tagMatches[2] || tagMatches[1] || 'Los Angeles';
       if (!isInGreaterLA(null, null, `${title} ${areaHint}`)) continue;
 
-      const geo = matchVenue(`${title} ${areaHint}`, areaHint);
+      const geo = matchVenue(`${title} ${areaHint}`, areaHint, null, null, title);
       const cat = classifyCategory(`${title} ${tagMatches.join(' ')}`, 'outdoors');
       const estAttending = idx < 3 ? 340 : idx < 8 ? 220 : idx < 14 ? 140 : 85;
       const cleanSummary = summaryM ? decodeHtml(summaryM[1]).slice(0, 260) : `Featured in Time Out Los Angeles weekend guide (${areaHint}).`;
@@ -1338,7 +1388,7 @@ async function fetchLaSubstacks() {
           }
         }
 
-        // Fallback to Substack JSON archive API when RSS /feed is blocked (e.g. datacenter 403)
+        // Fallback 2: Substack JSON archive API when RSS /feed is blocked (e.g. datacenter 403)
         if (!title) {
           const apiBase = pub.siteUrl.replace(/\/$/, '');
           const apiRes = await fetch(`${apiBase}/api/v1/archive?sort=new&limit=1`, {
@@ -1354,6 +1404,32 @@ async function fetchLaSubstacks() {
               desc = decodeHtml(post.subtitle || post.truncated_body_text || pub.focus).slice(0, 180);
               content = post.body_html || '';
             }
+          }
+        }
+
+        // Fallback 3: rss2json proxy when GitHub Actions/datacenter IPs hit Substack blocks on both /feed and /api/v1/archive
+        if (!title) {
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 7000);
+          try {
+            const r2jRes = await fetch(
+              `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(pub.feedUrl)}`,
+              { signal: ctrl.signal, headers: { Accept: 'application/json' } }
+            );
+            if (r2jRes.ok) {
+              const r2j = await r2jRes.json();
+              const item = r2j?.status === 'ok' ? r2j?.items?.[0] : null;
+              if (item && item.title) {
+                title = decodeHtml(item.title);
+                link = item.link || pub.siteUrl;
+                pubDate = item.pubDate || '';
+                desc = decodeHtml(item.description || item.content || pub.focus).slice(0, 180);
+                content = item.content || item.description || '';
+              }
+            }
+          } catch {}
+          finally {
+            clearTimeout(timer);
           }
         }
 
@@ -1394,16 +1470,23 @@ async function fetchLaSubstacks() {
   return { events: parsedEvents, dispatches };
 }
 
+const FULL_MONTH_MAP = {
+  jan: 1, january: 1, feb: 2, february: 2, mar: 3, march: 3,
+  apr: 4, april: 4, may: 5, jun: 6, june: 6, jul: 7, july: 7,
+  aug: 8, august: 8, sep: 9, sept: 9, september: 9,
+  oct: 10, october: 10, nov: 11, november: 11, dec: 12, december: 12,
+};
+
+function makePtIso(year, monthNum, dayNum, hour = 20, min = 0) {
+  return `${year}-${String(monthNum).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}T${String(hour).padStart(2, '0')}:${String(min).padStart(2, '0')}:00-08:00`;
+}
+
 // -----------------------------------------------------------------------------
 // SOURCE 11: Largo at the Coronet (wl.seetickets.us/LargoAtTheCoronet)
 // Iconic LA comedy, variety, and secret-guest show calendar with real artwork!
 // -----------------------------------------------------------------------------
 async function fetchLargoLA() {
   const URL_LIST = 'https://wl.seetickets.us/LargoAtTheCoronet';
-  const MONTHS = {
-    january: 1, february: 2, march: 3, april: 4, may: 5, june: 6,
-    july: 7, august: 8, september: 9, october: 10, november: 11, december: 12,
-  };
   try {
     const res = await fetch(URL_LIST, {
       headers: {
@@ -1415,25 +1498,25 @@ async function fetchLargoLA() {
     const cards = html.split(/<div id="li\d+" class="search-event">/i).slice(1);
     const out = [];
     const nowMs = Date.now();
-    const maxWindowMs = nowMs + 16 * 86400000;
+    const maxWindowMs = nowMs + 35 * 86400000;
 
     for (const card of cards) {
       const linkM = card.match(/<a href="(\/event\/[^"]+)"[^>]*aria-label="Buy tickets for ([^"]+?) on ([A-Za-z]+) (\d{1,2}) (\d{4})"/i);
       if (!linkM) continue;
       const [, relPath, rawTitle, monthName, dayStr, yearStr] = linkM;
-      const monthNum = MONTHS[monthName.toLowerCase()];
+      const monthNum = FULL_MONTH_MAP[monthName.toLowerCase()];
       const dayNum = Number(dayStr);
       const yearNum = Number(yearStr);
       if (!monthNum || !dayNum || !yearNum) continue;
 
       const title = decodeHtml(rawTitle).trim();
       const imgM = card.match(/<img\s+src="(https:\/\/[^"]+)"/i);
-      const flyerUrl = imgM ? imgM[1] : '';
-      const startIso = resolveUpcomingPtIso(monthNum, dayNum, 20, 0);
+      const flyerUrl = imgM ? sanitizeFlyerUrl(imgM[1]) : '';
+      const startIso = makePtIso(yearNum, monthNum, dayNum, 20, 0);
       const startMs = Date.parse(startIso);
       if (Number.isNaN(startMs) || startMs > maxWindowMs) continue;
 
-      const isMusic = /watkins family hour|lucius|jazz ensemble|songs and stories|jon brion/i.test(title);
+      const isMusic = /watkins family hour|lucius|jazz ensemble|songs and stories|jon brion|linda perry|water tower/i.test(title);
       out.push({
         id: `largo-${slugify(title).slice(0, 32)}-${monthNum}${dayNum}`,
         slug: `largo-${slugify(title).slice(0, 38)}`,
@@ -1454,8 +1537,8 @@ async function fetchLargoLA() {
         source: 'Largo at the Coronet',
         parentUrl: `https://wl.seetickets.us${relPath}`,
         flyerUrl,
-        tags: ['Largo', 'Comedy & Variety', 'West Hollywood'],
-        hype: scoreHype(/patton|mulaney|oswalt|fleming|shakespeare|birbiglia|watkins|brion|friends/i.test(title) ? 310 : 195, 2, false),
+        tags: ['Largo', isMusic ? 'Live Music' : 'Comedy & Variety', 'West Hollywood'],
+        hype: scoreHype(/patton|mulaney|oswalt|fleming|shakespeare|birbiglia|watkins|brion|friends|silverman|apatow|holmes|gulman|bayer/i.test(title) ? 310 : 195, 2, false),
         realEvent: true,
       });
       if (out.length >= 12) break;
@@ -1463,6 +1546,506 @@ async function fetchLargoLA() {
     return out;
   } catch (err) {
     console.warn('[ingest] Largo LA skipped:', err.message);
+    return [];
+  }
+}
+
+// -----------------------------------------------------------------------------
+// SOURCE 12: Lodge Room Highland Park (lodgeroomhlp.com — Tessera JSON)
+// Iconic NELA indie rock, psych, folk & comedy variety hall in Highland Park!
+// -----------------------------------------------------------------------------
+async function fetchLodgeRoomLA() {
+  const URL_LIST = 'https://www.lodgeroomhlp.com/';
+  try {
+    const res = await fetch(URL_LIST, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+      },
+    });
+    if (!res.ok) throw new Error(`Lodge Room HTTP ${res.status}`);
+    const html = await res.text();
+    const matches = [...html.matchAll(/eventObjects\.push\((\{[\s\S]*?\})\);/g)];
+    const nowMs = Date.now();
+    const cutoffMs = nowMs - 14 * 3600 * 1000;
+    const maxWindowMs = nowMs + 30 * 86400000;
+    const out = [];
+
+    for (const m of matches) {
+      let obj;
+      try {
+        obj = JSON.parse(m[1]);
+      } catch {
+        continue;
+      }
+      const dm = String(obj.eventDate || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})\s*(am|pm)/i);
+      if (!dm) continue;
+      let hour = Number(dm[4]) % 12;
+      if (dm[6].toLowerCase() === 'pm') hour += 12;
+      const startIso = makePtIso(Number(dm[3]), Number(dm[1]), Number(dm[2]), hour, Number(dm[5]));
+      const startMs = Date.parse(startIso);
+      if (Number.isNaN(startMs) || startMs < cutoffMs || startMs > maxWindowMs) continue;
+
+      const mainArtists = (Array.isArray(obj.mainArtist) ? obj.mainArtist : []).map((a) => decodeHtml(a)).filter(Boolean);
+      const addlArtists = (Array.isArray(obj.additionalArtists) ? obj.additionalArtists : []).map((a) => decodeHtml(a)).filter(Boolean);
+      const title = mainArtists.join(' + ') || 'Live at Lodge Room';
+      if (!title) continue;
+
+      const isComedy = /varietopia|paul f\.?\s*tompkins|comedy|stand-?up|improv/i.test(`${title} ${obj.additionalInformation || ''}`);
+      const cat = isComedy ? 'comedy' : 'live_music';
+      const doorsText = obj.doors ? `Doors ${obj.doors}.` : '';
+      const supportText = addlArtists.length ? ` with ${addlArtists.join(', ')}` : '';
+
+      out.push({
+        id: `lodgeroom-${obj.id || slugify(title).slice(0, 28)}`,
+        slug: `lodgeroom-${slugify(title).slice(0, 38)}`,
+        title,
+        summary: `Live ${isComedy ? 'comedy & variety' : 'indie concert'} at Lodge Room in Highland Park${supportText}. ${doorsText} Historic 1922 Masonic temple upstairs on Figueroa.`.trim(),
+        curatedNote: `${addlArtists.length ? `Support: ${addlArtists.join(', ')} · ` : ''}${doorsText || 'Highland Park live room'} · Checker Hall restaurant & patio downstairs.`,
+        category: cat,
+        venueName: 'Lodge Room',
+        address: '104 N Ave 56, Highland Park',
+        neighborhood: 'nela',
+        subNeighborhood: 'Highland Park',
+        lat: 34.1095,
+        lng: -118.1932,
+        startIso,
+        priceLabel: '$20–$35 · Lodge Room',
+        ageOrFormat: 'All Ages / 21+ Bar',
+        lineup: [...mainArtists, ...addlArtists].slice(0, 5),
+        source: 'Lodge Room',
+        parentUrl: obj.link || URL_LIST,
+        flyerUrl: sanitizeFlyerUrl(obj.image || ''),
+        tags: ['Lodge Room', isComedy ? 'Comedy & Variety' : 'Live Music', 'Highland Park'],
+        hype: scoreHype(/paul f\.? tompkins|pokey lafarge|robyn hitchcock|dead night|el vez|new year/i.test(title) ? 280 : 185, 2, false),
+        realEvent: true,
+      });
+      if (out.length >= 10) break;
+    }
+    return out;
+  } catch (err) {
+    console.warn('[ingest] Lodge Room LA skipped:', err.message);
+    return [];
+  }
+}
+
+// -----------------------------------------------------------------------------
+// SOURCE 13: Teragram Ballroom (teragramballroom.com — TicketWeb SSR)
+// Legendary Westlake / DTLA 600-cap indie, rock & electronic concert room!
+// -----------------------------------------------------------------------------
+async function fetchTeragramLA() {
+  const URL_LIST = 'https://www.teragramballroom.com/';
+  try {
+    const res = await fetch(URL_LIST, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+      },
+    });
+    if (!res.ok) throw new Error(`Teragram HTTP ${res.status}`);
+    const html = await res.text();
+    const cards = html.split('<div class="tw-section">').slice(1);
+    const nowMs = Date.now();
+    const cutoffMs = nowMs - 14 * 3600 * 1000;
+    const maxWindowMs = nowMs + 45 * 86400000;
+    const out = [];
+
+    for (const card of cards) {
+      const nameRaw = card.match(/<div class="tw-name">([\s\S]*?)<\/div>/i)?.[1];
+      const dateRaw = card.match(/<span class="tw-event-date">([^<]+)<\/span>/i)?.[1];
+      if (!nameRaw || !dateRaw) continue;
+
+      const title = decodeHtml(nameRaw).trim();
+      if (/school of rock/i.test(title)) continue;
+      const dm = dateRaw.trim().match(/(?:[A-Za-z]+,\s*)?([A-Za-z]+)\s+(\d{1,2})/i);
+      if (!dm) continue;
+      const monthNum = FULL_MONTH_MAP[dm[1].toLowerCase()];
+      const dayNum = Number(dm[2]);
+      if (!monthNum || !dayNum) continue;
+
+      const timeRaw = card.match(/<span class="tw-event-time">([^<]+)<\/span>/i)?.[1] || '7:00pm';
+      const { hour, min } = parseStartTimeFromText(timeRaw, 20);
+      const startIso = resolveUpcomingPtIso(monthNum, dayNum, hour, min);
+      const startMs = Date.parse(startIso);
+      if (Number.isNaN(startMs) || startMs < cutoffMs || startMs > maxWindowMs) continue;
+
+      const imgM = card.match(/<img[^>]+src="([^"]+)"/i);
+      const linkM = card.match(/href="(https:\/\/www\.ticketmaster\.com[^"]+)"/i) || card.match(/href="(https?:\/\/[^"]+)"/i);
+      const isDanceNight = /dance yourself clean|gimme gimme disco|dance party/i.test(title);
+
+      out.push({
+        id: `teragram-${slugify(title).slice(0, 30)}-${monthNum}${dayNum}`,
+        slug: `teragram-${slugify(title).slice(0, 38)}`,
+        title,
+        summary: `Live concert at Teragram Ballroom in Westlake / DTLA. Doors ${timeRaw.trim()}. Historic 1913 silent-movie theater converted into one of LA's best-sounding rooms.`,
+        curatedNote: `Doors ${timeRaw.trim()} · 600-cap room with full bar & patio on W 7th St.`,
+        category: isDanceNight ? 'party_social' : 'live_music',
+        venueName: 'Teragram Ballroom',
+        address: '1234 W 7th St, Westlake',
+        neighborhood: 'midcity',
+        subNeighborhood: 'Westlake',
+        lat: 34.0537,
+        lng: -118.2696,
+        startIso,
+        priceLabel: '$25–$40 · Teragram',
+        ageOrFormat: isDanceNight ? '21+' : 'All Ages',
+        lineup: [title, 'Teragram Ballroom'],
+        source: 'Teragram Ballroom',
+        parentUrl: linkM ? linkM[1] : URL_LIST,
+        flyerUrl: sanitizeFlyerUrl(imgM ? imgM[1] : ''),
+        tags: ['Teragram', isDanceNight ? 'Dance Night' : 'Live Music', 'Westlake'],
+        hype: scoreHype(/rave jesus|anna von hausswolff|dance yourself clean|sadistic intent|ajj/i.test(title) ? 265 : 190, 2, false),
+        realEvent: true,
+      });
+      if (out.length >= 8) break;
+    }
+    return out;
+  } catch (err) {
+    console.warn('[ingest] Teragram Ballroom LA skipped:', err.message);
+    return [];
+  }
+}
+
+// -----------------------------------------------------------------------------
+// SOURCE 14: The Bellwether (thebellwetherla.com — SSR Concert Calendar)
+// Premier DTLA indie, soul, jazz & touring concert hall (Another Planet)!
+// -----------------------------------------------------------------------------
+async function fetchBellwetherLA() {
+  const URL_LIST = 'https://thebellwetherla.com/';
+  try {
+    const res = await fetch(URL_LIST, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+      },
+    });
+    if (!res.ok) throw new Error(`Bellwether HTTP ${res.status}`);
+    const html = await res.text();
+    const cards = html.split('<div class="mix detail-information">').slice(1);
+    const nowMs = Date.now();
+    const cutoffMs = nowMs - 14 * 3600 * 1000;
+    const maxWindowMs = nowMs + 45 * 86400000;
+    const out = [];
+
+    for (const card of cards) {
+      const titleRaw = card.match(/itemprop="name">([\s\S]*?)<\/h2>/i)?.[1];
+      const dateRaw = card.match(/itemprop="startDate"\s+content="([^"]+)"/i)?.[1];
+      if (!titleRaw || !dateRaw) continue;
+
+      const dm = dateRaw.trim().match(/^([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})\s+(\d{1,2}):(\d{2})\s*(am|pm)/i);
+      if (!dm) continue;
+      const monthNum = FULL_MONTH_MAP[dm[1].toLowerCase()];
+      if (!monthNum) continue;
+      let hour = Number(dm[4]) % 12;
+      if (dm[6].toLowerCase() === 'pm') hour += 12;
+      const startIso = makePtIso(Number(dm[3]), monthNum, Number(dm[2]), hour, Number(dm[5]));
+      const startMs = Date.parse(startIso);
+      if (Number.isNaN(startMs) || startMs < cutoffMs || startMs > maxWindowMs) continue;
+
+      const title = decodeHtml(titleRaw).trim();
+      const support = decodeHtml(card.match(/<div class="support">([\s\S]*?)<\/div>/i)?.[1] || '');
+      const topline = decodeHtml(card.match(/<div class="topline">([\s\S]*?)<\/div>/i)?.[1] || '');
+      const doors = decodeHtml(card.match(/<span class="event__doors-open">([\s\S]*?)<\/span>/i)?.[1] || '').replace(/\|/g, '').trim();
+      const imgM = card.match(/<img[^>]+src="([^"]+)"/i);
+      const tixM = card.match(/href="(https:\/\/www\.ticketmaster\.com[^"]+)"/i);
+      const infoM = card.match(/href="(https:\/\/thebellwetherla\.com\/events\/[^"]+)"/i);
+
+      out.push({
+        id: `bellwether-${slugify(title).slice(0, 30)}-${monthNum}${dm[2]}`,
+        slug: `bellwether-${slugify(title).slice(0, 38)}`,
+        title,
+        summary: `${topline ? `${topline}: ` : ''}${title}${support ? ` with ${support}` : ''} live at The Bellwether in DTLA.${doors ? ` Doors ${doors}.` : ''}`,
+        curatedNote: `${support ? `Support: ${support} · ` : ''}${topline || 'Another Planet Entertainment'} · Virgin Hotels-designed DTLA concert hall.`,
+        category: 'live_music',
+        venueName: 'The Bellwether',
+        address: '333 S Boylston St, DTLA',
+        neighborhood: 'dtla',
+        subNeighborhood: 'DTLA',
+        lat: 34.0558,
+        lng: -118.2618,
+        startIso,
+        priceLabel: '$30–$55 · Bellwether',
+        ageOrFormat: 'All Ages',
+        lineup: [title, ...support.split(/,|&/).map((s) => s.trim()).filter(Boolean)].slice(0, 5),
+        source: 'The Bellwether',
+        parentUrl: tixM ? tixM[1] : infoM ? infoM[1] : URL_LIST,
+        extraUrl: infoM ? infoM[1] : undefined,
+        flyerUrl: sanitizeFlyerUrl(imgM ? imgM[1] : ''),
+        tags: ['The Bellwether', 'Live Music', 'DTLA'],
+        hype: scoreHype(/conan|venna|sister nancy|oakenfold|greensky|brandy clark|onerepublic/i.test(title) ? 295 : 210, 2, /kcrw|conan/i.test(`${topline} ${title}`)),
+        realEvent: true,
+      });
+      if (out.length >= 8) break;
+    }
+    return out;
+  } catch (err) {
+    console.warn('[ingest] The Bellwether LA skipped:', err.message);
+    return [];
+  }
+}
+
+// -----------------------------------------------------------------------------
+// SOURCE 15: The Venice West (thevenicewest.com — Schema.org Event JSON-LD)
+// Westside's favorite live music & touring indie/soul club on Lincoln Blvd!
+// -----------------------------------------------------------------------------
+async function fetchVeniceWestLA() {
+  const URL_LIST = 'https://www.thevenicewest.com/';
+  try {
+    const res = await fetch(URL_LIST, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+      },
+    });
+    if (!res.ok) throw new Error(`Venice West HTTP ${res.status}`);
+    const html = await res.text();
+    const lds = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
+    const nowMs = Date.now();
+    const cutoffMs = nowMs - 14 * 3600 * 1000;
+    const maxWindowMs = nowMs + 24 * 86400000;
+    const seenRecurring = new Set();
+    const out = [];
+
+    for (const m of lds) {
+      let ev;
+      try {
+        ev = JSON.parse(m[1]);
+      } catch {
+        continue;
+      }
+      if (ev['@type'] !== 'Event' || !ev.name || !ev.startDate) continue;
+      const dm = String(ev.startDate).trim().match(/^([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})/);
+      if (!dm) continue;
+      const monthNum = FULL_MONTH_MAP[dm[1].toLowerCase()];
+      if (!monthNum) continue;
+
+      const title = decodeHtml(ev.name).trim();
+      // Keep at most 1 upcoming occurrence of weekly recurring nights so lineup stays varied
+      const recurringKey = /grateful brunch/i.test(title)
+        ? 'grateful-brunch'
+        : /line dancing/i.test(title)
+        ? 'line-dancing'
+        : null;
+      if (recurringKey && seenRecurring.has(recurringKey)) continue;
+
+      const isDaytime = /brunch|matinee|afternoon/i.test(title);
+      const startIso = makePtIso(Number(dm[3]), monthNum, Number(dm[2]), isDaytime ? 11 : 20, 0);
+      const startMs = Date.parse(startIso);
+      if (Number.isNaN(startMs) || startMs < cutoffMs || startMs > maxWindowMs) continue;
+      if (recurringKey) seenRecurring.add(recurringKey);
+
+      const rawPrice = ev.offers?.price;
+      const priceNum = Number(rawPrice);
+      const priceLabel =
+        rawPrice !== undefined && Number.isFinite(priceNum)
+          ? priceNum === 0
+            ? 'Free Entry'
+            : `$${priceNum} · Tixr`
+          : '$20–$35 · Tixr';
+
+      const cat = /comedy|stand-?up/i.test(title)
+        ? 'comedy'
+        : /line dancing/i.test(title)
+        ? 'party_social'
+        : 'live_music';
+
+      out.push({
+        id: `venicewest-${slugify(title).slice(0, 28)}-${monthNum}${dm[2]}`,
+        slug: `venicewest-${slugify(title).slice(0, 38)}`,
+        title,
+        summary: `Live ${cat === 'comedy' ? 'comedy' : 'music'} at The Venice West in Venice — Westside's intimate room for touring indie, funk, jazz & DJ sets with full kitchen & cocktails.`,
+        curatedNote: `${priceLabel} · Intimate Westside room on Lincoln Blvd with table seating & full menu.`,
+        category: cat,
+        venueName: 'The Venice West',
+        address: '1717 Lincoln Blvd, Venice',
+        neighborhood: 'westside',
+        subNeighborhood: 'Venice',
+        lat: 33.9977,
+        lng: -118.4627,
+        startIso,
+        priceLabel,
+        ageOrFormat: '21+ / All Ages w/ Adult',
+        lineup: [title, 'The Venice West'],
+        source: 'The Venice West',
+        parentUrl: ev.offers?.url || URL_LIST,
+        flyerUrl: sanitizeFlyerUrl(ev.image || ''),
+        tags: ['The Venice West', cat === 'live_music' ? 'Live Music' : 'Westside', 'Venice'],
+        hype: scoreHype(/satin jackets|mayer hawthorne|grateful|new year|nye/i.test(title) ? 245 : 175, 2, false),
+        realEvent: true,
+      });
+      if (out.length >= 8) break;
+    }
+    return out;
+  } catch (err) {
+    console.warn('[ingest] The Venice West LA skipped:', err.message);
+    return [];
+  }
+}
+
+// -----------------------------------------------------------------------------
+// SOURCE 16: Dynasty Typewriter (calendar.dynastytypewriter.com — Webflow SSR)
+// LA's iconic Hayworth Theatre alt-comedy, variety & secret-guest institution!
+// -----------------------------------------------------------------------------
+async function fetchDynastyTypewriterLA() {
+  const URL_LIST = 'https://calendar.dynastytypewriter.com/';
+  try {
+    const res = await fetch(URL_LIST, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+      },
+    });
+    if (!res.ok) throw new Error(`Dynasty Typewriter HTTP ${res.status}`);
+    const html = await res.text();
+    const cards = html.split('class="uui-layout88_item w-dyn-item">').slice(1);
+    const nowMs = Date.now();
+    const cutoffMs = nowMs - 14 * 3600 * 1000;
+    const maxWindowMs = nowMs + 21 * 86400000;
+    const out = [];
+
+    for (const card of cards) {
+      const titleRaw = card.match(/<h3[^>]*>([\s\S]*?)<\/h3>/i)?.[1];
+      const hrefM = card.match(/href="(\/shows\/[^"]+)"/i);
+      if (!titleRaw || !hrefM) continue;
+
+      const title = decodeHtml(titleRaw).trim();
+      if (/livestream/i.test(title)) continue;
+
+      const dateBlocks = [...card.matchAll(/class="text-block-71 cal-start-date">([^<]+)<\/div>/gi)].map((m) =>
+        decodeHtml(m[1]).trim()
+      );
+      const dateStr = dateBlocks[0] || '';
+      const dm = dateStr.match(/^([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})/);
+      if (!dm) continue;
+      const monthNum = FULL_MONTH_MAP[dm[1].toLowerCase()];
+      if (!monthNum) continue;
+
+      const showIdx = dateBlocks.findIndex((t) => /^show:?$/i.test(t));
+      const doorsIdx = dateBlocks.findIndex((t) => /^doors:?$/i.test(t));
+      const showTimeStr = showIdx > -1 ? dateBlocks[showIdx + 1] : doorsIdx > -1 ? dateBlocks[doorsIdx + 1] : '8:00 pm';
+      const doorsTimeStr = doorsIdx > -1 ? dateBlocks[doorsIdx + 1] : '';
+      const { hour, min } = parseStartTimeFromText(showTimeStr, 20);
+
+      const startIso = makePtIso(Number(dm[3]), monthNum, Number(dm[2]), hour, min);
+      const startMs = Date.parse(startIso);
+      if (Number.isNaN(startMs) || startMs < cutoffMs || startMs > maxWindowMs) continue;
+
+      const imgM = card.match(/<img[^>]+src="([^"]+)"/i);
+
+      out.push({
+        id: `dynasty-${slugify(title).slice(0, 28)}-${monthNum}${dm[2]}-${hour}`,
+        slug: `dynasty-${slugify(title).slice(0, 38)}`,
+        title,
+        summary: `Live alt-comedy & variety at Dynasty Typewriter at the historic Hayworth Theatre in Westlake.${doorsTimeStr ? ` Doors ${doorsTimeStr},` : ''} Show ${showTimeStr}.`,
+        curatedNote: `Historic Hayworth Theatre · 18+ alt-comedy room with vintage theater seating & concessions.`,
+        category: 'comedy',
+        venueName: 'Dynasty Typewriter',
+        address: '2511 Wilshire Blvd, Westlake',
+        neighborhood: 'midcity',
+        subNeighborhood: 'Westlake',
+        lat: 34.0604,
+        lng: -118.2801,
+        startIso,
+        priceLabel: '$20–$30 · Dynasty',
+        ageOrFormat: '18+ · Alt-Comedy',
+        lineup: [title, 'Dynasty Typewriter'],
+        source: 'Dynasty Typewriter',
+        parentUrl: `https://calendar.dynastytypewriter.com${hrefM[1]}`,
+        flyerUrl: sanitizeFlyerUrl(imgM ? imgM[1] : ''),
+        tags: ['Dynasty Typewriter', 'Alt-Comedy', 'Westlake'],
+        hype: scoreHype(/silverman|rachel bloom|dina martina|muppet|white elephant|patton|maria bamford|tim heidecker/i.test(title) ? 295 : 210, 2, false),
+        realEvent: true,
+      });
+      if (out.length >= 9) break;
+    }
+    return out;
+  } catch (err) {
+    console.warn('[ingest] Dynasty Typewriter LA skipped:', err.message);
+    return [];
+  }
+}
+
+// -----------------------------------------------------------------------------
+// SOURCE 17: The Elysian Theater (calendar.elysiantheater.com — Astro SSR)
+// Frogtown's beloved Eastside clowning, alt-comedy, improv & variety theater!
+// -----------------------------------------------------------------------------
+async function fetchElysianTheaterLA() {
+  const URL_LIST = 'https://calendar.elysiantheater.com/';
+  try {
+    const res = await fetch(URL_LIST, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+      },
+    });
+    if (!res.ok) throw new Error(`Elysian Theater HTTP ${res.status}`);
+    const html = await res.text();
+    const articles = html.split('<article').slice(1);
+    const nowMs = Date.now();
+    const cutoffMs = nowMs - 14 * 3600 * 1000;
+    const maxWindowMs = nowMs + 14 * 86400000;
+    const perDay = new Map();
+    const out = [];
+
+    for (const art of articles) {
+      const vh = decodeHtml(art.match(/<span class="visually-hidden"[^>]*>([\s\S]*?)<\/span>/i)?.[1] || '');
+      if (!vh || /livestream/i.test(vh)) continue;
+
+      const aM = art.match(/<h3 class="card__title"[^>]*>\s*<a href="([^"]+)"[^>]*>([\s\S]*?)<span class="visually-hidden"/i);
+      if (!aM) continue;
+      const rawUrl = aM[1].trim();
+      const rawTitle = decodeHtml(aM[2]).trim();
+      if (!rawTitle || /livestream/i.test(rawTitle)) continue;
+
+      const isSoldOut = /\*?sold out\*?/i.test(rawTitle);
+      const title = rawTitle.replace(/^\*?sold out\*?\s*[-:]?\s*/i, '').trim();
+
+      // e.g. "— Saturday, December 19, 2026 at 9:00 PM doors · 9:30 PM show, Main Stage"
+      const dm = vh.match(/([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})/);
+      if (!dm) continue;
+      const monthNum = FULL_MONTH_MAP[dm[1].toLowerCase()];
+      if (!monthNum) continue;
+
+      const showM = vh.match(/(\d{1,2}:\d{2}\s*(?:AM|PM))\s*show/i) || vh.match(/at\s+(\d{1,2}:\d{2}\s*(?:AM|PM))/i);
+      const { hour, min } = parseStartTimeFromText(showM ? showM[1] : '8:00 PM', 20);
+      const startIso = makePtIso(Number(dm[3]), monthNum, Number(dm[2]), hour, min);
+      const startMs = Date.parse(startIso);
+      if (Number.isNaN(startMs) || startMs < cutoffMs || startMs > maxWindowMs) continue;
+
+      const roomM = vh.match(/,\s*([^,]+)$/);
+      const room = roomM ? roomM[1].trim() : 'Main Stage';
+      const dateYmd = startIso.slice(0, 10);
+      const dayCount = perDay.get(dateYmd) || 0;
+      // Spread picks across the week (prefer Main Stage when capping per-day count)
+      if (dayCount >= 2 && room !== 'Main Stage') continue;
+      if (dayCount >= 3) continue;
+
+      const imgM = art.match(/<img[^>]+src="([^"]+)"/i);
+
+      out.push({
+        id: `elysian-${slugify(title).slice(0, 28)}-${monthNum}${dm[2]}`,
+        slug: `elysian-${slugify(title).slice(0, 38)}`,
+        title,
+        summary: `Eastside alt-comedy, clown & variety on ${room} at The Elysian Theater in Frogtown. Beloved neighborhood comedy stage right off the LA River.`,
+        curatedNote: `${room} · 1944 Riverside Dr, Frogtown${isSoldOut ? ' · Currently Sold Out (check standby at door).' : ' · Intimate Eastside comedy theater.'}`,
+        category: 'comedy',
+        venueName: 'The Elysian Theater',
+        address: '1944 Riverside Dr, Frogtown',
+        neighborhood: 'eastside',
+        subNeighborhood: 'Frogtown',
+        lat: 34.1011,
+        lng: -118.2485,
+        startIso,
+        priceLabel: isSoldOut ? '$15–$20 · Sold Out' : '$15–$20 · Elysian',
+        ageOrFormat: '18+ · Alt-Comedy',
+        lineup: [title, `The Elysian (${room})`],
+        source: 'The Elysian Theater',
+        parentUrl: rawUrl.startsWith('http') ? rawUrl : `https://calendar.elysiantheater.com${rawUrl}`,
+        flyerUrl: sanitizeFlyerUrl(imgM ? imgM[1] : ''),
+        tags: ['The Elysian', 'Alt-Comedy', 'Frogtown'],
+        hype: scoreHype(room === 'Main Stage' || isSoldOut || /ron lynch|blair socci|clown zoo/i.test(title) ? 245 : 175, 2, false),
+        realEvent: true,
+      });
+      perDay.set(dateYmd, dayCount + 1);
+      if (out.length >= 9) break;
+    }
+    return out;
+  } catch (err) {
+    console.warn('[ingest] The Elysian Theater LA skipped:', err.message);
     return [];
   }
 }
@@ -1561,7 +2144,7 @@ async function fetchCamberPlacesWeekly() {
       const hour = isDaytime ? 12 : 19;
       const startIso = `${dateYmd}T${String(hour).padStart(2, '0')}:00:00-08:00`;
 
-      const geo = matchVenue(`${title} ${hoodName} ${desc}`, `${hoodName}, Los Angeles`);
+      const geo = matchVenue(`${title} ${hoodName} ${desc}`, `${hoodName}, Los Angeles`, null, null, `${title}-${dateYmd}`);
       const cat = classifyCategory(`${title} ${desc}`, isDaytime ? 'food_drink' : 'party_social');
 
       // Use Camber CDN photo ONLY if it's a custom uploaded flyer (skip their repeated DEFAULT placeholder)
@@ -1662,8 +2245,26 @@ function attachMultiSources(ev) {
 }
 
 async function main() {
-  console.log('[ingest] Pulling 11 live LA feeds (incl. Largo Comedy, Camber Weekly & 9 LA Substacks) + live Open-Meteo weather...');
-  const [weather, raEvents, hzEvents, lumaEvents, founderEvents, camberWeeklyEvents, largoEvents, timeoutEvents, vidiotsEvents, curateEvents, substackResult] = await Promise.all([
+  console.log('[ingest] Pulling 17 live LA feeds (incl. Lodge Room, Teragram, Bellwether, Venice West, Dynasty, Elysian, Largo, Camber Weekly & 9 LA Substacks) + live Open-Meteo weather...');
+  const [
+    weather,
+    raEvents,
+    hzEvents,
+    lumaEvents,
+    founderEvents,
+    camberWeeklyEvents,
+    largoEvents,
+    lodgeRoomEvents,
+    teragramEvents,
+    bellwetherEvents,
+    veniceWestEvents,
+    dynastyEvents,
+    elysianEvents,
+    timeoutEvents,
+    vidiotsEvents,
+    curateEvents,
+    substackResult,
+  ] = await Promise.all([
     fetchLaWeather(),
     fetchResidentAdvisorLA(),
     fetch19hzLA(),
@@ -1671,6 +2272,12 @@ async function main() {
     fetchLumaFounderCalendars(),
     fetchCamberPlacesWeekly(),
     fetchLargoLA(),
+    fetchLodgeRoomLA(),
+    fetchTeragramLA(),
+    fetchBellwetherLA(),
+    fetchVeniceWestLA(),
+    fetchDynastyTypewriterLA(),
+    fetchElysianTheaterLA(),
     fetchTimeOutLA(),
     fetchVidiotsLA(),
     fetchCurateLA(),
@@ -1708,7 +2315,7 @@ async function main() {
       baseline = (Array.isArray(raw.events) ? raw.events : []).map((ev) => {
         const cat = classifyCategory(`${ev.title} ${ev.venueName} ${ev.summary} ${(ev.tags || []).join(' ')}`, 'live_music');
         // Only keep real verified external URLs; drop generic placeholder ./flyers/*.jpg so UI renders bespoke event-specific flyers
-        const realFlyer = ev.flyerUrl && ev.flyerUrl.startsWith('http') ? ev.flyerUrl : '';
+        const realFlyer = sanitizeFlyerUrl(ev.flyerUrl || '');
         return {
           ...ev,
           category: cat,
@@ -1721,13 +2328,19 @@ async function main() {
   }
 
   console.log(
-    `[ingest] Pulled LIVE: RA=${raEvents.length}, 19hz=${hzEvents.length}, Luma=${lumaEvents.length}, Founders/Tech=${founderEvents.length}, CamberWeekly=${camberWeeklyEvents.length}, Largo=${largoEvents.length}, Substacks=${substackEvents.length} (${substackDispatches.length} pubs), TimeOut=${timeoutEvents.length}, Vidiots=${vidiotsEvents.length}, CurateLA=${curateEvents.length}, Baseline=${baseline.length}`
+    `[ingest] Pulled LIVE: RA=${raEvents.length}, 19hz=${hzEvents.length}, Luma=${lumaEvents.length}, Founders/Tech=${founderEvents.length}, CamberWeekly=${camberWeeklyEvents.length}, LodgeRoom=${lodgeRoomEvents.length}, Teragram=${teragramEvents.length}, Bellwether=${bellwetherEvents.length}, VeniceWest=${veniceWestEvents.length}, Largo=${largoEvents.length}, Dynasty=${dynastyEvents.length}, Elysian=${elysianEvents.length}, Substacks=${substackEvents.length} (${substackDispatches.length} pubs), TimeOut=${timeoutEvents.length}, Vidiots=${vidiotsEvents.length}, CurateLA=${curateEvents.length}, Baseline=${baseline.length}`
   );
 
-  // Interleave sources with rich CDN flyers first, then Largo, Camber Weekly, 19hz & verified baseline
+  // Interleave sources with rich CDN flyers first, then music/comedy venues, Camber Weekly, 19hz & verified baseline
   const combined = [
     ...raEvents,
+    ...lodgeRoomEvents,
+    ...bellwetherEvents,
+    ...teragramEvents,
+    ...veniceWestEvents,
     ...largoEvents,
+    ...dynastyEvents,
+    ...elysianEvents,
     ...substackEvents,
     ...camberWeeklyEvents,
     ...founderEvents,
@@ -1747,6 +2360,7 @@ async function main() {
   for (const rawEv of combined) {
     const startMs = Date.parse(rawEv.startIso);
     if (Number.isNaN(startMs) || startMs < cutoffMs) continue;
+    rawEv.flyerUrl = sanitizeFlyerUrl(rawEv.flyerUrl || '');
     const ev = attachMultiSources(rawEv);
     const titlePrefix = slugify(ev.title).slice(0, 18);
     const key = `${ev.startIso.slice(0, 10)}::${titlePrefix}`;
@@ -1761,6 +2375,7 @@ async function main() {
           nearMatch.sources.push(s);
         }
       }
+      if (!nearMatch.flyerUrl && ev.flyerUrl) nearMatch.flyerUrl = ev.flyerUrl;
       nearMatch.hype.sourceMentions = Math.max(nearMatch.hype.sourceMentions + 1, nearMatch.sources.length);
       nearMatch.hype.score = Math.min(99, nearMatch.hype.score + 2);
       if (nearMatch.hype.score >= 90) nearMatch.hype.tier = 'critical';
@@ -1770,18 +2385,28 @@ async function main() {
     seenTitleDates.push({ prefix: titlePrefix, startMs, ev });
   }
 
+  const byHypeThenDate = (a, b) => b.hype.score - a.hype.score || Date.parse(a.startIso) - Date.parse(b.startIso);
   const allDeduped = Array.from(dedup.values());
-  const protectedKeep = allDeduped.filter(
-    (e) => e.category === 'networking' || e.category === 'comedy' || e.source === 'Verci LA' || e.source === 'Camber Places'
+
+  // Protect balanced category representation so high-volume warehouse/party feeds never crowd out Live Music or Comedy
+  const protectedLiveMusic = allDeduped.filter((e) => e.category === 'live_music').sort(byHypeThenDate).slice(0, 16);
+  const protectedComedy = allDeduped.filter((e) => e.category === 'comedy').sort(byHypeThenDate).slice(0, 12);
+  const protectedCore = allDeduped.filter(
+    (e) => e.category === 'networking' || e.source === 'Verci LA' || e.source === 'Camber Places'
   );
-  const protectedIds = new Set(protectedKeep.map((e) => e.id));
+
+  const protectedMap = new Map();
+  for (const e of [...protectedLiveMusic, ...protectedComedy, ...protectedCore]) {
+    protectedMap.set(e.id, e);
+  }
+  const protectedKeep = Array.from(protectedMap.values());
+  const protectedIds = new Set(protectedMap.keys());
+
   const otherKeep = allDeduped
     .filter((e) => !protectedIds.has(e.id))
-    .sort((a, b) => b.hype.score - a.hype.score || Date.parse(a.startIso) - Date.parse(b.startIso))
+    .sort(byHypeThenDate)
     .slice(0, 88);
-  const finalEvents = [...protectedKeep, ...otherKeep].sort(
-    (a, b) => b.hype.score - a.hype.score || Date.parse(a.startIso) - Date.parse(b.startIso)
-  );
+  const finalEvents = [...protectedKeep, ...otherKeep].sort(byHypeThenDate);
 
   // Sync Camber Substack dispatch count to reflect live Camber Places Weekly items mapped
   const camberDispatch = substackDispatches.find((d) => d.name === 'Camber');
@@ -1799,7 +2424,13 @@ async function main() {
       luma: lumaEvents.length,
       foundersTech: founderEvents.length,
       camberPlaces: camberWeeklyEvents.length,
+      lodgeRoom: lodgeRoomEvents.length,
+      teragram: teragramEvents.length,
+      bellwether: bellwetherEvents.length,
+      veniceWest: veniceWestEvents.length,
       largo: largoEvents.length,
+      dynastyTypewriter: dynastyEvents.length,
+      elysianTheater: elysianEvents.length,
       substacks: substackEvents.length,
       substackPubs: substackDispatches.length,
       timeOutLA: timeoutEvents.length,
