@@ -1,18 +1,19 @@
 {
-  "updatedAt": "2026-12-22T06:08:51.324Z",
+  "updatedAt": "2026-12-22T20:42:13.355Z",
   "weather": {
-    "tempF": 62,
-    "feelsLikeF": 60,
-    "windMph": 5,
-    "condition": "Clear Night",
-    "isDay": false
+    "tempF": 61,
+    "feelsLikeF": 51,
+    "windMph": 12,
+    "condition": "Clear Skies",
+    "isDay": true,
+    "updatedAt": "2026-12-22T12:30"
   },
   "liveSourcesFetched": {
     "residentAdvisor": 28,
     "hz19": 22,
-    "luma": 21,
+    "luma": 22,
     "foundersTech": 10,
-    "camberPlaces": 4,
+    "camberPlaces": 1,
     "lodgeRoom": 10,
     "teragram": 6,
     "bellwether": 6,
@@ -59,7 +60,7 @@
       "latestUrl": "https://camberplaces.substack.com/p/things-to-do-in-la-dec-15-dec-21",
       "latestDate": "2026-12-15T13:01:36.000Z",
       "latestSnippet": "Plus our favorite new openings of 2026, last-minute holiday markets, & where to celebrate New Year’s Eve",
-      "eventsParsed": 4,
+      "eventsParsed": 1,
       "filterSource": "Camber Places"
     },
     {
@@ -129,14 +130,14 @@
       "eventsParsed": 0
     }
   ],
-  "totalEvents": 130,
+  "totalEvents": 127,
   "events": [
     {
       "id": "ra-2578671",
       "slug": "ra-smd-nye-2578671",
       "title": "SMD - NYE",
-      "summary": "Resident Advisor LA listing featuring DJ Holographic, Juan Maclean at TBA - Downtown LA (DTLA). 1,449 people tracking this event on RA.",
-      "curatedNote": "1,449+ RSVPs & interested on Resident Advisor.",
+      "summary": "Resident Advisor LA listing featuring DJ Holographic, Juan Maclean at TBA - Downtown LA (DTLA). 1,461 people tracking this event on RA.",
+      "curatedNote": "1,461+ RSVPs & interested on Resident Advisor.",
       "category": "warehouse",
       "venueName": "TBA - Downtown LA",
       "address": "DTLA, Los Angeles",
@@ -157,14 +158,14 @@
       "flyerUrl": "https://images.ra.co/850287d572de6d456c875fe04ffb8c2b3125a529.jpg",
       "tags": [
         "RA Live",
-        "1449+ on RA",
+        "1461+ on RA",
         "DJ Holographic"
       ],
       "hype": {
         "score": 98,
         "tier": "critical",
-        "rsvpCount": 1449,
-        "velocityLabel": "+123/hr",
+        "rsvpCount": 1461,
+        "velocityLabel": "+124/hr",
         "sourceMentions": 3,
         "capacityPct": 94,
         "sparkline": [
@@ -233,7 +234,7 @@
       "hype": {
         "score": 95,
         "tier": "critical",
-        "rsvpCount": 301,
+        "rsvpCount": 308,
         "velocityLabel": "+26/hr",
         "sourceMentions": 5,
         "capacityPct": 85,
@@ -302,8 +303,8 @@
       "hype": {
         "score": 93,
         "tier": "critical",
-        "rsvpCount": 463,
-        "velocityLabel": "+39/hr",
+        "rsvpCount": 480,
+        "velocityLabel": "+41/hr",
         "sourceMentions": 2,
         "capacityPct": 89,
         "sparkline": [
@@ -405,8 +406,8 @@
       "id": "ra-2593373",
       "slug": "ra-second-wind-lee-burridge-ry-x-jamiie-2593373",
       "title": "Second Wind: Lee Burridge, RY X, JAMIIE",
-      "summary": "Resident Advisor LA listing featuring Lee Burridge, RY X, JAMIIE, Lauren Nikohl at ORIGIN (DTLA). 448 people tracking this event on RA.",
-      "curatedNote": "448+ RSVPs & interested on Resident Advisor.",
+      "summary": "Resident Advisor LA listing featuring Lee Burridge, RY X, JAMIIE, Lauren Nikohl at ORIGIN (DTLA). 449 people tracking this event on RA.",
+      "curatedNote": "449+ RSVPs & interested on Resident Advisor.",
       "category": "warehouse",
       "venueName": "ORIGIN",
       "address": "DTLA, Los Angeles",
@@ -435,7 +436,7 @@
       "hype": {
         "score": 90,
         "tier": "critical",
-        "rsvpCount": 448,
+        "rsvpCount": 449,
         "velocityLabel": "+38/hr",
         "sourceMentions": 2,
         "capacityPct": 86,
@@ -505,8 +506,8 @@
       "hype": {
         "score": 89,
         "tier": "high",
-        "rsvpCount": 370,
-        "velocityLabel": "+31/hr",
+        "rsvpCount": 376,
+        "velocityLabel": "+32/hr",
         "sourceMentions": 2,
         "capacityPct": 85,
         "sparkline": [
@@ -991,72 +992,6 @@
       }
     },
     {
-      "id": "lodgeroom-35722",
-      "slug": "lodgeroom-el-vez-mex-mas",
-      "title": "El Vez MEX-Mas",
-      "summary": "Live indie concert at Lodge Room in Highland Park with The Film Company, Santa Sabbath. Doors 7:00 pm. Historic 1922 Masonic temple upstairs on Figueroa.",
-      "curatedNote": "Support: The Film Company, Santa Sabbath · Doors 7:00 pm. · Checker Hall restaurant & patio downstairs.",
-      "category": "live_music",
-      "venueName": "Lodge Room",
-      "address": "104 N Ave 56, Highland Park",
-      "neighborhood": "nela",
-      "subNeighborhood": "Highland Park",
-      "lat": 34.1095,
-      "lng": -118.1932,
-      "startIso": "2026-12-21T20:00:00-08:00",
-      "priceLabel": "$20–$35 · Lodge Room",
-      "ageOrFormat": "All Ages / 21+ Bar",
-      "lineup": [
-        "El Vez MEX-Mas",
-        "The Film Company",
-        "Santa Sabbath"
-      ],
-      "source": "Lodge Room",
-      "parentUrl": "https://www.lodgeroomhlp.com/shows/el-vez-mex-mas/",
-      "flyerUrl": "https://www.lodgeroomhlp.com/wp-content/uploads/2026/10/el-vez-web.png",
-      "tags": [
-        "Lodge Room",
-        "Live Music",
-        "Highland Park"
-      ],
-      "hype": {
-        "score": 86,
-        "tier": "high",
-        "rsvpCount": 280,
-        "velocityLabel": "+24/hr",
-        "sourceMentions": 2,
-        "capacityPct": 83,
-        "sparkline": [
-          42,
-          49,
-          57,
-          64,
-          71,
-          79,
-          86
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Lodge Room",
-          "url": "https://www.lodgeroomhlp.com/shows/el-vez-mex-mas/",
-          "kind": "primary"
-        },
-        {
-          "name": "Lodge Room HLP (IG)",
-          "handle": "@lodgeroom",
-          "url": "https://www.instagram.com/lodgeroom/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@lodgeroom",
-        "url": "https://www.instagram.com/lodgeroom/",
-        "label": "Lodge Room HLP (IG)"
-      }
-    },
-    {
       "id": "19hz-20261223-disco-christmas-w-shana-sa",
       "slug": "19hz-disco-christmas-w-shana-sarett-f-1223",
       "title": "Disco Christmas w/ Shana Sarett - Free Dance Party",
@@ -1324,8 +1259,8 @@
       "id": "ra-2564905",
       "slug": "ra-work-x-dirty-epic-x-hayes-cravo-n-rbak-temudo-vil-insica-2564905",
       "title": "WORK x Dirty Epic x HAYES: Cravo, Nørbak, Temudo, VIL, Insical & Ønyx",
-      "summary": "Resident Advisor LA listing featuring CRAVO, Nørbak, Temudo, VIL (PT) at TBA - Los Angeles (DTLA). 304 people tracking this event on RA.",
-      "curatedNote": "304+ RSVPs & interested on Resident Advisor.",
+      "summary": "Resident Advisor LA listing featuring CRAVO, Nørbak, Temudo, VIL (PT) at TBA - Los Angeles (DTLA). 309 people tracking this event on RA.",
+      "curatedNote": "309+ RSVPs & interested on Resident Advisor.",
       "category": "warehouse",
       "venueName": "TBA - Los Angeles",
       "address": "DTLA, Los Angeles",
@@ -1356,7 +1291,7 @@
       "hype": {
         "score": 86,
         "tier": "high",
-        "rsvpCount": 304,
+        "rsvpCount": 309,
         "velocityLabel": "+26/hr",
         "sourceMentions": 2,
         "capacityPct": 83,
@@ -1681,8 +1616,8 @@
       "hype": {
         "score": 86,
         "tier": "high",
-        "rsvpCount": 234,
-        "velocityLabel": "+20/hr",
+        "rsvpCount": 242,
+        "velocityLabel": "+21/hr",
         "sourceMentions": 4,
         "capacityPct": 81,
         "sparkline": [
@@ -2422,8 +2357,8 @@
       "hype": {
         "score": 84,
         "tier": "high",
-        "rsvpCount": 210,
-        "velocityLabel": "+18/hr",
+        "rsvpCount": 219,
+        "velocityLabel": "+19/hr",
         "sourceMentions": 2,
         "capacityPct": 81,
         "sparkline": [
@@ -2490,8 +2425,8 @@
       "hype": {
         "score": 84,
         "tier": "high",
-        "rsvpCount": 203,
-        "velocityLabel": "+17/hr",
+        "rsvpCount": 206,
+        "velocityLabel": "+18/hr",
         "sourceMentions": 2,
         "capacityPct": 81,
         "sparkline": [
@@ -2608,15 +2543,15 @@
       "subNeighborhood": "Eagle Rock",
       "lat": 34.1362,
       "lng": -118.2145,
-      "startIso": "2026-12-21T15:30:00-08:00",
-      "endIso": "2026-12-21T17:52:00-08:00",
+      "startIso": "2026-12-22T16:00:00-08:00",
+      "endIso": "2026-12-22T18:22:00-08:00",
       "priceLabel": "$10 · Vidiots",
       "ageOrFormat": "4K / Repertory",
       "lineup": [
         "Dir. Takashi Yamazaki"
       ],
       "source": "Vidiots",
-      "parentUrl": "https://vidiotsfoundation.org/purchase/5043948/",
+      "parentUrl": "https://vidiotsfoundation.org/purchase/5043958/",
       "flyerUrl": "https://s3.amazonaws.com/nightjarprod/content/uploads/sites/249/2026/11/24133829/hSmIJluOJmTWvJs4d7kHRxjc8s8-1-scaled.jpg",
       "tags": [
         "Vidiots Live",
@@ -2644,7 +2579,7 @@
       "sources": [
         {
           "name": "Vidiots",
-          "url": "https://vidiotsfoundation.org/purchase/5043948/",
+          "url": "https://vidiotsfoundation.org/purchase/5043958/",
           "kind": "primary"
         },
         {
@@ -2661,213 +2596,6 @@
       }
     },
     {
-      "id": "camberw-stud-country-at-club-bahia-d617149f",
-      "slug": "camber-stud-country-at-club-bahia",
-      "title": "Stud Country at Club Bahia",
-      "summary": "One final night of queer line dancing and two-stepping at Club Bahia.",
-      "curatedNote": "Camber Places Weekly Things To Do (Echo Park) · Auto-synced from camberplaces.com.",
-      "category": "party_social",
-      "venueName": "Echo Park",
-      "address": "Echo Park, Los Angeles",
-      "neighborhood": "eastside",
-      "subNeighborhood": "Echo Park",
-      "lat": 34.08668,
-      "lng": -118.26845,
-      "startIso": "2026-12-21T19:00:00-08:00",
-      "priceLabel": "See Link / RSVP",
-      "ageOrFormat": "Camber Pick",
-      "lineup": [
-        "Camber Places"
-      ],
-      "source": "Camber Places",
-      "parentUrl": "https://www.instagram.com/p/Dg5I_KZEdp9/?jplx=MWN6M2hnNG4ycWwyMA%3D%3D",
-      "flyerUrl": "",
-      "tags": [
-        "Camber Weekly",
-        "Echo Park",
-        "Curated"
-      ],
-      "hype": {
-        "score": 81,
-        "tier": "high",
-        "rsvpCount": 155,
-        "velocityLabel": "+13/hr",
-        "sourceMentions": 3,
-        "capacityPct": 78,
-        "sparkline": [
-          37,
-          44,
-          52,
-          59,
-          66,
-          74,
-          81
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Camber Places",
-          "url": "https://www.instagram.com/p/Dg5I_KZEdp9/?jplx=MWN6M2hnNG4ycWwyMA%3D%3D",
-          "kind": "primary"
-        },
-        {
-          "name": "Camber Places Weekly",
-          "url": "https://www.camberplaces.com/weekly-things-to-do",
-          "kind": "aggregator"
-        },
-        {
-          "name": "Camber Places (IG)",
-          "handle": "@camberplaces",
-          "url": "https://www.instagram.com/camberplaces/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@camberplaces",
-        "url": "https://www.instagram.com/camberplaces/",
-        "label": "Camber Places (IG)"
-      }
-    },
-    {
-      "id": "camberw-azizam-yalda-celebration-2f88eec8",
-      "slug": "camber-azizam-yalda-celebration",
-      "title": "Azizam Yalda Celebration",
-      "summary": "Celebrate Yalda with dinner specials and poetry readings.",
-      "curatedNote": "Camber Places Weekly Things To Do (Silver Lake) · Auto-synced from camberplaces.com.",
-      "category": "food_drink",
-      "venueName": "Silver Lake",
-      "address": "Silver Lake, Los Angeles",
-      "neighborhood": "eastside",
-      "subNeighborhood": "Silver Lake",
-      "lat": 34.08368,
-      "lng": -118.26318,
-      "startIso": "2026-12-21T19:00:00-08:00",
-      "priceLabel": "See Link / RSVP",
-      "ageOrFormat": "Camber Pick",
-      "lineup": [
-        "Camber Places"
-      ],
-      "source": "Camber Places",
-      "parentUrl": "https://www.instagram.com/p/Dg8SFQ2oqix/?hvrq=ODVzdDlneDR3bnJt",
-      "flyerUrl": "",
-      "tags": [
-        "Camber Weekly",
-        "Silver Lake",
-        "Curated"
-      ],
-      "hype": {
-        "score": 81,
-        "tier": "high",
-        "rsvpCount": 155,
-        "velocityLabel": "+13/hr",
-        "sourceMentions": 3,
-        "capacityPct": 78,
-        "sparkline": [
-          37,
-          44,
-          52,
-          59,
-          66,
-          74,
-          81
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Camber Places",
-          "url": "https://www.instagram.com/p/Dg8SFQ2oqix/?hvrq=ODVzdDlneDR3bnJt",
-          "kind": "primary"
-        },
-        {
-          "name": "Camber Places Weekly",
-          "url": "https://www.camberplaces.com/weekly-things-to-do",
-          "kind": "aggregator"
-        },
-        {
-          "name": "Camber Places (IG)",
-          "handle": "@camberplaces",
-          "url": "https://www.instagram.com/camberplaces/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@camberplaces",
-        "url": "https://www.instagram.com/camberplaces/",
-        "label": "Camber Places (IG)"
-      }
-    },
-    {
-      "id": "camberw-justines-home-alone-movie-night-e4c40ecf",
-      "slug": "camber-justine-s-home-alone-movie-night",
-      "title": "Justine’s Home Alone Movie Night",
-      "summary": "Cozy Home Alone screening at Justine’s Monday movie night.",
-      "curatedNote": "Camber Places Weekly Things To Do (Frogtown) · Auto-synced from camberplaces.com.",
-      "category": "film",
-      "venueName": "Frogtown",
-      "address": "2925 Knox Ave, Frogtown",
-      "neighborhood": "eastside",
-      "subNeighborhood": "Frogtown",
-      "lat": 34.1016,
-      "lng": -118.2435,
-      "startIso": "2026-12-21T19:00:00-08:00",
-      "priceLabel": "See Link / RSVP",
-      "ageOrFormat": "Camber Pick",
-      "lineup": [
-        "Camber Places"
-      ],
-      "source": "Camber Places",
-      "parentUrl": "https://www.instagram.com/justineswinebar/?hl=en",
-      "flyerUrl": "",
-      "tags": [
-        "Camber Weekly",
-        "Frogtown",
-        "Curated"
-      ],
-      "hype": {
-        "score": 81,
-        "tier": "high",
-        "rsvpCount": 235,
-        "velocityLabel": "+20/hr",
-        "sourceMentions": 3,
-        "capacityPct": 78,
-        "sparkline": [
-          37,
-          44,
-          52,
-          59,
-          66,
-          74,
-          81
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Camber Places",
-          "url": "https://www.instagram.com/justineswinebar/?hl=en",
-          "kind": "primary"
-        },
-        {
-          "name": "Camber Places Weekly",
-          "url": "https://www.camberplaces.com/weekly-things-to-do",
-          "kind": "aggregator"
-        },
-        {
-          "name": "Camber Places (IG)",
-          "handle": "@camberplaces",
-          "url": "https://www.instagram.com/camberplaces/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@camberplaces",
-        "url": "https://www.instagram.com/camberplaces/",
-        "label": "Camber Places (IG)"
-      }
-    },
-    {
       "id": "vidiots-club-kid",
       "slug": "vidiots-club-kid",
       "title": "Club Kid — Vidiots",
@@ -2880,15 +2608,15 @@
       "subNeighborhood": "Eagle Rock",
       "lat": 34.1362,
       "lng": -118.2145,
-      "startIso": "2026-12-21T19:00:00-08:00",
-      "endIso": "2026-12-21T21:09:00-08:00",
+      "startIso": "2026-12-22T19:15:00-08:00",
+      "endIso": "2026-12-22T21:24:00-08:00",
       "priceLabel": "$10 · Vidiots",
       "ageOrFormat": "4K / Repertory",
       "lineup": [
         "Dir. Jordan Firstman"
       ],
       "source": "Vidiots",
-      "parentUrl": "https://vidiotsfoundation.org/purchase/5043947/",
+      "parentUrl": "https://vidiotsfoundation.org/purchase/5043957/",
       "flyerUrl": "https://s3.amazonaws.com/nightjarprod/content/uploads/sites/249/2026/12/03152012/GS_A24_CLU_KeyArt_QuoteAd_27x40_FIN02_Sm-scaled.jpg",
       "tags": [
         "Vidiots Live",
@@ -2916,137 +2644,7 @@
       "sources": [
         {
           "name": "Vidiots",
-          "url": "https://vidiotsfoundation.org/purchase/5043947/",
-          "kind": "primary"
-        },
-        {
-          "name": "Vidiots Eagle Rock (IG)",
-          "handle": "@vidiots",
-          "url": "https://www.instagram.com/vidiots/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@vidiots",
-        "url": "https://www.instagram.com/vidiots/",
-        "label": "Vidiots Eagle Rock (IG)"
-      }
-    },
-    {
-      "id": "vidiots-moonrise-kingdom",
-      "slug": "vidiots-moonrise-kingdom",
-      "title": "Moonrise Kingdom — Vidiots",
-      "summary": "Put on your coonskin cap, grab your portable record player, and get ready to run away with Wes Anderson's delightfully designed darling Moonrise Kingdom .",
-      "curatedNote": "Repertory cinema screening at Eagle Theatre; MUBI lobby bar open before showtime.",
-      "category": "film",
-      "venueName": "Vidiots Eagle Theatre",
-      "address": "4884 Eagle Rock Blvd, Eagle Rock",
-      "neighborhood": "nela",
-      "subNeighborhood": "Eagle Rock",
-      "lat": 34.1362,
-      "lng": -118.2145,
-      "startIso": "2026-12-22T16:30:00-08:00",
-      "endIso": "2026-12-22T18:11:00-08:00",
-      "priceLabel": "$12 · Vidiots",
-      "ageOrFormat": "4K / Repertory",
-      "lineup": [
-        "Dir. Wes Anderson"
-      ],
-      "source": "Vidiots",
-      "parentUrl": "https://vidiotsfoundation.org/purchase/4918330/",
-      "flyerUrl": "https://s3.amazonaws.com/nightjarprod/content/uploads/sites/249/2026/11/05172230/y4SXcbNl6CEF2t36icuzuBioj7K.jpg",
-      "tags": [
-        "Vidiots Live",
-        "Cinema",
-        "Eagle Rock"
-      ],
-      "hype": {
-        "score": 81,
-        "tier": "high",
-        "rsvpCount": 155,
-        "velocityLabel": "+13/hr",
-        "sourceMentions": 2,
-        "capacityPct": 78,
-        "sparkline": [
-          37,
-          44,
-          52,
-          59,
-          66,
-          74,
-          81
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Vidiots",
-          "url": "https://vidiotsfoundation.org/purchase/4918330/",
-          "kind": "primary"
-        },
-        {
-          "name": "Vidiots Eagle Rock (IG)",
-          "handle": "@vidiots",
-          "url": "https://www.instagram.com/vidiots/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@vidiots",
-        "url": "https://www.instagram.com/vidiots/",
-        "label": "Vidiots Eagle Rock (IG)"
-      }
-    },
-    {
-      "id": "vidiots-brazil",
-      "slug": "vidiots-brazil",
-      "title": "Brazil — Vidiots",
-      "summary": "One of the most wildly surreal and inventive science fiction films ever, Terry Gilliam's mind-blowing Brazil paints a bleak dystopian portrait of bureaucracy, police overreach, and terrorism suffused with astonishing visuals and absurd humor. New 4K Restoratio",
-      "curatedNote": "Repertory cinema screening at Eagle Theatre; MUBI lobby bar open before showtime.",
-      "category": "film",
-      "venueName": "Vidiots Eagle Theatre",
-      "address": "4884 Eagle Rock Blvd, Eagle Rock",
-      "neighborhood": "nela",
-      "subNeighborhood": "Eagle Rock",
-      "lat": 34.1362,
-      "lng": -118.2145,
-      "startIso": "2026-12-22T19:30:00-08:00",
-      "endIso": "2026-12-22T22:00:00-08:00",
-      "priceLabel": "$12 · Vidiots",
-      "ageOrFormat": "4K / Repertory",
-      "lineup": [
-        "Dir. Terry Gilliam"
-      ],
-      "source": "Vidiots",
-      "parentUrl": "https://vidiotsfoundation.org/purchase/4918327/",
-      "flyerUrl": "https://s3.amazonaws.com/nightjarprod/content/uploads/sites/249/2024/08/14161014/d0PibPzCK4fVikjoD1PqHovbvkt.jpg",
-      "tags": [
-        "Vidiots Live",
-        "Cinema",
-        "Eagle Rock"
-      ],
-      "hype": {
-        "score": 81,
-        "tier": "high",
-        "rsvpCount": 155,
-        "velocityLabel": "+13/hr",
-        "sourceMentions": 2,
-        "capacityPct": 78,
-        "sparkline": [
-          37,
-          44,
-          52,
-          59,
-          66,
-          74,
-          81
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Vidiots",
-          "url": "https://vidiotsfoundation.org/purchase/4918327/",
+          "url": "https://vidiotsfoundation.org/purchase/5043957/",
           "kind": "primary"
         },
         {
@@ -3132,7 +2730,7 @@
       "slug": "venicewest-venice-western-line-dancing",
       "title": "Venice Western LINE DANCING",
       "summary": "Live music at The Venice West in Venice — Westside's intimate room for touring indie, funk, jazz & DJ sets with full kitchen & cocktails.",
-      "curatedNote": "$20 · Tixr · Intimate Westside room on Lincoln Blvd with table seating & full menu.",
+      "curatedNote": "$25 · Tixr · Intimate Westside room on Lincoln Blvd with table seating & full menu.",
       "category": "party_social",
       "venueName": "The Venice West",
       "address": "1717 Lincoln Blvd, Venice",
@@ -3141,7 +2739,7 @@
       "lat": 33.9977,
       "lng": -118.4627,
       "startIso": "2026-12-22T20:00:00-08:00",
-      "priceLabel": "$20 · Tixr",
+      "priceLabel": "$25 · Tixr",
       "ageOrFormat": "21+ / All Ages w/ Adult",
       "lineup": [
         "Venice Western LINE DANCING",
@@ -3648,6 +3246,134 @@
       }
     },
     {
+      "id": "vidiots-alice-in-wonderland",
+      "slug": "vidiots-alice-in-wonderland",
+      "title": "Alice in Wonderland — Vidiots",
+      "summary": "We're all mad here!",
+      "curatedNote": "Repertory cinema screening at Eagle Theatre; MUBI lobby bar open before showtime.",
+      "category": "film",
+      "venueName": "Vidiots Eagle Theatre",
+      "address": "4884 Eagle Rock Blvd, Eagle Rock",
+      "neighborhood": "nela",
+      "subNeighborhood": "Eagle Rock",
+      "lat": 34.1362,
+      "lng": -118.2145,
+      "startIso": "2026-12-26T12:00:00-08:00",
+      "endIso": "2026-12-26T13:22:00-08:00",
+      "priceLabel": "$12 · Vidiots",
+      "ageOrFormat": "4K / Repertory",
+      "lineup": [
+        "Dir. Clyde Geronimi, Hamilton Luske, Wilfred Jackson"
+      ],
+      "source": "Vidiots",
+      "parentUrl": "https://vidiotsfoundation.org/purchase/4914090/",
+      "flyerUrl": "https://s3.amazonaws.com/nightjarprod/content/uploads/sites/249/2023/12/14130450/20cvfwfaFqNbe9Fc3VEHJuPRxmn.jpg",
+      "tags": [
+        "Vidiots Live",
+        "Cinema",
+        "Eagle Rock"
+      ],
+      "hype": {
+        "score": 81,
+        "tier": "high",
+        "rsvpCount": 155,
+        "velocityLabel": "+13/hr",
+        "sourceMentions": 2,
+        "capacityPct": 78,
+        "sparkline": [
+          37,
+          44,
+          52,
+          59,
+          66,
+          74,
+          81
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Vidiots",
+          "url": "https://vidiotsfoundation.org/purchase/4914090/",
+          "kind": "primary"
+        },
+        {
+          "name": "Vidiots Eagle Rock (IG)",
+          "handle": "@vidiots",
+          "url": "https://www.instagram.com/vidiots/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@vidiots",
+        "url": "https://www.instagram.com/vidiots/",
+        "label": "Vidiots Eagle Rock (IG)"
+      }
+    },
+    {
+      "id": "vidiots-catvideofest-2026",
+      "slug": "vidiots-catvideofest-2026",
+      "title": "CatVideoFest 2026 — Vidiots",
+      "summary": "Our fuzzy overlords return to the big screen! There's no cure for the holiday blues like hundreds of kitties!",
+      "curatedNote": "Repertory cinema screening at Eagle Theatre; MUBI lobby bar open before showtime.",
+      "category": "film",
+      "venueName": "Vidiots Eagle Theatre",
+      "address": "4884 Eagle Rock Blvd, Eagle Rock",
+      "neighborhood": "nela",
+      "subNeighborhood": "Eagle Rock",
+      "lat": 34.1362,
+      "lng": -118.2145,
+      "startIso": "2026-12-26T13:00:00-08:00",
+      "endIso": "2026-12-26T14:17:00-08:00",
+      "priceLabel": "$10 · Vidiots",
+      "ageOrFormat": "4K / Repertory",
+      "lineup": [],
+      "source": "Vidiots",
+      "parentUrl": "https://vidiotsfoundation.org/purchase/5044012/",
+      "flyerUrl": "https://s3.amazonaws.com/nightjarprod/content/uploads/sites/249/2026/07/11090412/CVF_holiday26_3x4_03b.jpg",
+      "tags": [
+        "Vidiots Live",
+        "Cinema",
+        "Eagle Rock"
+      ],
+      "hype": {
+        "score": 81,
+        "tier": "high",
+        "rsvpCount": 155,
+        "velocityLabel": "+13/hr",
+        "sourceMentions": 2,
+        "capacityPct": 78,
+        "sparkline": [
+          37,
+          44,
+          52,
+          59,
+          66,
+          74,
+          81
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Vidiots",
+          "url": "https://vidiotsfoundation.org/purchase/5044012/",
+          "kind": "primary"
+        },
+        {
+          "name": "Vidiots Eagle Rock (IG)",
+          "handle": "@vidiots",
+          "url": "https://www.instagram.com/vidiots/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@vidiots",
+        "url": "https://www.instagram.com/vidiots/",
+        "label": "Vidiots Eagle Rock (IG)"
+      }
+    },
+    {
       "id": "lodgeroom-36614",
       "slug": "lodgeroom-utopia-tribe-presents-the-day-after-xm",
       "title": "Utopia Tribe presents: The Day After Xmas Holiday Party",
@@ -3996,7 +3722,7 @@
       ],
       "source": "The Elysian Theater",
       "parentUrl": "https://calendar.elysiantheater.com/shows/superbloom-comedy-december-28-2026-752990",
-      "flyerUrl": "https://s3.amazonaws.com/opendate-aws-assets/confirms/main_event_images/000/752/990/compressed/open-uri20260924-906-ilzr8q.jpg?1790257280",
+      "flyerUrl": "https://s3.amazonaws.com/opendate-aws-assets/confirms/main_event_images/000/752/990/compressed/Superbloom_%282160_x_1080_px%29_%282160_x_1080_px%29-14.jpg?1797960854",
       "tags": [
         "The Elysian",
         "Alt-Comedy",
@@ -4241,7 +3967,7 @@
     {
       "id": "venicewest-no-duh-no-doubt-tribute-new--1231",
       "slug": "venicewest-no-duh-no-doubt-tribute-new-year-s-eve",
-      "title": "No Duh (No Doubt Tribute) - New Year's Eve w/ Tribute to The Presidents of the USA",
+      "title": "No Duh (No Doubt Tribute) - New Year's Eve w/ Sassy Chassis",
       "summary": "Live music at The Venice West in Venice — Westside's intimate room for touring indie, funk, jazz & DJ sets with full kitchen & cocktails.",
       "curatedNote": "$30 · Tixr · Intimate Westside room on Lincoln Blvd with table seating & full menu.",
       "category": "live_music",
@@ -4255,11 +3981,11 @@
       "priceLabel": "$30 · Tixr",
       "ageOrFormat": "21+ / All Ages w/ Adult",
       "lineup": [
-        "No Duh (No Doubt Tribute) - New Year's Eve w/ Tribute to The Presidents of the USA",
+        "No Duh (No Doubt Tribute) - New Year's Eve w/ Sassy Chassis",
         "The Venice West"
       ],
       "source": "The Venice West",
-      "parentUrl": "https://www.tixr.com/groups/thevenicewest/events/no-duh-no-doubt-tribute-new-year-s-eve-w-tribute-to-the-presidents-of-the-usa-217418",
+      "parentUrl": "https://www.tixr.com/groups/thevenicewest/events/no-duh-no-doubt-tribute-new-year-s-eve-w-sassy-chassis-217418",
       "flyerUrl": "https://cdn.prod.website-files.com/67520e05423749e937df712a/6b1712aa960715412bf1c4ec_088cd115-3b4c-41a4-a20d-e5d3e32b0164.webp",
       "tags": [
         "The Venice West",
@@ -4287,7 +4013,7 @@
       "sources": [
         {
           "name": "The Venice West",
-          "url": "https://www.tixr.com/groups/thevenicewest/events/no-duh-no-doubt-tribute-new-year-s-eve-w-tribute-to-the-presidents-of-the-usa-217418",
+          "url": "https://www.tixr.com/groups/thevenicewest/events/no-duh-no-doubt-tribute-new-year-s-eve-w-sassy-chassis-217418",
           "kind": "primary"
         },
         {
@@ -4436,7 +4162,7 @@
       "id": "ra-2611233",
       "slug": "ra-closer-x-tyf-present-moondance-nye-with-facu-baez-2611233",
       "title": "CLOSER x TYF present MOONDANCE (NYE) with Facu Baez",
-      "summary": "Resident Advisor LA listing featuring FACU BAEZ, DANNY G LUVS U at Closer Private Warehouse (DTLA). 195 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring FACU BAEZ, DANNY G LUVS U at Closer Private Warehouse (DTLA). 211 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "Closer Private Warehouse",
       "address": "Olive Street, 90013",
@@ -4463,8 +4189,8 @@
       "hype": {
         "score": 81,
         "tier": "high",
-        "rsvpCount": 195,
-        "velocityLabel": "+17/hr",
+        "rsvpCount": 211,
+        "velocityLabel": "+18/hr",
         "sourceMentions": 2,
         "capacityPct": 78,
         "sparkline": [
@@ -4495,6 +4221,74 @@
         "handle": "@resident_advisor",
         "url": "https://www.instagram.com/resident_advisor/",
         "label": "Resident Advisor (IG)"
+      }
+    },
+    {
+      "id": "lodgeroom-36775",
+      "slug": "lodgeroom-tierra-block-party-kickoff-show",
+      "title": "Tierra Block Party Kickoff Show",
+      "summary": "Live indie concert at Lodge Room in Highland Park with Dream Phases, Cowards, Send Medicine, DJ Victoria Lee. Doors 7:00 pm. Historic 1922 Masonic temple upstairs on Figueroa.",
+      "curatedNote": "Support: Dream Phases, Cowards, Send Medicine, DJ Victoria Lee · Doors 7:00 pm. · Checker Hall restaurant & patio downstairs.",
+      "category": "live_music",
+      "venueName": "Lodge Room",
+      "address": "104 N Ave 56, Highland Park",
+      "neighborhood": "nela",
+      "subNeighborhood": "Highland Park",
+      "lat": 34.1095,
+      "lng": -118.1932,
+      "startIso": "2027-01-02T20:00:00-08:00",
+      "priceLabel": "$20–$35 · Lodge Room",
+      "ageOrFormat": "All Ages / 21+ Bar",
+      "lineup": [
+        "Tierra Block Party Kickoff Show",
+        "Dream Phases",
+        "Cowards",
+        "Send Medicine",
+        "DJ Victoria Lee"
+      ],
+      "source": "Lodge Room",
+      "parentUrl": "https://www.lodgeroomhlp.com/shows/tierra-block-party-kickoff-show/",
+      "flyerUrl": "https://www.lodgeroomhlp.com/wp-content/uploads/2026/12/web.jpg",
+      "tags": [
+        "Lodge Room",
+        "Live Music",
+        "Highland Park"
+      ],
+      "hype": {
+        "score": 81,
+        "tier": "high",
+        "rsvpCount": 185,
+        "velocityLabel": "+16/hr",
+        "sourceMentions": 2,
+        "capacityPct": 78,
+        "sparkline": [
+          37,
+          44,
+          52,
+          59,
+          66,
+          74,
+          81
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Lodge Room",
+          "url": "https://www.lodgeroomhlp.com/shows/tierra-block-party-kickoff-show/",
+          "kind": "primary"
+        },
+        {
+          "name": "Lodge Room HLP (IG)",
+          "handle": "@lodgeroom",
+          "url": "https://www.instagram.com/lodgeroom/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@lodgeroom",
+        "url": "https://www.instagram.com/lodgeroom/",
+        "label": "Lodge Room HLP (IG)"
       }
     },
     {
@@ -4822,6 +4616,59 @@
         "url": "https://www.instagram.com/lodgeroom/",
         "label": "Lodge Room HLP (IG)"
       }
+    },
+    {
+      "id": "luma-evt-fSI2kFDtu3LnT8s",
+      "slug": "luma-pawty-like-its-2027",
+      "title": "Pawty Like its 2027",
+      "summary": "Live Luma Los Angeles event at FIGat7th (DTLA).",
+      "curatedNote": "Hosted by Dtla Dog Walking Club on Luma LA.",
+      "category": "party_social",
+      "venueName": "FIGat7th",
+      "address": "FIGat7th, 735 S Figueroa St, Los Angeles, CA 90017, USA",
+      "neighborhood": "dtla",
+      "subNeighborhood": "DTLA",
+      "lat": 34.04902,
+      "lng": -118.26117,
+      "startIso": "2027-01-09T17:00:00.000Z",
+      "endIso": "2027-01-09T20:30:00.000Z",
+      "priceLabel": "Free w/ RSVP",
+      "ageOrFormat": "RSVP Only",
+      "lineup": [
+        "Dtla Dog Walking Club"
+      ],
+      "source": "Luma",
+      "parentUrl": "https://lu.ma/54ug9i0e",
+      "flyerUrl": "https://images.lumacdn.com/uploads/ol/61ae1042-f36f-4130-bd28-20b5005ceabe.jpg",
+      "tags": [
+        "Luma Live",
+        "DTLA"
+      ],
+      "hype": {
+        "score": 81,
+        "tier": "high",
+        "rsvpCount": 187,
+        "velocityLabel": "+16/hr",
+        "sourceMentions": 2,
+        "capacityPct": 78,
+        "sparkline": [
+          37,
+          44,
+          52,
+          59,
+          66,
+          74,
+          81
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Luma",
+          "url": "https://lu.ma/54ug9i0e",
+          "kind": "primary"
+        }
+      ]
     },
     {
       "id": "lodgeroom-36058",
@@ -5673,8 +5520,8 @@
       }
     },
     {
-      "id": "19hz-20261221-nightshift-after-hours",
-      "slug": "19hz-nightshift-after-hours-1221",
+      "id": "19hz-20261222-nightshift-after-hours",
+      "slug": "19hz-nightshift-after-hours-1222",
       "title": "Nightshift After Hours",
       "summary": "tech house, minimal night at The Lexington (Historic Core) presented by Blind Tiger. Tracked via 19hz.info SoCal.",
       "curatedNote": "Presented by Blind Tiger · tech house, minimal.",
@@ -5685,14 +5532,14 @@
       "subNeighborhood": "Historic Core",
       "lat": 34.048,
       "lng": -118.2449,
-      "startIso": "2026-12-21T23:00:00-08:00",
+      "startIso": "2026-12-22T23:00:00-08:00",
       "priceLabel": "free w/rsvp b4 1 / $23",
       "ageOrFormat": "21+",
       "lineup": [
         "Nightshift After Hours"
       ],
       "source": "19hz.info",
-      "parentUrl": "https://ra.co/events/2609227",
+      "parentUrl": "https://ra.co/events/2609230",
       "flyerUrl": "",
       "tags": [
         "19hz Live",
@@ -5720,7 +5567,7 @@
       "sources": [
         {
           "name": "19hz.info",
-          "url": "https://ra.co/events/2609227",
+          "url": "https://ra.co/events/2609230",
           "kind": "primary"
         },
         {
@@ -5893,8 +5740,8 @@
       "hype": {
         "score": 78,
         "tier": "high",
-        "rsvpCount": 125,
-        "velocityLabel": "+11/hr",
+        "rsvpCount": 144,
+        "velocityLabel": "+12/hr",
         "sourceMentions": 2,
         "capacityPct": 75,
         "sparkline": [
@@ -5959,8 +5806,8 @@
       "hype": {
         "score": 78,
         "tier": "high",
-        "rsvpCount": 146,
-        "velocityLabel": "+12/hr",
+        "rsvpCount": 148,
+        "velocityLabel": "+13/hr",
         "sourceMentions": 2,
         "capacityPct": 75,
         "sparkline": [
@@ -6064,75 +5911,6 @@
       }
     },
     {
-      "id": "19hz-20261224-nightshift-after-hours",
-      "slug": "19hz-nightshift-after-hours-1224",
-      "title": "Nightshift After Hours",
-      "summary": "tech house, minimal night at The Lexington (Historic Core) presented by Blind Tiger. Tracked via 19hz.info SoCal.",
-      "curatedNote": "Presented by Blind Tiger · tech house, minimal.",
-      "category": "warehouse",
-      "venueName": "The Lexington",
-      "address": "129 E 3rd St, DTLA",
-      "neighborhood": "dtla",
-      "subNeighborhood": "Historic Core",
-      "lat": 34.048,
-      "lng": -118.2449,
-      "startIso": "2026-12-24T23:00:00-08:00",
-      "priceLabel": "free w/rsvp b4 1 / $23",
-      "ageOrFormat": "21+",
-      "lineup": [
-        "Nightshift After Hours"
-      ],
-      "source": "19hz.info",
-      "parentUrl": "https://ra.co/events/2609234",
-      "flyerUrl": "",
-      "tags": [
-        "19hz Live",
-        "tech house",
-        "21+"
-      ],
-      "hype": {
-        "score": 77,
-        "tier": "high",
-        "rsvpCount": 120,
-        "velocityLabel": "+10/hr",
-        "sourceMentions": 4,
-        "capacityPct": 72,
-        "sparkline": [
-          31,
-          38,
-          46,
-          53,
-          60,
-          68,
-          75
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "19hz.info",
-          "url": "https://ra.co/events/2609234",
-          "kind": "primary"
-        },
-        {
-          "name": "Event Link",
-          "url": "https://blindtiger.la/",
-          "kind": "aggregator"
-        },
-        {
-          "name": "Restless Nites LA (IG)",
-          "handle": "@restlessnites",
-          "url": "https://www.instagram.com/restlessnites/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@restlessnites",
-        "url": "https://www.instagram.com/restlessnites/",
-        "label": "Restless Nites LA (IG)"
-      }
-    },
-    {
       "id": "founder-evt-kGySFym6FHgQCwe",
       "slug": "founder-los-angeles-physical-ai-workshop-and-meetup",
       "title": "Los Angeles Physical AI Workshop and Meetup",
@@ -6206,77 +5984,6 @@
         "handle": "@ai_losangeles",
         "url": "https://www.instagram.com/ai_losangeles/",
         "label": "AI LA (IG)"
-      }
-    },
-    {
-      "id": "19hz-20261221-winter-solstice-sound-jour",
-      "slug": "19hz-winter-solstice-sound-journey-oh-1221",
-      "title": "Winter Solstice Sound Journey: Ohboi, Michelle, Anja, Alfredo",
-      "summary": "ambient, sound bath, downtempo night at TBA (DTLA) presented by Terrakroma. Tracked via 19hz.info SoCal.",
-      "curatedNote": "Presented by Terrakroma · ambient, sound bath, downtempo.",
-      "category": "warehouse",
-      "venueName": "TBA",
-      "address": "DTLA/Los Angeles",
-      "neighborhood": "dtla",
-      "subNeighborhood": "DTLA",
-      "lat": 34.04226,
-      "lng": -118.23307,
-      "startIso": "2026-12-21T18:30:00-08:00",
-      "priceLabel": "$21",
-      "ageOrFormat": "21+",
-      "lineup": [
-        "Michelle",
-        "Anja",
-        "Alfredo"
-      ],
-      "source": "19hz.info",
-      "parentUrl": "https://partiful.com/e/a7w75gdJ2CTCzzmBZsTn",
-      "flyerUrl": "https://partiful.imgix.net/external/user/Wdw9zoaFpHbrhzbRxaZKFYYMbLI2/-gLUBt9UTLZ2WmWiHoC7t?w=1000&h=773&fit=clip",
-      "tags": [
-        "19hz Live",
-        "ambient",
-        "LA"
-      ],
-      "hype": {
-        "score": 75,
-        "tier": "high",
-        "rsvpCount": 120,
-        "velocityLabel": "+10/hr",
-        "sourceMentions": 3,
-        "capacityPct": 72,
-        "sparkline": [
-          31,
-          38,
-          46,
-          53,
-          60,
-          68,
-          75
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "19hz.info",
-          "url": "https://partiful.com/e/a7w75gdJ2CTCzzmBZsTn",
-          "kind": "primary"
-        },
-        {
-          "name": "Facebook Event",
-          "url": "https://www.facebook.com/events/3006237113091426/",
-          "kind": "aggregator"
-        },
-        {
-          "name": "Sound Nightclub (IG)",
-          "handle": "@soundnightclub",
-          "url": "https://www.instagram.com/soundnightclub/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@soundnightclub",
-        "url": "https://www.instagram.com/soundnightclub/",
-        "label": "Sound Nightclub (IG)"
       }
     },
     {
@@ -6805,7 +6512,7 @@
       "id": "ra-2596364",
       "slug": "ra-mistletopia-2596364",
       "title": "MISTLETOPIA",
-      "summary": "Resident Advisor LA listing featuring NAP (MX), Gay Felony, Erik Vehmeyer at TBA - DTLA (DTLA). 80 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring NAP (MX), Gay Felony, Erik Vehmeyer at TBA - DTLA (DTLA). 81 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "TBA - DTLA",
       "address": "DTLA, Los Angeles",
@@ -6833,7 +6540,7 @@
       "hype": {
         "score": 75,
         "tier": "high",
-        "rsvpCount": 80,
+        "rsvpCount": 81,
         "velocityLabel": "+8/hr",
         "sourceMentions": 2,
         "capacityPct": 72,
@@ -7071,6 +6778,75 @@
       }
     },
     {
+      "id": "19hz-20261225-nightshift-after-hours",
+      "slug": "19hz-nightshift-after-hours-1225",
+      "title": "Nightshift After Hours",
+      "summary": "tech house, minimal night at The Lexington (Historic Core) presented by Blind Tiger. Tracked via 19hz.info SoCal.",
+      "curatedNote": "Presented by Blind Tiger · tech house, minimal.",
+      "category": "warehouse",
+      "venueName": "The Lexington",
+      "address": "129 E 3rd St, DTLA",
+      "neighborhood": "dtla",
+      "subNeighborhood": "Historic Core",
+      "lat": 34.048,
+      "lng": -118.2449,
+      "startIso": "2026-12-25T23:00:00-08:00",
+      "priceLabel": "free w/rsvp b4 1 / $23",
+      "ageOrFormat": "21+",
+      "lineup": [
+        "Nightshift After Hours"
+      ],
+      "source": "19hz.info",
+      "parentUrl": "https://ra.co/events/2609238",
+      "flyerUrl": "",
+      "tags": [
+        "19hz Live",
+        "tech house",
+        "21+"
+      ],
+      "hype": {
+        "score": 75,
+        "tier": "high",
+        "rsvpCount": 120,
+        "velocityLabel": "+10/hr",
+        "sourceMentions": 3,
+        "capacityPct": 72,
+        "sparkline": [
+          31,
+          38,
+          46,
+          53,
+          60,
+          68,
+          75
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "19hz.info",
+          "url": "https://ra.co/events/2609238",
+          "kind": "primary"
+        },
+        {
+          "name": "Event Link",
+          "url": "https://blindtiger.la/",
+          "kind": "aggregator"
+        },
+        {
+          "name": "Restless Nites LA (IG)",
+          "handle": "@restlessnites",
+          "url": "https://www.instagram.com/restlessnites/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@restlessnites",
+        "url": "https://www.instagram.com/restlessnites/",
+        "label": "Restless Nites LA (IG)"
+      }
+    },
+    {
       "id": "luma-evt-Sm7sBZD4RxB5F5B",
       "slug": "luma-adherence-studio-x-soho-house-post-holiday-run-club",
       "title": "Adherence Studio x Soho House: Post-Holiday Run Club",
@@ -7085,7 +6861,7 @@
       "lng": -118.22963,
       "startIso": "2026-12-26T17:00:00.000Z",
       "endIso": "2026-12-26T20:00:00.000Z",
-      "priceLabel": "Free (Approval) (3 left)",
+      "priceLabel": "Free (Approval) (2 left)",
       "ageOrFormat": "RSVP Only",
       "lineup": [
         "Clinton Suh"
@@ -7190,6 +6966,150 @@
         "handle": "@lodgeroom",
         "url": "https://www.instagram.com/lodgeroom/",
         "label": "Lodge Room HLP (IG)"
+      }
+    },
+    {
+      "id": "19hz-20261226-caged-in-butterfly-fx-emba",
+      "slug": "19hz-caged-in-butterfly-fx-embae-l-tr-1226",
+      "title": "Caged In: Butterfly Fx, Embae, L-Train",
+      "summary": "dubstep, bass music, hard techno night at The Slipper Clutch (DTLA). Tracked via 19hz.info SoCal.",
+      "curatedNote": "Sound: dubstep, bass music, hard techno",
+      "category": "warehouse",
+      "venueName": "The Slipper Clutch",
+      "address": "Los Angeles",
+      "neighborhood": "dtla",
+      "subNeighborhood": "DTLA",
+      "lat": 34.04336,
+      "lng": -118.23593,
+      "startIso": "2026-12-26T21:00:00-08:00",
+      "priceLabel": "free",
+      "ageOrFormat": "21+",
+      "lineup": [
+        "Caged In: Butterfly Fx",
+        "Embae",
+        "L-Train"
+      ],
+      "source": "19hz.info",
+      "parentUrl": "https://www.instagram.com/cagedinevents/p/Dg3s8gwyduA/",
+      "flyerUrl": "",
+      "tags": [
+        "19hz Live",
+        "dubstep",
+        "21+"
+      ],
+      "hype": {
+        "score": 75,
+        "tier": "high",
+        "rsvpCount": 120,
+        "velocityLabel": "+10/hr",
+        "sourceMentions": 3,
+        "capacityPct": 72,
+        "sparkline": [
+          31,
+          38,
+          46,
+          53,
+          60,
+          68,
+          75
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "19hz.info",
+          "url": "https://www.instagram.com/cagedinevents/p/Dg3s8gwyduA/",
+          "kind": "primary"
+        },
+        {
+          "name": "Event Link",
+          "url": "https://www.instagram.com/cagedinevents/",
+          "kind": "aggregator"
+        },
+        {
+          "name": "Restless Nites LA (IG)",
+          "handle": "@restlessnites",
+          "url": "https://www.instagram.com/restlessnites/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@restlessnites",
+        "url": "https://www.instagram.com/restlessnites/",
+        "label": "Restless Nites LA (IG)"
+      }
+    },
+    {
+      "id": "19hz-20261226-ambiente-central-henrry-rz",
+      "slug": "19hz-ambiente-central-henrry-rza-konc-1226",
+      "title": "Ambiente Central: Henrry Rza, Koncierto, Giselle Peppers, DJ Rico 100, Roy Da Drumma, Downa",
+      "summary": "hip-hop, beats, latin club, house night at 4216 Melrose Ave (Hollywood). Tracked via 19hz.info SoCal.",
+      "curatedNote": "Sound: hip-hop, beats, latin club, house",
+      "category": "warehouse",
+      "venueName": "4216 Melrose Ave",
+      "address": "Los Angeles",
+      "neighborhood": "hollywood",
+      "subNeighborhood": "Hollywood",
+      "lat": 34.09972,
+      "lng": -118.33051,
+      "startIso": "2026-12-26T21:00:00-08:00",
+      "priceLabel": "$10-30",
+      "ageOrFormat": "21+",
+      "lineup": [
+        "Ambiente Central: Henrry Rza",
+        "Koncierto",
+        "Giselle Peppers",
+        "DJ Rico 100",
+        "Roy Da Drumma"
+      ],
+      "source": "19hz.info",
+      "parentUrl": "https://pear.us/ambientecentral/post/event",
+      "flyerUrl": "https://res.cloudinary.com/dr9io1zjv/c_fit,w_512/q_auto:good/f_auto/v1796318056/uploaded_images/hatypbxm66dea0gp7sfj",
+      "tags": [
+        "19hz Live",
+        "hip-hop",
+        "LA"
+      ],
+      "hype": {
+        "score": 75,
+        "tier": "high",
+        "rsvpCount": 120,
+        "velocityLabel": "+10/hr",
+        "sourceMentions": 3,
+        "capacityPct": 72,
+        "sparkline": [
+          31,
+          38,
+          46,
+          53,
+          60,
+          68,
+          75
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "19hz.info",
+          "url": "https://pear.us/ambientecentral/post/event",
+          "kind": "primary"
+        },
+        {
+          "name": "Event Link",
+          "url": "https://www.instagram.com/ambientecentral/p/Dgfm44LxpmZ/",
+          "kind": "aggregator"
+        },
+        {
+          "name": "Restless Nites LA (IG)",
+          "handle": "@restlessnites",
+          "url": "https://www.instagram.com/restlessnites/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@restlessnites",
+        "url": "https://www.instagram.com/restlessnites/",
+        "label": "Restless Nites LA (IG)"
       }
     },
     {
@@ -7356,7 +7276,7 @@
       "id": "ra-2589101",
       "slug": "ra-dixon-maceo-plex-mano-le-tough-2589101",
       "title": "Dixon / Maceo Plex / Mano Le Tough",
-      "summary": "Resident Advisor LA listing featuring Dixon, Maceo Plex, Mano Le Tough at East End Studios - Mission Campus (DTLA). 95 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring Dixon, Maceo Plex, Mano Le Tough at East End Studios - Mission Campus (DTLA). 101 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "East End Studios - Mission Campus",
       "address": "2233 Jesse St, Los Angeles, CA 90023",
@@ -7384,8 +7304,8 @@
       "hype": {
         "score": 75,
         "tier": "high",
-        "rsvpCount": 95,
-        "velocityLabel": "+8/hr",
+        "rsvpCount": 101,
+        "velocityLabel": "+9/hr",
         "sourceMentions": 2,
         "capacityPct": 72,
         "sparkline": [
@@ -7632,59 +7552,6 @@
       }
     },
     {
-      "id": "luma-evt-fSI2kFDtu3LnT8s",
-      "slug": "luma-pawty-like-its-2027",
-      "title": "Pawty Like its 2027",
-      "summary": "Live Luma Los Angeles event at FIGat7th (DTLA).",
-      "curatedNote": "Hosted by Dtla Dog Walking Club on Luma LA.",
-      "category": "party_social",
-      "venueName": "FIGat7th",
-      "address": "FIGat7th, 735 S Figueroa St, Los Angeles, CA 90017, USA",
-      "neighborhood": "dtla",
-      "subNeighborhood": "DTLA",
-      "lat": 34.04902,
-      "lng": -118.26117,
-      "startIso": "2027-01-09T17:00:00.000Z",
-      "endIso": "2027-01-09T20:30:00.000Z",
-      "priceLabel": "Free w/ RSVP",
-      "ageOrFormat": "RSVP Only",
-      "lineup": [
-        "Dtla Dog Walking Club"
-      ],
-      "source": "Luma",
-      "parentUrl": "https://lu.ma/54ug9i0e",
-      "flyerUrl": "https://images.lumacdn.com/uploads/ol/61ae1042-f36f-4130-bd28-20b5005ceabe.jpg",
-      "tags": [
-        "Luma Live",
-        "DTLA"
-      ],
-      "hype": {
-        "score": 75,
-        "tier": "high",
-        "rsvpCount": 139,
-        "velocityLabel": "+12/hr",
-        "sourceMentions": 2,
-        "capacityPct": 72,
-        "sparkline": [
-          31,
-          38,
-          46,
-          53,
-          60,
-          68,
-          75
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Luma",
-          "url": "https://lu.ma/54ug9i0e",
-          "kind": "primary"
-        }
-      ]
-    },
-    {
       "id": "luma-evt-6boVFDmbfb5BOUs",
       "slug": "luma-radio-mapping-dtla-urban-humanities-experiential-session",
       "title": "Radio Mapping DTLA: Urban Humanities Experiential Session @ the 2027 MLA",
@@ -7908,6 +7775,70 @@
           "kind": "primary"
         }
       ]
+    },
+    {
+      "id": "luma-evt-XiewT4lOnHBEes6",
+      "slug": "luma-alo-wellness-club-1-hotel-west-hollywood-new-moon-sound-",
+      "title": "ALO Wellness Club + 1 Hotel West Hollywood: New Moon Sound Bath with Susy Markoe Schieffelin",
+      "summary": "Live Luma Los Angeles event at 1 Hotel West Hollywood (Hollywood).",
+      "curatedNote": "Hosted by ALO on Luma LA.",
+      "category": "party_social",
+      "venueName": "1 Hotel West Hollywood",
+      "address": "1 Hotel West Hollywood, 8490 Sunset Blvd, West Hollywood, CA 90069, USA",
+      "neighborhood": "hollywood",
+      "subNeighborhood": "Hollywood",
+      "lat": 34.09424,
+      "lng": -118.3756,
+      "startIso": "2027-01-21T20:00:00.000Z",
+      "endIso": "2027-01-21T21:00:00.000Z",
+      "priceLabel": "Free w/ RSVP",
+      "ageOrFormat": "RSVP Only",
+      "lineup": [
+        "ALO"
+      ],
+      "source": "Luma",
+      "parentUrl": "https://lu.ma/8bawwuu0",
+      "flyerUrl": "https://images.lumacdn.com/event-covers/fe/9d94945c-ec87-4aef-9ee9-d7ca2d78b09b.jpg",
+      "tags": [
+        "Luma Live",
+        "Hollywood"
+      ],
+      "hype": {
+        "score": 75,
+        "tier": "high",
+        "rsvpCount": 85,
+        "velocityLabel": "+8/hr",
+        "sourceMentions": 2,
+        "capacityPct": 72,
+        "sparkline": [
+          31,
+          38,
+          46,
+          53,
+          60,
+          68,
+          75
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Luma",
+          "url": "https://lu.ma/8bawwuu0",
+          "kind": "primary"
+        },
+        {
+          "name": "Sound Nightclub (IG)",
+          "handle": "@soundnightclub",
+          "url": "https://www.instagram.com/soundnightclub/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@soundnightclub",
+        "url": "https://www.instagram.com/soundnightclub/",
+        "label": "Sound Nightclub (IG)"
+      }
     },
     {
       "id": "luma-evt-TPyXOZuORJDIj8g",
@@ -8210,7 +8141,7 @@
       "hype": {
         "score": 74,
         "tier": "elevated",
-        "rsvpCount": 46,
+        "rsvpCount": 54,
         "velocityLabel": "+8/hr",
         "sourceMentions": 4,
         "capacityPct": 69,
@@ -8488,130 +8419,6 @@
         {
           "name": "Time Out LA",
           "url": "https://www.timeout.com/los-angeles/theater/bob-bakers-nutcracker",
-          "kind": "primary"
-        },
-        {
-          "name": "Time Out LA (IG)",
-          "handle": "@timeoutla",
-          "url": "https://www.instagram.com/timeoutla/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@timeoutla",
-        "url": "https://www.instagram.com/timeoutla/",
-        "label": "Time Out LA (IG)"
-      }
-    },
-    {
-      "id": "timeout-holiday-ice-rink-pershing-square",
-      "slug": "timeout-holiday-ice-rink-pershing-square",
-      "title": "Holiday Ice Rink Pershing Square",
-      "summary": "L.A. doesn't typically seem like much of a winter wonderland, until, that is, you create an ice skating rink right in the midst of Downtown skyscrapers. Come glide around and pretend there's snow on the ground at Pershing Square's outdoor holiday skating rink.",
-      "curatedNote": "Editorial highlight in Time Out Los Angeles Weekend Picks.",
-      "category": "outdoors",
-      "venueName": "Downtown Financial District",
-      "address": "Downtown Financial District",
-      "neighborhood": "dtla",
-      "subNeighborhood": "DTLA",
-      "lat": 34.03966,
-      "lng": -118.23984,
-      "startIso": "2027-01-03T23:59:59-08:00",
-      "priceLabel": "Ticketed (See Link)",
-      "ageOrFormat": "All Ages",
-      "lineup": [],
-      "source": "Time Out LA",
-      "parentUrl": "https://www.timeout.com/los-angeles/things-to-do/holiday-ice-rink-pershing-square",
-      "flyerUrl": "https://media.timeout.com/images/105555603/750/422/image.jpg",
-      "tags": [
-        "Time Out LA",
-        "Things to do",
-        "Ice skating"
-      ],
-      "hype": {
-        "score": 73,
-        "tier": "elevated",
-        "rsvpCount": 85,
-        "velocityLabel": "+8/hr",
-        "sourceMentions": 2,
-        "capacityPct": 70,
-        "sparkline": [
-          29,
-          36,
-          44,
-          51,
-          58,
-          66,
-          73
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Time Out LA",
-          "url": "https://www.timeout.com/los-angeles/things-to-do/holiday-ice-rink-pershing-square",
-          "kind": "primary"
-        },
-        {
-          "name": "Time Out LA (IG)",
-          "handle": "@timeoutla",
-          "url": "https://www.instagram.com/timeoutla/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@timeoutla",
-        "url": "https://www.instagram.com/timeoutla/",
-        "label": "Time Out LA (IG)"
-      }
-    },
-    {
-      "id": "timeout-l-a-kings-holiday-ice",
-      "slug": "timeout-l-a-kings-holiday-ice",
-      "title": "L.A. Kings Holiday Ice",
-      "summary": "The annual L.A. Kings ice skating rink presented by Coca-Cola once again returns to L.A. Live—now with a holiday village alongside the rink. Skate around the dazzling Christmas tree that stands in the middle of the outdoor rink, and take in an LED holiday ligh",
-      "curatedNote": "Editorial highlight in Time Out Los Angeles Weekend Picks.",
-      "category": "outdoors",
-      "venueName": "South Park",
-      "address": "South Park",
-      "neighborhood": "dtla",
-      "subNeighborhood": "DTLA",
-      "lat": 34.03944,
-      "lng": -118.2384,
-      "startIso": "2027-01-03T23:59:59-08:00",
-      "priceLabel": "Ticketed (See Link)",
-      "ageOrFormat": "All Ages",
-      "lineup": [],
-      "source": "Time Out LA",
-      "parentUrl": "https://www.timeout.com/los-angeles/things-to-do/l-a-kings-holiday-ice",
-      "flyerUrl": "https://media.timeout.com/images/105319625/750/422/image.jpg",
-      "tags": [
-        "Time Out LA",
-        "Things to do",
-        "Ice skating"
-      ],
-      "hype": {
-        "score": 73,
-        "tier": "elevated",
-        "rsvpCount": 85,
-        "velocityLabel": "+8/hr",
-        "sourceMentions": 2,
-        "capacityPct": 70,
-        "sparkline": [
-          29,
-          36,
-          44,
-          51,
-          58,
-          66,
-          73
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Time Out LA",
-          "url": "https://www.timeout.com/los-angeles/things-to-do/l-a-kings-holiday-ice",
           "kind": "primary"
         },
         {
