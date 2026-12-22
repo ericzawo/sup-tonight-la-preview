@@ -1503,6 +1503,8 @@ async function fetchLargoLA() {
     }
   };
   try {
+    // Stagger slightly so Largo doesn't collide concurrently with Venice West on wl.seetickets.us
+    await new Promise((r) => setTimeout(r, 1200));
     let cards = [];
     for (let attempt = 1; attempt <= 3; attempt++) {
       try {
