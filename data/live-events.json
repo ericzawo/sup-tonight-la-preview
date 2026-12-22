@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026-12-21T22:23:43.444Z",
+  "updatedAt": "2026-12-22T03:41:55.774Z",
   "weather": {
-    "tempF": 63,
-    "feelsLikeF": 55,
-    "windMph": 13,
-    "condition": "Marine Layer",
-    "isDay": true,
-    "updatedAt": "2026-12-21T14:15"
+    "tempF": 53,
+    "feelsLikeF": 41,
+    "windMph": 20,
+    "condition": "Mostly Clear",
+    "isDay": false,
+    "updatedAt": "2026-12-21T19:30"
   },
   "liveSourcesFetched": {
     "residentAdvisor": 28,
     "hz19": 22,
-    "luma": 21,
+    "luma": 22,
     "foundersTech": 10,
     "camberPlaces": 4,
     "lodgeRoom": 10,
@@ -136,8 +136,8 @@
       "id": "ra-2578671",
       "slug": "ra-smd-nye-2578671",
       "title": "SMD - NYE",
-      "summary": "Resident Advisor LA listing featuring DJ Holographic, Juan Maclean at TBA - Downtown LA (DTLA). 1,435 people tracking this event on RA.",
-      "curatedNote": "1,435+ RSVPs & interested on Resident Advisor.",
+      "summary": "Resident Advisor LA listing featuring DJ Holographic, Juan Maclean at TBA - Downtown LA (DTLA). 1,448 people tracking this event on RA.",
+      "curatedNote": "1,448+ RSVPs & interested on Resident Advisor.",
       "category": "warehouse",
       "venueName": "TBA - Downtown LA",
       "address": "DTLA, Los Angeles",
@@ -158,14 +158,14 @@
       "flyerUrl": "https://images.ra.co/850287d572de6d456c875fe04ffb8c2b3125a529.jpg",
       "tags": [
         "RA Live",
-        "1435+ on RA",
+        "1448+ on RA",
         "DJ Holographic"
       ],
       "hype": {
         "score": 98,
         "tier": "critical",
-        "rsvpCount": 1435,
-        "velocityLabel": "+122/hr",
+        "rsvpCount": 1448,
+        "velocityLabel": "+123/hr",
         "sourceMentions": 3,
         "capacityPct": 94,
         "sparkline": [
@@ -234,7 +234,7 @@
       "hype": {
         "score": 95,
         "tier": "critical",
-        "rsvpCount": 300,
+        "rsvpCount": 301,
         "velocityLabel": "+26/hr",
         "sourceMentions": 5,
         "capacityPct": 85,
@@ -303,7 +303,7 @@
       "hype": {
         "score": 93,
         "tier": "critical",
-        "rsvpCount": 454,
+        "rsvpCount": 461,
         "velocityLabel": "+39/hr",
         "sourceMentions": 2,
         "capacityPct": 89,
@@ -406,8 +406,8 @@
       "id": "ra-2593373",
       "slug": "ra-second-wind-lee-burridge-ry-x-jamiie-2593373",
       "title": "Second Wind: Lee Burridge, RY X, JAMIIE",
-      "summary": "Resident Advisor LA listing featuring Lee Burridge, RY X, JAMIIE, Lauren Nikohl at ORIGIN (DTLA). 446 people tracking this event on RA.",
-      "curatedNote": "446+ RSVPs & interested on Resident Advisor.",
+      "summary": "Resident Advisor LA listing featuring Lee Burridge, RY X, JAMIIE, Lauren Nikohl at ORIGIN (DTLA). 447 people tracking this event on RA.",
+      "curatedNote": "447+ RSVPs & interested on Resident Advisor.",
       "category": "warehouse",
       "venueName": "ORIGIN",
       "address": "DTLA, Los Angeles",
@@ -436,7 +436,7 @@
       "hype": {
         "score": 90,
         "tier": "critical",
-        "rsvpCount": 446,
+        "rsvpCount": 447,
         "velocityLabel": "+38/hr",
         "sourceMentions": 2,
         "capacityPct": 86,
@@ -506,8 +506,8 @@
       "hype": {
         "score": 89,
         "tier": "high",
-        "rsvpCount": 356,
-        "velocityLabel": "+30/hr",
+        "rsvpCount": 363,
+        "velocityLabel": "+31/hr",
         "sourceMentions": 2,
         "capacityPct": 85,
         "sparkline": [
@@ -1390,7 +1390,8 @@
       "id": "ra-2564905",
       "slug": "ra-work-x-dirty-epic-x-hayes-cravo-n-rbak-temudo-vil-insica-2564905",
       "title": "WORK x Dirty Epic x HAYES: Cravo, Nørbak, Temudo, VIL, Insical & Ønyx",
-      "summary": "Resident Advisor LA listing featuring CRAVO, Nørbak, Temudo, VIL (PT) at TBA - Los Angeles (DTLA). 293 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring CRAVO, Nørbak, Temudo, VIL (PT) at TBA - Los Angeles (DTLA). 300 people tracking this event on RA.",
+      "curatedNote": "300+ RSVPs & interested on Resident Advisor.",
       "category": "warehouse",
       "venueName": "TBA - Los Angeles",
       "address": "DTLA, Los Angeles",
@@ -1421,8 +1422,8 @@
       "hype": {
         "score": 86,
         "tier": "high",
-        "rsvpCount": 293,
-        "velocityLabel": "+25/hr",
+        "rsvpCount": 300,
+        "velocityLabel": "+26/hr",
         "sourceMentions": 2,
         "capacityPct": 83,
         "sparkline": [
@@ -1746,7 +1747,7 @@
       "hype": {
         "score": 86,
         "tier": "high",
-        "rsvpCount": 230,
+        "rsvpCount": 232,
         "velocityLabel": "+20/hr",
         "sourceMentions": 4,
         "capacityPct": 81,
@@ -2422,8 +2423,8 @@
       "hype": {
         "score": 84,
         "tier": "high",
-        "rsvpCount": 200,
-        "velocityLabel": "+17/hr",
+        "rsvpCount": 208,
+        "velocityLabel": "+18/hr",
         "sourceMentions": 2,
         "capacityPct": 81,
         "sparkline": [
@@ -3388,9 +3389,9 @@
       }
     },
     {
-      "id": "venicewest-mayer-hawthorne-dj-set-1223",
-      "slug": "venicewest-mayer-hawthorne-dj-set",
-      "title": "Mayer Hawthorne (DJ Set)",
+      "id": "venicewest-mayer-hawthorne-dj-set-w-jon-1223",
+      "slug": "venicewest-mayer-hawthorne-dj-set-w-jonny-sum",
+      "title": "Mayer Hawthorne (DJ Set) w/ Jonny Sum",
       "summary": "Live music at The Venice West in Venice — Westside's intimate room for touring indie, funk, jazz & DJ sets with full kitchen & cocktails.",
       "curatedNote": "$30 · Tixr · Intimate Westside room on Lincoln Blvd with table seating & full menu.",
       "category": "live_music",
@@ -3404,12 +3405,12 @@
       "priceLabel": "$30 · Tixr",
       "ageOrFormat": "21+ / All Ages w/ Adult",
       "lineup": [
-        "Mayer Hawthorne (DJ Set)",
+        "Mayer Hawthorne (DJ Set) w/ Jonny Sum",
         "The Venice West"
       ],
       "source": "The Venice West",
-      "parentUrl": "https://www.tixr.com/groups/thevenicewest/events/mayer-hawthorne-dj-set--217017",
-      "flyerUrl": "https://cdn.prod.website-files.com/67520e05423749e937df712a/6b19a9ef4ab7533c92f10966_1c69ebc1-807b-49d7-b7bf-420b87f9a57d.webp",
+      "parentUrl": "https://www.tixr.com/groups/thevenicewest/events/mayer-hawthorne-dj-set-w-jonny-sum-217017",
+      "flyerUrl": "https://cdn.prod.website-files.com/67520e05423749e937df712a/6b19a9ef4ab7533c92f10963_0b5205c1-a077-4408-a575-89ee6f4bfdad.webp",
       "tags": [
         "The Venice West",
         "Live Music",
@@ -3436,7 +3437,7 @@
       "sources": [
         {
           "name": "The Venice West",
-          "url": "https://www.tixr.com/groups/thevenicewest/events/mayer-hawthorne-dj-set--217017",
+          "url": "https://www.tixr.com/groups/thevenicewest/events/mayer-hawthorne-dj-set-w-jonny-sum-217017",
           "kind": "primary"
         },
         {
@@ -4437,7 +4438,7 @@
       "id": "ra-2581239",
       "slug": "ra-polo-pan-new-year-s-eve-2581239",
       "title": "Polo & Pan New Year's Eve",
-      "summary": "Resident Advisor LA listing featuring Polo & Pan at East End Studios - Mission Campus (DTLA). 184 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring Polo & Pan at East End Studios - Mission Campus (DTLA). 188 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "East End Studios - Mission Campus",
       "address": "2233 Jesse St, Los Angeles, CA 90023",
@@ -4463,7 +4464,7 @@
       "hype": {
         "score": 81,
         "tier": "high",
-        "rsvpCount": 184,
+        "rsvpCount": 188,
         "velocityLabel": "+16/hr",
         "sourceMentions": 2,
         "capacityPct": 78,
@@ -4501,7 +4502,7 @@
       "id": "ra-2611233",
       "slug": "ra-closer-x-tyf-present-moondance-nye-with-facu-baez-2611233",
       "title": "CLOSER x TYF present MOONDANCE (NYE) with Facu Baez",
-      "summary": "Resident Advisor LA listing featuring DANNY G LUVS U at Closer Private Warehouse (DTLA). 175 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring DANNY G LUVS U at Closer Private Warehouse (DTLA). 195 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "Closer Private Warehouse",
       "address": "Olive Street, 90013",
@@ -4527,8 +4528,8 @@
       "hype": {
         "score": 81,
         "tier": "high",
-        "rsvpCount": 175,
-        "velocityLabel": "+15/hr",
+        "rsvpCount": 195,
+        "velocityLabel": "+17/hr",
         "sourceMentions": 2,
         "capacityPct": 78,
         "sparkline": [
@@ -5892,8 +5893,8 @@
       "hype": {
         "score": 78,
         "tier": "high",
-        "rsvpCount": 109,
-        "velocityLabel": "+9/hr",
+        "rsvpCount": 122,
+        "velocityLabel": "+10/hr",
         "sourceMentions": 2,
         "capacityPct": 75,
         "sparkline": [
@@ -5958,7 +5959,7 @@
       "hype": {
         "score": 78,
         "tier": "high",
-        "rsvpCount": 145,
+        "rsvpCount": 146,
         "velocityLabel": "+12/hr",
         "sourceMentions": 2,
         "capacityPct": 75,
@@ -6801,6 +6802,72 @@
       }
     },
     {
+      "id": "ra-2596364",
+      "slug": "ra-mistletopia-2596364",
+      "title": "MISTLETOPIA",
+      "summary": "Resident Advisor LA listing featuring NAP (MX), Gay Felony, Erik Vehmeyer at TBA - DTLA (DTLA). 80 people tracking this event on RA.",
+      "category": "warehouse",
+      "venueName": "TBA - DTLA",
+      "address": "DTLA, Los Angeles",
+      "neighborhood": "dtla",
+      "subNeighborhood": "DTLA",
+      "lat": 34.04086,
+      "lng": -118.23585,
+      "startIso": "2026-12-25T21:00:00-08:00",
+      "endIso": "2026-12-26T05:00:00-08:00",
+      "priceLabel": "$0–$30",
+      "ageOrFormat": "21+",
+      "lineup": [
+        "NAP (MX)",
+        "Gay Felony",
+        "Erik Vehmeyer"
+      ],
+      "source": "Resident Advisor",
+      "parentUrl": "https://ra.co/events/2596364",
+      "flyerUrl": "https://images.ra.co/adf8b5c7a620c0a07dfaf1a7ecd3dd56a2da99da.png",
+      "tags": [
+        "RA Live",
+        "DTLA",
+        "NAP (MX)"
+      ],
+      "hype": {
+        "score": 75,
+        "tier": "high",
+        "rsvpCount": 80,
+        "velocityLabel": "+8/hr",
+        "sourceMentions": 2,
+        "capacityPct": 72,
+        "sparkline": [
+          31,
+          38,
+          46,
+          53,
+          60,
+          68,
+          75
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Resident Advisor",
+          "url": "https://ra.co/events/2596364",
+          "kind": "primary"
+        },
+        {
+          "name": "Resident Advisor (IG)",
+          "handle": "@resident_advisor",
+          "url": "https://www.instagram.com/resident_advisor/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@resident_advisor",
+        "url": "https://www.instagram.com/resident_advisor/",
+        "label": "Resident Advisor (IG)"
+      }
+    },
+    {
       "id": "19hz-20261225-tkristmas-2026-how-ai-stol",
       "slug": "19hz-tkristmas-2026-how-ai-stole-chri-1225",
       "title": "Tkristmas 2026 // How Ai Stole Christmas",
@@ -7200,7 +7267,7 @@
       ],
       "source": "Luma",
       "parentUrl": "https://lu.ma/c963t9e5",
-      "flyerUrl": "https://images.lumacdn.com/uploads/sg/7cfa1c30-ce3b-446d-8cd1-5d08bcd1160e.png",
+      "flyerUrl": "https://images.lumacdn.com/uploads/sz/74afda45-419f-46c8-b960-e13343ce3e8a.png",
       "tags": [
         "Luma Live",
         "Westside"
@@ -7289,7 +7356,7 @@
       "id": "ra-2589101",
       "slug": "ra-dixon-maceo-plex-mano-le-tough-2589101",
       "title": "Dixon / Maceo Plex / Mano Le Tough",
-      "summary": "Resident Advisor LA listing featuring Dixon, Maceo Plex, Mano Le Tough at East End Studios - Mission Campus (DTLA). 94 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring Dixon, Maceo Plex, Mano Le Tough at East End Studios - Mission Campus (DTLA). 95 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "East End Studios - Mission Campus",
       "address": "2233 Jesse St, Los Angeles, CA 90023",
@@ -7317,7 +7384,7 @@
       "hype": {
         "score": 75,
         "tier": "high",
-        "rsvpCount": 94,
+        "rsvpCount": 95,
         "velocityLabel": "+8/hr",
         "sourceMentions": 2,
         "capacityPct": 72,
@@ -7594,7 +7661,7 @@
       "hype": {
         "score": 75,
         "tier": "high",
-        "rsvpCount": 138,
+        "rsvpCount": 139,
         "velocityLabel": "+12/hr",
         "sourceMentions": 2,
         "capacityPct": 72,
@@ -7804,7 +7871,7 @@
       "lng": -118.28737,
       "startIso": "2027-01-17T03:00:00.000Z",
       "endIso": "2027-01-17T06:00:00.000Z",
-      "priceLabel": "$30 (22 left)",
+      "priceLabel": "$30 (21 left)",
       "ageOrFormat": "Ticketed",
       "lineup": [
         "Three Strands"
@@ -8143,7 +8210,7 @@
       "hype": {
         "score": 74,
         "tier": "elevated",
-        "rsvpCount": 44,
+        "rsvpCount": 45,
         "velocityLabel": "+8/hr",
         "sourceMentions": 4,
         "capacityPct": 69,
@@ -8545,68 +8612,6 @@
         {
           "name": "Time Out LA",
           "url": "https://www.timeout.com/los-angeles/things-to-do/l-a-kings-holiday-ice",
-          "kind": "primary"
-        },
-        {
-          "name": "Time Out LA (IG)",
-          "handle": "@timeoutla",
-          "url": "https://www.instagram.com/timeoutla/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@timeoutla",
-        "url": "https://www.instagram.com/timeoutla/",
-        "label": "Time Out LA (IG)"
-      }
-    },
-    {
-      "id": "timeout-drunk-christmas-carol",
-      "slug": "timeout-drunk-christmas-carol",
-      "title": "Drunk Christmas Carol",
-      "summary": "In this seasonal variation on the long-running ( but new to L.A. ) Drunk Shakespeare, five actors share the classic Yuletide tale of a miser bullied by ghosts into changing his ways. The twist? One of the performers gets plastered before the performance and th",
-      "curatedNote": "Editorial highlight in Time Out Los Angeles Weekend Picks.",
-      "category": "comedy",
-      "venueName": "Hollywood",
-      "address": "Hollywood",
-      "neighborhood": "hollywood",
-      "subNeighborhood": "Hollywood",
-      "lat": 34.09474,
-      "lng": -118.3298,
-      "startIso": "2027-01-09T23:59:59-08:00",
-      "priceLabel": "Ticketed (See Link)",
-      "ageOrFormat": "All Ages",
-      "lineup": [],
-      "source": "Time Out LA",
-      "parentUrl": "https://www.timeout.com/los-angeles/theater/drunk-christmas-carol",
-      "flyerUrl": "https://media.timeout.com/images/106470445/750/422/image.jpg",
-      "tags": [
-        "Time Out LA",
-        "Comedy",
-        "Hollywood"
-      ],
-      "hype": {
-        "score": 73,
-        "tier": "elevated",
-        "rsvpCount": 140,
-        "velocityLabel": "+12/hr",
-        "sourceMentions": 2,
-        "capacityPct": 70,
-        "sparkline": [
-          29,
-          36,
-          44,
-          51,
-          58,
-          66,
-          73
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Time Out LA",
-          "url": "https://www.timeout.com/los-angeles/theater/drunk-christmas-carol",
           "kind": "primary"
         },
         {
