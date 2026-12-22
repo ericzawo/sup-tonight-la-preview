@@ -1487,15 +1487,40 @@ function makePtIso(year, monthNum, dayNum, hour = 20, min = 0) {
 // -----------------------------------------------------------------------------
 async function fetchLargoLA() {
   const URL_LIST = 'https://wl.seetickets.us/LargoAtTheCoronet';
+  const loadCachedLargo = () => {
+    try {
+      const prevPath = new URL('../data/live-events.json', import.meta.url);
+      if (!fs.existsSync(prevPath)) return [];
+      const prev = JSON.parse(fs.readFileSync(prevPath, 'utf-8'));
+      const cutoff = Date.now() - 3600000;
+      const cached = (Array.isArray(prev.events) ? prev.events : []).filter(
+        (e) => e.source === 'Largo at the Coronet' && Date.parse(e.startIso) > cutoff
+      );
+      if (cached.length) console.log(`[ingest] Preserved ${cached.length} cached upcoming Largo events after transient SeeTickets empty shell.`);
+      return cached.slice(0, 12);
+    } catch {
+      return [];
+    }
+  };
   try {
-    const res = await fetch(URL_LIST, {
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
-      },
-    });
-    if (!res.ok) return [];
-    const html = await res.text();
-    const cards = html.split(/<div id="li\d+" class="search-event">/i).slice(1);
+    let cards = [];
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try {
+        const res = await fetch(URL_LIST, {
+          headers: {
+            'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+            Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+          },
+        });
+        if (res.ok) {
+          const html = await res.text();
+          cards = html.split(/<div id="li\d+" class="search-event">/i).slice(1);
+          if (cards.length > 0) break;
+        }
+      } catch {}
+      if (attempt < 3) await new Promise((r) => setTimeout(r, 1500 * attempt));
+    }
+    if (!cards.length) return loadCachedLargo();
     const out = [];
     const nowMs = Date.now();
     const maxWindowMs = nowMs + 35 * 86400000;
@@ -1543,10 +1568,10 @@ async function fetchLargoLA() {
       });
       if (out.length >= 12) break;
     }
-    return out;
+    return out.length ? out : loadCachedLargo();
   } catch (err) {
     console.warn('[ingest] Largo LA skipped:', err.message);
-    return [];
+    return loadCachedLargo();
   }
 }
 

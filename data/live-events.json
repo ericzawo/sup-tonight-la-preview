@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T06:03:21.574Z",
+  "updatedAt": "2026-12-22T06:07:25.344Z",
   "weather": {
     "tempF": 51,
     "feelsLikeF": 39,
@@ -123,10 +123,10 @@
       "author": "Esotouric Secret LA",
       "siteUrl": "https://esotouric.substack.com/",
       "focus": "Historic LA walking tours, underground preservation & secret Southern California lore.",
-      "latestTitle": "Nithya Raman Dropped the Ball on the St. George Bungalows. Will She Pick It Up as Mayor?",
-      "latestUrl": "https://esotouric.substack.com/p/fantasia2",
-      "latestDate": "2026-12-11T03:41:49.000Z",
-      "latestSnippet": "Gentle reader,",
+      "latestTitle": "Mayor Nithya Raman: Only You Can Save Jorge the Olvera Street Burro Now",
+      "latestUrl": "https://esotouric.substack.com/p/savetheburro2",
+      "latestDate": "2026-12-22T05:47:45.000Z",
+      "latestSnippet": "After 58 years, La Carreta is being evicted from Olvera Street. The new mayor who campaigned here has a chance to show “A City That Works” is more than a campaign slogan",
       "eventsParsed": 0
     }
   ],
@@ -1487,7 +1487,7 @@
       "hype": {
         "score": 86,
         "tier": "high",
-        "rsvpCount": 233,
+        "rsvpCount": 234,
         "velocityLabel": "+20/hr",
         "sourceMentions": 4,
         "capacityPct": 81,
