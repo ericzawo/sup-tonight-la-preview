@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-22T20:42:13.355Z",
+  "updatedAt": "2026-12-23T03:06:16.939Z",
   "weather": {
-    "tempF": 61,
-    "feelsLikeF": 51,
-    "windMph": 12,
-    "condition": "Clear Skies",
-    "isDay": true,
-    "updatedAt": "2026-12-22T12:30"
+    "tempF": 51,
+    "feelsLikeF": 41,
+    "windMph": 9,
+    "condition": "Clear Night",
+    "isDay": false,
+    "updatedAt": "2026-12-22T19:00"
   },
   "liveSourcesFetched": {
     "residentAdvisor": 28,
@@ -15,7 +15,7 @@
     "foundersTech": 10,
     "camberPlaces": 1,
     "lodgeRoom": 10,
-    "teragram": 6,
+    "teragram": 7,
     "bellwether": 6,
     "veniceWest": 8,
     "largo": 12,
@@ -136,8 +136,8 @@
       "id": "ra-2578671",
       "slug": "ra-smd-nye-2578671",
       "title": "SMD - NYE",
-      "summary": "Resident Advisor LA listing featuring DJ Holographic, Juan Maclean at TBA - Downtown LA (DTLA). 1,461 people tracking this event on RA.",
-      "curatedNote": "1,461+ RSVPs & interested on Resident Advisor.",
+      "summary": "Resident Advisor LA listing featuring DJ Holographic, Juan Maclean at TBA - Downtown LA (DTLA). 1,491 people tracking this event on RA.",
+      "curatedNote": "1,491+ RSVPs & interested on Resident Advisor.",
       "category": "warehouse",
       "venueName": "TBA - Downtown LA",
       "address": "DTLA, Los Angeles",
@@ -158,14 +158,14 @@
       "flyerUrl": "https://images.ra.co/850287d572de6d456c875fe04ffb8c2b3125a529.jpg",
       "tags": [
         "RA Live",
-        "1461+ on RA",
+        "1491+ on RA",
         "DJ Holographic"
       ],
       "hype": {
         "score": 98,
         "tier": "critical",
-        "rsvpCount": 1461,
-        "velocityLabel": "+124/hr",
+        "rsvpCount": 1491,
+        "velocityLabel": "+127/hr",
         "sourceMentions": 3,
         "capacityPct": 94,
         "sparkline": [
@@ -183,6 +183,75 @@
         {
           "name": "Resident Advisor",
           "url": "https://ra.co/events/2578671",
+          "kind": "primary"
+        },
+        {
+          "name": "Resident Advisor (IG)",
+          "handle": "@resident_advisor",
+          "url": "https://www.instagram.com/resident_advisor/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@resident_advisor",
+        "url": "https://www.instagram.com/resident_advisor/",
+        "label": "Resident Advisor (IG)"
+      }
+    },
+    {
+      "id": "ra-2581115",
+      "slug": "ra-swxch-year-one-w-boris-asphod-le-james-axon-kitty-logic--2581115",
+      "title": "SWXCH Year One w/ Boris, Asphodèle, James Axon, Kitty Logic b2b masato",
+      "summary": "Vibe technicians Asphodèle, Boris and James Axon pull from their respective categories, spinning everything from global house, deep grooves and high-energy techno.",
+      "curatedNote": "Resident Advisor Editor Pick",
+      "category": "warehouse",
+      "venueName": "TBA - Los Angeles (Warehouse)",
+      "address": "DTLA, Los Angeles",
+      "neighborhood": "dtla",
+      "subNeighborhood": "DTLA",
+      "lat": 34.0383,
+      "lng": -118.23751,
+      "startIso": "2026-12-26T22:00:00-08:00",
+      "endIso": "2026-12-27T06:00:00-08:00",
+      "priceLabel": "$20–$50",
+      "ageOrFormat": "21+",
+      "lineup": [
+        "Boris",
+        "Asphodèle",
+        "James Axon",
+        "Kitty Logic",
+        "masato"
+      ],
+      "source": "Resident Advisor",
+      "parentUrl": "https://ra.co/events/2581115",
+      "flyerUrl": "https://images.ra.co/e6c09f27eeaf6d3150e7b57bc118677b09671e83.jpg",
+      "tags": [
+        "RA Live",
+        "505+ on RA",
+        "Boris"
+      ],
+      "hype": {
+        "score": 95,
+        "tier": "critical",
+        "rsvpCount": 505,
+        "velocityLabel": "+43/hr",
+        "sourceMentions": 3,
+        "capacityPct": 91,
+        "sparkline": [
+          51,
+          58,
+          66,
+          73,
+          80,
+          88,
+          95
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Resident Advisor",
+          "url": "https://ra.co/events/2581115",
           "kind": "primary"
         },
         {
@@ -234,8 +303,8 @@
       "hype": {
         "score": 95,
         "tier": "critical",
-        "rsvpCount": 308,
-        "velocityLabel": "+26/hr",
+        "rsvpCount": 312,
+        "velocityLabel": "+27/hr",
         "sourceMentions": 5,
         "capacityPct": 85,
         "sparkline": [
@@ -253,75 +322,6 @@
         {
           "name": "Resident Advisor",
           "url": "https://ra.co/events/2540078",
-          "kind": "primary"
-        },
-        {
-          "name": "Resident Advisor (IG)",
-          "handle": "@resident_advisor",
-          "url": "https://www.instagram.com/resident_advisor/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@resident_advisor",
-        "url": "https://www.instagram.com/resident_advisor/",
-        "label": "Resident Advisor (IG)"
-      }
-    },
-    {
-      "id": "ra-2581115",
-      "slug": "ra-swxch-year-one-w-boris-asphod-le-james-axon-kitty-logic--2581115",
-      "title": "SWXCH Year One w/ Boris, Asphodèle, James Axon, Kitty Logic b2b masato",
-      "summary": "Vibe technicians Asphodèle, Boris and James Axon pull from their respective categories, spinning everything from global house, deep grooves and high-energy techno.",
-      "curatedNote": "Resident Advisor Editor Pick",
-      "category": "warehouse",
-      "venueName": "TBA - Los Angeles (Warehouse)",
-      "address": "DTLA, Los Angeles",
-      "neighborhood": "dtla",
-      "subNeighborhood": "DTLA",
-      "lat": 34.0383,
-      "lng": -118.23751,
-      "startIso": "2026-12-26T22:00:00-08:00",
-      "endIso": "2026-12-27T06:00:00-08:00",
-      "priceLabel": "$20–$50",
-      "ageOrFormat": "21+",
-      "lineup": [
-        "Boris",
-        "Asphodèle",
-        "James Axon",
-        "Kitty Logic",
-        "masato"
-      ],
-      "source": "Resident Advisor",
-      "parentUrl": "https://ra.co/events/2581115",
-      "flyerUrl": "https://images.ra.co/e6c09f27eeaf6d3150e7b57bc118677b09671e83.jpg",
-      "tags": [
-        "RA Live",
-        "DTLA",
-        "Boris"
-      ],
-      "hype": {
-        "score": 93,
-        "tier": "critical",
-        "rsvpCount": 480,
-        "velocityLabel": "+41/hr",
-        "sourceMentions": 2,
-        "capacityPct": 89,
-        "sparkline": [
-          49,
-          56,
-          64,
-          71,
-          78,
-          86,
-          93
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Resident Advisor",
-          "url": "https://ra.co/events/2581115",
           "kind": "primary"
         },
         {
@@ -400,6 +400,81 @@
         "handle": "@dynastytypewriter",
         "url": "https://www.instagram.com/dynastytypewriter/",
         "label": "Dynasty Typewriter (IG)"
+      }
+    },
+    {
+      "id": "founder-evt-PK1Xk0UArxlzQB6",
+      "slug": "founder-la-tech-2027-kickoff",
+      "title": "LA Tech 2027 Kickoff",
+      "summary": "Los Angeles founder, startup & tech networking gathering at The Bungalow Santa Monica (Wilshire Montana). Hosted by Nerdstage. Tracked live from LA Tech Events on Luma.",
+      "curatedNote": "LA Tech Events calendar pick · Open registration for LA founders, builders & operators.",
+      "category": "networking",
+      "venueName": "The Bungalow Santa Monica",
+      "address": "101 Wilshire Blvd, Santa Monica",
+      "neighborhood": "westside",
+      "subNeighborhood": "Wilshire Montana",
+      "lat": 34.017457,
+      "lng": -118.501492,
+      "startIso": "2027-01-08T02:00:00.000Z",
+      "endIso": "2027-01-08T04:00:00.000Z",
+      "priceLabel": "Free w/ RSVP",
+      "ageOrFormat": "Founders & Tech",
+      "lineup": [
+        "Nerdstage"
+      ],
+      "source": "LA Tech Events",
+      "parentUrl": "https://lu.ma/LATech2027",
+      "flyerUrl": "https://images.lumacdn.com/uploads/nn/298a1c02-acaf-408e-963d-2ffb594320c5.jpg",
+      "tags": [
+        "Founders & Net",
+        "LA Tech Events",
+        "Wilshire Montana"
+      ],
+      "hype": {
+        "score": 91,
+        "tier": "critical",
+        "rsvpCount": 251,
+        "velocityLabel": "+21/hr",
+        "sourceMentions": 4,
+        "capacityPct": 85,
+        "sparkline": [
+          45,
+          52,
+          60,
+          67,
+          74,
+          82,
+          89
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "LA Tech Events",
+          "url": "https://lu.ma/LATech2027",
+          "kind": "primary"
+        },
+        {
+          "name": "Luma Calendar",
+          "url": "https://lu.ma/latechevents",
+          "kind": "aggregator"
+        },
+        {
+          "name": "LA Tech Events (IG)",
+          "handle": "@latechevents",
+          "url": "https://www.instagram.com/latechevents/",
+          "kind": "instagram"
+        },
+        {
+          "name": "Luma",
+          "url": "https://lu.ma/LATech2027",
+          "kind": "primary"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@latechevents",
+        "url": "https://www.instagram.com/latechevents/",
+        "label": "LA Tech Events (IG)"
       }
     },
     {
@@ -506,8 +581,8 @@
       "hype": {
         "score": 89,
         "tier": "high",
-        "rsvpCount": 376,
-        "velocityLabel": "+32/hr",
+        "rsvpCount": 387,
+        "velocityLabel": "+33/hr",
         "sourceMentions": 2,
         "capacityPct": 85,
         "sparkline": [
@@ -1259,8 +1334,8 @@
       "id": "ra-2564905",
       "slug": "ra-work-x-dirty-epic-x-hayes-cravo-n-rbak-temudo-vil-insica-2564905",
       "title": "WORK x Dirty Epic x HAYES: Cravo, Nørbak, Temudo, VIL, Insical & Ønyx",
-      "summary": "Resident Advisor LA listing featuring CRAVO, Nørbak, Temudo, VIL (PT) at TBA - Los Angeles (DTLA). 309 people tracking this event on RA.",
-      "curatedNote": "309+ RSVPs & interested on Resident Advisor.",
+      "summary": "Resident Advisor LA listing featuring CRAVO, Nørbak, Temudo, VIL (PT) at TBA - Los Angeles (DTLA). 311 people tracking this event on RA.",
+      "curatedNote": "311+ RSVPs & interested on Resident Advisor.",
       "category": "warehouse",
       "venueName": "TBA - Los Angeles",
       "address": "DTLA, Los Angeles",
@@ -1291,7 +1366,7 @@
       "hype": {
         "score": 86,
         "tier": "high",
-        "rsvpCount": 309,
+        "rsvpCount": 311,
         "velocityLabel": "+26/hr",
         "sourceMentions": 2,
         "capacityPct": 83,
@@ -1583,81 +1658,6 @@
         "handle": "@largolosangeles",
         "url": "https://www.instagram.com/largolosangeles/",
         "label": "Largo at the Coronet (IG)"
-      }
-    },
-    {
-      "id": "founder-evt-PK1Xk0UArxlzQB6",
-      "slug": "founder-la-tech-2027-kickoff",
-      "title": "LA Tech 2027 Kickoff",
-      "summary": "Los Angeles founder, startup & tech networking gathering at The Bungalow Santa Monica (Wilshire Montana). Hosted by Nerdstage. Tracked live from LA Tech Events on Luma.",
-      "curatedNote": "LA Tech Events calendar pick · Open registration for LA founders, builders & operators.",
-      "category": "networking",
-      "venueName": "The Bungalow Santa Monica",
-      "address": "101 Wilshire Blvd, Santa Monica",
-      "neighborhood": "westside",
-      "subNeighborhood": "Wilshire Montana",
-      "lat": 34.017457,
-      "lng": -118.501492,
-      "startIso": "2027-01-08T02:00:00.000Z",
-      "endIso": "2027-01-08T04:00:00.000Z",
-      "priceLabel": "Free w/ RSVP",
-      "ageOrFormat": "Founders & Tech",
-      "lineup": [
-        "Nerdstage"
-      ],
-      "source": "LA Tech Events",
-      "parentUrl": "https://lu.ma/LATech2027",
-      "flyerUrl": "https://images.lumacdn.com/uploads/nn/298a1c02-acaf-408e-963d-2ffb594320c5.jpg",
-      "tags": [
-        "Founders & Net",
-        "LA Tech Events",
-        "Wilshire Montana"
-      ],
-      "hype": {
-        "score": 86,
-        "tier": "high",
-        "rsvpCount": 242,
-        "velocityLabel": "+21/hr",
-        "sourceMentions": 4,
-        "capacityPct": 81,
-        "sparkline": [
-          40,
-          47,
-          55,
-          62,
-          69,
-          77,
-          84
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "LA Tech Events",
-          "url": "https://lu.ma/LATech2027",
-          "kind": "primary"
-        },
-        {
-          "name": "Luma Calendar",
-          "url": "https://lu.ma/latechevents",
-          "kind": "aggregator"
-        },
-        {
-          "name": "LA Tech Events (IG)",
-          "handle": "@latechevents",
-          "url": "https://www.instagram.com/latechevents/",
-          "kind": "instagram"
-        },
-        {
-          "name": "Luma",
-          "url": "https://lu.ma/LATech2027",
-          "kind": "primary"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@latechevents",
-        "url": "https://www.instagram.com/latechevents/",
-        "label": "LA Tech Events (IG)"
       }
     },
     {
@@ -2061,71 +2061,6 @@
       }
     },
     {
-      "id": "largo-sarah-silverman-and-friends-120",
-      "slug": "largo-sarah-silverman-and-friends",
-      "title": "Sarah Silverman and Friends @ Largo",
-      "summary": "Live comedy & variety show at Largo at the Coronet — LA's legendary no-phones room known for unannounced drop-ins. Doors 7 PM, show 8 PM.",
-      "curatedNote": "No-phones room; arrive by 7:15 PM for seat assignment at the box office.",
-      "category": "comedy",
-      "venueName": "Largo at the Coronet",
-      "address": "366 N La Cienega Blvd, Los Angeles, CA 90048",
-      "neighborhood": "hollywood",
-      "subNeighborhood": "West Hollywood",
-      "lat": 34.0764,
-      "lng": -118.3766,
-      "startIso": "2027-01-20T20:00:00-08:00",
-      "priceLabel": "$35–$45",
-      "ageOrFormat": "18+ · No Phones",
-      "lineup": [
-        "Sarah Silverman and Friends",
-        "Largo at the Coronet"
-      ],
-      "source": "Largo at the Coronet",
-      "parentUrl": "https://wl.seetickets.us/event/sarah-silverman-and-friends/712906?afflky=LargoAtTheCoronet",
-      "flyerUrl": "https://prod-images.seetickets.us/eyJidWNrZXQiOiJwcm9kLXNpaC5zZWV0aWNrZXRzdXNhLnVzIiwia2V5IjoiODJiYzBjOGMtZjM4Yi00OGRlLTkwZTQtOTA2ZGI0ZGRmYzcyIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjozNjUsImhlaWdodCI6MzY1fX19",
-      "tags": [
-        "Largo",
-        "Comedy & Variety",
-        "West Hollywood"
-      ],
-      "hype": {
-        "score": 86,
-        "tier": "high",
-        "rsvpCount": 310,
-        "velocityLabel": "+26/hr",
-        "sourceMentions": 2,
-        "capacityPct": 83,
-        "sparkline": [
-          42,
-          49,
-          57,
-          64,
-          71,
-          79,
-          86
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Largo at the Coronet",
-          "url": "https://wl.seetickets.us/event/sarah-silverman-and-friends/712906?afflky=LargoAtTheCoronet",
-          "kind": "primary"
-        },
-        {
-          "name": "Largo at the Coronet (IG)",
-          "handle": "@largolosangeles",
-          "url": "https://www.instagram.com/largolosangeles/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@largolosangeles",
-        "url": "https://www.instagram.com/largolosangeles/",
-        "label": "Largo at the Coronet (IG)"
-      }
-    },
-    {
       "id": "bellwether-brandy-clark-122",
       "slug": "bellwether-brandy-clark",
       "title": "Brandy Clark",
@@ -2193,6 +2128,71 @@
         "handle": "@thebellwetherla",
         "url": "https://www.instagram.com/thebellwetherla/",
         "label": "The Bellwether (IG)"
+      }
+    },
+    {
+      "id": "teragram-ajj-25",
+      "slug": "teragram-ajj",
+      "title": "AJJ",
+      "summary": "Live concert at Teragram Ballroom in Westlake / DTLA. Doors 7:00pm. Historic 1913 silent-movie theater converted into one of LA's best-sounding rooms.",
+      "curatedNote": "Doors 7:00pm · 600-cap room with full bar & patio on W 7th St.",
+      "category": "live_music",
+      "venueName": "Teragram Ballroom",
+      "address": "1234 W 7th St, Westlake",
+      "neighborhood": "midcity",
+      "subNeighborhood": "Westlake",
+      "lat": 34.0537,
+      "lng": -118.2696,
+      "startIso": "2027-02-05T19:00:00-08:00",
+      "priceLabel": "$25–$40 · Teragram",
+      "ageOrFormat": "All Ages",
+      "lineup": [
+        "AJJ",
+        "Teragram Ballroom"
+      ],
+      "source": "Teragram Ballroom",
+      "parentUrl": "https://www.ticketmaster.com/ajj-los-angeles-california-02-05-2027/event/09006504EA76CFE1",
+      "flyerUrl": "https://s1.ticketm.net/dam/a/b7c/dd3742e3-e115-473a-a111-05876e110b7c_1211951_TABLET_LANDSCAPE_16_9.jpg",
+      "tags": [
+        "Teragram",
+        "Live Music",
+        "Westlake"
+      ],
+      "hype": {
+        "score": 86,
+        "tier": "high",
+        "rsvpCount": 265,
+        "velocityLabel": "+23/hr",
+        "sourceMentions": 2,
+        "capacityPct": 83,
+        "sparkline": [
+          42,
+          49,
+          57,
+          64,
+          71,
+          79,
+          86
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Teragram Ballroom",
+          "url": "https://www.ticketmaster.com/ajj-los-angeles-california-02-05-2027/event/09006504EA76CFE1",
+          "kind": "primary"
+        },
+        {
+          "name": "Teragram Ballroom (IG)",
+          "handle": "@teragramballroom",
+          "url": "https://www.instagram.com/teragramballroom/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@teragramballroom",
+        "url": "https://www.instagram.com/teragramballroom/",
+        "label": "Teragram Ballroom (IG)"
       }
     },
     {
@@ -2357,7 +2357,7 @@
       "hype": {
         "score": 84,
         "tier": "high",
-        "rsvpCount": 219,
+        "rsvpCount": 220,
         "velocityLabel": "+19/hr",
         "sourceMentions": 2,
         "capacityPct": 81,
@@ -2376,6 +2376,68 @@
         {
           "name": "Resident Advisor",
           "url": "https://ra.co/events/2600894",
+          "kind": "primary"
+        },
+        {
+          "name": "Sound Nightclub (IG)",
+          "handle": "@soundnightclub",
+          "url": "https://www.instagram.com/soundnightclub/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@soundnightclub",
+        "url": "https://www.instagram.com/soundnightclub/",
+        "label": "Sound Nightclub (IG)"
+      }
+    },
+    {
+      "id": "ra-2611338",
+      "slug": "ra-black-house-radio-new-year-s-day-2611338",
+      "title": "Black House Radio: New Year's Day",
+      "summary": "Kick it animal style at this day-to-night house party from BLACK HOUSE RADIO—expect sensual grooves and that classic house sound that takes you back to the backyard parties of yonder.",
+      "curatedNote": "Resident Advisor Editor Pick",
+      "category": "party_social",
+      "venueName": "ANIMAL LA",
+      "address": "428 S. Hewitt StLos Angeles, CA 90013",
+      "neighborhood": "dtla",
+      "subNeighborhood": "DTLA",
+      "lat": 34.03854,
+      "lng": -118.23256,
+      "startIso": "2027-01-01T14:00:00-08:00",
+      "endIso": "2027-01-02T02:00:00-08:00",
+      "priceLabel": "$15",
+      "ageOrFormat": "21+",
+      "lineup": [],
+      "source": "Resident Advisor",
+      "parentUrl": "https://ra.co/events/2611338",
+      "flyerUrl": "https://images.ra.co/1a5175e28b65900563a74d2014f81b858ab679a8.jpg",
+      "tags": [
+        "RA Live",
+        "DTLA"
+      ],
+      "hype": {
+        "score": 84,
+        "tier": "high",
+        "rsvpCount": 163,
+        "velocityLabel": "+14/hr",
+        "sourceMentions": 2,
+        "capacityPct": 81,
+        "sparkline": [
+          40,
+          47,
+          55,
+          62,
+          69,
+          77,
+          84
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Resident Advisor",
+          "url": "https://ra.co/events/2611338",
           "kind": "primary"
         },
         {
@@ -2425,7 +2487,7 @@
       "hype": {
         "score": 84,
         "tier": "high",
-        "rsvpCount": 206,
+        "rsvpCount": 208,
         "velocityLabel": "+18/hr",
         "sourceMentions": 2,
         "capacityPct": 81,
@@ -2444,6 +2506,72 @@
         {
           "name": "Resident Advisor",
           "url": "https://ra.co/events/2538327",
+          "kind": "primary"
+        },
+        {
+          "name": "Resident Advisor (IG)",
+          "handle": "@resident_advisor",
+          "url": "https://www.instagram.com/resident_advisor/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@resident_advisor",
+        "url": "https://www.instagram.com/resident_advisor/",
+        "label": "Resident Advisor (IG)"
+      }
+    },
+    {
+      "id": "ra-2592961",
+      "slug": "ra-work-harder-presents-aiden-4-hour-set-nova-2592961",
+      "title": "WORK Harder presents: Aiden [4 Hour Set] & Nova",
+      "summary": "Keep the New Year's celebrations going with this hard techno marathon. If relentless drums and speedcore are your happy place, look no further.",
+      "curatedNote": "Resident Advisor Editor Pick",
+      "category": "warehouse",
+      "venueName": "TBA - Los Angeles",
+      "address": "DTLA, Los Angeles",
+      "neighborhood": "dtla",
+      "subNeighborhood": "DTLA",
+      "lat": 34.03942,
+      "lng": -118.23814,
+      "startIso": "2027-01-02T23:00:00-08:00",
+      "endIso": "2027-01-03T05:00:00-08:00",
+      "priceLabel": "$25–$50",
+      "ageOrFormat": "21+",
+      "lineup": [
+        "Aiden (DE)",
+        "NOVA (5)"
+      ],
+      "source": "Resident Advisor",
+      "parentUrl": "https://ra.co/events/2592961",
+      "flyerUrl": "https://images.ra.co/16f3ad15958732a797b6af8f631d4a972f0ab2db.png",
+      "tags": [
+        "RA Live",
+        "DTLA",
+        "Aiden (DE)"
+      ],
+      "hype": {
+        "score": 84,
+        "tier": "high",
+        "rsvpCount": 151,
+        "velocityLabel": "+13/hr",
+        "sourceMentions": 2,
+        "capacityPct": 81,
+        "sparkline": [
+          40,
+          47,
+          55,
+          62,
+          69,
+          77,
+          84
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Resident Advisor",
+          "url": "https://ra.co/events/2592961",
           "kind": "primary"
         },
         {
@@ -4030,70 +4158,6 @@
       }
     },
     {
-      "id": "ra-2581239",
-      "slug": "ra-polo-pan-new-year-s-eve-2581239",
-      "title": "Polo & Pan New Year's Eve",
-      "summary": "Resident Advisor LA listing featuring Polo & Pan at East End Studios - Mission Campus (DTLA). 188 people tracking this event on RA.",
-      "category": "warehouse",
-      "venueName": "East End Studios - Mission Campus",
-      "address": "2233 Jesse St, Los Angeles, CA 90023",
-      "neighborhood": "dtla",
-      "subNeighborhood": "DTLA",
-      "lat": 34.03939,
-      "lng": -118.2396,
-      "startIso": "2026-12-31T21:00:00-08:00",
-      "endIso": "2027-01-01T03:00:00-08:00",
-      "priceLabel": "$",
-      "ageOrFormat": "21+",
-      "lineup": [
-        "Polo & Pan"
-      ],
-      "source": "Resident Advisor",
-      "parentUrl": "https://ra.co/events/2581239",
-      "flyerUrl": "https://images.ra.co/523df483fa2b8b08ae677e6fbbcb132b5aaac9c8.png",
-      "tags": [
-        "RA Live",
-        "DTLA",
-        "Polo & Pan"
-      ],
-      "hype": {
-        "score": 81,
-        "tier": "high",
-        "rsvpCount": 188,
-        "velocityLabel": "+16/hr",
-        "sourceMentions": 2,
-        "capacityPct": 78,
-        "sparkline": [
-          37,
-          44,
-          52,
-          59,
-          66,
-          74,
-          81
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Resident Advisor",
-          "url": "https://ra.co/events/2581239",
-          "kind": "primary"
-        },
-        {
-          "name": "Resident Advisor (IG)",
-          "handle": "@resident_advisor",
-          "url": "https://www.instagram.com/resident_advisor/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@resident_advisor",
-        "url": "https://www.instagram.com/resident_advisor/",
-        "label": "Resident Advisor (IG)"
-      }
-    },
-    {
       "id": "dynasty-new-year-s-eve-at-dynasty-ty-1231-21",
       "slug": "dynasty-new-year-s-eve-at-dynasty-typewriter-w",
       "title": "New Year's Eve at Dynasty Typewriter! w/ Megan Gailey, Guy Branum, Ashley Ray, Felicia Folkes, Biniam Bizuneh, Luke Mones + More!",
@@ -4159,10 +4223,74 @@
       }
     },
     {
+      "id": "ra-2581239",
+      "slug": "ra-polo-pan-new-year-s-eve-2581239",
+      "title": "Polo & Pan New Year's Eve",
+      "summary": "Resident Advisor LA listing featuring Polo & Pan at East End Studios - Mission Campus (DTLA). 189 people tracking this event on RA.",
+      "category": "warehouse",
+      "venueName": "East End Studios - Mission Campus",
+      "address": "2233 Jesse St, Los Angeles, CA 90023",
+      "neighborhood": "dtla",
+      "subNeighborhood": "DTLA",
+      "lat": 34.03939,
+      "lng": -118.2396,
+      "startIso": "2026-12-31T21:00:00-08:00",
+      "endIso": "2027-01-01T03:00:00-08:00",
+      "priceLabel": "$",
+      "ageOrFormat": "21+",
+      "lineup": [
+        "Polo & Pan"
+      ],
+      "source": "Resident Advisor",
+      "parentUrl": "https://ra.co/events/2581239",
+      "flyerUrl": "https://images.ra.co/523df483fa2b8b08ae677e6fbbcb132b5aaac9c8.png",
+      "tags": [
+        "RA Live",
+        "DTLA",
+        "Polo & Pan"
+      ],
+      "hype": {
+        "score": 81,
+        "tier": "high",
+        "rsvpCount": 189,
+        "velocityLabel": "+16/hr",
+        "sourceMentions": 2,
+        "capacityPct": 78,
+        "sparkline": [
+          37,
+          44,
+          52,
+          59,
+          66,
+          74,
+          81
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Resident Advisor",
+          "url": "https://ra.co/events/2581239",
+          "kind": "primary"
+        },
+        {
+          "name": "Resident Advisor (IG)",
+          "handle": "@resident_advisor",
+          "url": "https://www.instagram.com/resident_advisor/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@resident_advisor",
+        "url": "https://www.instagram.com/resident_advisor/",
+        "label": "Resident Advisor (IG)"
+      }
+    },
+    {
       "id": "ra-2611233",
       "slug": "ra-closer-x-tyf-present-moondance-nye-with-facu-baez-2611233",
       "title": "CLOSER x TYF present MOONDANCE (NYE) with Facu Baez",
-      "summary": "Resident Advisor LA listing featuring FACU BAEZ, DANNY G LUVS U at Closer Private Warehouse (DTLA). 211 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring FACU BAEZ, DANNY G LUVS U at Closer Private Warehouse (DTLA). 212 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "Closer Private Warehouse",
       "address": "Olive Street, 90013",
@@ -4189,7 +4317,7 @@
       "hype": {
         "score": 81,
         "tier": "high",
-        "rsvpCount": 211,
+        "rsvpCount": 212,
         "velocityLabel": "+18/hr",
         "sourceMentions": 2,
         "capacityPct": 78,
@@ -4647,7 +4775,7 @@
       "hype": {
         "score": 81,
         "tier": "high",
-        "rsvpCount": 187,
+        "rsvpCount": 193,
         "velocityLabel": "+16/hr",
         "sourceMentions": 2,
         "capacityPct": 78,
@@ -5315,6 +5443,71 @@
       }
     },
     {
+      "id": "largo-brett-goldstein-and-mo-welch-lik-118",
+      "slug": "largo-brett-goldstein-and-mo-welch-like-to-t",
+      "title": "Brett Goldstein and Mo Welch like to try new things @ Largo",
+      "summary": "Live comedy & variety show at Largo at the Coronet — LA's legendary no-phones room known for unannounced drop-ins. Doors 7 PM, show 8 PM.",
+      "curatedNote": "No-phones room; arrive by 7:15 PM for seat assignment at the box office.",
+      "category": "comedy",
+      "venueName": "Largo at the Coronet",
+      "address": "366 N La Cienega Blvd, Los Angeles, CA 90048",
+      "neighborhood": "hollywood",
+      "subNeighborhood": "West Hollywood",
+      "lat": 34.0764,
+      "lng": -118.3766,
+      "startIso": "2027-01-18T20:00:00-08:00",
+      "priceLabel": "$35–$45",
+      "ageOrFormat": "18+ · No Phones",
+      "lineup": [
+        "Brett Goldstein and Mo Welch like to try new things",
+        "Largo at the Coronet"
+      ],
+      "source": "Largo at the Coronet",
+      "parentUrl": "https://wl.seetickets.us/event/brett-goldstein-and-mo-welch-like-to-try-new-things/715612?afflky=LargoAtTheCoronet",
+      "flyerUrl": "https://prod-images.seetickets.us/eyJidWNrZXQiOiJwcm9kLXNpaC5zZWV0aWNrZXRzdXNhLnVzIiwia2V5IjoiOGFjYmYwYTQtMDgyMC00ZTVkLWI5MzYtOWYxMzY3MzdiYmViIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjozNjUsImhlaWdodCI6MzY1fX19",
+      "tags": [
+        "Largo",
+        "Comedy & Variety",
+        "West Hollywood"
+      ],
+      "hype": {
+        "score": 81,
+        "tier": "high",
+        "rsvpCount": 195,
+        "velocityLabel": "+17/hr",
+        "sourceMentions": 2,
+        "capacityPct": 78,
+        "sparkline": [
+          37,
+          44,
+          52,
+          59,
+          66,
+          74,
+          81
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Largo at the Coronet",
+          "url": "https://wl.seetickets.us/event/brett-goldstein-and-mo-welch-like-to-try-new-things/715612?afflky=LargoAtTheCoronet",
+          "kind": "primary"
+        },
+        {
+          "name": "Largo at the Coronet (IG)",
+          "handle": "@largolosangeles",
+          "url": "https://www.instagram.com/largolosangeles/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@largolosangeles",
+        "url": "https://www.instagram.com/largolosangeles/",
+        "label": "Largo at the Coronet (IG)"
+      }
+    },
+    {
       "id": "largo-janeane-garofalo-119",
       "slug": "largo-janeane-garofalo",
       "title": "Janeane Garofalo @ Largo",
@@ -5710,134 +5903,6 @@
         "handle": "@timeoutla",
         "url": "https://www.instagram.com/timeoutla/",
         "label": "Time Out LA (IG)"
-      }
-    },
-    {
-      "id": "ra-2611338",
-      "slug": "ra-black-house-radio-new-year-s-day-2611338",
-      "title": "Black House Radio: New Year's Day",
-      "summary": "Kick it animal style at this day-to-night house party from BLACK HOUSE RADIO—expect sensual grooves and that classic house sound that takes you back to the backyard parties of yonder.",
-      "curatedNote": "Resident Advisor Editor Pick",
-      "category": "party_social",
-      "venueName": "ANIMAL LA",
-      "address": "428 S. Hewitt StLos Angeles, CA 90013",
-      "neighborhood": "dtla",
-      "subNeighborhood": "DTLA",
-      "lat": 34.03854,
-      "lng": -118.23256,
-      "startIso": "2027-01-01T14:00:00-08:00",
-      "endIso": "2027-01-02T02:00:00-08:00",
-      "priceLabel": "$15",
-      "ageOrFormat": "21+",
-      "lineup": [],
-      "source": "Resident Advisor",
-      "parentUrl": "https://ra.co/events/2611338",
-      "flyerUrl": "https://images.ra.co/1a5175e28b65900563a74d2014f81b858ab679a8.jpg",
-      "tags": [
-        "RA Live",
-        "DTLA"
-      ],
-      "hype": {
-        "score": 78,
-        "tier": "high",
-        "rsvpCount": 144,
-        "velocityLabel": "+12/hr",
-        "sourceMentions": 2,
-        "capacityPct": 75,
-        "sparkline": [
-          34,
-          41,
-          49,
-          56,
-          63,
-          71,
-          78
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Resident Advisor",
-          "url": "https://ra.co/events/2611338",
-          "kind": "primary"
-        },
-        {
-          "name": "Sound Nightclub (IG)",
-          "handle": "@soundnightclub",
-          "url": "https://www.instagram.com/soundnightclub/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@soundnightclub",
-        "url": "https://www.instagram.com/soundnightclub/",
-        "label": "Sound Nightclub (IG)"
-      }
-    },
-    {
-      "id": "ra-2592961",
-      "slug": "ra-work-harder-presents-aiden-4-hour-set-nova-2592961",
-      "title": "WORK Harder presents: Aiden [4 Hour Set] & Nova",
-      "summary": "Keep the New Year's celebrations going with this hard techno marathon. If relentless drums and speedcore are your happy place, look no further.",
-      "curatedNote": "Resident Advisor Editor Pick",
-      "category": "warehouse",
-      "venueName": "TBA - Los Angeles",
-      "address": "DTLA, Los Angeles",
-      "neighborhood": "dtla",
-      "subNeighborhood": "DTLA",
-      "lat": 34.03942,
-      "lng": -118.23814,
-      "startIso": "2027-01-02T23:00:00-08:00",
-      "endIso": "2027-01-03T05:00:00-08:00",
-      "priceLabel": "$25–$50",
-      "ageOrFormat": "21+",
-      "lineup": [
-        "Aiden (DE)",
-        "NOVA (5)"
-      ],
-      "source": "Resident Advisor",
-      "parentUrl": "https://ra.co/events/2592961",
-      "flyerUrl": "https://images.ra.co/16f3ad15958732a797b6af8f631d4a972f0ab2db.png",
-      "tags": [
-        "RA Live",
-        "DTLA",
-        "Aiden (DE)"
-      ],
-      "hype": {
-        "score": 78,
-        "tier": "high",
-        "rsvpCount": 148,
-        "velocityLabel": "+13/hr",
-        "sourceMentions": 2,
-        "capacityPct": 75,
-        "sparkline": [
-          34,
-          41,
-          49,
-          56,
-          63,
-          71,
-          78
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Resident Advisor",
-          "url": "https://ra.co/events/2592961",
-          "kind": "primary"
-        },
-        {
-          "name": "Resident Advisor (IG)",
-          "handle": "@resident_advisor",
-          "url": "https://www.instagram.com/resident_advisor/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@resident_advisor",
-        "url": "https://www.instagram.com/resident_advisor/",
-        "label": "Resident Advisor (IG)"
       }
     },
     {
@@ -6512,7 +6577,7 @@
       "id": "ra-2596364",
       "slug": "ra-mistletopia-2596364",
       "title": "MISTLETOPIA",
-      "summary": "Resident Advisor LA listing featuring NAP (MX), Gay Felony, Erik Vehmeyer at TBA - DTLA (DTLA). 81 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring NAP (MX), Gay Felony, Erik Vehmeyer at TBA - DTLA (DTLA). 83 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "TBA - DTLA",
       "address": "DTLA, Los Angeles",
@@ -6540,7 +6605,7 @@
       "hype": {
         "score": 75,
         "tier": "high",
-        "rsvpCount": 81,
+        "rsvpCount": 83,
         "velocityLabel": "+8/hr",
         "sourceMentions": 2,
         "capacityPct": 72,
@@ -6729,7 +6794,7 @@
       ],
       "source": "19hz.info",
       "parentUrl": "https://partiful.com/e/HHlrAE2vgJUSCPMcUQS7",
-      "flyerUrl": "https://partiful.imgix.net/external/user/dJmN4Q0jHXWp7UrUxGHsByrDPkx1/jFiD4Ki4BKLIkvYCW32OC?w=1000&h=1500&fit=clip",
+      "flyerUrl": "https://partiful.imgix.net/external/user/ZWueNH7BML8CQGdY7hNA/b_CMDWIIQxMQGIZWUomME?w=1000&h=1250&fit=clip",
       "tags": [
         "19hz Live",
         "techno",
@@ -7127,7 +7192,7 @@
       "lng": -118.14118119999999,
       "startIso": "2026-12-27T18:00:00.000Z",
       "endIso": "2026-12-27T23:00:00.000Z",
-      "priceLabel": "$85 (3 left)",
+      "priceLabel": "$85 (1 left)",
       "ageOrFormat": "Ticketed",
       "lineup": [
         "Cera Sera Studio"
@@ -7276,7 +7341,7 @@
       "id": "ra-2589101",
       "slug": "ra-dixon-maceo-plex-mano-le-tough-2589101",
       "title": "Dixon / Maceo Plex / Mano Le Tough",
-      "summary": "Resident Advisor LA listing featuring Dixon, Maceo Plex, Mano Le Tough at East End Studios - Mission Campus (DTLA). 101 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring Dixon, Maceo Plex, Mano Le Tough at East End Studios - Mission Campus (DTLA). 106 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "East End Studios - Mission Campus",
       "address": "2233 Jesse St, Los Angeles, CA 90023",
@@ -7304,7 +7369,7 @@
       "hype": {
         "score": 75,
         "tier": "high",
-        "rsvpCount": 101,
+        "rsvpCount": 106,
         "velocityLabel": "+9/hr",
         "sourceMentions": 2,
         "capacityPct": 72,
@@ -8141,7 +8206,7 @@
       "hype": {
         "score": 74,
         "tier": "elevated",
-        "rsvpCount": 54,
+        "rsvpCount": 59,
         "velocityLabel": "+8/hr",
         "sourceMentions": 4,
         "capacityPct": 69,
@@ -8357,68 +8422,6 @@
         {
           "name": "Time Out LA",
           "url": "https://www.timeout.com/los-angeles/art/paul-mccarthys-chocolate-factory",
-          "kind": "primary"
-        },
-        {
-          "name": "Time Out LA (IG)",
-          "handle": "@timeoutla",
-          "url": "https://www.instagram.com/timeoutla/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@timeoutla",
-        "url": "https://www.instagram.com/timeoutla/",
-        "label": "Time Out LA (IG)"
-      }
-    },
-    {
-      "id": "timeout-bob-baker-s-nutcracker",
-      "slug": "timeout-bob-baker-s-nutcracker",
-      "title": "Bob Baker’s ‘Nutcracker’",
-      "summary": "The beloved Bob Baker Marionette Theater is back with its annual holiday production, which dates back to 1969. This year, the puppet-filled play is returning to the Sierra Madre Playhouse. From just after Thanksgiving through the beginning of the year, you can",
-      "curatedNote": "Editorial highlight in Time Out Los Angeles Weekend Picks.",
-      "category": "outdoors",
-      "venueName": "Sierra Madre",
-      "address": "Sierra Madre",
-      "neighborhood": "dtla",
-      "subNeighborhood": "DTLA",
-      "lat": 34.04153,
-      "lng": -118.23824,
-      "startIso": "2027-01-03T23:59:59-08:00",
-      "priceLabel": "Ticketed (See Link)",
-      "ageOrFormat": "All Ages",
-      "lineup": [],
-      "source": "Time Out LA",
-      "parentUrl": "https://www.timeout.com/los-angeles/theater/bob-bakers-nutcracker",
-      "flyerUrl": "https://media.timeout.com/images/105945024/750/422/image.jpg",
-      "tags": [
-        "Time Out LA",
-        "Puppet shows",
-        "Sierra Madre"
-      ],
-      "hype": {
-        "score": 73,
-        "tier": "elevated",
-        "rsvpCount": 140,
-        "velocityLabel": "+12/hr",
-        "sourceMentions": 2,
-        "capacityPct": 70,
-        "sparkline": [
-          29,
-          36,
-          44,
-          51,
-          58,
-          66,
-          73
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Time Out LA",
-          "url": "https://www.timeout.com/los-angeles/theater/bob-bakers-nutcracker",
           "kind": "primary"
         },
         {
