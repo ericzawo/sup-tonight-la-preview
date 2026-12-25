@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-24T20:27:56.543Z",
+  "updatedAt": "2026-12-25T02:54:11.779Z",
   "weather": {
-    "tempF": 64,
-    "feelsLikeF": 57,
-    "windMph": 4,
-    "condition": "Clear Skies",
-    "isDay": true,
-    "updatedAt": "2026-12-24T12:15"
+    "tempF": 54,
+    "feelsLikeF": 48,
+    "windMph": 5,
+    "condition": "Marine Layer",
+    "isDay": false,
+    "updatedAt": "2026-12-24T18:45"
   },
   "liveSourcesFetched": {
     "residentAdvisor": 28,
@@ -136,8 +136,8 @@
       "id": "ra-2578671",
       "slug": "ra-smd-nye-2578671",
       "title": "SMD - NYE",
-      "summary": "Resident Advisor LA listing featuring DJ Holographic, Juan Maclean at TBA - Downtown LA (DTLA). 1,525 people tracking this event on RA.",
-      "curatedNote": "1,525+ RSVPs & interested on Resident Advisor.",
+      "summary": "Resident Advisor LA listing featuring DJ Holographic, Juan Maclean at TBA - Downtown LA (DTLA). 1,535 people tracking this event on RA.",
+      "curatedNote": "1,535+ RSVPs & interested on Resident Advisor.",
       "category": "warehouse",
       "venueName": "TBA - Downtown LA",
       "address": "DTLA, Los Angeles",
@@ -158,13 +158,13 @@
       "flyerUrl": "https://images.ra.co/850287d572de6d456c875fe04ffb8c2b3125a529.jpg",
       "tags": [
         "RA Live",
-        "1525+ on RA",
+        "1535+ on RA",
         "DJ Holographic"
       ],
       "hype": {
         "score": 98,
         "tier": "critical",
-        "rsvpCount": 1525,
+        "rsvpCount": 1535,
         "velocityLabel": "+130/hr",
         "sourceMentions": 3,
         "capacityPct": 94,
@@ -227,14 +227,14 @@
       "flyerUrl": "https://images.ra.co/e6c09f27eeaf6d3150e7b57bc118677b09671e83.jpg",
       "tags": [
         "RA Live",
-        "561+ on RA",
+        "578+ on RA",
         "Boris"
       ],
       "hype": {
         "score": 95,
         "tier": "critical",
-        "rsvpCount": 561,
-        "velocityLabel": "+48/hr",
+        "rsvpCount": 578,
+        "velocityLabel": "+49/hr",
         "sourceMentions": 3,
         "capacityPct": 91,
         "sparkline": [
@@ -303,8 +303,8 @@
       "hype": {
         "score": 95,
         "tier": "critical",
-        "rsvpCount": 335,
-        "velocityLabel": "+28/hr",
+        "rsvpCount": 346,
+        "velocityLabel": "+29/hr",
         "sourceMentions": 5,
         "capacityPct": 85,
         "sparkline": [
@@ -373,8 +373,8 @@
       "hype": {
         "score": 93,
         "tier": "critical",
-        "rsvpCount": 447,
-        "velocityLabel": "+38/hr",
+        "rsvpCount": 470,
+        "velocityLabel": "+40/hr",
         "sourceMentions": 2,
         "capacityPct": 89,
         "sparkline": [
@@ -503,7 +503,7 @@
       "hype": {
         "score": 91,
         "tier": "critical",
-        "rsvpCount": 273,
+        "rsvpCount": 276,
         "velocityLabel": "+23/hr",
         "sourceMentions": 4,
         "capacityPct": 85,
@@ -1275,8 +1275,8 @@
       "id": "ra-2564905",
       "slug": "ra-work-x-dirty-epic-x-hayes-cravo-n-rbak-temudo-vil-insica-2564905",
       "title": "WORK x Dirty Epic x HAYES: Cravo, Nørbak, Temudo, VIL, Insical & Ønyx",
-      "summary": "Resident Advisor LA listing featuring CRAVO, Nørbak, Temudo, VIL (PT) at TBA - Los Angeles (DTLA). 339 people tracking this event on RA.",
-      "curatedNote": "339+ RSVPs & interested on Resident Advisor.",
+      "summary": "Resident Advisor LA listing featuring CRAVO, Nørbak, Temudo, VIL (PT) at TBA - Los Angeles (DTLA). 342 people tracking this event on RA.",
+      "curatedNote": "342+ RSVPs & interested on Resident Advisor.",
       "category": "warehouse",
       "venueName": "TBA - Los Angeles",
       "address": "DTLA, Los Angeles",
@@ -1307,7 +1307,7 @@
       "hype": {
         "score": 86,
         "tier": "high",
-        "rsvpCount": 339,
+        "rsvpCount": 342,
         "velocityLabel": "+29/hr",
         "sourceMentions": 2,
         "capacityPct": 83,
@@ -2171,7 +2171,7 @@
       "hype": {
         "score": 84,
         "tier": "high",
-        "rsvpCount": 237,
+        "rsvpCount": 240,
         "velocityLabel": "+20/hr",
         "sourceMentions": 2,
         "capacityPct": 81,
@@ -2233,7 +2233,7 @@
       "hype": {
         "score": 84,
         "tier": "high",
-        "rsvpCount": 196,
+        "rsvpCount": 201,
         "velocityLabel": "+17/hr",
         "sourceMentions": 2,
         "capacityPct": 81,
@@ -4034,7 +4034,7 @@
       "id": "ra-2581239",
       "slug": "ra-polo-pan-new-year-s-eve-2581239",
       "title": "Polo & Pan New Year's Eve",
-      "summary": "Resident Advisor LA listing featuring Polo & Pan at East End Studios - Mission Campus (DTLA). 202 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring Polo & Pan at East End Studios - Mission Campus (DTLA). 210 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "East End Studios - Mission Campus",
       "address": "2233 Jesse St, Los Angeles, CA 90023",
@@ -4060,8 +4060,8 @@
       "hype": {
         "score": 81,
         "tier": "high",
-        "rsvpCount": 202,
-        "velocityLabel": "+17/hr",
+        "rsvpCount": 210,
+        "velocityLabel": "+18/hr",
         "sourceMentions": 2,
         "capacityPct": 78,
         "sparkline": [
@@ -4098,7 +4098,7 @@
       "id": "ra-2611233",
       "slug": "ra-closer-x-tyf-present-moondance-nye-with-facu-baez-2611233",
       "title": "CLOSER x TYF present MOONDANCE (NYE) with Facu Baez",
-      "summary": "Resident Advisor LA listing featuring FACU BAEZ, DANNY G LUVS U at Closer Private Warehouse (DTLA). 220 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring FACU BAEZ, DANNY G LUVS U at Closer Private Warehouse (DTLA). 221 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "Closer Private Warehouse",
       "address": "Olive Street, 90013",
@@ -4125,7 +4125,7 @@
       "hype": {
         "score": 81,
         "tier": "high",
-        "rsvpCount": 220,
+        "rsvpCount": 221,
         "velocityLabel": "+19/hr",
         "sourceMentions": 2,
         "capacityPct": 78,
@@ -4973,7 +4973,7 @@
       "hype": {
         "score": 81,
         "tier": "high",
-        "rsvpCount": 198,
+        "rsvpCount": 199,
         "velocityLabel": "+17/hr",
         "sourceMentions": 2,
         "capacityPct": 78,
@@ -5939,7 +5939,7 @@
       "hype": {
         "score": 80,
         "tier": "high",
-        "rsvpCount": 84,
+        "rsvpCount": 88,
         "velocityLabel": "+8/hr",
         "sourceMentions": 4,
         "capacityPct": 75,
@@ -6794,7 +6794,7 @@
       "id": "ra-2596364",
       "slug": "ra-mistletopia-2596364",
       "title": "MISTLETOPIA",
-      "summary": "Resident Advisor LA listing featuring NAP (MX), Gay Felony, Erik Vehmeyer at TBA - DTLA (DTLA). 94 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring NAP (MX), Gay Felony, Erik Vehmeyer at TBA - DTLA (DTLA). 102 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "TBA - DTLA",
       "address": "DTLA, Los Angeles",
@@ -6822,8 +6822,8 @@
       "hype": {
         "score": 75,
         "tier": "high",
-        "rsvpCount": 94,
-        "velocityLabel": "+8/hr",
+        "rsvpCount": 102,
+        "velocityLabel": "+9/hr",
         "sourceMentions": 2,
         "capacityPct": 72,
         "sparkline": [
@@ -7136,7 +7136,7 @@
       "lng": -118.22963,
       "startIso": "2026-12-26T18:00:00.000Z",
       "endIso": "2026-12-26T20:00:00.000Z",
-      "priceLabel": "Free (Approval) (1 left)",
+      "priceLabel": "Free (Approval) (2 left)",
       "ageOrFormat": "RSVP Only",
       "lineup": [
         "Clinton Suh"
@@ -7257,7 +7257,7 @@
       "lat": 34.04124,
       "lng": -118.23958,
       "startIso": "2026-12-26T20:00:00-08:00",
-      "priceLabel": "$27.60",
+      "priceLabel": "$27.6",
       "ageOrFormat": "21+",
       "lineup": [
         "The Gift Of Afters: Bella Cosmic",
@@ -7597,7 +7597,7 @@
       "lng": -118.14118119999999,
       "startIso": "2026-12-27T18:00:00.000Z",
       "endIso": "2026-12-27T23:00:00.000Z",
-      "priceLabel": "$85 (1 left)",
+      "priceLabel": "$85",
       "ageOrFormat": "Ticketed",
       "lineup": [
         "Cera Sera Studio"
@@ -7639,7 +7639,7 @@
       "id": "ra-2611192",
       "slug": "ra-trommel-x-sunday-sessions-la-vinyl-only-open-air-2611192",
       "title": "trommel x Sunday Sessions LA (Vinyl Only) Open Air",
-      "summary": "Resident Advisor LA listing featuring Hank (US), LUKE (3), Krane, Miro ( Stereokitchen ) at 630 S Anderson Street (DTLA). 115 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring Hank (US), LUKE (3), Krane, Miro ( Stereokitchen ) at 630 S Anderson Street (DTLA). 127 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "630 S Anderson Street",
       "address": "630 S Anderson St. Los Angeles, 90023",
@@ -7668,8 +7668,8 @@
       "hype": {
         "score": 75,
         "tier": "high",
-        "rsvpCount": 115,
-        "velocityLabel": "+10/hr",
+        "rsvpCount": 127,
+        "velocityLabel": "+11/hr",
         "sourceMentions": 2,
         "capacityPct": 72,
         "sparkline": [
@@ -7706,7 +7706,7 @@
       "id": "ra-2540786",
       "slug": "ra-if-you-know-you-know-nye-countdown-to-2027-2540786",
       "title": "If You Know You Know NYE Countdown to 2027",
-      "summary": "Resident Advisor LA listing featuring Alex Pastor, Annika Wolfe, ALKMST, Clarissa Jacks at TBA - IYKYK (DTLA). 82 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring Alex Pastor, Annika Wolfe, ALKMST, Clarissa Jacks at TBA - IYKYK (DTLA). 85 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "TBA - IYKYK",
       "address": "DTLA, Los Angeles",
@@ -7736,7 +7736,7 @@
       "hype": {
         "score": 75,
         "tier": "high",
-        "rsvpCount": 82,
+        "rsvpCount": 85,
         "velocityLabel": "+8/hr",
         "sourceMentions": 2,
         "capacityPct": 72,
@@ -7881,7 +7881,7 @@
       "id": "ra-2589101",
       "slug": "ra-dixon-maceo-plex-mano-le-tough-2589101",
       "title": "Dixon / Maceo Plex / Mano Le Tough",
-      "summary": "Resident Advisor LA listing featuring Dixon, Maceo Plex, Mano Le Tough at East End Studios - Mission Campus (DTLA). 115 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring Dixon, Maceo Plex, Mano Le Tough at East End Studios - Mission Campus (DTLA). 118 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "East End Studios - Mission Campus",
       "address": "2233 Jesse St, Los Angeles, CA 90023",
@@ -7909,7 +7909,7 @@
       "hype": {
         "score": 75,
         "tier": "high",
-        "rsvpCount": 115,
+        "rsvpCount": 118,
         "velocityLabel": "+10/hr",
         "sourceMentions": 2,
         "capacityPct": 72,
