@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026-12-27T19:26:50.824Z",
+  "updatedAt": "2026-12-28T02:40:12.287Z",
   "weather": {
-    "tempF": 68,
-    "feelsLikeF": 64,
-    "windMph": 3,
-    "condition": "Clear Skies",
-    "isDay": true,
-    "updatedAt": "2026-12-27T11:15"
+    "tempF": 60,
+    "feelsLikeF": 56,
+    "windMph": 6,
+    "condition": "Clear Night",
+    "isDay": false,
+    "updatedAt": "2026-12-27T18:30"
   },
   "liveSourcesFetched": {
-    "residentAdvisor": 28,
+    "residentAdvisor": 27,
     "hz19": 22,
-    "luma": 22,
+    "luma": 23,
     "foundersTech": 10,
     "camberPlaces": 1,
     "lodgeRoom": 10,
@@ -22,13 +22,24 @@
     "dynastyTypewriter": 9,
     "elysianTheater": 9,
     "substacks": 0,
-    "substackPubs": 3,
+    "substackPubs": 5,
     "timeOutLA": 18,
     "vidiots": 10,
     "curateLA": 0,
     "verifiedBaseline": 22
   },
   "substackDispatches": [
+    {
+      "name": "The Eastside Rag",
+      "author": "John Fulton",
+      "siteUrl": "https://eastsiderag.substack.com/",
+      "focus": "Eastside LA scene reports (Silver Lake, Echo Park, Los Feliz), new bars, venues, pop-ups & local media buzz.",
+      "latestTitle": "Nineteen east siders spill their holiday plans in LA.",
+      "latestUrl": "https://eastsiderag.substack.com/p/nineteen-east-siders-spill-their",
+      "latestDate": "2026-12-17T23:22:05.000Z",
+      "latestSnippet": "Plus the (real) reason Britney hit Chifa, inside the new Little Fish, and a coffee shop returns from the dead.",
+      "eventsParsed": 0
+    },
     {
       "name": "Verci LA",
       "author": "Verci Arts District",
@@ -41,14 +52,25 @@
       "eventsParsed": 0
     },
     {
-      "name": "L.A. Roam",
-      "author": "L.A. Roam",
-      "siteUrl": "https://eroams.substack.com/",
-      "focus": "Weekly cool & cultured LA guide to dining, art, hotels, style & design.",
-      "latestTitle": "This Week's L.A. Roam | December 21 - December 27",
-      "latestUrl": "https://eroams.substack.com/p/this-weeks-la-roam-december-21-december",
-      "latestDate": "2026-12-21T15:02:02.000Z",
-      "latestSnippet": "The full run-down on New Year’s Eve & Day, a historic hotel tour, and a Nutcracker-themed afternoon tea in a Kelly Wearstler-designed room.",
+      "name": "Preoccupied LA",
+      "author": "Preoccupied Los Angeles",
+      "siteUrl": "https://preoccupiedla.substack.com/",
+      "focus": "Weekly LA bookish social calendar — 80+ indie bookstore talks, readings & literary salons.",
+      "latestTitle": "Preoccupied LA: Closing the Book on 2026",
+      "latestUrl": "https://preoccupiedla.substack.com/p/closing-the-book-on-2026",
+      "latestDate": "2026-12-20T15:33:31.000Z",
+      "latestSnippet": "20+ book events to finish the year, plus 30 of our favorites reads of 2026",
+      "eventsParsed": 0
+    },
+    {
+      "name": "No Bad Days in LA",
+      "author": "No Bad Days in LA",
+      "siteUrl": "https://nobaddaysinla.substack.com/",
+      "focus": "LA nightlife, historic dive bars, Eastside culture & late-night street food dispatches.",
+      "latestTitle": "“People were vomiting in the bathroom.”",
+      "latestUrl": "https://nobaddaysinla.substack.com/p/people-were-vomiting-in-the-bathroom",
+      "latestDate": "2026-12-18T22:50:10.000Z",
+      "latestSnippet": "Some reports from the local corporate holiday party scene.",
       "eventsParsed": 0
     },
     {
@@ -65,72 +87,6 @@
   ],
   "totalEvents": 127,
   "events": [
-    {
-      "id": "ra-2578671",
-      "slug": "ra-smd-nye-2578671",
-      "title": "SMD - NYE",
-      "summary": "Resident Advisor LA listing featuring DJ Holographic, Juan Maclean at TBA - Downtown LA (DTLA). 1,608 people tracking this event on RA.",
-      "curatedNote": "1,608+ RSVPs & interested on Resident Advisor.",
-      "category": "warehouse",
-      "venueName": "TBA - Downtown LA",
-      "address": "DTLA, Los Angeles",
-      "neighborhood": "dtla",
-      "subNeighborhood": "DTLA",
-      "lat": 34.03737,
-      "lng": -118.23852,
-      "startIso": "2026-12-31T23:00:00-08:00",
-      "endIso": "2027-01-01T06:00:00-08:00",
-      "priceLabel": "$30–$80",
-      "ageOrFormat": "21+",
-      "lineup": [
-        "DJ Holographic",
-        "Juan Maclean"
-      ],
-      "source": "Resident Advisor",
-      "parentUrl": "https://ra.co/events/2578671",
-      "flyerUrl": "https://images.ra.co/850287d572de6d456c875fe04ffb8c2b3125a529.jpg",
-      "tags": [
-        "RA Live",
-        "1608+ on RA",
-        "DJ Holographic"
-      ],
-      "hype": {
-        "score": 98,
-        "tier": "critical",
-        "rsvpCount": 1608,
-        "velocityLabel": "+137/hr",
-        "sourceMentions": 3,
-        "capacityPct": 94,
-        "sparkline": [
-          54,
-          61,
-          69,
-          76,
-          83,
-          91,
-          98
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Resident Advisor",
-          "url": "https://ra.co/events/2578671",
-          "kind": "primary"
-        },
-        {
-          "name": "Resident Advisor (IG)",
-          "handle": "@resident_advisor",
-          "url": "https://www.instagram.com/resident_advisor/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@resident_advisor",
-        "url": "https://www.instagram.com/resident_advisor/",
-        "label": "Resident Advisor (IG)"
-      }
-    },
     {
       "id": "ra-2540078",
       "slug": "ra-certified-groovers-nye-72-hours-nonstop-2540078",
@@ -165,20 +121,20 @@
         "Artur (US)"
       ],
       "hype": {
-        "score": 95,
+        "score": 99,
         "tier": "critical",
-        "rsvpCount": 388,
-        "velocityLabel": "+33/hr",
+        "rsvpCount": 401,
+        "velocityLabel": "+34/hr",
         "sourceMentions": 5,
-        "capacityPct": 85,
+        "capacityPct": 89,
         "sparkline": [
-          45,
-          52,
-          60,
-          67,
-          74,
-          82,
-          89
+          49,
+          56,
+          64,
+          71,
+          78,
+          86,
+          93
         ]
       },
       "realEvent": true,
@@ -186,6 +142,72 @@
         {
           "name": "Resident Advisor",
           "url": "https://ra.co/events/2540078",
+          "kind": "primary"
+        },
+        {
+          "name": "Resident Advisor (IG)",
+          "handle": "@resident_advisor",
+          "url": "https://www.instagram.com/resident_advisor/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@resident_advisor",
+        "url": "https://www.instagram.com/resident_advisor/",
+        "label": "Resident Advisor (IG)"
+      }
+    },
+    {
+      "id": "ra-2578671",
+      "slug": "ra-smd-nye-2578671",
+      "title": "SMD - NYE",
+      "summary": "Resident Advisor LA listing featuring DJ Holographic, Juan Maclean at TBA - Downtown LA (DTLA). 1,637 people tracking this event on RA.",
+      "curatedNote": "1,637+ RSVPs & interested on Resident Advisor.",
+      "category": "warehouse",
+      "venueName": "TBA - Downtown LA",
+      "address": "DTLA, Los Angeles",
+      "neighborhood": "dtla",
+      "subNeighborhood": "DTLA",
+      "lat": 34.03737,
+      "lng": -118.23852,
+      "startIso": "2026-12-31T23:00:00-08:00",
+      "endIso": "2027-01-01T06:00:00-08:00",
+      "priceLabel": "$30–$80",
+      "ageOrFormat": "21+",
+      "lineup": [
+        "DJ Holographic",
+        "Juan Maclean"
+      ],
+      "source": "Resident Advisor",
+      "parentUrl": "https://ra.co/events/2578671",
+      "flyerUrl": "https://images.ra.co/850287d572de6d456c875fe04ffb8c2b3125a529.jpg",
+      "tags": [
+        "RA Live",
+        "1637+ on RA",
+        "DJ Holographic"
+      ],
+      "hype": {
+        "score": 98,
+        "tier": "critical",
+        "rsvpCount": 1637,
+        "velocityLabel": "+139/hr",
+        "sourceMentions": 3,
+        "capacityPct": 94,
+        "sparkline": [
+          54,
+          61,
+          69,
+          76,
+          83,
+          91,
+          98
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Resident Advisor",
+          "url": "https://ra.co/events/2578671",
           "kind": "primary"
         },
         {
@@ -231,14 +253,14 @@
       "flyerUrl": "https://images.ra.co/d4958c8c90fb8a1884778525447fade39a549edb.png",
       "tags": [
         "RA Live",
-        "554+ on RA",
+        "576+ on RA",
         "Amtrac"
       ],
       "hype": {
         "score": 95,
         "tier": "critical",
-        "rsvpCount": 554,
-        "velocityLabel": "+47/hr",
+        "rsvpCount": 576,
+        "velocityLabel": "+49/hr",
         "sourceMentions": 3,
         "capacityPct": 91,
         "sparkline": [
@@ -302,8 +324,8 @@
       "hype": {
         "score": 91,
         "tier": "critical",
-        "rsvpCount": 295,
-        "velocityLabel": "+25/hr",
+        "rsvpCount": 303,
+        "velocityLabel": "+26/hr",
         "sourceMentions": 4,
         "capacityPct": 85,
         "sparkline": [
@@ -412,11 +434,81 @@
       }
     },
     {
+      "id": "ra-2564905",
+      "slug": "ra-work-x-dirty-epic-x-hayes-cravo-n-rbak-temudo-vil-insica-2564905",
+      "title": "WORK x Dirty Epic x HAYES: Cravo, Nørbak, Temudo, VIL, Insical & Ønyx",
+      "summary": "Resident Advisor LA listing featuring CRAVO, Nørbak, Temudo, VIL (PT) at TBA - Los Angeles (DTLA). 416 people tracking this event on RA.",
+      "curatedNote": "416+ RSVPs & interested on Resident Advisor.",
+      "category": "warehouse",
+      "venueName": "TBA - Los Angeles",
+      "address": "DTLA, Los Angeles",
+      "neighborhood": "dtla",
+      "subNeighborhood": "DTLA",
+      "lat": 34.04495,
+      "lng": -118.23975,
+      "startIso": "2026-12-31T22:00:00-08:00",
+      "endIso": "2027-01-01T07:00:00-08:00",
+      "priceLabel": "$35–$60",
+      "ageOrFormat": "21+",
+      "lineup": [
+        "CRAVO",
+        "Nørbak",
+        "Temudo",
+        "VIL (PT)",
+        "Insical",
+        "Ønyx"
+      ],
+      "source": "Resident Advisor",
+      "parentUrl": "https://ra.co/events/2564905",
+      "flyerUrl": "https://images.ra.co/988f796985ca8146a72a675eed68282e6efabcfd.png",
+      "tags": [
+        "RA Live",
+        "DTLA",
+        "CRAVO"
+      ],
+      "hype": {
+        "score": 90,
+        "tier": "critical",
+        "rsvpCount": 416,
+        "velocityLabel": "+35/hr",
+        "sourceMentions": 2,
+        "capacityPct": 86,
+        "sparkline": [
+          46,
+          53,
+          61,
+          68,
+          75,
+          83,
+          90
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Resident Advisor",
+          "url": "https://ra.co/events/2564905",
+          "kind": "primary"
+        },
+        {
+          "name": "Resident Advisor (IG)",
+          "handle": "@resident_advisor",
+          "url": "https://www.instagram.com/resident_advisor/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@resident_advisor",
+        "url": "https://www.instagram.com/resident_advisor/",
+        "label": "Resident Advisor (IG)"
+      }
+    },
+    {
       "id": "ra-2593373",
       "slug": "ra-second-wind-lee-burridge-ry-x-jamiie-2593373",
       "title": "Second Wind: Lee Burridge, RY X, JAMIIE",
-      "summary": "Resident Advisor LA listing featuring Lee Burridge, RY X, JAMIIE, Lauren Nikohl at ORIGIN (DTLA). 460 people tracking this event on RA.",
-      "curatedNote": "460+ RSVPs & interested on Resident Advisor.",
+      "summary": "Resident Advisor LA listing featuring Lee Burridge, RY X, JAMIIE, Lauren Nikohl at ORIGIN (DTLA). 464 people tracking this event on RA.",
+      "curatedNote": "464+ RSVPs & interested on Resident Advisor.",
       "category": "warehouse",
       "venueName": "ORIGIN",
       "address": "DTLA, Los Angeles",
@@ -445,7 +537,7 @@
       "hype": {
         "score": 90,
         "tier": "critical",
-        "rsvpCount": 460,
+        "rsvpCount": 464,
         "velocityLabel": "+39/hr",
         "sourceMentions": 2,
         "capacityPct": 86,
@@ -514,8 +606,8 @@
       "hype": {
         "score": 89,
         "tier": "high",
-        "rsvpCount": 294,
-        "velocityLabel": "+25/hr",
+        "rsvpCount": 309,
+        "velocityLabel": "+26/hr",
         "sourceMentions": 2,
         "capacityPct": 85,
         "sparkline": [
@@ -1072,76 +1164,6 @@
       }
     },
     {
-      "id": "ra-2564905",
-      "slug": "ra-work-x-dirty-epic-x-hayes-cravo-n-rbak-temudo-vil-insica-2564905",
-      "title": "WORK x Dirty Epic x HAYES: Cravo, Nørbak, Temudo, VIL, Insical & Ønyx",
-      "summary": "Resident Advisor LA listing featuring CRAVO, Nørbak, Temudo, VIL (PT) at TBA - Los Angeles (DTLA). 393 people tracking this event on RA.",
-      "curatedNote": "393+ RSVPs & interested on Resident Advisor.",
-      "category": "warehouse",
-      "venueName": "TBA - Los Angeles",
-      "address": "DTLA, Los Angeles",
-      "neighborhood": "dtla",
-      "subNeighborhood": "DTLA",
-      "lat": 34.04495,
-      "lng": -118.23975,
-      "startIso": "2026-12-31T22:00:00-08:00",
-      "endIso": "2027-01-01T07:00:00-08:00",
-      "priceLabel": "$35–$60",
-      "ageOrFormat": "21+",
-      "lineup": [
-        "CRAVO",
-        "Nørbak",
-        "Temudo",
-        "VIL (PT)",
-        "Insical",
-        "Ønyx"
-      ],
-      "source": "Resident Advisor",
-      "parentUrl": "https://ra.co/events/2564905",
-      "flyerUrl": "https://images.ra.co/988f796985ca8146a72a675eed68282e6efabcfd.png",
-      "tags": [
-        "RA Live",
-        "DTLA",
-        "CRAVO"
-      ],
-      "hype": {
-        "score": 86,
-        "tier": "high",
-        "rsvpCount": 393,
-        "velocityLabel": "+33/hr",
-        "sourceMentions": 2,
-        "capacityPct": 83,
-        "sparkline": [
-          42,
-          49,
-          57,
-          64,
-          71,
-          79,
-          86
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Resident Advisor",
-          "url": "https://ra.co/events/2564905",
-          "kind": "primary"
-        },
-        {
-          "name": "Resident Advisor (IG)",
-          "handle": "@resident_advisor",
-          "url": "https://www.instagram.com/resident_advisor/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@resident_advisor",
-        "url": "https://www.instagram.com/resident_advisor/",
-        "label": "Resident Advisor (IG)"
-      }
-    },
-    {
       "id": "teragram-dance-yourself-clean-1231",
       "slug": "teragram-dance-yourself-clean",
       "title": "Dance Yourself Clean",
@@ -1535,7 +1557,7 @@
       "id": "ra-2603681",
       "slug": "ra-work-presents-ann-sera-j-alex-casillas-2603681",
       "title": "WORK presents: ANNĒ, Sera J, & Alex Casillas",
-      "summary": "Resident Advisor LA listing featuring ANNĒ, Sera J, Alex Casillas at TBA - Los Angeles (DTLA). 285 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring ANNĒ, Sera J, Alex Casillas at TBA - Los Angeles (DTLA). 295 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "TBA - Los Angeles",
       "address": "DTLA, Los Angeles",
@@ -1563,8 +1585,8 @@
       "hype": {
         "score": 86,
         "tier": "high",
-        "rsvpCount": 285,
-        "velocityLabel": "+24/hr",
+        "rsvpCount": 295,
+        "velocityLabel": "+25/hr",
         "sourceMentions": 2,
         "capacityPct": 83,
         "sparkline": [
@@ -2030,8 +2052,8 @@
       "hype": {
         "score": 84,
         "tier": "high",
-        "rsvpCount": 233,
-        "velocityLabel": "+20/hr",
+        "rsvpCount": 246,
+        "velocityLabel": "+21/hr",
         "sourceMentions": 2,
         "capacityPct": 81,
         "sparkline": [
@@ -2098,7 +2120,7 @@
       "hype": {
         "score": 84,
         "tier": "high",
-        "rsvpCount": 233,
+        "rsvpCount": 239,
         "velocityLabel": "+20/hr",
         "sourceMentions": 2,
         "capacityPct": 81,
@@ -2164,7 +2186,7 @@
       "hype": {
         "score": 84,
         "tier": "high",
-        "rsvpCount": 185,
+        "rsvpCount": 191,
         "velocityLabel": "+16/hr",
         "sourceMentions": 2,
         "capacityPct": 81,
@@ -2332,150 +2354,18 @@
       }
     },
     {
-      "id": "venicewest-salsa-vinyls-brunch-1227",
-      "slug": "venicewest-salsa-vinyls-brunch",
-      "title": "Salsa & Vinyls Brunch",
-      "summary": "Live music at The Venice West in Venice — Westside's intimate room for touring indie, funk, jazz & DJ sets with full kitchen & cocktails.",
-      "curatedNote": "$25 · Tixr · Intimate Westside room on Lincoln Blvd with table seating & full menu.",
-      "category": "live_music",
-      "venueName": "The Venice West",
-      "address": "1717 Lincoln Blvd, Venice",
-      "neighborhood": "westside",
-      "subNeighborhood": "Venice",
-      "lat": 33.9977,
-      "lng": -118.4627,
-      "startIso": "2026-12-27T11:00:00-08:00",
-      "priceLabel": "$25 · Tixr",
-      "ageOrFormat": "21+ / All Ages w/ Adult",
-      "lineup": [
-        "Salsa & Vinyls Brunch",
-        "The Venice West"
-      ],
-      "source": "The Venice West",
-      "parentUrl": "https://www.tixr.com/groups/thevenicewest/events/salsa-vinyls-brunch-216745",
-      "flyerUrl": "https://cdn.prod.website-files.com/67520e05423749e937df712a/6b209392ec809d6520c7bdb4_07dbd317-d60c-4209-837e-10f6097afb61.webp",
-      "tags": [
-        "The Venice West",
-        "Live Music",
-        "Venice"
-      ],
-      "hype": {
-        "score": 81,
-        "tier": "high",
-        "rsvpCount": 175,
-        "velocityLabel": "+15/hr",
-        "sourceMentions": 2,
-        "capacityPct": 78,
-        "sparkline": [
-          37,
-          44,
-          52,
-          59,
-          66,
-          74,
-          81
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "The Venice West",
-          "url": "https://www.tixr.com/groups/thevenicewest/events/salsa-vinyls-brunch-216745",
-          "kind": "primary"
-        },
-        {
-          "name": "The Venice West (IG)",
-          "handle": "@thevenicewest",
-          "url": "https://www.instagram.com/thevenicewest/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@thevenicewest",
-        "url": "https://www.instagram.com/thevenicewest/",
-        "label": "The Venice West (IG)"
-      }
-    },
-    {
-      "id": "ra-2611192",
-      "slug": "ra-trommel-x-sunday-sessions-la-vinyl-only-open-air-2611192",
-      "title": "trommel x Sunday Sessions LA (Vinyl Only) Open Air",
-      "summary": "Resident Advisor LA listing featuring Hank (US), LUKE (3), Krane, Miro ( Stereokitchen ) at 630 S Anderson Street (DTLA). 190 people tracking this event on RA.",
-      "category": "warehouse",
-      "venueName": "630 S Anderson Street",
-      "address": "630 S Anderson St. Los Angeles, 90023",
-      "neighborhood": "dtla",
-      "subNeighborhood": "DTLA",
-      "lat": 34.04381,
-      "lng": -118.23478,
-      "startIso": "2026-12-27T17:00:00-08:00",
-      "endIso": "2026-12-28T00:00:00-08:00",
-      "priceLabel": "$0–$35",
-      "ageOrFormat": "21+",
-      "lineup": [
-        "Hank (US)",
-        "LUKE (3)",
-        "Krane",
-        "Miro ( Stereokitchen )"
-      ],
-      "source": "Resident Advisor",
-      "parentUrl": "https://ra.co/events/2611192",
-      "flyerUrl": "https://images.ra.co/e6809112eb11410aa2f3ddd0690205d01b9a305f.png",
-      "tags": [
-        "RA Live",
-        "DTLA",
-        "Hank (US)"
-      ],
-      "hype": {
-        "score": 81,
-        "tier": "high",
-        "rsvpCount": 190,
-        "velocityLabel": "+16/hr",
-        "sourceMentions": 2,
-        "capacityPct": 78,
-        "sparkline": [
-          37,
-          44,
-          52,
-          59,
-          66,
-          74,
-          81
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Resident Advisor",
-          "url": "https://ra.co/events/2611192",
-          "kind": "primary"
-        },
-        {
-          "name": "Resident Advisor (IG)",
-          "handle": "@resident_advisor",
-          "url": "https://www.instagram.com/resident_advisor/",
-          "kind": "instagram"
-        }
-      ],
-      "instagramPost": {
-        "handle": "@resident_advisor",
-        "url": "https://www.instagram.com/resident_advisor/",
-        "label": "Resident Advisor (IG)"
-      }
-    },
-    {
       "id": "timeout-the-nutcracker",
       "slug": "timeout-the-nutcracker",
       "title": "‘The Nutcracker’",
       "summary": "Relive your childhood theatergoing experiences this Christmas with Uncle Drosselmeyer, Clara and her beloved Nutcracker at the L.A. Ballet. The timeless show—which gets a SoCal-setting twist here—will travel all over L.A. for the holiday season, bringing class",
       "curatedNote": "Editorial highlight in Time Out Los Angeles Weekend Picks.",
       "category": "outdoors",
-      "venueName": "Hollywood",
-      "address": "Hollywood",
-      "neighborhood": "hollywood",
-      "subNeighborhood": "Hollywood",
-      "lat": 34.09799,
-      "lng": -118.33172,
+      "venueName": "Ballet",
+      "address": "Ballet",
+      "neighborhood": "dtla",
+      "subNeighborhood": "DTLA",
+      "lat": 34.04303,
+      "lng": -118.23662,
       "startIso": "2026-12-27T23:59:59-08:00",
       "priceLabel": "Ticketed (See Link)",
       "ageOrFormat": "All Ages",
@@ -3445,7 +3335,7 @@
       "id": "ra-2581239",
       "slug": "ra-polo-pan-new-year-s-eve-2581239",
       "title": "Polo & Pan New Year's Eve",
-      "summary": "Resident Advisor LA listing featuring Polo & Pan at East End Studios - Mission Campus (DTLA). 237 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring Polo & Pan at East End Studios - Mission Campus (DTLA). 243 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "East End Studios - Mission Campus",
       "address": "2233 Jesse St, Los Angeles, CA 90023",
@@ -3471,8 +3361,8 @@
       "hype": {
         "score": 81,
         "tier": "high",
-        "rsvpCount": 237,
-        "velocityLabel": "+20/hr",
+        "rsvpCount": 243,
+        "velocityLabel": "+21/hr",
         "sourceMentions": 2,
         "capacityPct": 78,
         "sparkline": [
@@ -3509,7 +3399,7 @@
       "id": "ra-2611233",
       "slug": "ra-closer-x-tyf-present-moondance-nye-with-facu-baez-2611233",
       "title": "CLOSER x TYF present MOONDANCE (NYE) with Facu Baez",
-      "summary": "Resident Advisor LA listing featuring FACU BAEZ, DANNY G LUVS U at Closer Private Warehouse (DTLA). 239 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring FACU BAEZ, DANNY G LUVS U at Closer Private Warehouse (DTLA). 243 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "Closer Private Warehouse",
       "address": "Olive Street, 90013",
@@ -3536,8 +3426,8 @@
       "hype": {
         "score": 81,
         "tier": "high",
-        "rsvpCount": 239,
-        "velocityLabel": "+20/hr",
+        "rsvpCount": 243,
+        "velocityLabel": "+21/hr",
         "sourceMentions": 2,
         "capacityPct": 78,
         "sparkline": [
@@ -4969,7 +4859,7 @@
       "hype": {
         "score": 81,
         "tier": "high",
-        "rsvpCount": 199,
+        "rsvpCount": 200,
         "velocityLabel": "+17/hr",
         "sourceMentions": 2,
         "capacityPct": 78,
@@ -5055,6 +4945,71 @@
         "handle": "@lodgeroom",
         "url": "https://www.instagram.com/lodgeroom/",
         "label": "Lodge Room HLP (IG)"
+      }
+    },
+    {
+      "id": "venicewest-wall-of-sound-weir-forever-109",
+      "slug": "venicewest-wall-of-sound-weir-forever",
+      "title": "Wall of Sound + Weir Forever",
+      "summary": "Live music at The Venice West in Venice — Westside's intimate room for touring indie, funk, jazz & DJ sets with full kitchen & cocktails.",
+      "curatedNote": "$15 · Tixr · Intimate Westside room on Lincoln Blvd with table seating & full menu.",
+      "category": "live_music",
+      "venueName": "The Venice West",
+      "address": "1717 Lincoln Blvd, Venice",
+      "neighborhood": "westside",
+      "subNeighborhood": "Venice",
+      "lat": 33.9977,
+      "lng": -118.4627,
+      "startIso": "2027-01-09T20:00:00-08:00",
+      "priceLabel": "$15 · Tixr",
+      "ageOrFormat": "21+ / All Ages w/ Adult",
+      "lineup": [
+        "Wall of Sound + Weir Forever",
+        "The Venice West"
+      ],
+      "source": "The Venice West",
+      "parentUrl": "https://www.tixr.com/groups/thevenicewest/events/wall-of-sound-weir-forever-219364",
+      "flyerUrl": "https://cdn.prod.website-files.com/67520e05423749e937df712a/6b2427fcca9fa0033f132f89_54a5c8da-a140-41af-9770-5e540b19b7e3.webp",
+      "tags": [
+        "The Venice West",
+        "Live Music",
+        "Venice"
+      ],
+      "hype": {
+        "score": 81,
+        "tier": "high",
+        "rsvpCount": 175,
+        "velocityLabel": "+15/hr",
+        "sourceMentions": 2,
+        "capacityPct": 78,
+        "sparkline": [
+          37,
+          44,
+          52,
+          59,
+          66,
+          74,
+          81
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "The Venice West",
+          "url": "https://www.tixr.com/groups/thevenicewest/events/wall-of-sound-weir-forever-219364",
+          "kind": "primary"
+        },
+        {
+          "name": "Sound Nightclub (IG)",
+          "handle": "@soundnightclub",
+          "url": "https://www.instagram.com/soundnightclub/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@soundnightclub",
+        "url": "https://www.instagram.com/soundnightclub/",
+        "label": "Sound Nightclub (IG)"
       }
     },
     {
@@ -6395,8 +6350,8 @@
       "hype": {
         "score": 78,
         "tier": "high",
-        "rsvpCount": 93,
-        "velocityLabel": "+8/hr",
+        "rsvpCount": 100,
+        "velocityLabel": "+9/hr",
         "sourceMentions": 2,
         "capacityPct": 75,
         "sparkline": [
@@ -6562,59 +6517,6 @@
         "url": "https://www.instagram.com/restlessnites/",
         "label": "Restless Nites LA (IG)"
       }
-    },
-    {
-      "id": "luma-evt-tBnuSsbGjWA8FBm",
-      "slug": "luma-clay-coffee-a-ceramic-handbuilding-workshop",
-      "title": "Clay & Coffee: A Ceramic Handbuilding Workshop",
-      "summary": "Live Luma Los Angeles event at Hello You're Welcome (Pasadena).",
-      "curatedNote": "Hosted by Cera Sera Studio on Luma LA.",
-      "category": "food_drink",
-      "venueName": "Hello You're Welcome",
-      "address": "Old Pasadena, CA",
-      "neighborhood": "nela",
-      "subNeighborhood": "Pasadena",
-      "lat": 34.146001,
-      "lng": -118.14118119999999,
-      "startIso": "2026-12-27T18:00:00.000Z",
-      "endIso": "2026-12-27T23:00:00.000Z",
-      "priceLabel": "$85 (2 left)",
-      "ageOrFormat": "Ticketed",
-      "lineup": [
-        "Cera Sera Studio"
-      ],
-      "source": "Luma",
-      "parentUrl": "https://lu.ma/kqnaj95c",
-      "flyerUrl": "https://images.lumacdn.com/uploads/zj/87476263-cc83-4b97-90e2-85d335c40ecf.jpg",
-      "tags": [
-        "Luma Live",
-        "Pasadena"
-      ],
-      "hype": {
-        "score": 75,
-        "tier": "high",
-        "rsvpCount": 85,
-        "velocityLabel": "+8/hr",
-        "sourceMentions": 2,
-        "capacityPct": 72,
-        "sparkline": [
-          31,
-          38,
-          46,
-          53,
-          60,
-          68,
-          75
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Luma",
-          "url": "https://lu.ma/kqnaj95c",
-          "kind": "primary"
-        }
-      ]
     },
     {
       "id": "19hz-20261227-mndoff-cashtronaut-sno-oty",
@@ -7436,7 +7338,7 @@
       "id": "ra-2540786",
       "slug": "ra-if-you-know-you-know-nye-countdown-to-2027-2540786",
       "title": "If You Know You Know NYE Countdown to 2027",
-      "summary": "Resident Advisor LA listing featuring Alex Pastor, Annika Wolfe, ALKMST, Clarissa Jacks at TBA - IYKYK (DTLA). 91 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring Alex Pastor, Annika Wolfe, ALKMST, Clarissa Jacks at TBA - IYKYK (DTLA). 93 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "TBA - IYKYK",
       "address": "DTLA, Los Angeles",
@@ -7466,7 +7368,7 @@
       "hype": {
         "score": 75,
         "tier": "high",
-        "rsvpCount": 91,
+        "rsvpCount": 93,
         "velocityLabel": "+8/hr",
         "sourceMentions": 2,
         "capacityPct": 72,
@@ -7672,10 +7574,76 @@
       }
     },
     {
+      "id": "ra-2572945",
+      "slug": "ra-setxsafra-new-years-open-2-close-ali-farahani-b2b-shan-n-2572945",
+      "title": "SETxSafra New Years Open 2 Close: Ali Farahani b2b Shan Nash, Goldcap +B3",
+      "summary": "Resident Advisor LA listing featuring Ali Farahani, Shan Nash, Goldcap at TBA - DTLA (DTLA). 82 people tracking this event on RA.",
+      "category": "warehouse",
+      "venueName": "TBA - DTLA",
+      "address": "DTLA, Los Angeles",
+      "neighborhood": "dtla",
+      "subNeighborhood": "DTLA",
+      "lat": 34.04011,
+      "lng": -118.236,
+      "startIso": "2026-12-31T22:00:00-08:00",
+      "endIso": "2027-01-01T06:00:00-08:00",
+      "priceLabel": "$30–$125",
+      "ageOrFormat": "21+",
+      "lineup": [
+        "Ali Farahani",
+        "Shan Nash",
+        "Goldcap"
+      ],
+      "source": "Resident Advisor",
+      "parentUrl": "https://ra.co/events/2572945",
+      "flyerUrl": "https://images.ra.co/b1045bc51e4f1574793f36aa2cf423c2161ee426.jpg",
+      "tags": [
+        "RA Live",
+        "DTLA",
+        "Ali Farahani"
+      ],
+      "hype": {
+        "score": 75,
+        "tier": "high",
+        "rsvpCount": 82,
+        "velocityLabel": "+8/hr",
+        "sourceMentions": 2,
+        "capacityPct": 72,
+        "sparkline": [
+          31,
+          38,
+          46,
+          53,
+          60,
+          68,
+          75
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Resident Advisor",
+          "url": "https://ra.co/events/2572945",
+          "kind": "primary"
+        },
+        {
+          "name": "Resident Advisor (IG)",
+          "handle": "@resident_advisor",
+          "url": "https://www.instagram.com/resident_advisor/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@resident_advisor",
+        "url": "https://www.instagram.com/resident_advisor/",
+        "label": "Resident Advisor (IG)"
+      }
+    },
+    {
       "id": "ra-2589101",
       "slug": "ra-dixon-maceo-plex-mano-le-tough-2589101",
       "title": "Dixon / Maceo Plex / Mano Le Tough",
-      "summary": "Resident Advisor LA listing featuring Dixon, Maceo Plex, Mano Le Tough at East End Studios - Mission Campus (DTLA). 129 people tracking this event on RA.",
+      "summary": "Resident Advisor LA listing featuring Dixon, Maceo Plex, Mano Le Tough at East End Studios - Mission Campus (DTLA). 132 people tracking this event on RA.",
       "category": "warehouse",
       "venueName": "East End Studios - Mission Campus",
       "address": "2233 Jesse St, Los Angeles, CA 90023",
@@ -7703,7 +7671,7 @@
       "hype": {
         "score": 75,
         "tier": "high",
-        "rsvpCount": 129,
+        "rsvpCount": 132,
         "velocityLabel": "+11/hr",
         "sourceMentions": 2,
         "capacityPct": 72,
@@ -7722,6 +7690,72 @@
         {
           "name": "Resident Advisor",
           "url": "https://ra.co/events/2589101",
+          "kind": "primary"
+        },
+        {
+          "name": "Resident Advisor (IG)",
+          "handle": "@resident_advisor",
+          "url": "https://www.instagram.com/resident_advisor/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@resident_advisor",
+        "url": "https://www.instagram.com/resident_advisor/",
+        "label": "Resident Advisor (IG)"
+      }
+    },
+    {
+      "id": "ra-2610259",
+      "slug": "ra-voltique-new-year-2610259",
+      "title": "VOLTIQUE: NEW YEAR",
+      "summary": "Resident Advisor LA listing featuring Sam Wolfe, BUCK/OFF, Nic Jericho at TBA - DTLA (DTLA). 82 people tracking this event on RA.",
+      "category": "warehouse",
+      "venueName": "TBA - DTLA",
+      "address": "DTLA, Los Angeles",
+      "neighborhood": "dtla",
+      "subNeighborhood": "DTLA",
+      "lat": 34.04025,
+      "lng": -118.2334,
+      "startIso": "2027-01-02T23:00:00-08:00",
+      "endIso": "2027-01-03T05:00:00-08:00",
+      "priceLabel": "$29",
+      "ageOrFormat": "21+",
+      "lineup": [
+        "Sam Wolfe",
+        "BUCK/OFF",
+        "Nic Jericho"
+      ],
+      "source": "Resident Advisor",
+      "parentUrl": "https://ra.co/events/2610259",
+      "flyerUrl": "https://images.ra.co/9251a588f43473e397d0f95bd0bd737ce255a1c8.png",
+      "tags": [
+        "RA Live",
+        "DTLA",
+        "Sam Wolfe"
+      ],
+      "hype": {
+        "score": 75,
+        "tier": "high",
+        "rsvpCount": 82,
+        "velocityLabel": "+8/hr",
+        "sourceMentions": 2,
+        "capacityPct": 72,
+        "sparkline": [
+          31,
+          38,
+          46,
+          53,
+          60,
+          68,
+          75
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Resident Advisor",
+          "url": "https://ra.co/events/2610259",
           "kind": "primary"
         },
         {
@@ -7951,6 +7985,67 @@
       }
     },
     {
+      "id": "ra-2580639",
+      "slug": "ra-intro-to-djing-with-miles-otway-2580639",
+      "title": "Intro to DJing with Miles Otway",
+      "summary": "Upcoming Los Angeles club & nightlife event at IO Music Academy LA via Resident Advisor (82 interested).",
+      "category": "warehouse",
+      "venueName": "IO Music Academy LA",
+      "address": "6021 Hollywood Blvd, Hollywood",
+      "neighborhood": "hollywood",
+      "subNeighborhood": "Hollywood",
+      "lat": 34.1018,
+      "lng": -118.3207,
+      "startIso": "2027-01-07T19:00:00-08:00",
+      "endIso": "2027-01-07T20:30:00-08:00",
+      "priceLabel": "Free",
+      "ageOrFormat": "21+",
+      "lineup": [],
+      "source": "Resident Advisor",
+      "parentUrl": "https://ra.co/events/2580639",
+      "flyerUrl": "https://images.ra.co/b0e8e78a27e74a002240374e573e73f8ced21a6f.png",
+      "tags": [
+        "RA Live",
+        "Hollywood"
+      ],
+      "hype": {
+        "score": 75,
+        "tier": "high",
+        "rsvpCount": 82,
+        "velocityLabel": "+8/hr",
+        "sourceMentions": 2,
+        "capacityPct": 72,
+        "sparkline": [
+          31,
+          38,
+          46,
+          53,
+          60,
+          68,
+          75
+        ]
+      },
+      "realEvent": true,
+      "sources": [
+        {
+          "name": "Resident Advisor",
+          "url": "https://ra.co/events/2580639",
+          "kind": "primary"
+        },
+        {
+          "name": "Resident Advisor (IG)",
+          "handle": "@resident_advisor",
+          "url": "https://www.instagram.com/resident_advisor/",
+          "kind": "instagram"
+        }
+      ],
+      "instagramPost": {
+        "handle": "@resident_advisor",
+        "url": "https://www.instagram.com/resident_advisor/",
+        "label": "Resident Advisor (IG)"
+      }
+    },
+    {
       "id": "luma-evt-6boVFDmbfb5BOUs",
       "slug": "luma-radio-mapping-dtla-urban-humanities-experiential-session",
       "title": "Radio Mapping DTLA: Urban Humanities Experiential Session @ the 2027 MLA",
@@ -8018,7 +8113,7 @@
       "lng": -118.4748,
       "startIso": "2027-01-09T20:00:00.000Z",
       "endIso": "2027-01-09T22:00:00.000Z",
-      "priceLabel": "$25–$27",
+      "priceLabel": "$27",
       "ageOrFormat": "Ticketed",
       "lineup": [
         "Seek Discomfort",
@@ -8054,59 +8149,6 @@
         {
           "name": "Luma",
           "url": "https://lu.ma/tbza3551",
-          "kind": "primary"
-        }
-      ]
-    },
-    {
-      "id": "luma-evt-pmDNjM60tNLwyZD",
-      "slug": "luma-after-the-storm-1st-anniversary-dinner-social",
-      "title": "After the Storm: 1st Anniversary Dinner & Social",
-      "summary": "Live Luma Los Angeles event at Compass Rose (Mid-City).",
-      "curatedNote": "Hosted by After the Storm on Luma LA.",
-      "category": "food_drink",
-      "venueName": "Compass Rose",
-      "address": "Compass Rose, 4301 W Jefferson Blvd, Los Angeles, CA 90016, USA",
-      "neighborhood": "midcity",
-      "subNeighborhood": "Mid-City",
-      "lat": 34.02576,
-      "lng": -118.34325,
-      "startIso": "2027-01-11T01:00:00.000Z",
-      "endIso": "2027-01-11T05:00:00.000Z",
-      "priceLabel": "$7–$15",
-      "ageOrFormat": "Ticketed",
-      "lineup": [
-        "After the Storm"
-      ],
-      "source": "Luma",
-      "parentUrl": "https://lu.ma/fikloizc",
-      "flyerUrl": "https://images.lumacdn.com/uploads/ua/70e37178-70c7-4d6e-b990-7a8de042a7eb.jpg",
-      "tags": [
-        "Luma Live",
-        "Mid-City"
-      ],
-      "hype": {
-        "score": 75,
-        "tier": "high",
-        "rsvpCount": 85,
-        "velocityLabel": "+8/hr",
-        "sourceMentions": 2,
-        "capacityPct": 72,
-        "sparkline": [
-          31,
-          38,
-          46,
-          53,
-          60,
-          68,
-          75
-        ]
-      },
-      "realEvent": true,
-      "sources": [
-        {
-          "name": "Luma",
-          "url": "https://lu.ma/fikloizc",
           "kind": "primary"
         }
       ]
